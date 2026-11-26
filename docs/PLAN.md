@@ -4,16 +4,16 @@ Estado: v2 · 17 nov 2026
 Referencias: `docs/HANDOFF.md` (contrato de origen) y `docs/DECISIONES.md`
 (manda sobre el HANDOFF).
 
-## Estado actual (26 nov 2026, 1:51 pm)
+## Estado actual (26 nov 2026, 2:38 pm)
 
 **Dónde vamos (D-47: Bloque · Tarea · Versión)**
 
 | Nivel | Hoy |
 |---|---|
-| Versión publicada (`main`, https://sjdrbus-sjr.vercel.app) | **v0.7** (`826f933`, 25 nov 2026, 11:34 pm según GitHub): Miguel integró el PR 10 «B3 · D-75 · Aviso de GPS vivo en la página de campo». Verificado a las 11:37 pm: Actions en verde sobre `main` y `/campo.html` probada en línea en WebKit con iPhone 13 (`docs/evidencia/d75/probar-en-linea.mjs`): «GPS PERDIDO» tras 69 s sin ubicación, vuelve a verde con la señal, 42 rutas, sin errores. Miguel (8:23 pm): **es el último cambio a la página de campo**. Antes: v0.6 (`5067371`, 25 nov), v0.5 (`6a7a6ca`, 25 nov), v0.4 (`972e832`, 25 nov), v0.3 (`7b20c7e`, 23 nov), v0.2 (`9b8fca8`, 22 nov), v0.1 (`06efa8c`, 19 nov) |
-| Versión en espera | **v0.8** (pendiente de subir con el sí de Miguel): rama del día **`b3/r03-fase1`** con **D-76 construida** (R-03 fase 1, hallazgo b). Puerta `npm run verificar`: TODO PASÓ (198 de 198, 111 de 111 en navegador, sin secretos) el 26 nov a la 1:51 pm |
+| Versión publicada (`main`, https://sjdrbus-sjr.vercel.app) | **v0.8** (`603a63c`, 26 nov 2026, 2:10 pm según GitHub): Miguel integró el PR 11 «B3 · R-03 fase 1 · D-76». Verificado a las 2:38 pm: Actions y Vercel en verde sobre `main`; el sitio y `/campo.html` responden y el `campo.json` publicado tiene la misma huella que antes de D-76 (`62129005…9a3c`). Antes: v0.7 (`826f933`, 25 nov), v0.6 (`5067371`, 25 nov), v0.5 (`6a7a6ca`, 25 nov), v0.4 (`972e832`, 25 nov), v0.3 (`7b20c7e`, 23 nov), v0.2 (`9b8fca8`, 22 nov), v0.1 (`06efa8c`, 19 nov) |
+| Versión en espera | Ninguna. Rama del día **`b3/r03-fase3`** (desde `main`, 26 nov, 2:38 pm) solo con este relevo; sin subir |
 | Bloque en curso | **B3 · Trazos**: un solo plan (D-68, ajustado por D-69 y D-71) con R-03 y los pendientes de D-66 |
-| Tarea en curso | **B3 · R-03 fase 1 hecha (D-76)**: 8 paradas de negocio con punto nuevo (Office Depot, Parque Las Garzas), 5 dudosas para Miguel, sin cambios a la página de campo. Siguen las fases 3 (secuencias por sentido, hasta 84) y 4 (revisión de Miguel, maqueta primero). **Prueba en carro de D-75 hecha (26 nov, 6:40 a 6:54 am):** GPS sin huecos; falta la ruta caminando antes del lunes 30 |
+| Tarea en curso | **B3 · R-03 fase 3 · Secuencias por sentido** (D-68, ajustada por D-69: la fase 2 se reemplazó por la lista oficial de cada sentido; hasta 84 secuencias). Después la fase 4 (revisión de Miguel, maqueta primero). **Hecho:** fase 1 (D-76) en v0.8. Prueba en carro de D-75 hecha (GPS sin huecos); falta la ruta caminando antes del lunes 30 |
 | Hecho antes | **B3 · R-03 paso 1 · Paradas oficiales por sentido** (D-71, 25 nov): 84 de 84 ruta-sentidos con datos, publicado en v0.5. **D-66 · Página de campo** publicada en v0.5 sin enlace; falta la prueba de Miguel en su iPhone |
 | Tarea en pausa | Ninguna |
 | Pendiente registrado | **D-72 PROPUESTA** (Miguel, 3:46 a 3:55 pm): «Calcula tu ruta» confusa (A: una sola parada recomendada; B: indicaciones; C: siguiente camión ESTIMADO) y teclado con el teléfono acostado (D). A y D con maqueta primero después del paso 1, probando antes la app como usuario |
@@ -31,7 +31,20 @@ Referencias: `docs/HANDOFF.md` (contrato de origen) y `docs/DECISIONES.md`
 
 Nombre visible: **SJDR Bus** (D-28). Hosting: Vercel Hobby, $0 (D-26).
 
-### Relevo para la siguiente sesión (26 nov 2026, 1:51 pm)
+### Relevo para la siguiente sesión (26 nov 2026, 2:38 pm)
+
+0. **26 nov, tarde:** Miguel integró el PR 11 (v0.8, 2:10 pm según GitHub); verificado en línea a
+   las 2:38 pm. Rama del día **`b3/r03-fase3`** creada desde `main` (carril único, D-73) con este
+   relevo, sin subir.
+1. **Siguiente (chat nuevo):** R-03 fase 3, secuencias por sentido (D-68 fase 3 y D-69): criterio
+   medible y su visual antes de construir (F-01 pendiente, pero Miguel pidió el visual).
+2. **Pendientes de Miguel:** ruta caminando con la página de campo antes del lunes 30; respuestas a
+   los 5 dudosos de `datos/investigacion/lugares-dudosos.json`; limpieza de ramas; control de la
+   lección 5; D-72 (A y D). **Domingo 29 nov:** revisión de `docs/FALLAS-PENDIENTES.md` (F-01, F-02)
+   con un subagente, solo en SJDR (prueba).
+3. **Turno nocturno:** sin tareas APROBADA; bandera EN SESIÓN.
+
+### Relevo anterior (26 nov 2026, 1:51 pm)
 
 0. **26 nov:** D-76 (hallazgo b) con criterio medible, visual en mapa (`docs/evidencia/d76/`,
    pedido por Miguel a la 1:21 pm) y aprobada con los ajustes A y B (1:31 pm). Construida en
