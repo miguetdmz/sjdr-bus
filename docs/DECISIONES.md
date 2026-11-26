@@ -2574,3 +2574,40 @@ Miguel).
   `datos/investigacion/cruces.json`, `datos/investigacion/lugares-dudosos.json`.
 - **Estado:** VIGENTE, construido. Faltan: las respuestas de Miguel a los 5 dudosos, subirlo
   (con su sí) y su merge.
+
+## D-77 · 26 nov 2026 · Modo acelerado: maqueta integral (rutas, estimador, autobús, Calcula tu ruta) con orquestador y subagentes · VIGENTE
+- **Pedido (Miguel, 26 nov 2026, 3:03 pm):** «Si antes avanzábamos a 25 km/h, ahora a 100 km/h.»
+  Claude es el orquestador: descompone, asigna a subagentes lo que es construir (datos,
+  maquetas, interfaces), revisa con evidencia y consolida. Miguel solo aprueba: ve la maqueta
+  armada y da el sí. Las validaciones de campo llegan después de lanzar la interfaz completa.
+  Avanzar en B3, B4 y B6 en paralelo. Referencia de rutas (Miguel, 3:19 pm):
+  `https://qrobus.gob.mx/Rutas/001`, solo texto (D-69, D-71); la lista por sentido ya está leída.
+- **Entregable:** `docs/maquetas/integral/` (D-54: maqueta antes de construir en `web/`):
+  explicación inicial, rutas en el mapa, estimador por parada, autobús animado, Calcula tu ruta
+  (D-72 A, B, C) y ficha «datos que necesito de ti» por ruta.
+- **Criterio medible (escrito antes de construir, 26 nov 2026, 3:27 pm):**
+  1. **Secuencias (R-03 fase 3):** `datos/investigacion/secuencias.json` con **84 de 84**
+     ruta-sentidos en el orden de `routes.txt`; cada parada oficial con estado UBICADO,
+     APROXIMADO (nivel C) o SIN PUNTO y su motivo; saltos ≤ 3 km entre paradas con punto (los
+     mayores se marcan dudosos, no se esconden); ningún sentido copiado del otro (regla 10).
+     Cero consultas nuevas a Nominatim u Overpass: solo lo ya guardado en `datos/cache/`.
+  2. **Trazos (R-04):** OSRM público solo al construir, una consulta por ruta-sentido, pausa
+     ≥ 2 s, respuesta guardada en `datos/cache/osrm/` con fecha y la secuencia usada; ninguna
+     consulta repetida si ya hay caché. La app y la maqueta nunca consultan OSRM.
+  3. **Trazo en pantalla:** siempre punteado y con «ESTIMADO · Nivel C» (regla 8); cambiar de
+     sentido cambia trazo, paradas y duración (regla 10).
+  4. **Estimador:** fórmula de HANDOFF §5.2 visible; casillas por ruta y sentido (unidades,
+     vueltas al día, horario de servicio, duración del sentido). Sin dato real: «dato por
+     capturar» y sin número, o un valor marcado **EJEMPLO**; ningún número inventado como real.
+     La espera por frecuencia va como rango, nunca minuto exacto.
+  5. **Autobús animado:** icono de línea monocromo (Q-3), avanza sobre el trazo según el
+     estimado, marcado ESTIMADO; nunca EN VIVO (regla 2).
+  6. **Lo aprobado no cambia (lección 14):** primera pantalla de D-53 (mapa, ☰, «¿A dónde
+     quieres ir?», botón de paradas), tarjetas en el orden de `routes.txt` con insignia.
+  7. **Evidencia:** capturas a 390 y 1280 px, medida a 320 px (sin desborde) y prueba como
+     usuario en WebKit con iPhone 13, desde cero y solo con toques (lección 5). Cada prueba
+     nueva de datos se corre con el defecto puesto y debe fallar (lecciones 15 y 17).
+  8. **$0, sin Google** (reglas 3 y 6).
+- **Organización:** rama del día `b3/d77-integral` (renombrada desde `b3/r03-fase3`, sin subir;
+  D-73). Subagentes con archivos propios; nadie más escribe en `docs/PLAN.md` ni en este archivo.
+- **Impacta:** R-03 fase 3, R-04, R-06 (`docs/COLA-NOCTURNA.md`), B4, B6 (D-72), `docs/PLAN.md`.
