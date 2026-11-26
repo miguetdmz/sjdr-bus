@@ -2610,4 +2610,12 @@ Miguel).
   8. **$0, sin Google** (reglas 3 y 6).
 - **Organización:** rama del día `b3/d77-integral` (renombrada desde `b3/r03-fase3`, sin subir;
   D-73). Subagentes con archivos propios; nadie más escribe en `docs/PLAN.md` ni en este archivo.
+- **Recorrido de la 001 en qrobus (Claude, 26 nov 2026, 3:32 pm; navegador integrado, solo texto):**
+  IDA 29 paradas (primera P-3537 LABRADORITA-GALEANA) y REGRESO 21 (primera P-3434 5 DE
+  MAYO-HEROICO COLEGIO MILITAR): **cuadran con `paradas-sentido.json`** (D-71). Además de la lista,
+  «Ver ruta» muestra solo, por parada, las rutas que pasan ahí (ya leído en D-71). **No muestra
+  horario, frecuencia, tarifa ni unidades.** Hallazgo: el mapa dice «Los vehículos se actualizarán
+  en 16 segundos» (posiciones de camiones que se refrescan) y hay una pestaña «Rutas Nocturnas».
+  **No se leyó nada de eso** (mapa de Google y consulta interna: regla 6, D-69, D-71); queda como
+  pregunta para Miguel. Sin lectura nueva.
 - **Impacta:** R-03 fase 3, R-04, R-06 (`docs/COLA-NOCTURNA.md`), B4, B6 (D-72), `docs/PLAN.md`.
