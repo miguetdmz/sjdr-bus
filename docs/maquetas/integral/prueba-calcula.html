@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arnés de prueba · Calcula tu ruta (D-77, B2)</title>
+<link rel="stylesheet" href="../../../node_modules/leaflet/dist/leaflet.css">
+<link rel="stylesheet" href="modulos/calcula.css">
+<style>
+:root { --tinta: #12262d; --primario: #0d7a72; --primario-suave: #e3f2ef; --acento-suave: #fdf0dc; --fondo: #f4f2ec; --suave: #566870; --borde: #e3e0d8;
+  --sombra: 0 10px 30px rgba(18, 38, 45, .16); font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; color: var(--tinta); background: var(--fondo); }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+#mapa { position: absolute; inset: 0; }
+.leaflet-tile-pane { filter: grayscale(.82) brightness(1.05) contrast(.9) sepia(.08); }
+/* Hoja: abajo en teléfono, a la izquierda en computadora (como el menú de la app) */
+.hoja { position: absolute; z-index: 1200; left: 0; right: 0; bottom: 0; height: 64vh; background: #fff; border-radius: 22px 22px 0 0;
+  box-shadow: var(--sombra); display: flex; flex-direction: column; padding: 12px 16px 26px; }
+.hoja-cabeza { flex: none; display: flex; align-items: center; justify-content: space-between; padding-bottom: 8px; }
+.hoja-cabeza h1 { margin: 0; font-size: 17px; }
+.pest { flex: none; display: grid; grid-template-columns: 1fr 1fr; margin: 0 -16px 10px; border-bottom: 1px solid var(--borde); }
+.pest span { min-height: 42px; display: grid; place-items: center; font-size: 13px; font-weight: 700; color: var(--suave); }
+.pest .activo { color: var(--primario); box-shadow: inset 0 -3px 0 var(--primario); }
+#cuerpo { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; }
+.pie { position: absolute; z-index: 1250; left: 0; right: 0; bottom: 0; padding: 1px 10px 2px; font-size: 9px; text-align: center; color: var(--primario); }
+.sello { position: absolute; z-index: 1100; top: 8px; left: 8px; right: 8px; padding: 4px 10px; border-radius: 12px; background: rgba(255,255,255,.9); font-size: 11px; color: var(--suave); text-align: center; }
+.chip-ruta-prueba { position: absolute; z-index: 1000; top: 40px; left: 10px; padding: 6px 12px; border-radius: 999px; background: #fff; box-shadow: var(--sombra); font-size: 12px; font-weight: 700; }
+.leaflet-control-zoom { display: none; }
+@media (min-width: 768px) and (min-height: 501px) {
+  .hoja { right: auto; top: 0; width: 400px; height: auto; border-radius: 0 22px 0 0; padding-bottom: 30px; }
+}
+</style>
+</head>
+<body>
+<div id="mapa"></div>
+<div class="sello">ARNÉS DE PRUEBA de «Calcula tu ruta» · datos de prueba, ESQUEMÁTICO · la ruta real la dibuja app.html</div>
+<div class="hoja">
+  <div class="hoja-cabeza"><h1>SJDR Bus</h1><span style="font-size:11px;color:var(--suave)">iniciativa independiente</span></div>
+  <div class="pest"><span>Rutas</span><span class="activo">Calcula tu ruta</span></div>
+  <div id="cuerpo"></div>
+</div>
+<div class="pie">Mapa © colaboradores de <a href="https://www.openstreetmap.org/copyright" style="color:inherit">OpenStreetMap</a> · datos en proceso de validación</div>
+
+<script src="../../../node_modules/leaflet/dist/leaflet.js"></script>
+<script src="datos/config.js"></script>
+<script src="datos/prueba-calcula.js"></script>
+<script src="datos/zonas.js"></script>
+<script>
+  // ?datos=piloto o ?datos=trazos → después de los de prueba se carga datos/piloto.js o datos/rutas-trazos.js, que reemplazan las rutas.
+  var Q = new URLSearchParams(location.search);
+  function cargar(src, ok, mal) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = mal; document.head.appendChild(s); }
+  function seguir() {
+    cargar('../d56f2-resultados/lugares-maqueta.js', function () {
+      cargar('comun/estimador.js', function () { cargar('modulos/calcula.js', iniciar, function () { document.title = 'ERROR calcula.js'; }); });
+    }, function () { document.title = 'ERROR lugares'; });
+  }
+  var D = Q.get('datos'), ARCH = { piloto: 'datos/piloto.js', trazos: 'datos/rutas-trazos.js' };
+  if (ARCH[D]) cargar(ARCH[D], seguir, function () { window.__sinArchivo = true; seguir(); }); else seguir();
+
+  function iniciar() {
+    var mapa = L.map('mapa', { zoomControl: false, attributionControl: false }).setView([20.3875, -99.985], 13);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(mapa);
+    var trazo = null;
+    // Arnés: dibuja la ruta con el trazo esquemático. La real la dibuja app.html (B1).
+    function irARuta(route_id, sentido, orden) {
+      if (trazo) { mapa.removeLayer(trazo); trazo = null; }
+      var r = window.SJDR_RUTAS.rutas.find(function (x) { return x.route_id === route_id; });
+      var t = r && r.sentidos[sentido].trazo;
+      if (t) trazo = L.polyline(t, { color: '#0d7a72', weight: 4, dashArray: '8 8' }).addTo(mapa);   // punteado: nivel C (regla 8)
+      window.__ultimaRuta = { route_id: route_id, sentido: sentido, orden: orden };
+    }
+    var hora = Q.get('hora');
+    var ahora = function () { var d = new Date(); var h = window.__hora || hora; if (h) { var p = h.split(':'); d.setHours(+p[0], +p[1], 0, 0); } return d; };   // window.__hora: la prueba mueve el reloj
+    var relleno = function () { return matchMedia('(min-width:768px) and (min-height:501px)').matches ? { izq: 400 } : { abajo: Math.round(innerHeight * 0.64) }; };
+    window.__calc = window.montarCalcula(document.getElementById('cuerpo'), {
+      mapa: mapa, rutas: window.SJDR_RUTAS, config: window.SJDR_CONFIG, est: window.SJDR_EST, irARuta: irARuta, ahora: ahora, relleno: relleno,
+    });
+    window.__listo = true;
+  }
+</script>
+</body>
+</html>

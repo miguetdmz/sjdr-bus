@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Datos que necesito de ti · SJDR Bus (D-77)</title>
+<style>
+:root { --tinta: #12262d; --pri: #0d7a72; --pri-s: #e3f2ef; --ac-s: #fdf0dc; --ac: #8a5300; --fondo: #f4f2ec; --suave: #566870; --borde: #e3e0d8;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; color: var(--tinta); background: var(--fondo); }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 14px 12px 40px; line-height: 1.35; }
+main { max-width: 1240px; margin: 0 auto; min-width: 0; }
+h1 { margin: 0 0 4px; font-size: 21px; }
+.sub { margin: 0 0 12px; font-size: 12.5px; color: var(--suave); }
+.para { margin: 0 0 12px; padding: 12px 14px 12px 28px; border-radius: 16px; background: #fff; display: grid; gap: 6px; font-size: 13.5px; }
+.para li::marker { color: var(--pri); font-weight: 800; }
+.leyenda { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 0 0 12px; font-size: 12px; align-items: center; }
+.tp { display: inline-block; padding: 0 6px; border-radius: 999px; font-size: 9px; font-weight: 800; letter-spacing: .04em; white-space: nowrap; line-height: 1.6; }
+.tp.por { background: #e8eaeb; color: #566870; }
+.tp.ej { background: var(--ac-s); color: var(--ac); border: 1px solid #f3cf95; }
+.tp.dato { background: var(--pri-s); color: var(--pri); border: 1px solid var(--pri); }
+.barra { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; }
+button { font: inherit; cursor: pointer; }
+.btn { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--pri); color: #fff; font-weight: 700; font-size: 14px; }
+.btn.borde { background: #fff; color: var(--pri); box-shadow: inset 0 0 0 2px var(--pri); }
+.chk { display: flex; align-items: center; gap: 6px; font-size: 13px; min-height: 44px; }
+.chk input { width: 20px; height: 20px; }
+.aviso { margin: 0 0 12px; font-size: 12px; color: var(--pri); }
+
+/* Teléfono: una tarjeta por ruta */
+.fila { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0 0 10px; padding: 12px; border-radius: 16px; background: #fff; }
+.encab { display: none; }
+.celda { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 4px 8px; align-items: center; min-width: 0; }
+.celda > label { font-size: 12.5px; color: var(--suave); }
+.celda .tp { grid-column: 2; justify-self: start; }
+.ruta-id { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.ins { flex: none; padding: 3px 11px; border-radius: 999px; background: var(--pri); color: #fff; font-weight: 800; font-size: 15px; }
+.ins.t { background: #4b3f8f; }
+.nom { font-weight: 700; font-size: 14px; overflow-wrap: anywhere; }
+.sentidos { display: grid; gap: 8px; }
+.sent { display: grid; gap: 6px; padding: 8px 10px; border-radius: 12px; background: var(--fondo); }
+.sent h3 { margin: 0; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--suave); }
+input, select, textarea { width: 100%; min-width: 0; min-height: 40px; padding: 4px 8px; border: 1.5px solid var(--borde); border-radius: 10px; font: inherit; font-size: 16px; color: var(--tinta); background: #fff; }
+input.por, select.por { background: #f1f2f2; }
+input.ej, select.ej { border: 1.5px dashed var(--ac); background: var(--ac-s); }
+input.dato, select.dato { border-color: var(--pri); background: var(--pri-s); }
+.hor { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 4px; align-items: center; }
+#salida-texto { display: none; margin-top: 10px; min-height: 160px; font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
+#salida-texto.ver { display: block; }
+.copiado { font-size: 12.5px; font-weight: 700; color: var(--pri); }
+
+/* Computadora: una tabla */
+@media (min-width: 1000px) {
+  .encab, .fila { display: grid; grid-template-columns: 186px 76px 76px 214px 76px 76px 116px 110px 116px minmax(90px, 1fr); gap: 6px; align-items: start; }
+  .encab { position: sticky; top: 0; z-index: 2; padding: 8px 10px; margin-bottom: 4px; border-radius: 12px; background: var(--tinta); color: #fff; font-size: 11.5px; font-weight: 700; align-items: end; }
+  .fila { padding: 8px 10px; margin-bottom: 4px; border-radius: 12px; align-items: start; }
+  .celda { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .celda > label { display: none; }
+  .celda .tp { grid-column: 1; }
+  .sentidos { display: contents; }
+  .sent { display: contents; }
+  .sent h3 { display: none; }
+  input, select { font-size: 13px; min-height: 34px; padding: 2px 6px; }
+  input[type=time]::-webkit-calendar-picker-indicator { display: none; }
+  input[type=time] { font-size: 12.5px; padding: 2px 4px; }
+  .tp { font-size: 8.5px; padding: 0 4px; letter-spacing: 0; }
+  .tp.por { text-transform: lowercase; }
+}
+/* Imprimir: la tabla, sin botones */
+@media print {
+  body { background: #fff; padding: 0; }
+  .barra, .aviso, #salida-texto { display: none !important; }
+  .encab, .fila { display: grid; grid-template-columns: 150px 55px 55px 120px 60px 60px 95px 95px 85px 1fr; gap: 4px; font-size: 10px; break-inside: avoid; }
+  .encab { position: static; background: #fff; color: #000; border-bottom: 2px solid #000; border-radius: 0; font-size: 9px; }
+  .fila { border-bottom: 1px solid #999; border-radius: 0; padding: 4px 0; }
+  .celda > label, .sent h3 { display: none; }
+  .sentidos, .sent { display: contents; }
+  .celda { display: block; }
+  input, select { font-size: 10px; min-height: 22px; border: 1px solid #999; }
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>Datos que necesito de ti</h1>
+  <p class="sub">SJDR Bus · maqueta D-77 · 42 rutas en el orden de la lista oficial · iniciativa independiente. Todo lo que escribas se queda en este teléfono o computadora; nada se envía a internet.</p>
+  <ol class="para">
+    <li><b>Unidades × vueltas al día</b> = la capacidad de la línea, como máquinas × ciclos por turno: dice cuántas salidas hay al día.</li>
+    <li><b>Horario de servicio</b> es el turno. Los minutos del turno ÷ las salidas dan la frecuencia (como el takt time: cada cuánto sale uno).</li>
+    <li><b>Duración de IDA y de REGRESO</b>, cada una por su lado, es el tiempo de ciclo de cada sentido: con ella se estima en cuánto llega el camión a tu parada.</li>
+    <li><b>Hora pico, fuente y fecha</b> son la trazabilidad: un dato sin quién lo dio ni cuándo no entra como real. Lo que quede vacío se queda POR CAPTURAR y la app no muestra número.</li>
+  </ol>
+  <div class="leyenda"><span><span class="tp por">POR CAPTURAR</span> vacío, sin número</span><span><span class="tp ej">EJEMPLO</span> valor de muestra, no es real</span><span><span class="tp dato">DATO</span> lo escribiste tú, con fuente</span></div>
+  <div class="barra">
+    <button type="button" class="btn" id="copiar">Copiar como texto</button>
+    <label class="chk"><input type="checkbox" id="solo" checked> Solo rutas con algún dato</label>
+    <button type="button" class="btn borde" id="imprimir">Imprimir</button>
+    <button type="button" class="btn borde" id="borrar">Borrar lo que escribí</button>
+    <span class="copiado" id="msg" role="status"></span>
+  </div>
+  <textarea id="salida-texto" readonly aria-label="Texto para pegar en el chat"></textarea>
+  <div class="encab" aria-hidden="true">
+    <div>Ruta</div><div>Unidades</div><div>Vueltas al día</div><div>Horario de servicio (inicio – fin)</div><div>IDA (min)</div><div>REGRESO (min)</div><div>¿Frecuencia distinta en hora pico?</div><div>Fuente</div><div>Fecha</div><div>Notas</div>
+  </div>
+  <div id="lista"></div>
+  <p class="aviso">Duración de IDA y de REGRESO van por separado (regla 10): nunca se usa el dato de un sentido para el otro. Los valores EJEMPLO son de muestra para ver la pantalla; no son reales.</p>
+</main>
+<script src="datos/config.js"></script>
+<script>
+(function () {
+  var RUTAS = [{"id": "U-001", "ins": "R1", "nombre": "Pedregoso – Centro"}, {"id": "U-002", "ins": "R2", "nombre": "Pedregoso – Universidad Tecnológica (UTSJR)"}, {"id": "U-004", "ins": "R4", "nombre": "Col. Industrial Nuevo San Juan – Centro"}, {"id": "U-005", "ins": "R5", "nombre": "Pedregoso 2ª Sección – Central de Autobuses"}, {"id": "U-007", "ins": "R7", "nombre": "Central de Autobuses – Parque Industrial"}, {"id": "U-008", "ins": "R8", "nombre": "Central de Autobuses – San Isidro"}, {"id": "U-009", "ins": "R9", "nombre": "San Pedro Ahuacatlán – Central de Autobuses"}, {"id": "U-009B", "ins": "R9B", "nombre": "Fracc. La Rueda – Centro"}, {"id": "U-010", "ins": "R10", "nombre": "Cerro Gordo – 5 de Mayo"}, {"id": "U-011", "ins": "R11", "nombre": "Loma Alta – Central de Autobuses"}, {"id": "U-011B", "ins": "R11B", "nombre": "Loma Alta – Centro"}, {"id": "U-012", "ins": "R12", "nombre": "Hospital General – Centro"}, {"id": "U-013", "ins": "R13", "nombre": "Carrizo – 5 de Mayo"}, {"id": "U-014", "ins": "R14", "nombre": "Granjas Banthí – Centro"}, {"id": "U-015B", "ins": "R15B", "nombre": "Solares Banthí – 5 de Mayo"}, {"id": "U-016", "ins": "R16", "nombre": "Infonavit La Paz – Centro"}, {"id": "U-017", "ins": "R17", "nombre": "Barrio de la Cruz – Centro"}, {"id": "U-018", "ins": "R18", "nombre": "Nuevo San Isidro – Centro"}, {"id": "U-019", "ins": "R19", "nombre": "Pedregoso – Valle Real"}, {"id": "U-020", "ins": "R20", "nombre": "Valle Real – Central de Autobuses"}, {"id": "U-022", "ins": "R22", "nombre": "Pedregoso – Centro"}, {"id": "U-23", "ins": "R23", "nombre": "Lomas del Pedregal – Centro"}, {"id": "U-024", "ins": "R24", "nombre": "Praderas del Sol – Centro"}, {"id": "U-024C", "ins": "R24C", "nombre": "Las Torres – Central de Autobuses"}, {"id": "U-025", "ins": "R25", "nombre": "Las Águilas – Centro"}, {"id": "U-028", "ins": "R28", "nombre": "Rancho de Enmedio – Central de Autobuses"}, {"id": "U-030", "ins": "R30", "nombre": "Infonavit La Paz – Central de Autobuses"}, {"id": "U-031", "ins": "R31", "nombre": "Pedregoso – PITSA"}, {"id": "U-032", "ins": "R32", "nombre": "Visthá – Central de Autobuses"}, {"id": "U-036", "ins": "R36", "nombre": "Visthá – 5 de Mayo"}, {"id": "U-037", "ins": "R37", "nombre": "La Peña – Centro"}, {"id": "U-038", "ins": "R38", "nombre": "La Peña – Central de Autobuses"}, {"id": "U-039", "ins": "R39", "nombre": "Francisco Villa – Central de Autobuses"}, {"id": "U-040", "ins": "R40", "nombre": "Las Águilas – Universidad Tecnológica (UTSJR)"}, {"id": "U-041", "ins": "R41", "nombre": "Francisco Villa – Centro"}, {"id": "U-042", "ins": "R42", "nombre": "Manantiales / Nogales – Centro"}, {"id": "U-043", "ins": "R43", "nombre": "Valle Dorado I – Central de Autobuses"}, {"id": "U-044", "ins": "R44", "nombre": "Valle Dorado II – Centro"}, {"id": "U-046", "ins": "R46", "nombre": "Manantiales – Nogales – IMSS"}, {"id": "U-047", "ins": "R47", "nombre": "La Rueda – Central de Autobuses"}, {"id": "I-062", "ins": "T62", "nombre": "San Juan del Río – Tequisquiapan"}, {"id": "I-023", "ins": "T23", "nombre": "Tequisquiapan – Ezequiel Montes"}];
+  var CFG = window.SJDR_CONFIG || {};
+  var CLAVE = 'sjdr-ficha-d77';
+  var guardado = {}; try { guardado = JSON.parse(localStorage.getItem(CLAVE) || '{}'); } catch (e) { guardado = {}; }
+  var CAMPOS = ['unidades', 'vueltas', 'ini', 'fin', 'ida', 'reg', 'pico', 'fuente', 'fecha', 'notas'];
+  var ETQ = { 'POR CAPTURAR': 'por', 'EJEMPLO': 'ej', 'DATO': 'dato' };
+  function v(x) { return x && x.tipo !== 'POR CAPTURAR' && x.valor != null ? x.valor : ''; }
+  function tipoDe(x) { return x ? x.tipo : 'POR CAPTURAR'; }
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  // Valores iniciales de SJDR_CONFIG, con su tipo.
+  function inicial(r) {
+    var c = CFG[r.id] || {};
+    var h = c.horario || {};
+    var hv = h.tipo !== 'POR CAPTURAR' && h.valor ? h.valor : {};
+    var ida = c.IDA && c.IDA.duracion_min, reg = c.REGRESO && c.REGRESO.duracion_min;
+    var o = {
+      unidades: { v: v(c.unidades), t: tipoDe(c.unidades) }, vueltas: { v: v(c.vueltas_dia), t: tipoDe(c.vueltas_dia) },
+      ini: { v: hv.inicio || '', t: tipoDe(h) }, fin: { v: hv.fin || '', t: tipoDe(h) },
+      ida: { v: v(ida), t: tipoDe(ida) }, reg: { v: v(reg), t: tipoDe(reg) },
+      pico: { v: '', t: 'POR CAPTURAR' }, fuente: { v: '', t: 'POR CAPTURAR' }, fecha: { v: '', t: 'POR CAPTURAR' }, notas: { v: '', t: 'POR CAPTURAR' },
+    };
+    // Si algún valor ya es DATO, su fuente y fecha vienen del config.
+    [c.unidades, c.vueltas_dia, h, ida, reg].forEach(function (x) {
+      if (x && x.tipo === 'DATO') { if (x.fuente && !o.fuente.v) o.fuente = { v: x.fuente, t: 'DATO' }; if (x.fecha && !o.fecha.v) o.fecha = { v: x.fecha, t: 'DATO' }; }
+    });
+    return o;
+  }
+  var estado = {};   // id → campo → {v, t}
+  RUTAS.forEach(function (r) {
+    estado[r.id] = inicial(r);
+    var g = guardado[r.id]; if (g) CAMPOS.forEach(function (k) { if (g[k] != null) estado[r.id][k] = { v: g[k], t: g[k] === '' ? 'POR CAPTURAR' : 'DATO' }; });
+  });
+
+  var OPC_PICO = ['', 'Igual todo el día', 'Distinta en hora pico', 'No sé'];
+  var OPC_FUENTE = ['', 'Chofer', 'Checador', 'Medido por mí', 'Otro (ver notas)'];
+  function campo(r, k, rot, tipo, extra) {
+    var e = estado[r.id][k];
+    var cls = ETQ[e.t];
+    var id = 'f-' + r.id + '-' + k;
+    var ctl;
+    if (k === 'pico' || k === 'fuente') {
+      ctl = '<select id="' + id + '" data-campo="' + k + '" class="' + cls + '">' + (k === 'pico' ? OPC_PICO : OPC_FUENTE).map(function (o) { return '<option value="' + esc(o) + '"' + (o === e.v ? ' selected' : '') + '>' + (o || 'Elige…') + '</option>'; }).join('') + '</select>';
+    } else if (k === 'notas') {
+      ctl = '<input id="' + id + '" data-campo="' + k + '" class="' + cls + '" type="text" value="' + esc(e.v) + '" placeholder="Notas">';
+    } else {
+      ctl = '<input id="' + id + '" data-campo="' + k + '" class="' + cls + '" type="' + tipo + '"' + (tipo === 'number' ? ' inputmode="numeric" min="0" step="1"' : '') + ' value="' + esc(e.v) + '"' + (extra || '') + '>';
+    }
+    return ctl;
+  }
+  function tag(r, k) { var e = estado[r.id][k]; return '<span class="tp ' + ETQ[e.t] + '" data-tp="' + k + '">' + e.t + '</span>'; }
+  function celda(r, k, rot, tipo, extra) { return '<div class="celda"><label for="f-' + r.id + '-' + k + '">' + rot + '</label>' + campo(r, k, rot, tipo, extra) + tag(r, k) + '</div>'; }
+
+  function fila(r) {
+    return '<article class="fila" data-ruta="' + r.id + '">' +
+      '<div class="ruta-id"><span class="ins' + (r.ins[0] === 'T' ? ' t' : '') + '">' + esc(r.ins) + '</span><span class="nom">' + esc(r.nombre) + '</span></div>' +
+      celda(r, 'unidades', 'Unidades', 'number') + celda(r, 'vueltas', 'Vueltas al día', 'number') +
+      '<div class="celda"><label>Horario de servicio</label><div class="hor"><input data-campo="ini" id="f-' + r.id + '-ini" class="' + ETQ[estado[r.id].ini.t] + '" type="time" value="' + esc(estado[r.id].ini.v) + '" aria-label="Inicio"><span>–</span><input data-campo="fin" id="f-' + r.id + '-fin" class="' + ETQ[estado[r.id].fin.t] + '" type="time" value="' + esc(estado[r.id].fin.v) + '" aria-label="Fin"></div>' + tag(r, 'ini') + '</div>' +
+      '<div class="sentidos"><div class="sent"><h3>Sentido IDA</h3>' + celda(r, 'ida', 'Duración IDA (min)', 'number') + '</div>' +
+      '<div class="sent"><h3>Sentido REGRESO</h3>' + celda(r, 'reg', 'Duración REGRESO (min)', 'number') + '</div></div>' +
+      celda(r, 'pico', '¿Frecuencia distinta en hora pico?') + celda(r, 'fuente', 'Fuente') + celda(r, 'fecha', 'Fecha', 'date') + celda(r, 'notas', 'Notas', 'text') +
+      '</article>';
+  }
+  document.getElementById('lista').innerHTML = RUTAS.map(fila).join('');
+
+  function guardar() {
+    var o = {};
+    RUTAS.forEach(function (r) { CAMPOS.forEach(function (k) { var e = estado[r.id][k]; if (e.t === 'DATO' || (e.t === 'POR CAPTURAR' && guardado[r.id] && guardado[r.id][k] != null)) { (o[r.id] = o[r.id] || {})[k] = e.v; } }); });
+    guardado = o; try { localStorage.setItem(CLAVE, JSON.stringify(o)); } catch (e) { /* sin almacenamiento: no pasa nada */ }
+  }
+  document.getElementById('lista').addEventListener('input', function (ev) {
+    var t = ev.target, k = t.dataset.campo; if (!k) return;
+    var id = t.closest('.fila').dataset.ruta;
+    var val = t.value;
+    estado[id][k] = { v: val, t: val === '' ? 'POR CAPTURAR' : 'DATO' };
+    // El horario es una sola cosa: si falta una de las dos horas, sigue sin valer.
+    var cls = ETQ[estado[id][k].t];
+    t.className = cls;
+    var tp = t.closest('.celda').querySelector('[data-tp]'); if (tp) { tp.className = 'tp ' + cls; tp.textContent = estado[id][k].t; }
+    guardar();
+  });
+
+  function texto() {
+    var solo = document.getElementById('solo').checked;
+    var lineas = ['Datos de rutas para SJDR Bus (ficha D-77). «por capturar» = sin dato; EJEMPLO = valor de muestra, no real; DATO = lo di yo.', ''];
+    var n = 0;
+    RUTAS.forEach(function (r) {
+      var e = estado[r.id];
+      var tiene = CAMPOS.some(function (k) { return e[k].v !== ''; });
+      if (solo && !tiene) return;
+      n++;
+      function f(k, sufijo) { var x = e[k]; return x.v === '' ? 'por capturar' : x.v + (sufijo || '') + (x.t === 'EJEMPLO' ? ' (EJEMPLO)' : ''); }
+      var hor = (e.ini.v === '' && e.fin.v === '') ? 'por capturar' : (e.ini.v || '?') + '–' + (e.fin.v || '?') + (e.ini.t === 'EJEMPLO' ? ' (EJEMPLO)' : '');
+      lineas.push(r.ins + ' · ' + r.nombre + ' [' + r.id + ']');
+      lineas.push('  unidades: ' + f('unidades') + ' | vueltas al día: ' + f('vueltas') + ' | horario: ' + hor);
+      lineas.push('  IDA: ' + f('ida', ' min') + ' | REGRESO: ' + f('reg', ' min') + ' | hora pico: ' + f('pico'));
+      lineas.push('  fuente: ' + f('fuente') + ' | fecha: ' + f('fecha') + ' | notas: ' + f('notas'));
+    });
+    lineas.push('', 'Rutas incluidas: ' + n + ' de ' + RUTAS.length + '.');
+    return lineas.join('\n');
+  }
+  document.getElementById('copiar').addEventListener('click', function () {
+    var t = texto(); var area = document.getElementById('salida-texto'); var msg = document.getElementById('msg');
+    area.value = t; area.classList.add('ver');
+    function listo(ok) { msg.textContent = ok ? 'Copiado: pégalo en el chat.' : 'Selecciona el texto de abajo y cópialo.'; }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { listo(true); }, function () { area.select(); listo(false); });
+      else { area.select(); listo(document.execCommand && document.execCommand('copy')); }
+    } catch (e) { area.select(); listo(false); }
+  });
+  document.getElementById('imprimir').addEventListener('click', function () { window.print(); });
+  document.getElementById('borrar').addEventListener('click', function () {
+    if (!confirm('¿Borrar lo que escribiste? Vuelven los valores iniciales.')) return;
+    try { localStorage.removeItem(CLAVE); } catch (e) { /* nada */ }
+    location.reload();
+  });
+})();
+</script>
+</body>
+</html>

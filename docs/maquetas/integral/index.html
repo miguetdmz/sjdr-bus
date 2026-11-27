@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maqueta integral SJDR Bus</title>
+<style>
+/* VOICE: reporte de planta para aprobar: claro, directo, sin adornos.
+   IDEA: la hoja de liberación de un lote: qué cambió, la evidencia y lo que falta firmar.
+   PICTURE: las capturas reales del teléfono, en fila, como piezas sobre la mesa de inspección.
+   COLOUR and TYPE: los colores de la app (verde azulado #0d7a72, tinta #12262d, ámbar EJEMPLO); letra del sistema, sin Google (regla 6).
+   LAYOUT: una columna; cada sección = título que dice su punto, capturas, y lo que le toca a Miguel. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#0f1a1d);--ink:light-dark(#12262d,#e6eef0);--suave:light-dark(#53666c,#9fb2b7);--verde:light-dark(#0d7a72,#4fc1b6);--ambar:light-dark(#8a5a00,#f0b44c);--ambar-bg:light-dark(#fdf1d8,#3a2c10);--linea:light-dark(#e2ded5,#24363b);--tarjeta:light-dark(#fff,#15252a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+header.band{padding-bottom:8px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 12px;text-wrap:balance}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.15;margin:0 0 10px;text-wrap:balance}
+p{max-width:70ch;margin:0 0 12px}
+.marca{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;border:1px dashed var(--ambar);color:var(--ambar);background:var(--ambar-bg);white-space:nowrap}
+.est{border-style:solid}
+.sub{color:var(--suave);font-size:15px}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);border-block:1px solid var(--linea);position:sticky;top:0;background:var(--bg);z-index:2}
+.nav a{flex:none;color:var(--verde);font-weight:600;text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid var(--linea);font-size:15px;min-height:40px;display:flex;align-items:center}
+.fila{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 0 14px}
+figure{margin:0;flex:none;width:min(240px,62vw);scroll-snap-align:start}
+figure.ancha{width:min(620px,86vw)}
+figure img{width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--linea);box-shadow:0 8px 24px rgb(0 0 0 / .08)}
+figcaption{font-size:14px;color:var(--suave);margin-top:6px}
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.cifra{background:var(--tarjeta);border:1px solid var(--linea);border-radius:16px;padding:12px 14px}
+.cifra b{display:block;font-size:clamp(24px,4vw,32px);line-height:1.1;color:var(--verde)}
+.cifra span{font-size:14px;color:var(--suave)}
+.toca{background:var(--tarjeta);border:1px solid var(--linea);border-left:0;border-radius:16px;padding:14px 16px;margin-top:10px}
+.toca h3{margin:0 0 6px;font-size:17px}
+.toca ol,.toca ul{margin:0;padding-left:20px}.toca li{margin:4px 0}
+code{font-size:14px;overflow-wrap:anywhere;background:var(--linea);padding:1px 5px;border-radius:6px}
+pre{overflow-x:auto;background:var(--tarjeta);border:1px solid var(--linea);border-radius:12px;padding:12px;font-size:14px}
+hr{border:0;border-top:1px solid var(--linea);margin:0}
+footer{font-size:14px;color:var(--suave)}
+@media (prefers-reduced-motion:no-preference){.fila{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header class="band">
+  <p class="sub">SJDR Bus · B3 Trazos → B4 Estimador → B6 Calcula tu ruta · desde v0.8 · D-77 · 26 nov 2026</p>
+  <h1>Maqueta integral: la app con rutas en el mapa, próximo camión y autobús animado</h1>
+  <p>Así se vería la app completa. La primera pantalla <b>no cambia</b>: mapa, ☰, «¿A dónde quieres ir?» y botón de paradas, igual que v0.8 (medido: 0 píxeles de diferencia). Lo nuevo aparece al elegir una ruta o una parada. Es una <b>maqueta</b>: nada de esto está publicado; con tu sí se construye en la app.</p>
+  <p>Todos los tiempos dicen <span class="marca est">ESTIMADO</span>. Los de 001, 011 y 014 usan valores <span class="marca">EJEMPLO</span> inventados para enseñar la pantalla; las otras 39 rutas dicen «dato por capturar» y no muestran minutos. <b>Ningún número inventado se presenta como real.</b></p>
+</header>
+<nav class="nav" aria-label="Secciones">
+  <a href="#rutas">1 · Rutas en el mapa</a><a href="#estimador">2 · Próximo camión</a><a href="#autobus">3 · Autobús animado</a><a href="#calcula">4 · Calcula tu ruta</a><a href="#ficha">5 · Datos que necesito</a><a href="#decisiones">6 · Lo que te toca</a>
+</nav>
+
+<section class="band" id="rutas">
+  <h2>1 · Las 42 rutas ya se dibujan en calles reales, punteadas y marcadas ESTIMADO</h2>
+  <p>Cada sentido sale de su propia lista oficial (qrobus, solo texto). Las paradas se ubicaron en las calles de OpenStreetMap y el recorrido se calculó con OSRM <b>una sola vez</b>, guardado en el repositorio: la app nunca consulta nada en vivo. Como una línea de ensamble: la hoja de ruta (lista oficial) dice el orden de las estaciones; OSM dice dónde está cada estación; OSRM traza el pasillo entre ellas.</p>
+  <div class="cifras">
+    <div class="cifra"><b>84 de 84</b><span>listas por sentido con secuencia</span></div>
+    <div class="cifra"><b>80</b><span>recorridos dibujados (062 y 023 aún no)</span></div>
+    <div class="cifra"><b>1,539</b><span>de 2,203 paradas con punto exacto</span></div>
+    <div class="cifra"><b>111</b><span>aproximadas (nivel C)</span></div>
+    <div class="cifra"><b>553</b><span>sin punto todavía</span></div>
+  </div>
+  <div class="fila">
+    <figure><img src="capturas/b1-inicio-390x844.jpg" alt="Primera pantalla sin cambios" loading="lazy"><figcaption>Primera pantalla: igual que v0.8.</figcaption></figure>
+    <figure><img src="capturas/b1-ruta-mapa-390x844.jpg" alt="R1 ida punteada" loading="lazy"><figcaption>R1 Ida: punteada, «ESTIMADO · Nivel C», 21 de 29 paradas con punto.</figcaption></figure>
+    <figure><img src="capturas/b1-regreso-mapa-390x844.jpg" alt="R1 vuelta" loading="lazy"><figcaption>Vuelta: su propio trazo y sus 21 paradas (regla 10).</figcaption></figure>
+    <figure><img src="capturas/b1-ruta-regreso-390x844.jpg" alt="Detalle de la vuelta" loading="lazy"><figcaption>Detalle con el sentido adentro (D-53).</figcaption></figure>
+  </div>
+</section>
+<hr>
+
+<section class="band" id="estimador">
+  <h2>2 · «Próximo camión ≈ N min» en cada parada, con su fórmula a un toque</h2>
+  <p>Al tocar una parada sale el próximo camión <b>ESTIMADO</b> y un rango (sin GPS no se sabe en qué punto va el camión, así que nunca es un minuto exacto). La fórmula es la del HANDOFF §5.2: es como calcular el takt time de una línea: tiempo disponible ÷ piezas que salen.</p>
+<pre>frecuencia        = minutos de servicio ÷ (unidades × vueltas al día)
+tiempo por tramo  = duración del sentido ÷ (paradas − 1)
+en ruta a tu parada = tiempo por tramo × tramos que faltan
+espera            = entre 0 y una frecuencia completa</pre>
+  <p>Cada ruta y sentido lleva sus casillas: unidades, vueltas al día, horario de servicio y duración de la ida y de la vuelta por separado. Cada casilla dice si es <span class="marca">EJEMPLO</span>, POR CAPTURAR o DATO (tuyo o de campo). Si falta una, no hay número: dice cuál falta.</p>
+  <div class="fila">
+    <figure><img src="capturas/b1-parada-390x844.jpg" alt="Ficha de parada" loading="lazy"><figcaption>Parada 5 de la R1: ≈ 20 min, rango 3–34, EJEMPLO.</figcaption></figure>
+    <figure><img src="capturas/b1-formula-390x844.jpg" alt="Fórmula" loading="lazy"><figcaption>«¿Cómo se calcula?»: la fórmula con los números.</figcaption></figure>
+    <figure><img src="capturas/b1-config-390x844.jpg" alt="Casillas" loading="lazy"><figcaption>Casillas por ruta y sentido, cada una con su etiqueta.</figcaption></figure>
+    <figure><img src="capturas/b1-sin-dato-390x844.jpg" alt="Sin dato" loading="lazy"><figcaption>Sin dato: no hay número ni camión, dice qué falta.</figcaption></figure>
+  </div>
+</section>
+<hr>
+
+<section class="band" id="autobus">
+  <h2>3 · Un autobús de línea monocromo avanza por el trazo, siempre ESTIMADO</h2>
+  <p>El icono es de trazo fino y un solo color, con su insignia (R1), como lo decidiste el 15 nov. Se mueve con la configuración de la ruta (supone salidas parejas desde el inicio del servicio), <b>no con un GPS</b>: por eso nunca dice «en vivo». El número de «próximo camión» y el autobús del mapa salen del mismo cálculo, así que siempre cuadran (medido: el camión llega a la parada justo a los 20.00 min que dice la ficha).</p>
+  <p><b>Qué necesita de ti para dejar de ser EJEMPLO:</b> unidades que trabajan la ruta, vueltas al día de cada unidad, hora de la primera y la última salida, y cuánto tarda la ida y cuánto la vuelta.</p>
+  <div class="fila">
+    <figure><img src="capturas/b1-autobus-390x844.jpg" alt="Autobús" loading="lazy"><figcaption>Al tocar el camión: «posición calculada, no medida» y «¿Qué lo mueve?».</figcaption></figure>
+    <figure class="ancha"><img src="capturas/b1-parada-lista-1280x800.jpg" alt="Computadora" loading="lazy"><figcaption>En computadora: menú con la lista de paradas y la ficha a la vez.</figcaption></figure>
+  </div>
+</section>
+<hr>
+
+<section class="band" id="calcula">
+  <h2>4 · Calcula tu ruta: una sola parada, indicaciones y el siguiente camión</h2>
+  <p>Lo que pediste en D-72: <b>A)</b> una sola parada recomendada; al tocarla, las rutas que pasan; <b>B)</b> «camina a esta parada (130 m) → toma la R1 → bájate en Francisco Javier Mina-Emiliano Carranza (23 paradas) → camina 120 m»; <b>C)</b> el siguiente camión ≈ N min ESTIMADO. Resultado ya calculado de verdad sobre los datos: <b>Pedregoso → Centro</b>. Distancias en línea recta, ESTIMADO. Si no hay ruta directa, lo dice; no inventa transbordos. El teclado en horizontal (D-72 D) queda para después, con tu sí.</p>
+  <div class="fila">
+    <figure><img src="capturas/b1-calcula-390x844.jpg" alt="Calcula" loading="lazy"><figcaption>La pestaña dentro de la app.</figcaption></figure>
+    <figure><img src="capturas/calcula-3-indicaciones-B-390x844.jpg" alt="Indicaciones" loading="lazy"><figcaption>B: indicaciones paso a paso.</figcaption></figure>
+    <figure><img src="capturas/calcula-4-siguiente-C-390x844.jpg" alt="Siguiente camión" loading="lazy"><figcaption>C: siguiente camión con su rango. (Mapa sin fondo: captura del banco de pruebas.)</figcaption></figure>
+  </div>
+</section>
+<hr>
+
+<section class="band" id="ficha">
+  <h2>5 · Ficha «datos que necesito de ti», ruta por ruta</h2>
+  <p>Una hoja para llenar las 42 rutas: unidades, vueltas al día, horario, duración de la ida y de la vuelta, hora pico, fuente (chofer, checador, medido) y fecha. Unidades × vueltas es la capacidad de la línea; la duración es el tiempo de ciclo de cada sentido. El botón «Copiar como texto» arma un bloque que pegas en el chat; no se envía nada a internet.</p>
+  <div class="fila">
+    <figure><img src="capturas/ficha-2-rutas-390x844.jpg" alt="Ficha en teléfono" loading="lazy"><figcaption>En teléfono: una tarjeta por ruta.</figcaption></figure>
+    <figure class="ancha"><img src="capturas/ficha-1-arriba-1280x800.jpg" alt="Ficha en computadora" loading="lazy"><figcaption>En computadora: tabla.</figcaption></figure>
+  </div>
+</section>
+<hr>
+
+<section class="band" id="decisiones">
+  <h2>6 · Lo que te toca decidir</h2>
+  <div class="toca"><h3>Primero: ¿apruebas la maqueta para construirla en la app?</h3><p>Con tu sí, se construye en <code>web/</code> por partes (rutas → próximo camión → autobús → Calcula tu ruta), cada una con su prueba en iPhone, y se publica como v0.9.</p></div>
+  <div class="toca"><h3>Datos (ordenados por cuántas paradas afectan)</h3><ol>
+    <li><b>319 paradas «calle + negocio»</b> (Plaza Morelos, Aurrera…) que OSM no tiene: ¿se ponen APROXIMADAS (nivel C) sobre su calle, entre sus vecinas? Hoy quedan sin punto.</li>
+    <li><b>88 paradas con una sola calle</b> («HIDALGO»): ¿aproximar sobre la calle o dejarlas sin punto? (25 dicen «SIN REFERENCIA»: propuesta, dejarlas.)</li>
+    <li><b>Rutas 062 y 023</b> (Tequisquiapan, Ezequiel Montes): necesitan una consulta nueva a OpenStreetMap de esas calles. Gratis ($0). ¿Sí?</li>
+    <li><b>24 paradas dudosas</b> («Benito Juárez × Corregidora» existe en dos sectores a 5.9 km): se confirman en campo, no a ojo.</li>
+    <li><b>La ficha</b>: llenarla cuando tengas los datos (unidades, vueltas, horario, duración por sentido).</li>
+  </ol></div>
+  <div class="toca"><h3>Pantalla</h3><ol>
+    <li>¿«Ida / Vuelta» (lo aprobado) o «Ida / Regreso» (como dice qrobus)?</li>
+    <li>Al elegir ruta, el menú tapa casi todo el mapa en teléfono: ¿se queda (aprobado) o un menú más angosto?</li>
+    <li>Calcula tu ruta: ¿la parada empieza cerrada (un toque para ver rutas) o abierta? ¿Caminar a 80 m/min y buscar parada a 1.5 km te parece bien?</li>
+  </ol></div>
+  <div class="toca"><h3>Hallazgo en qrobus (no se leyó nada)</h3><p>Al recorrer la 001, la página de qrobus muestra IDA 29 y REGRESO 21 paradas (igual a lo guardado) y <b>no</b> trae horario, frecuencia, tarifa ni unidades. Su mapa dice «Los vehículos se actualizarán en 16 segundos»: parece que muestra camiones que se mueven. No se tomó nada (es un mapa de Google y una consulta interna). ¿Quieres que se investigue si es una posición GPS real, sin leer datos todavía?</p></div>
+</section>
+
+<footer class="band">
+  <p>Iniciativa ciudadana independiente · no oficial · datos en proceso de validación. Paradas: texto público de qrobus.gob.mx (la AMEQ no opera ni respalda esta app). Mapa y calles: © colaboradores de OpenStreetMap (ODbL). Recorridos: OSRM, calculados una sola vez al construir el dato.</p>
+  <p>En la Mac, la maqueta navegable está en <code>docs/maquetas/integral/app.html</code> y la ficha en <code>ficha.html</code>.</p>
+</footer>
+</body>
+</html>
