@@ -4,16 +4,16 @@ Estado: v2 · 17 nov 2026
 Referencias: `docs/HANDOFF.md` (contrato de origen) y `docs/DECISIONES.md`
 (manda sobre el HANDOFF).
 
-## Estado actual (26 nov 2026, 2:38 pm)
+## Estado actual (26 nov 2026, 6:06 pm)
 
 **Dónde vamos (D-47: Bloque · Tarea · Versión)**
 
 | Nivel | Hoy |
 |---|---|
 | Versión publicada (`main`, https://sjdrbus-sjr.vercel.app) | **v0.8** (`603a63c`, 26 nov 2026, 2:10 pm según GitHub): Miguel integró el PR 11 «B3 · R-03 fase 1 · D-76». Verificado a las 2:38 pm: Actions y Vercel en verde sobre `main`; el sitio y `/campo.html` responden y el `campo.json` publicado tiene la misma huella que antes de D-76 (`62129005…9a3c`). Antes: v0.7 (`826f933`, 25 nov), v0.6 (`5067371`, 25 nov), v0.5 (`6a7a6ca`, 25 nov), v0.4 (`972e832`, 25 nov), v0.3 (`7b20c7e`, 23 nov), v0.2 (`9b8fca8`, 22 nov), v0.1 (`06efa8c`, 19 nov) |
-| Versión en espera | Ninguna. Rama del día **`b3/r03-fase3`** (desde `main`, 26 nov, 2:38 pm) solo con este relevo; sin subir |
+| Versión en espera | Rama del día **`b3/d77-integral`** (renombrada de `b3/r03-fase3`; desde `main`), **solo local, sin subir ni PR**: D-77, R-03 fase 3 + R-04 (`ae382fc`) y la maqueta integral (`f730e87`). Subir con el sí de Miguel |
 | Bloque en curso | **B3 · Trazos**: un solo plan (D-68, ajustado por D-69 y D-71) con R-03 y los pendientes de D-66 |
-| Tarea en curso | **B3 · R-03 fase 3 · Secuencias por sentido** (D-68, ajustada por D-69: la fase 2 se reemplazó por la lista oficial de cada sentido; hasta 84 secuencias). Después la fase 4 (revisión de Miguel, maqueta primero). **Hecho:** fase 1 (D-76) en v0.8. Prueba en carro de D-75 hecha (GPS sin huecos); falta la ruta caminando antes del lunes 30 |
+| Tarea en curso | **D-77 · Maqueta integral (modo acelerado)**: hecha y esperando el sí de Miguel (`docs/maquetas/integral/`, link en el relevo). **R-03 fase 3 y R-04 hechas** (84 secuencias, 80 trazos OSRM). Antes: **B3 · R-03 fase 3 · Secuencias por sentido** (D-68, ajustada por D-69: la fase 2 se reemplazó por la lista oficial de cada sentido; hasta 84 secuencias). Después la fase 4 (revisión de Miguel, maqueta primero). **Hecho:** fase 1 (D-76) en v0.8. Prueba en carro de D-75 hecha (GPS sin huecos); falta la ruta caminando antes del lunes 30 |
 | Hecho antes | **B3 · R-03 paso 1 · Paradas oficiales por sentido** (D-71, 25 nov): 84 de 84 ruta-sentidos con datos, publicado en v0.5. **D-66 · Página de campo** publicada en v0.5 sin enlace; falta la prueba de Miguel en su iPhone |
 | Tarea en pausa | Ninguna |
 | Pendiente registrado | **D-72 PROPUESTA** (Miguel, 3:46 a 3:55 pm): «Calcula tu ruta» confusa (A: una sola parada recomendada; B: indicaciones; C: siguiente camión ESTIMADO) y teclado con el teléfono acostado (D). A y D con maqueta primero después del paso 1, probando antes la app como usuario |
@@ -31,7 +31,26 @@ Referencias: `docs/HANDOFF.md` (contrato de origen) y `docs/DECISIONES.md`
 
 Nombre visible: **SJDR Bus** (D-28). Hosting: Vercel Hobby, $0 (D-26).
 
-### Relevo para la siguiente sesión (26 nov 2026, 2:38 pm)
+### Relevo para la siguiente sesión (26 nov 2026, 6:06 pm)
+
+0. **D-77 (modo acelerado, Miguel 3:03 pm):** maqueta integral lista en `docs/maquetas/integral/`
+   (explicación `index.html`, app navegable `app.html`, `ficha.html`), publicada como artefacto
+   privado: https://claude.ai/artifact/Ph8Z1piNznMHZ9gWoAe2mo. Prueba de usuario WebKit iPhone 13:
+   7 de 7 (`docs/evidencia/d77/probar-iphone.mjs`); `npm run verificar`: TODO PASÓ. Falla F-03
+   anotada (prueba hecha en el arnés y no en la app).
+1. **Datos (R-03 fase 3 y R-04):** `datos/investigacion/secuencias.json` 84 de 84; 2,203 paradas
+   (1,539 UBICADO, 111 APROXIMADO, 553 SIN PUNTO); 80 trazos OSRM en `datos/cache/osrm/`; 062 y 023
+   sin trazo (sin calles en caché).
+2. **Espera el sí de Miguel:** aprobar la maqueta (luego construir en `web/` → v0.9) y las
+   decisiones de la sección 6 de `index.html` (319 paradas «calle + negocio», 88 de una calle,
+   Overpass para 062/023, 24 dudosas, Ida/Vuelta, menú, Calcula, camiones de qrobus). Subir la rama
+   con su sí.
+3. **Pendientes de Miguel:** ruta caminando con la página de campo antes del lunes 30; 5 dudosos
+   de `lugares-dudosos.json`; limpieza de ramas; control de la lección 5; D-72 D. **Domingo 29 nov:**
+   revisión de `docs/FALLAS-PENDIENTES.md` (F-01 a F-03) con un subagente.
+4. **Turno nocturno:** sin tareas APROBADA; bandera EN SESIÓN.
+
+### Relevo anterior (26 nov 2026, 2:38 pm)
 
 0. **26 nov, tarde:** Miguel integró el PR 11 (v0.8, 2:10 pm según GitHub); verificado en línea a
    las 2:38 pm. Rama del día **`b3/r03-fase3`** creada desde `main` (carril único, D-73) con este
