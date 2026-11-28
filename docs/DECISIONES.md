@@ -2742,3 +2742,17 @@ Miguel).
 - **Costo:** $0. Usa el límite semanal de Fable del plan Pro (iba en 3 % el 27 nov), no dinero.
 - **Analogía de Miguel (10:03 pm):** es un auditor de tercera parte, como el de una casa certificadora que audita
   ISO 9001 o IATF 16949 en una planta automotriz: no construyó la app, la audita con evidencia y emite hallazgos.
+- **Resultado (28 nov 2026, de las 2:17 a las 5:44 am):** auditoría de c75ebc7 (v0.9 construida): 1 crítico, 5 mayores,
+  10 menores, 12 observaciones (`docs/evidencia/v09-fable/reporte.md`). El crítico, H-01: «≈ 0 min» en el 2 % de los
+  momentos del día (las pruebas del equipo usaban solo las 11:55). Tres rondas de corrección (d7180ab…dcaa431) y tres
+  confirmaciones de Fable (`re-auditoria.md`, `-2.md`, `-3.md`): **todos los hallazgos asignados CERRADOS** y sin defectos
+  nuevos; registro por hallazgo en `docs/evidencia/v09/correcciones-fable.md`. Puerta de calidad TODO PASÓ (navegador 265
+  de 265), matriz D-78 6 de 6, primera pantalla a 390 px 0 px fuera de la pastilla de D-79.
+  - Una corrección se revirtió por chocar con lo aprobado (lección 14): el pie legal se había puesto bajo el menú; la regla
+    6 pide la atribución de OSM visible, así que volvió encima. Solo quedó que sus enlaces abren en otra pestaña.
+  - **Para Miguel, antes del PR** (no se tocaron): H-11 (recargar o «atrás» borran lo elegido), titular «Dato por
+    capturar: unidades, vueltas…» de las 39 rutas (H-13), seguimiento continuo de la ubicación (H-14), pie legal encima del
+    menú (H-10), O-11 (pellizco bloqueado, D-59), O-R1 (a 260 px la cápsula no dice qué parada), a 260×443 el aviso «Ver
+    detalle» se aparta (se llega por ☰), filas de la lista a 36 px, la leyenda «Tu ubicación no sale del teléfono», la
+    salida vacía de Calcula, el centrado con permiso ya concedido, y O-02, O-03, O-04, O-06, O-08, O-12.
+  - Recorridos completos de Fable (~70 MB de capturas) en `referencias/v09-fable-recorrido/` (fuera de git).

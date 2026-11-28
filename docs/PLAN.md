@@ -4,7 +4,34 @@ Estado: v2 · 17 nov 2026
 Referencias: `docs/HANDOFF.md` (contrato de origen) y `docs/DECISIONES.md`
 (manda sobre el HANDOFF).
 
-## Estado actual (27 nov 2026, 7:18 pm)
+## Estado actual (28 nov 2026, 5:44 am)
+
+**B3 · v0.9 construida y auditada (D-77, D-79, D-80) · publicada sigue v0.8 · esperando el sí de Miguel para subir la rama y
+abrir el PR (Miguel integra).**
+- Rama `b3/d77-integral`, solo local (D-73: única rama de trabajo viva). Desde e0e5076: maqueta D-79 (2b57f7b) y su aprobación
+  (fdec74f, Miguel 10:45 pm), partes 1-7 en `web/` (ab94c27…5c2d722), matriz de teléfonos para la app (8b8472a), auditoría
+  Fable y tres rondas de corrección (c588b8c…98f7c42).
+- Evidencia: `npm run verificar` TODO PASÓ (navegador 265 de 265, node 243 de 244 con 1 omitida); matriz D-78 con la app
+  construida 6 de 6 (`bash docs/evidencia/v09/probar-telefonos.sh`); primera pantalla a 390 px = v0.8 + la pastilla de D-79
+  (0 px fuera de ella); toda prueba nueva corrida con su defecto puesto (`docs/evidencia/v09/validacion.md`,
+  `correcciones-fable.md`). Auditoría: `docs/evidencia/v09-fable/` (todos los hallazgos asignados cerrados).
+- Decisiones pendientes de Miguel: lista en D-80 «Para Miguel, antes del PR».
+
+### Relevo para la siguiente sesión (28 nov 2026, 5:44 am)
+0. Fase 0: comparar este relevo contra `docs/DECISIONES.md` (D-77, D-79 APROBADA, D-80 con su resultado); si no cuadra, parar.
+1. Si Miguel ya dio el sí: subir `b3/d77-integral` y abrir el PR hacia `main` (Miguel lo integra; Claude no integra). Si no:
+   pedirle el sí una sola vez, con el link de la rama y la lista de decisiones pendientes de D-80.
+2. Presentarle a Miguel las decisiones de D-80 («Para Miguel, antes del PR»), una a la vez; lo que apruebe va como v0.9.1 con
+   maqueta si toca pantalla (D-54).
+3. Mejora técnica sin prisa: `acomodarEncimados` corre cada 250 ms (`web/src/main.ts`); Fable no midió parpadeo, pero
+   conviene cambiarlo por observadores de tamaño.
+4. Pendientes de Miguel: caminata con https://sjdrbus-sjr.vercel.app/campo.html antes del lunes 30; los 5 lugares dudosos;
+   decisiones de datos (319 «calle + negocio», 88 de una calle, Overpass para 062 y 023); el hallazgo de qrobus; conseguir las
+   unidades de las demás rutas (hoy solo la R1 tiene DATO: 5, hay días con 4).
+5. Domingo 29 nov: al primer mensaje de Miguel de ese día, un subagente presenta F-01 a F-04 una por una
+   (`docs/FALLAS-PENDIENTES.md`).
+
+## Estado anterior (27 nov 2026, 7:18 pm)
 
 **B3 · D-77 Maqueta integral · APROBADA por Miguel (7:08 pm) · publicada sigue v0.8 · siguiente v0.9.**
 - Rama del día `b3/d77-integral`, solo local, sin subir ni PR (D-73: es la única rama de trabajo viva).
