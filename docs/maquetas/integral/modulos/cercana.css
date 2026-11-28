@@ -1,0 +1,148 @@
+/* D-79 · «Tu parada más cercana» (maqueta integral, Fase A). Solo reglas nuevas: ninguna regla de app.css se toca (lección 13).
+   Colores de la app: --primario (verde #0d7a72), --acento (mostaza #f0a032, en computadora), --tinta, --fondo, --sombra.
+   Animación (lección 5): ease-out (cubic-bezier .2,.8,.2,1: ningún valor pasa de 1, sin resorte) y el último cuadro es el reposo. */
+
+/* ── Posición base: teléfono parado, bajo la barra de arriba ── */
+.cercana {
+  position: absolute; z-index: 960; pointer-events: none;
+  left: max(10px, env(safe-area-inset-left)); right: max(10px, env(safe-area-inset-right));
+  top: calc(var(--arriba) + 52px + 8px);
+}
+.cercana > * { pointer-events: auto; }
+.cercana[hidden] { display: none !important; }
+.cercana.cn-tapada { opacity: 0; visibility: hidden; pointer-events: none; }
+.cercana.cn-tapada > * { pointer-events: none; }
+.app.menu-abierto .cercana { visibility: hidden; opacity: 0; transition: opacity .2s ease-out, visibility 0s linear .2s; }
+
+/* ── Pill «Activa tu ubicación» (sin ubicación) ── */
+.cn-pill {
+  position: relative; display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 14px 0 11px;
+  border: 0; border-radius: 999px; background: var(--tarjeta); box-shadow: var(--sombra);
+  color: var(--primario); font-size: 13px; font-weight: 700; white-space: nowrap;
+}
+.cn-pill::before { content: ''; position: absolute; inset: -2px; }   /* zona de toque de 44 px */
+.cn-pill[hidden] { display: none; }
+.cn-pill:focus-visible, .cn-cab:focus-visible, .cn-fila:focus-visible { outline: 3px solid var(--primario); outline-offset: 2px; }
+
+/* ── Cápsula (plegada) y tablero (abierto): la misma caja ── */
+.cn-caja { container-type: inline-size; background: var(--tarjeta); border-radius: 22px; box-shadow: var(--sombra); overflow: hidden; }
+.cn-caja[hidden] { display: none; }
+.cn-cab {
+  display: flex; align-items: center; gap: 8px; width: 100%; height: 44px; padding: 0 10px 0 8px;
+  border: 0; background: none; text-align: left; color: var(--tinta); font-size: 11.5px; font-weight: 600;
+}
+.cn-ico { flex: none; width: 28px; height: 28px; border-radius: 10px; background: var(--primario); color: #fff; display: grid; place-items: center; box-shadow: 0 3px 8px rgba(13, 122, 114, .3); }
+.cn-ico svg { width: 17px; height: 17px; }
+.cn-nombre { flex: 1 1 0; min-width: 24px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+.cn-pie { flex: none; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; color: var(--suave); font-weight: 600; }
+.cn-pie svg { flex: none; }
+.cn-primera {
+  flex: none; display: inline-flex; align-items: center; gap: 5px; max-width: 220px; overflow: hidden; white-space: nowrap; font-weight: 800;
+  transition: max-width .32s cubic-bezier(.2, .8, .2, 1), opacity .22s ease-out;
+}
+.cn-mini-ins { padding: 2px 6px; border-radius: 7px; background: var(--c, var(--primario)); color: var(--ct, #fff); font-size: 10.5px; font-weight: 800; line-height: 1.2; }
+.cn-mini-t { font-size: 12px; }
+.cn-mini-sin { font-size: 10.5px; font-weight: 700; color: var(--suave); }
+.cn-chev {
+  flex: none; display: grid; place-items: center; width: 0; overflow: hidden; opacity: 0; color: var(--primario);
+  transition: width .32s cubic-bezier(.2, .8, .2, 1), opacity .22s ease-out, transform .32s cubic-bezier(.2, .8, .2, 1);
+}
+/* Lo que se pliega queda invisible (y fuera del lector de pantalla) al terminar de plegarse. */
+.cn-primera { transition: max-width .32s cubic-bezier(.2, .8, .2, 1), opacity .22s ease-out, visibility 0s linear 0s; }
+.cn-chev { visibility: hidden; transition: width .32s cubic-bezier(.2, .8, .2, 1), opacity .22s ease-out, transform .32s cubic-bezier(.2, .8, .2, 1), visibility 0s linear .32s; }
+.cercana[data-abierto="true"] .cn-primera { max-width: 0; opacity: 0; visibility: hidden; transition-delay: 0s, 0s, .32s; }
+.cercana[data-abierto="true"] .cn-chev { width: 24px; opacity: 1; transform: rotate(180deg); visibility: visible; transition-delay: 0s; }
+.alt-abierto .cn-chev { display: none; }
+.alt-abierto .cn-cab { cursor: default; }
+
+/* Los dos avisos del tiempo (ESTIMADO y EJEMPLO) juntos, en chico (reglas 1 y 2). */
+.cn-chips { display: inline-grid; gap: 1px; justify-items: start; flex: none; }
+.cn-chips i { font-style: normal; font-size: 8px; font-weight: 800; letter-spacing: .4px; line-height: 1; padding: 1.5px 5px; border-radius: 999px; white-space: nowrap; }
+.cn-chips .est { background: #fdf1dc; color: #8a5a00; border: 1px solid #f0d49a; }
+.cn-chips .eje { color: #8a5a00; border: 1px dashed #c9962c; }
+
+/* Cuerpo: se despliega con grid (de 0 a su alto), ease-out. Plegado no se enfoca ni se toca. */
+.cn-cuerpo { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .32s cubic-bezier(.2, .8, .2, 1), visibility 0s linear .32s; }
+.cercana[data-abierto="true"] .cn-cuerpo { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+.cn-cuerpo-in { min-height: 0; overflow: hidden; }
+.cn-lista { position: relative; display: grid; gap: 6px; padding: 2px 8px 4px; }
+.cn-fila {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 54px; padding: 6px 10px 6px 6px;
+  border: 0; border-radius: 16px; background: var(--fondo); text-align: left; color: var(--tinta);
+}
+.cn-ins {
+  flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px; background: var(--c, var(--primario)); color: var(--ct, #fff);
+  font-size: 13.5px; font-weight: 800; box-shadow: 0 3px 8px rgba(18, 38, 45, .18);
+}
+.cn-ruta { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.cn-nom { display: block; font-size: 13px; font-weight: 700; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cn-sen { display: block; font-size: 11px; font-weight: 600; color: var(--suave); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cn-tiempo { flex: none; display: flex; align-items: center; gap: 7px; }
+.cn-valor { display: flex; align-items: baseline; gap: 3px; color: var(--tinta); }
+.cn-aprox { font-size: 15px; font-weight: 700; }
+.cn-num { display: inline-grid; overflow: hidden; height: 1.15em; font-size: 26px; line-height: 1.15; font-weight: 800; letter-spacing: -.5px; font-variant-numeric: tabular-nums; }
+.cn-num b { grid-area: 1 / 1; font-weight: inherit; text-align: right; }
+.cn-min { font-size: 12px; font-weight: 700; }
+.cn-llegando .cn-aprox, .cn-llegando .cn-min { display: none; }
+.cn-llegando .cn-num { font-size: 16px; }
+.cn-sin { max-width: 104px; font-size: 11.5px; font-weight: 700; line-height: 1.25; color: var(--suave); text-align: right; }
+.cn-pie-panel { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 14px 9px; font-size: 10.5px; font-weight: 600; color: var(--suave); }
+.cn-mas { font-weight: 700; color: var(--primario); }
+.cn-mas[hidden] { display: none; }
+.cn-nota { margin-left: auto; text-align: right; }
+
+/* Teléfonos angostos: la cápsula suelta «a pie» y aprieta (el nombre se corta con «…»). */
+@container (max-width: 399px) { .cn-apie { display: none; } }
+@container (max-width: 330px) {
+  .cn-cab { gap: 5px; padding: 0 8px 0 6px; }
+  .cn-pie svg { display: none; }
+  .cn-nombre { min-width: 18px; }
+  .cn-mini-t { font-size: 11px; }
+  .cn-ico { width: 24px; height: 24px; border-radius: 9px; }
+  .cn-mini-ins { padding: 2px 5px; }
+  .cn-fila { gap: 8px; }
+  .cn-sin { max-width: 84px; }
+}
+
+/* ── Punto azul de «tú» (ubicación de EJEMPLO) y la parada marcada en el mapa ── */
+.cn-yo { background: none; border: 0; }
+.cn-yo-punto { display: block; width: 16px; height: 16px; border-radius: 50%; background: #1d6fd1; border: 3px solid #fff; box-sizing: border-box; box-shadow: 0 0 0 5px rgba(29, 111, 209, .22), 0 2px 6px rgba(18, 38, 45, .35); }
+.cn-yo-leyenda {
+  position: absolute; left: 22px; top: 0; white-space: nowrap; font-size: 9px; font-weight: 800; line-height: 16px; letter-spacing: .02em;
+  color: #1d5b8f; text-shadow: var(--halo);
+}
+
+/* ── Teléfono parado: el zoom y «mi ubicación» bajan lo que mide la cápsula (nada se encima) ── */
+@media (max-width: 767px) and (min-height: 501px) {
+  .app.cercana-con .leaflet-top.leaflet-right { margin-top: calc(var(--arriba) + 52px + 8px + var(--cercana-alto, 44px)); }
+}
+
+/* ── Computadora: bajo la búsqueda, en la cabecera de cápsulas; mosaico y acentos en mostaza ── */
+@media (min-width: 768px) and (min-height: 501px) {
+  .cercana { left: 16px; right: auto; width: 400px; top: 78px; }
+  .cn-ico { background: var(--acento); color: var(--tinta); box-shadow: 0 3px 8px rgba(240, 160, 50, .4); }
+  .cn-mas { color: #8a5300; }
+  .cn-cab { font-size: 12.5px; }
+}
+
+/* ── Teléfono acostado (max-height: 500 px): tarjeta compacta arriba a la izquierda, bajo la barra; el zoom y
+   «mi ubicación» ya están abajo a la derecha (D-60, D-62) y no se tocan ── */
+@media (max-height: 500px) {
+  .cercana { left: max(12px, env(safe-area-inset-left)); right: auto; width: min(400px, calc(100% - 24px)); top: calc(var(--arriba) + 52px + 6px); }
+  .cn-fila { min-height: 46px; }
+  .cn-ins { width: 36px; height: 36px; border-radius: 12px; font-size: 12px; }
+  .cn-num { font-size: 22px; }
+  .cn-lista { gap: 4px; }
+  .cn-pie-panel { padding-bottom: 6px; }
+  /* Alternativa ?alt=hoja: columna pegada a la izquierda, como una hoja lateral. */
+  .alt-hoja { left: 0; width: 252px; }
+  .alt-hoja .cn-caja { border-radius: 0 22px 22px 0; }
+  .alt-hoja .cn-cab { height: auto; min-height: 52px; flex-wrap: wrap; row-gap: 2px; padding: 6px 10px 6px max(12px, env(safe-area-inset-left)); }
+  .alt-hoja .cn-nombre { flex: 1 1 60%; }
+  .alt-hoja .cn-pie { order: 3; flex: 1 1 auto; }
+  .alt-hoja .cn-primera { order: 4; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cercana *, .cercana { transition: none !important; animation: none !important; }
+}

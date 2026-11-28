@@ -12,11 +12,13 @@
          autobús ESTIMADO. La primera pantalla y el menú de tarjetas no cambian (lección 14).
          Mapa real: Leaflet + OpenStreetMap con atribución (regla 6). Sin Google ni consultas en vivo (regla 7).
          Vistas para capturas: ?vista=inicio | bienvenida | menu | ruta | ruta-mapa | ruta-regreso |
-         regreso-mapa | parada | formula | config | autobus | autobus-mueve | ruta-trazo | calcula | verificacion | sin-dato
+         regreso-mapa | parada | formula | config | autobus | autobus-mueve | ruta-trazo | calcula | verificacion | sin-dato |
+         cercana-sin | cercana | cercana-tablero | cercana-sin-dato (D-79; con &ruta=U-001 la ruta queda elegida) · alternativas D-79: ?alt=abierto | sin-pill | hoja
          Reloj de la demostración: ?hora=HH:MM (sin ?vista= corre en tiempo real; con ?vista= queda fijo). -->
     <link rel="stylesheet" href="../../../node_modules/leaflet/dist/leaflet.css" />
     <link rel="stylesheet" href="comun/proximo.css" />
     <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="modulos/cercana.css" />
   </head>
   <body>
     <div class="app">
@@ -245,7 +247,7 @@
         // ── Módulos de la maqueta ────────────────────────────────────────────────
         const estado = { entrada: null, sentido: 'ida' };
         const KEY = () => (estado.sentido === 'ida' ? 'IDA' : 'REGRESO');
-        let rutasUI, estUI, bus;
+        let rutasUI, estUI, bus, cercana = null;
         const fichaAbierta = () => !ficha.hidden;
 
         rutasUI = window.SJDR_RUTAS_UI.montar({ mapa, L, config: CONFIG, alParada: (orden) => abrirParada(orden) });
@@ -364,7 +366,9 @@
         const avisoUbicacion = $('#aviso-ubicacion');
         let finAviso;
         botonUbicame.addEventListener('click', () => {
-          avisoUbicacion.textContent = 'En la maqueta no se pide tu ubicación';
+          // D-79: en la maqueta no hay GPS; el círculo da una ubicación de EJEMPLO (la misma de la pill «Activa tu ubicación»).
+          if (cercana) cercana.pedirUbicacion();
+          avisoUbicacion.textContent = cercana ? 'Ubicación de EJEMPLO: la maqueta no usa tu GPS' : 'En la maqueta no se pide tu ubicación';
           avisoUbicacion.hidden = false;
           window.clearTimeout(finAviso);
           finAviso = window.setTimeout(() => { avisoUbicacion.hidden = true; }, 4000);
@@ -452,7 +456,10 @@
         function margenes() {
           const m = $('#mapa').getBoundingClientRect();
           const b = barra.getBoundingClientRect();
-          const arriba = b.bottom > m.top ? b.bottom - m.top : 0;
+          let arriba = b.bottom > m.top ? b.bottom - m.top : 0;
+          // D-79: la ruta no queda bajo la cápsula o el tablero de «tu parada más cercana» (teléfono parado y computadora).
+          const oc = cercana && cercana.ocupa();
+          if (oc && !acostado.matches) arriba = Math.max(arriba, oc.abajo + 8);
           const abajo = !ficha.hidden ? m.bottom - ficha.getBoundingClientRect().top : chip.hidden ? 40 : m.bottom - chip.getBoundingClientRect().top;
           return { arriba, abajo };
         }
@@ -466,7 +473,7 @@
             mapa.invalidateSize();
             const m = margenes();
             const op = vistaParam ? { animate: false } : {};
-            if (acostado.matches) mapa.fitBounds(caja, { ...op, paddingTopLeft: L.point(((parseFloat(getComputedStyle(chip).maxWidth) || 190) + 24), m.arriba + 4), paddingBottomRight: L.point(70, 34), maxZoom: 16 });
+            if (acostado.matches) mapa.fitBounds(caja, { ...op, paddingTopLeft: L.point(Math.max((parseFloat(getComputedStyle(chip).maxWidth) || 190) + 24, (() => { const oc = cercana && cercana.ocupa(); return oc && oc.abierto ? oc.derecha + 12 : 0; })()), Math.max(m.arriba + 4, (() => { const oc = cercana && cercana.ocupa(); return oc && !oc.abierto ? oc.abajo + 8 : 0; })())), paddingBottomRight: L.point(70, 34), maxZoom: 16 });
             else mapa.fitBounds(caja, { ...op, paddingTopLeft: L.point(44 + (escritorio() && panelAbierto() ? PANEL_ANCHO : 0), m.arriba + 30), paddingBottomRight: L.point(44, Math.max(m.abajo, 100) + 20), maxZoom: 16 });
           };
           window.clearTimeout(encuadrePendiente);
@@ -567,7 +574,17 @@
           if (orden) abrirParada(orden); else ponerPanel(true, false);
         }
 
+        // ── D-79 «Tu parada más cercana» (modulos/cercana.js): la cápsula bajo la búsqueda y su tablero ──────────
+        cercana = window.SJDR_CERCANA.montar({
+          mapa, L, app, config: CONFIG, est: EST, reloj: RELOJ, menu: porId, ficha, acostado,
+          colorRuta: (id) => colores.get(id), irARuta, escritorio, hayRuta: () => !!estado.entrada,
+          cerrarPanel: () => ponerPanel(false, false),
+          // Al abrir o plegar el tablero, la ruta elegida se vuelve a encuadrar fuera de él.
+          alCambiar: () => { if (ultimaCaja && estado.entrada) encuadrar(ultimaCaja); },
+        });
+
         // ── Vistas para capturas ───────────────────────────────────────────────────
+        function conRuta() { const id = params.get('ruta'); if (id && porId.has(id)) { elegirRuta(id, 'IDA'); ponerPanel(false, false); } }
         const VISTAS = {
           inicio: () => cerrarBienvenida(false),
           bienvenida: () => { bienvenida.hidden = false; },
@@ -598,6 +615,15 @@
             const r = RUTAS().rutas.find((x) => ['IDA', 'REGRESO'].some((k) => x.sentidos[k] && x.sentidos[k].estado !== 'con trazo'));
             elegirRuta(r ? r.route_id : 'I-062', 'IDA');
           },
+          // D-79 (con &ruta=U-001 la ruta queda elegida y el menú cerrado, para ver que el tablero no la tapa).
+          'cercana-sin': () => { cerrarBienvenida(false); cercana.quitarUbicacion(); conRuta(); },
+          cercana: () => { cerrarBienvenida(false); conRuta(); cercana.darUbicacion({ persistir: false, animar: false }); },
+          'cercana-tablero': () => { cerrarBienvenida(false); conRuta(); cercana.darUbicacion({ persistir: false, animar: false }); cercana.abrir(); },
+          'cercana-sin-dato': () => {
+            cerrarBienvenida(false);
+            for (const id of ['U-001', 'U-011', 'U-014']) CONFIG[id].unidades = { valor: null, tipo: 'POR CAPTURAR' }; // solo en memoria
+            conRuta(); cercana.darUbicacion({ persistir: false, animar: false }); cercana.abrir();
+          },
           'sin-dato': () => {
             cerrarBienvenida(false);
             CONFIG['U-001'].unidades = { valor: null, tipo: 'POR CAPTURAR' }; // solo en memoria: no se guarda
@@ -611,7 +637,7 @@
         if (vistaParam && VISTAS[vistaParam]) VISTAS[vistaParam]();
         else if (vistaParam) console.error('Vista desconocida: ' + vistaParam);
 
-        window.SJDR_APP = { mapa, estado, elegirRuta, irARuta, abrirParada, ponerPanel, ponerModo, estUI, rutasUI, bus, cambioConfig, RELOJ };
+        window.SJDR_APP = { mapa, estado, elegirRuta, irARuta, abrirParada, ponerPanel, ponerModo, estUI, rutasUI, bus, cambioConfig, RELOJ, cercana };
         window.setTimeout(() => { document.body.dataset.listo = '1'; }, 150);
       }
     </script>
@@ -639,7 +665,7 @@
         const q = new URLSearchParams(location.search);
         const soloPiloto = q.get('datos') === 'piloto' || q.get('vista') === 'verificacion';
         window.SJDR_FUENTE_DATOS = !soloPiloto && (await cargar('datos/rutas-trazos.js')) ? 'rutas-trazos.js' : 'piloto.js';
-        for (const f of ['datos/config.js', 'comun/estimador.js', 'comun/proximo.js', 'modulos/autobus.js', 'modulos/rutas.js', 'modulos/estimador-ui.js']) {
+        for (const f of ['datos/config.js', 'comun/estimador.js', 'comun/proximo.js', 'modulos/autobus.js', 'modulos/rutas.js', 'modulos/estimador-ui.js', 'modulos/cercana.js']) {
           if (!(await cargar(f))) throw new Error('Falta ' + f);
         }
         // Lo que «Calcula tu ruta» necesita: la lista de lugares de OSM (copia guardada) y las zonas (B2).

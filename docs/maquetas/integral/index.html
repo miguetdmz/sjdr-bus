@@ -51,8 +51,39 @@ footer{font-size:14px;color:var(--suave)}
   <p>Todos los tiempos dicen <span class="marca est">ESTIMADO</span>. Los de 001, 011 y 014 usan valores <span class="marca">EJEMPLO</span> inventados para enseñar la pantalla; las otras 39 rutas dicen «dato por capturar» y no muestran minutos. <b>Ningún número inventado se presenta como real.</b></p>
 </header>
 <nav class="nav" aria-label="Secciones">
-  <a href="#ajuste">Lo que cambió</a><a href="#rutas">1 · Rutas en el mapa</a><a href="#estimador">2 · Próximo camión</a><a href="#autobus">3 · Autobús animado</a><a href="#calcula">4 · Calcula tu ruta</a><a href="#ficha">5 · Datos que necesito</a><a href="#decisiones">6 · Lo que te toca</a>
+  <a href="#d79">Nuevo · Parada más cercana</a><a href="#ajuste">Lo que cambió</a><a href="#rutas">1 · Rutas en el mapa</a><a href="#estimador">2 · Próximo camión</a><a href="#autobus">3 · Autobús animado</a><a href="#calcula">4 · Calcula tu ruta</a><a href="#ficha">5 · Datos que necesito</a><a href="#decisiones">6 · Lo que te toca</a>
 </nav>
+
+<section class="band" id="d79">
+  <h2>Nuevo (D-79, para tu sí): tu parada más cercana, como tablero de aeropuerto</h2>
+  <p>Con tu ubicación ya dada, bajo «¿A dónde quieres ir?» aparece una cápsula con la parada más cercana, los metros y minutos caminando y la primera ruta que pasa. Al tocarla se abre un tablero con <b>2 rutas</b> que entran escalonadas y se reacomodan solas cada 15 s. Tocar una fila abre esa ruta en esa parada. Siempre <span class="marca est">ESTIMADO</span>, nunca EN VIVO; las rutas sin dato dicen «dato por capturar» sin número. En la maqueta la ubicación es de <span class="marca">EJEMPLO</span> (a 150 m de Av. Río Moctezuma; ahí pasan 12 ruta-sentidos) y los minutos de R11 y R14 usan valores EJEMPLO.</p>
+  <div class="fila">
+    <figure><img src="capturas/d79-cercana-sin-390x844.jpg" alt="Sin ubicación" loading="lazy"><figcaption>Sin ubicación: solo la pastilla «Activa tu ubicación». No se pregunta sola al abrir.</figcaption></figure>
+    <figure><img src="capturas/d79-cercana-390x844.jpg" alt="Cápsula plegada" loading="lazy"><figcaption>Cápsula plegada: parada · 150 m · 2 min · R11 ≈ 12 min con ESTIMADO y EJEMPLO.</figcaption></figure>
+    <figure><img src="capturas/d79-cercana-tablero-ruta-390x844.jpg" alt="Tablero abierto" loading="lazy"><figcaption>Tablero abierto con la R1 elegida: la ruta del mapa sigue a la vista.</figcaption></figure>
+    <figure><img src="capturas/d79-cercana-sin-dato-390x844.jpg" alt="Sin dato" loading="lazy"><figcaption>Rutas sin dato: «dato por capturar», sin número.</figcaption></figure>
+    <figure><img src="capturas/d79-cercana-tablero-320x658.jpg" alt="Galaxy S9+ 320 px" loading="lazy"><figcaption>Teléfono angosto (320 px): cabe sin desbordar.</figcaption></figure>
+    <figure class="ancha"><img src="capturas/d79-cercana-tablero-ruta-844x390.jpg" alt="Horizontal" loading="lazy"><figcaption>Horizontal: tarjeta en la esquina; la ruta queda libre.</figcaption></figure>
+    <figure class="ancha"><img src="capturas/d79-cercana-tablero-1280x800.jpg" alt="Computadora" loading="lazy"><figcaption>Computadora: bajo la cabecera de cápsulas.</figcaption></figure>
+  </div>
+  <div class="cifras">
+    <div class="cifra"><b>45 de 45</b><span>prueba de usuario solo con toques, iPhone 13 y Pixel 7</span></div>
+    <div class="cifra"><b>6 de 6</b><span>teléfonos de la matriz D-78 sin fallas</span></div>
+    <div class="cifra"><b>0 px</b><span>salto al final de la animación (lección 5)</span></div>
+    <div class="cifra"><b>3 y 4 de 45</b><span>fallas al poner un defecto a propósito (la prueba sí mide)</span></div>
+  </div>
+  <h3>Alternativas (no aplicadas)</h3>
+  <div class="fila">
+    <figure><img src="capturas/d79-alt-sin-pill-390x844.jpg" alt="Sin pastilla" loading="lazy"><figcaption>A · Sin pastilla: sin ubicación no aparece nada; primera pantalla idéntica a v0.8.</figcaption></figure>
+    <figure><img src="capturas/d79-alt-abierto-390x844.jpg" alt="Siempre abierto" loading="lazy"><figcaption>B · Tablero siempre abierto, sin plegar (tapa más mapa).</figcaption></figure>
+    <figure class="ancha"><img src="capturas/d79-alt-hoja-844x390.jpg" alt="Columna lateral" loading="lazy"><figcaption>C · Horizontal como columna a la izquierda (queda justo junto a la ficha de la ruta).</figcaption></figure>
+  </div>
+  <div class="toca"><h3>Lo que te toca decidir</h3><ol>
+    <li><b>Con ubicación, el zoom y «mi ubicación» bajan</b> lo que mide la cápsula (en una línea no cabe junto a ellos). Sin ubicación no se mueve nada.</li>
+    <li><b>En la cápsula plegada el nombre de la parada se corta</b> (a 390 px se leen unas 8 letras; completo en el tablero).</li>
+    <li>Sin ubicación: ¿pastilla «Activa tu ubicación» (propuesta) o nada (alternativa A)?</li>
+  </ol></div>
+</section>
 
 <section class="band" id="ajuste">
   <h2>Lo que cambió con tus comentarios (27 nov): antes → después</h2>
