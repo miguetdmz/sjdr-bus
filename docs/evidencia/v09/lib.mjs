@@ -8,7 +8,7 @@ export const APP = process.env.APP_URL ?? 'http://localhost:4318/';
 export const MAQUETA = `file://${RAIZ}docs/maquetas/integral/app.html`;
 export const HORA = '11:55'; // la hora fija de las vistas de la maqueta (11:55 del 27 nov 2026, México)
 
-export async function abrir({ ancho = 390, alto = 844, bienvenida = true } = {}) {
+export async function abrir({ ancho = 390, alto = 844, bienvenida = true, hora = HORA } = {}) {
   const navegador = await chromium.launch();
   const ctx = await navegador.newContext({
     viewport: { width: ancho, height: alto }, deviceScaleFactor: 1, hasTouch: true, isMobile: ancho < 768, locale: 'es-MX', serviceWorkers: 'block',
@@ -17,7 +17,7 @@ export async function abrir({ ancho = 390, alto = 844, bienvenida = true } = {})
   });
   await ctx.route(/tile\.openstreetmap\.org/, (r) => r.abort());
   const page = await ctx.newPage();
-  await fijarHora(page, HORA, { corre: false });
+  await fijarHora(page, hora, { corre: false });
   return { navegador, ctx, page };
 }
 

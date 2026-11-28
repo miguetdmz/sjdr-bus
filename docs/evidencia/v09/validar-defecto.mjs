@@ -21,13 +21,15 @@ try {
   if (c.status !== 0) {
     resultado = `${nombre}: la compilación NO salió con código 0 (${c.status}); la corrida no cuenta`;
   } else {
-    const args = ['playwright', 'test', '--trace', 'off', spec];
-    if (filtro) args.push('-g', filtro);
-    const p = correr('npx', args);
+    // Pruebas de node (scripts/pruebas/*.test.mjs) o de navegador (Playwright).
+    const deNode = /\.test\.mjs$/.test(spec);
+    const args = deNode ? ['--test', spec] : ['playwright', 'test', '--trace', 'off', spec];
+    if (filtro) args.push(deNode ? '--test-name-pattern' : '-g', filtro);
+    const p = correr(deNode ? 'node' : 'npx', args);
     const sal = p.stdout + p.stderr;
-    const f = /(\d+) failed/.exec(sal)?.[1] ?? '0';
-    const ok = /(\d+) passed/.exec(sal)?.[1] ?? '0';
-    const nombres = [...sal.matchAll(/✘\s+\d+ (.+?) \(/g)].map((m) => m[1].slice(0, 90));
+    const f = (deNode ? /ℹ fail (\d+)/ : /(\d+) failed/).exec(sal)?.[1] ?? '0';
+    const ok = (deNode ? /ℹ pass (\d+)/ : /(\d+) passed/).exec(sal)?.[1] ?? '0';
+    const nombres = deNode ? [...sal.matchAll(/^✖ (.+?) \(/gm)].map((m) => m[1].slice(0, 90)) : [...sal.matchAll(/✘\s+\d+ (.+?) \(/g)].map((m) => m[1].slice(0, 90));
     resultado = `${nombre}: compilación OK (código 0); antes del arreglo fallaban ${f} de ${Number(f) + Number(ok)} en ${spec}${filtro ? ` (-g ${filtro})` : ''}\n    ${nombres.join('\n    ')}`;
   }
 } finally {

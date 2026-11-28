@@ -97,3 +97,38 @@ P0-B · abrir una parada quita el camión del mapa: compilación OK (código 0);
     pruebas-navegador/v09-parte0.spec.mjs:33:1 › p0-b: con la ficha de parada abierta el camió
 P0-A · la ficha de parada sin «¿Qué lo mueve?»: compilación OK (código 0); antes del arreglo fallaban 1 de 2 en pruebas-navegador/v09-parte0.spec.mjs
     pruebas-navegador/v09-parte0.spec.mjs:22:1 › p0-a: la ficha de parada trae «¿Cómo se calcu
+P5-A · la salida arranca con una ubicación de EJEMPLO (Pedregoso): compilación OK (código 0); antes del arreglo fallaban 2 de 15 en pruebas-navegador/v09-parte5.spec.mjs
+    pruebas-navegador/v09-parte5.spec.mjs:106:1 › p5-d: sin salida no se inventa el punto de p
+    pruebas-navegador/v09-parte5.spec.mjs:183:1 › p5-i: tu ubicación
+P5-B · el siguiente camión usa los datos de la IDA aunque la ruta sea la vuelta: compilación OK (código 0); antes del arreglo fallaban 1 de 15 en pruebas-navegador/v09-parte5.spec.mjs
+    pruebas-navegador/v09-parte5.spec.mjs:161:1 › p5-h: «Ver en el mapa» abre la ruta en SU se
+P5-C · el siguiente camión es un texto propio y no el componente de la ficha de parada: compilación OK (código 0); antes del arreglo fallaban 4 de 15 en pruebas-navegador/v09-parte5.spec.mjs
+    pruebas-navegador/v09-parte5.spec.mjs:68:1 › p5-b: el siguiente camión es el MISMO compone
+    pruebas-navegador/v09-parte5.spec.mjs:116:1 › p5-e: casos sin número: dato por capturar, f
+    pruebas-navegador/v09-parte5.spec.mjs:139:1 › p5-f: fuera de horario
+    pruebas-navegador/v09-parte5.spec.mjs:161:1 › p5-h: «Ver en el mapa» abre la ruta en SU se
+P5-D · Calcula consulta Nominatim en vivo al calcular: compilación OK (código 0); antes del arreglo fallaban 1 de 15 en pruebas-navegador/v09-parte5.spec.mjs
+    pruebas-navegador/v09-parte5.spec.mjs:85:1 › p5-c: el destino se busca entre lugares ya gu
+P5-E · sin el ajuste de ≤ 340 px (pasos juntos) a 320 px: compilación OK (código 0); antes del arreglo fallaban 0 de 15 en pruebas-navegador/v09-parte5.spec.mjs
+    
+P5-F · «Ver en el mapa» manda siempre la IDA: compilación OK (código 0); antes del arreglo fallaban 1 de 15 en pruebas-navegador/v09-parte5.spec.mjs
+    pruebas-navegador/v09-parte5.spec.mjs:161:1 › p5-h: «Ver en el mapa» abre la ruta en SU se
+P5-G · la caminata sale sin la palabra ESTIMADO: compilación OK (código 0); antes del arreglo fallaban 1 de 15 en pruebas-navegador/v09-parte5.spec.mjs
+    pruebas-navegador/v09-parte5.spec.mjs:40:1 › p5-a: Granjas Banthí → Centro: UNA parada sug
+P5-H · la lista de lugares enseña 10 en vez de 5: compilación OK (código 0); antes del arreglo fallaban 1 de 15 en pruebas-navegador/v09-parte5.spec.mjs
+    pruebas-navegador/v09-parte5.spec.mjs:247:1 › p5-l: la lista de lugares enseña 5 y «Ver 5 
+N8 · se acepta bajarse a más de 1 km del destino: compilación OK (código 0); antes del arreglo fallaban 2 de 4 en scripts/pruebas/calcula-app.test.mjs
+    calcula: la app y la maqueta dan el mismo plan para todas las parejas de zonas y una muest
+    calcula
+    calcula: la app y la maqueta dan el mismo plan para todas las parejas de zonas y una muest
+    calcula
+N9 · se puede bajar ANTES de subir (la bajada puede ser una parada anterior): compilación OK (código 0); antes del arreglo fallaban 2 de 4 en scripts/pruebas/calcula-app.test.mjs
+    calcula: la app y la maqueta dan el mismo plan para todas las parejas de zonas y una muest
+    calcula
+    calcula: la app y la maqueta dan el mismo plan para todas las parejas de zonas y una muest
+    calcula
+P5-E · sin el ajuste de ≤ 340 px (pasos juntos) a 320 px: compilación OK (código 0); antes del arreglo fallaban 0 de 15 en pruebas-navegador/v09-parte5.spec.mjs
+    
+P5-E · sin el ajuste de ≤ 340 px (pasos juntos) a 320 px: compilación OK (código 0); antes del arreglo fallaban 2 de 19 en pruebas-navegador/v09-parte5.spec.mjs
+    pruebas-navegador/v09-parte5.spec.mjs:269:3 › p5-m: a 320 px los pasos de las indicaciones
+    pruebas-navegador/v09-parte5.spec.mjs:269:3 › p5-m: a 340 px los pasos de las indicaciones

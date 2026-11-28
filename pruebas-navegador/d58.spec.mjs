@@ -137,19 +137,18 @@ test('k1–k3 (390 px): píldoras en el detalle, las tarjetas y «Calcula tu rut
   await esPildora(page, '.detalle .etiqueta');
   expect((await forma(page, '.detalle')).crudo, 'el bloque del detalle no cambia').toBe(16);
   await captura(page, '5-detalle');
-  // «Calcula tu ruta»: lugar guardado, parada más cercana y botón de volver a buscar.
+  // «Calcula tu ruta» (v0.9 parte 5, maqueta aprobada): lugar guardado, tu parada y el círculo de ubicación.
   await page.keyboard.press('Escape'); // en teléfono el menú abierto tapa la barra
   await page.locator('#boton-destino').click();
-  await page.locator('#destino').fill('Hospital General');
-  await esPildora(page, '#lista-lugares .resultado');
-  await page.locator('#lista-lugares .resultado').first().click();
-  expect((await forma(page, '.rejilla.cerca .tarjeta-ruta')).crudo, 'las tarjetas de «cerca» no cambian').toBe(10);
-  await page.locator('#usar-ubicacion').click();
-  await expect(page.locator('#ver-parada')).toBeVisible();
-  await esPildora(page, '#ver-parada');
-  await esCirculo(page, '#otra-vez');
-  const otra = await page.locator('#otra-vez').boundingBox();
-  expect(otra.width, 'botón de volver a buscar de al menos 44 px').toBeGreaterThanOrEqual(44);
+  await page.locator('#calc-destino').fill('Hospital General');
+  await esPildora(page, '.calc-lugar');
+  await page.locator('#calc-destino').fill('');
+  await page.locator('[data-ej="0"]').click();
+  await expect(page.locator('.calc-parada')).toBeVisible();
+  await esPildora(page, '.calc-parada');
+  await esCirculo(page, '[data-acc="gps"]');
+  const otra = await page.locator('[data-acc="gps"]').boundingBox();
+  expect(otra.width, 'botón de ubicación de al menos 44 px').toBeGreaterThanOrEqual(44);
   await captura(page, '6-ubicado');
 });
 

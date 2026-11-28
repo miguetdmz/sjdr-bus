@@ -122,3 +122,45 @@ vuelva a pasar. Cada defecto se puso a propósito con la compilación en código
 |---|---|---|
 | P0-A · la ficha de parada sin «¿Qué lo mueve?» | OK (código 0) | 1 de 2 (p0-a) |
 | P0-B · abrir una parada quita el camión del mapa | OK (código 0) | 1 de 2 (p0-b) |
+
+## Parte 5 · «Calcula tu ruta» (`pruebas-navegador/v09-parte5.spec.mjs`, 19 pruebas; `scripts/pruebas/calcula-app.test.mjs`, 4 pruebas)
+Todas con la compilación en código 0 antes de correr (`validar-defecto.mjs`; ahora también corre pruebas de node). Salida cruda en
+`validacion-salida.txt`.
+| Defecto puesto | Compilación | Antes del arreglo fallaban |
+|---|---|---|
+| P5-A · la salida arranca con una ubicación de EJEMPLO (Pedregoso) | OK (código 0) | 2 de 19 (p5-d, p5-i) |
+| P5-B · el siguiente camión usa los datos de la IDA en una ruta de VUELTA | OK | 1 de 19 (p5-h) |
+| P5-C · el siguiente camión es un texto propio, no el componente de la ficha de parada | OK | 4 de 19 (p5-b, p5-e, p5-f, p5-h) |
+| P5-D · Calcula consulta Nominatim en vivo al calcular | OK | 1 de 19 (p5-c) |
+| P5-E · sin el ajuste de ≤ 340 px (pasos juntos) | OK | 2 de 19 (p5-m a 320 y 340 px) |
+| P5-F · «Ver en el mapa» manda siempre la IDA | OK | 1 de 19 (p5-h) |
+| P5-G · la caminata sale sin la palabra ESTIMADO | OK | 1 de 19 (p5-a) |
+| P5-H · la lista de lugares enseña 10 en vez de 5 | OK | 1 de 19 (p5-l) |
+| N8 · se acepta bajarse a más de 1 km del destino | OK | 2 de 4 (`calcula-app.test.mjs`) |
+| N9 · se puede bajar antes de subir | OK | 2 de 4 (`calcula-app.test.mjs`) |
+
+Hallazgo de la propia validación (lección 15): la primera versión de p5-j (el siguiente camión a la vista a 320 px) **no
+fallaba con el defecto P5-E (0 de 15)**: con el desplazamiento automático de la hoja el borde queda a la vista aun sin el ajuste
+de 340 px, y el flujo corto (el ejemplo) no llegaba al límite. Se reescribió con el flujo de la prueba de usuario de D-78
+(Pedregoso → «centro» → R1 a las 10:15) y se agregó p5-m, que mide el ajuste mismo (separación de 2 px a ≤ 340 px y de 5 px
+más ancho); con el defecto puesto falla 2 de 19. p5-j se queda como vigilancia del resultado (pasa a 390, 360, 320 × 658 y 320 × 640).
+Medida (no es defecto): a 320 px el bloque «≈ N min» queda a la vista (616 contra 622 px de borde de la hoja) pero los dos
+enlaces de abajo («¿Cómo se calcula?», «Ver en el mapa») quedan ~82 px abajo y se llegan con el scroll de la hoja; es igual en la
+maqueta aprobada (misma medida con su propio flujo).
+
+Oráculo: `calcula-app.test.mjs` compara la lógica de la app con la de la maqueta en más de 1 500 parejas de lugares (todas las
+zonas contra 40 salidas) y revisa la regla (sentido y orden propios, se baja después de subir, ≤ 1 km, sin directa no hay
+transbordo). Los números de las pruebas del navegador salen de la fórmula de HANDOFF §5.2 y de la maqueta.
+
+### Pruebas viejas que se actualizaron o se retiraron (la maqueta aprobada manda; D-72 A llama defecto al flujo de D-56 fase 2)
+- **Retiradas:** `d56f2.spec.mjs` (12 pruebas ×2 anchos + 1 de computadora) y `d57.spec.mjs` (5 pruebas): revisaban el flujo que
+  reemplaza la parte 5 («Buscar mi parada», «Salgo de otro lugar» con su línea de parada, «Resultados», parada del destino, repetidos
+  con distancia al Centro, leyendas viejas). Lo que sigue valiendo de ellas está en `v09-parte5.spec.mjs`: lugares guardados con
+  tipo y fuente (p5-c), «Ver 5 más · quedan N» (p5-l), salida elegida de la lista (p5-e, p5-h), tu ubicación con y sin permiso (p5-i),
+  sin red (p5-c), 320 px (p5-j, p5-m).
+  **Lo que NO tiene reemplazo (se declara):** el orden «repetidos con su distancia» y la parada más cercana al destino de D-56 fase 2
+  ya no existen en la maqueta aprobada de Calcula.
+- **Actualizadas:** `d53.spec.mjs` (d1–d4: sin la leyenda vieja `#leyendas-destino`; e1–e6 reescritas para el campo `#calc-destino`
+  y el botón de ubicación de Calcula; el aviso de «ubicarte» de D-57 ya no existe), `d55.spec.mjs` (b2 y b3: el campo listo es
+  `#calc-destino`), `d58.spec.mjs` (k1–k3: píldoras de lugares, de «Tu parada» y círculo de ubicación de Calcula).
+- `scripts/pruebas/tarjetas.test.mjs` (regla 9): los dos únicos campos de texto ahora los arma `calcula.ts` y el HTML no trae ninguno.

@@ -43,3 +43,19 @@ Borradas: 0.
 `.pf-nodo.aprox`, `.pf-nodo.sinpunto`, `.primera .parada-fila, .ultima .parada-fila`, `.primera .pf-nodo, .ultima .pf-nodo`,
 `.primera .pf-nodo.sinpunto, .ultima .pf-nodo.sinpunto`, `.lp-leyenda`, `.lp-ley-item`, `.lp-ley-item .pf-nodo`.
 Borradas: 0 (`git diff --numstat web/src/estilos.css` por parte: solo líneas agregadas).
+
+## Parte 5 · «Calcula tu ruta» (agregados al final; `git diff --numstat web/src/estilos.css` de la parte: solo líneas agregadas)
+Copia de `docs/maquetas/integral/modulos/calcula.css`, todo colgado de `.calc`: `.calc` (y sus variables `--calc-*`),
+`.calc *`, `.calc button`, `.calc b, .calc strong`, `.calc small`, `.calc p`, `.calc-mini`, `.calc-nota`, `.calc-gris`, `.calc-etq`
+(`.ej`, `.dato`, `.mini`), `.calc-fila-salida`, `.calc-salida-texto` (`.calc-etq`, `b`), `.calc-redondo` (`.borde`), `.calc-aviso`,
+`.calc-bloque`, `.calc-campo` (`.salida`, `svg`, `input`, `input::placeholder`), `.calc-quitar`, `.calc-lugares`, `.calc-ejemplos`,
+`.calc-lugar`, `.calc-ejemplo`, `.calc-lugar-ic`, `.calc-vermas`, `.calc-resultado`, `.calc-destino-ok`, `.calc-tarjeta` (`.aviso`),
+`.calc-h`, `.calc-parada` (`.abierta`), `.calc-parada-ic`, `.calc-parada-txt`, `.calc-chev`, `.calc-toca`, `.calc-rutas`, `.calc-ruta`
+(`.sel`, `.no`), `.calc-camion`, `.calc-ruta-txt`, `.calc-pasos`, `.calc-num`, `.calc-paso-ic`, `.calc-paso`, `.calc-pend`,
+`.calc-ficha`, `.calc-ruta-ficha`, `.calc-ruta-cab`, `.calc-insignia`, `.calc-insignia-bus`, `.calc-iconos`, `.calc-sig`
+(`> .proximo`, `> .calc-enlace[open]`, `.proximo-fila`, `.proximo-num b`), `.calc-enlace-mapa`, `.calc-rango`, `.calc-enlace`
+(`summary`, `ul`, `p`), `.calc-leyendas`, `.calc-pin` (`span`, `i`, `.abajo`), `.calc-yo`, y `@media (max-width: 340px) { .calc-pasos }`.
+Borradas: 0. **Código sin uso que queda a propósito:** las reglas viejas de D-56 fase 2 / D-57 en `estilos.css` (`.mi-parada`,
+`.fila-salida`, `.ubicacion`, `.parada-hallada`, `.ver-parada`, `.otra`, `.resultado`, `.lista-lugares`, `.elegir-salida`, `.campo`,
+`.bloque`, `.nota-parada`…) ya no tienen elementos en el HTML (los reemplazó `.calc-*`, como en la maqueta, que las trae igual).
+No se borraron: borrar un bloque sin inventario fue la lección 13; se retiran todas juntas en una limpieza aparte, con su prueba.
