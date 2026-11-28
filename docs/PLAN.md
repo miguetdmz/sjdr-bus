@@ -23,7 +23,7 @@ Referencias: `docs/HANDOFF.md` (contrato de origen) y `docs/DECISIONES.md`
    (datos de `datos/investigacion/secuencias.json` y `datos/cache/osrm/`, sin consultas en vivo) → próximo camión
    (`comun/estimador.js` y `comun/proximo.js` como referencia) → autobús → Calcula tu ruta → cabecera de
    computadora e icono. La maqueta es la especificación; cualquier diferencia es pregunta (lección 14).
-2. Antes del push: `npm run verificar` y la prueba en WebKit iPhone 13; pedir el sí de Miguel para subir la rama y
+2. Antes del push: `npm run verificar` y la prueba de usuario en los 6 teléfonos (D-78: `bash docs/evidencia/d77/probar-telefonos.sh`, iPhone y Android); pedir el sí de Miguel para subir la rama y
    abrir el PR (Miguel integra).
 3. Pendientes de Miguel: caminata con https://sjdrbus-sjr.vercel.app/campo.html antes del lunes 30; los 5 lugares
    dudosos; decisiones de datos (319 «calle + negocio», 88 de una calle, Overpass para 062 y 023) y el hallazgo
