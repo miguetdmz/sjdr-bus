@@ -1,0 +1,21 @@
+x00-02-primera.png (321f54e4f83b) ↔ R200-02-primera.png (321f54e4f83b): 390×664, píxeles distintos 0
+x00-01-bienvenida.png (2981eb352728) ↔ R200-01-bienvenida.png (2981eb352728): 390×664, píxeles distintos 0
+x00-04-menu.png (d31da32380a2) ↔ R200-04-menu.png (d31da32380a2): 390×664, píxeles distintos 0
+node:fs:782
+  return binding.open(
+                 ^
+
+Error: ENOENT: no such file or directory, open 'capturas/R/R00-07-ficha-parada.png'
+    at Object.openSync (node:fs:782:18)
+    at readFileSync (node:fs:628:35)
+    at file:///Users/miguetdmz/Proyectos/SJDRbus-sjr/docs/evidencia/v09-fable/R-16-comparar.mjs:10:13
+    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)
+    at async node:internal/modules/esm/loader:650:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'capturas/R/R00-07-ficha-parada.png'
+}
+
+Node.js v26.13.0

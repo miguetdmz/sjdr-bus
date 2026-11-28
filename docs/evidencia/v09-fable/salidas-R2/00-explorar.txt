@@ -1,0 +1,89 @@
+# 00 · explorar · iPhone 13 · hora real · sin ubicación
+hora de la app: Sat Nov 28 2026 05:08:57 GMT-0600 (hora estándar central)
+   [bienvenida] CHICO button#cercana-pill.cn-pill «Activa tu ubicación» 171×40
+BIENVENIDA: Así funciona 1 Elige tu ruta en el menú ☰ y mira dónde empieza y dónde termina. 2 Escribe a dónde quieres ir y ve qué rutas empiezan o terminan cerca. 3 Toca el camión de arriba para ver las paradas en el mapa. Elegir ruta ¿A dónde quieres ir? Sale solo la primera vez. Se recuerda en este dispositivo, sin cookies.
+   [primera] CHICO button#cercana-pill.cn-pill «Activa tu ubicación» 171×40
+PRIMERA: + − ¿A dónde quieres ir? Iniciativa ciudadana independiente · no oficial · datos en proceso de validación · Leaflet | © colaboradores de OpenStreetMap Activa tu ubicación
+   [pastilla-sin-permiso] CHICO button#cercana-pill.cn-pill «Activa tu ubicación» 171×40
+TRAS PASTILLA: + − ¿A dónde quieres ir? Sin permiso de ubicación; la app sigue igual Iniciativa ciudadana independiente · no oficial · datos en proceso de validación · Leaflet | © colaboradores de OpenStreetMap Activa tu ubicación
+   [menu] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por div#velo.velo
+   [menu] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por div#velo.velo
+   [menu] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por div#velo.velo
+   [menu] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por img#.
+   [menu] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 250×52 por h1#.nombre
+   [menu] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por div#velo.velo
+MENU: + − ¿A dónde quieres ir? Sin permiso de ubicación; la app sigue igual Iniciativa ciudadana independiente · no oficial · datos en proceso de validación · Leaflet | © colaboradores de OpenStreetMap SJDR Bus Iniciativa ciudadana independiente Rutas Calcula tu ruta ELIGE TU RUTA Los colores solo ayudan a distinguir las tarjetas; no indican nada de la ruta. R1 Pedregoso – Centro R2 Pedregoso – Universidad Tecnológica (UTSJR) R4 Col. Industrial Nuevo San Juan – Centro R5 Pedregoso 2ª Sección – Central de Autobuses R7 Central de Autobuses – Parque Industrial R8 Central de Autobuses – San Isidro R9 San Pedro Ahuacatlán – Central de Autobuses R9B Fracc. La Rueda – Centro R10 Cerro Gordo – 5 de Mayo R11 Loma Alta – Central de Autobuses R11B Loma Alta – Centro R12 Hospital General – Centro R13 Carrizo – 5 de Mayo R14 Granjas Banthí – Centro R15B Solares Banthí – 5 de Mayo R16 Infonavit La Paz – Centro R17 Barrio de la Cruz – Centro R18 Nuevo San Isidro – Centro R19 Pedregoso – Valle Real R20 Valle Real – Central de Autobuses R22 Pedregoso – Centro R23 Lomas del Pedregal – Centro R24 Praderas del Sol – Centro R24C Las Torres – Central de Autobuses R25 Las Águilas – Centro R28 Rancho de Enmedio – Central de Autobuses R30 Infonavit La Paz – Central de Autobuses R31 Pedregoso – PITSA R32 Visthá – Central de Autobuses R36 Visthá – 5 de Mayo R37 La Peña – Centro R38 La Peña – Central de Autobuses R39 Francisco Villa – Central de Autobuses R40 Las Águilas – Universidad Tecnológica (UTSJR) R41 
+   [detalle-r1] TAPADO div.leaflet-marker-icon.parada-num.inicio.leaflet-zoom-animated.leafle «1» 44×44 por dd#.
+   [detalle-r1] TAPADO div.leaflet-marker-icon.parada-num.leaflet-zoom-animated.leaflet-inter «3» 44×44 por dd#.
+   [detalle-r1] TAPADO div.leaflet-marker-icon.parada-num.fin.leaflet-zoom-animated.leaflet-i «29» 44×44 por input#.
+   [detalle-r1] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por div#velo.velo
+   [detalle-r1] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por div#velo.velo
+   [detalle-r1] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por div#velo.velo
+   [detalle-r1] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por img#.
+   [detalle-r1] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 250×52 por h1#.nombre
+   [detalle-r1] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por div#velo.velo
+DETALLE R1: TU RUTA Cambiar ruta R1 Pedregoso – Centro Sentido Ida Pedregoso → Centro Vuelta Centro → Pedregoso Tipo Urbana Paradas 29 paradas Duración del recorrido en este sentido 20 min EJEMPLO Horario de servicio 05:30 a 22:00 EJEMPLO TRAZO ESTIMADO ¿Cómo obtenemos el trazo? LABRADORITA-GALEANA LABRADORITA-PRIMARIA FEDERAL PROCORO PEDREGOSO-CIRÓN PEDREGOSO-CUARZO AV. LOMAS DE SAN JUAN-UNIDAD DE MEDICINA NO. 7 AV. LOMAS DE SAN JUAN-CALLE SIERRA PARACAIMA AV. LOMAS DE SAN JUAN-RAÚL RAMÍREZ RÍO MOCTEZUMA-PARQUE LAS GARZAS AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ COBARUBIAS AV. RÍO MOCTEZUMA-PROFESOR MANUEL ANAYA AV. RÍO MOCTEZUMA-LIC. MANUEL GÓMEZ MORÍN AV. RÍO MOCTEZUMA-RÍO CARIBE AV. RÍO MOCTEZUMA-RÍO LERMA AV. RÍO MOCTEZUMA-RÍO NEGRO AV. RÍO MOCTEZUMA-CARR. SAN JUAN DEL RÍO PASEO CENTRAL-OFFICE DEPOT CARR. SAN JUAN DEL RÍO-OTOÑO CARR. SAN JUAN DEL RÍO-AV. BENITO JUÁREZ ORIENTE PLAZA MORELOS ORIENTE-AGUSTÍN MELGAR AV. BENITO JUÁREZ ORIENTE-PRIMAVERA PLAZA MORELOS ORIENTE-CASTILLO DE CHAPULTEPEC PLAZA MORELOS ORIENTE-ARTICULO 3° PLAZA MORELOS ORIENTE-PANAMERICANA INDEPENDENCIA-VICENTE RIVAPALACIO AV. BENITO JUÁREZ ORIENTE-GENERAL VICENTE GUERRERO CALLE FRANCISCO JAVIER MINA-EMILIANO CARRANZA CALLE FRANCISCO JAVIER MINA-LEONARDO BRAVO CALLE FRANCISCO JAVIER MINA 5 DE MAYO-PROF. MERCEDES CAMACHO En el mapa Aproximado Sin punto ESTIMADO Datos en proceso de validación Paradas oficiales por sentido; el punto en el mapa es ESTIMADO (OpenStreetMap). Las de círculo hueco gris (sin punto) no se dibujan. Ningún autobús ESTIMADO en este momento (fuera del horario o entre salidas). ¿Qué lo mueve?
+   [mapa-r1] TAPADO div.leaflet-marker-icon.parada-num.leaflet-zoom-animated.leaflet-inter «4» 44×44 por span#.
+   [mapa-r1] TAPADO div.leaflet-marker-icon.parada-num.fin.leaflet-zoom-animated.leaflet-i «29» 44×44 por div#.leaflet-marker-icon parada-num leaflet-zoom-animated le
+   [mapa-r1] CHICO button#cercana-pill.cn-pill «Activa tu ubicación» 171×40
+MAPA R1: 1 3 4 5 7 8 9 10 11 12 13 15 16 17 18 20 24 25 26 27 29 + − ¿A dónde quieres ir? R1 Pedregoso – Centro Ida · ESTIMADO Ver detalle Sin permiso de ubicación; la app sigue igual Iniciativa ciudadana independiente · no oficial · datos en proceso de validación · Leaflet | © colaboradores de OpenStreetMap Activa tu ubicación
+   [ficha-parada] TAPADO div.leaflet-marker-icon.parada-num.leaflet-zoom-animated.leaflet-inter «4» 44×44 por span#.
+   [ficha-parada] TAPADO div.leaflet-marker-icon.parada-num.fin.leaflet-zoom-animated.leaflet-i «29» 44×44 por div#.leaflet-marker-icon parada-num leaflet-zoom-animated le
+   [ficha-parada] CHICO button#cercana-pill.cn-pill «Activa tu ubicación» 171×40
+FICHA: 1 LABRADORITA-GALEANA 1/29 R1 Fuera del horario de servicio (05:30–22:00) EJEMPLO ¿Cómo se calcula? ¿Qué lo mueve?
+FORMULA: 1 LABRADORITA-GALEANA 1/29 R1 Fuera del horario de servicio (05:30–22:00) EJEMPLO ¿Cómo se calcula? ¿Qué lo mueve? Así se calcula (todo ESTIMADO) A esta hora no hay servicio: el horario de esta ruta es 05:30–22:00. EJEMPLO Datos de esta ruta y sentido: Unidades: 5 DATO (mayormente 5 camiones al día; hay días con 4) Vueltas al día: 8 EJEMPLO Horario: 05:30 a 22:00 EJEMPLO Duración de ida: 20 min EJEMPLO
+   [ficha-formula] TAPADO div.leaflet-marker-icon.parada-num.inicio.leaflet-zoom-animated.leafle «1» 44×44 por button#boton-mueve.enlace
+   [ficha-formula] TAPADO div.leaflet-marker-icon.parada-num.leaflet-zoom-animated.leaflet-inter «3» 44×44 por div#.ficha-enlaces
+   [ficha-formula] TAPADO div.leaflet-marker-icon.parada-num.fin.leaflet-zoom-animated.leaflet-i «29» 44×44 por div#.ficha-minis
+   [ficha-formula] CHICO button#cercana-pill.cn-pill «Activa tu ubicación» 171×40
+MUEVE: 1 LABRADORITA-GALEANA 1/29 R1 Fuera del horario de servicio (05:30–22:00) EJEMPLO ¿Cómo se calcula? ¿Qué lo mueve? Así se calcula (todo ESTIMADO) A esta hora no hay servicio: el horario de esta ruta es 05:30–22:00. EJEMPLO Datos de esta ruta y sentido: Unidades: 5 DATO (mayormente 5 camiones al día; hay días con 4) Vueltas al día: 8 EJEMPLO Horario: 05:30 a 22:00 EJEMPLO Duración de ida: 20 min EJEMPLO ¿Qué lo mueve? Es una posición calculada, no medida: no hay GPS en el camión. El camión del mapa se mueve con la configuración de esta ruta (unidades, vueltas al día, horario y duración del recorrido), no con un GPS. Sin GPS no se sabe dónde va el camión de verdad: esta posición es ESTIMADA y coincide con el número de «Próximo camión». Cuando haya un GPS real se dirá aparte.
+   [ficha-mueve] TAPADO div.leaflet-marker-icon.parada-num.inicio.leaflet-zoom-animated.leafle «1» 44×44 por li#.
+   [ficha-mueve] TAPADO div.leaflet-marker-icon.parada-num.leaflet-zoom-animated.leaflet-inter «3» 44×44 por li#.
+   [ficha-mueve] TAPADO div.leaflet-marker-icon.parada-num.fin.leaflet-zoom-animated.leaflet-i «29» 44×44 por p#.formula-fuera
+   [ficha-mueve] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por button#cerrar-ficha-est.cerrar
+   [ficha-mueve] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por p#.proximo-motivo
+   [ficha-mueve] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por div#.ficha-enlaces
+   [ficha-mueve] TAPADO button#cercana-pill.cn-pill «Activa tu ubicación» 171×40 por div#.ficha-est-cab
+camiones en mapa: 0
+   [calcula] TAPADO div.leaflet-marker-icon.parada-num.inicio.leaflet-zoom-animated.leafle «1» 44×44 por b#.
+   [calcula] TAPADO div.leaflet-marker-icon.parada-num.leaflet-zoom-animated.leaflet-inter «3» 44×44 por b#.
+   [calcula] TAPADO div.leaflet-marker-icon.parada-num.fin.leaflet-zoom-animated.leaflet-i «29» 44×44 por p#.calc-mini
+   [calcula] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por div#velo.velo
+   [calcula] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por div#velo.velo
+   [calcula] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por div#velo.velo
+   [calcula] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por img#.
+   [calcula] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 250×52 por h1#.nombre
+   [calcula] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por div#velo.velo
+CALCULA: SALES DE Elige de dónde sales ¿A DÓNDE QUIERES IR? UN RESULTADO YA CALCULADO, PARA VERLO Granjas Banthí → Centro Calculado con las paradas de hoy · ESTIMADO · EJEMPLO Pedregoso → Centro Calculado con las paradas de hoy · ESTIMADO · EJEMPLO Fuentes y por qué es ESTIMADO
+   [calcula-centro] TAPADO div.leaflet-marker-icon.parada-num.inicio.leaflet-zoom-animated.leafle «1» 44×44 por small#.
+   [calcula-centro] TAPADO div.leaflet-marker-icon.parada-num.leaflet-zoom-animated.leaflet-inter «3» 44×44 por small#.
+   [calcula-centro] TAPADO div.leaflet-marker-icon.parada-num.fin.leaflet-zoom-animated.leaflet-i «29» 44×44 por b#.
+   [calcula-centro] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por div#velo.velo
+   [calcula-centro] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por div#velo.velo
+   [calcula-centro] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por div#velo.velo
+   [calcula-centro] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por img#.
+   [calcula-centro] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 250×52 por h1#.nombre
+   [calcula-centro] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por div#velo.velo
+CALCULA centro: SALES DE Elige de dónde sales ¿A DÓNDE QUIERES IR? Centro Inicio o fin de ruta · zona aproximada · POR VERIFICAR Centro de Rehabilitacion Integral Hospital · OpenStreetMap Centro de Salud de Oriente Hospital · OpenStreetMap Centro Médico "Coscami" Clínica · OpenStreetMap Centro comercial "Galerías San Juan del Río" Tienda · OpenStreetMap Ver 3 más · quedan 3 Fuentes y por qué es ESTIMADO
+HTML calcula: <section class="calc-salida" aria-label="De dónde sales">
+        <div class="calc-fila-salida">
+          <div class="calc-salida-texto"><span class="calc-mini">Sales de</span>
+            <b>Elige de dónde sales</b>
+            </div>
+          <button type="button" class="calc-redondo" data-acc="gps" aria-label="Usar mi ubicación"><svg/></button>
+          <button type="button" class="calc-redondo borde" data-acc="otro" aria-label="Salgo de otro lugar"><svg/></button>
+        </div>
+        <p class="calc-aviso" data-r="aviso-gps" hidden=""></p></section><section class="calc-bloque">
+        <label class="calc-mini" for="calc-destino">¿A dónde quieres ir?</label>
+        <div class="calc-campo"><svg/><input id="calc-destino" type="text" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="Escribe el lugar (Centro, Hospital General…)" value="centro" aria-label="Destino" style="">
+          <button type="button" class="calc-quitar" data-acc="quitar" aria-label="Borrar destino"><svg/></button></div>
+        
+        <div class="calc-lugares"><button type="button" class="calc-lugar" data-i="1">
+          <span class="calc-lugar-ic"><svg/></span><span><b>Centro</b><small>Inicio o fin de ruta · zona aproximada · POR VERIFICAR</small></span></button><button type="button" class="calc-lugar" data-i="81">
+          <span class="calc-lugar-ic"><svg/></span><span><b>Centro de Rehabilitacion Integral</b><small>Hospital · OpenStreetMap</small></span></button><button type="button" class="calc-lugar" data-i="82">
+          <span class="calc-lugar-ic"><svg/></span><span><b>Centro de Salud de Oriente</b><small>Hospital · OpenStreetMap</small></span></button><button type="button" class="calc-lugar" data-i="83">
+          <span class="calc-lugar-ic"><svg/></span><span><b>Centro Médico "Coscami"</b><small>Clínica · OpenStreetMap</small></span></button><button type="button" class="calc-lugar" data-i="78">
+          <span class="calc-lugar-ic"><svg/></span><span><b>Centro comercial "Galerías San Juan del Río"</b><small>Tienda · OpenStreetMap</small></span></button><button type="button" class="calc-vermas" data-acc="vermas">Ver 3 más · quedan 3</button></div></section><section class="calc-resultado" aria-live="polite"></section><section class="calc-leyendas"><details class="calc-enlace"><summary>Fuentes y por qué es ESTIMADO</summary>
+        <p>ESTIMADO · Nivel C. Distancias en línea recta (sin consultar servicios de internet); a pie ≈ 80 m por minuto, supuesto ESTIMADO.</p>
+        <p>Paradas: lista oficial por sentido (solo el texto); puntos de OpenStreetMap (ODbL). Lugares: OpenStreetMap. Nada de esto viene de un GPS.</p></details></section>
+   ERRORES DE CONSOLA (1): warning: Service Worker registration blocked by Playwright
