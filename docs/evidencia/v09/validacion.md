@@ -164,3 +164,27 @@ transbordo). Los números de las pruebas del navegador salen de la fórmula de H
   y el botón de ubicación de Calcula; el aviso de «ubicarte» de D-57 ya no existe), `d55.spec.mjs` (b2 y b3: el campo listo es
   `#calc-destino`), `d58.spec.mjs` (k1–k3: píldoras de lugares, de «Tu parada» y círculo de ubicación de Calcula).
 - `scripts/pruebas/tarjetas.test.mjs` (regla 9): los dos únicos campos de texto ahora los arma `calcula.ts` y el HTML no trae ninguno.
+
+## Parte 6 · cabecera de computadora, icono, «Así funciona» y búsqueda angosta (`pruebas-navegador/v09-parte6.spec.mjs`, 10 pruebas)
+Todas con la compilación en código 0 antes de correr. Cada defecto hizo fallar la(s) prueba(s) indicada(s):
+| Defecto puesto | Compilación | Antes del arreglo fallaban |
+|---|---|---|
+| P6-A · la barra de computadora sigue verde | OK (código 0) | 1 de 10 (p6-a) |
+| P6-B · la búsqueda vuelve a 208 px | OK | 1 de 10 (p6-a) |
+| P6-C · el botón de paradas encendido deja de ser mostaza | OK | 1 de 10 (p6-a) |
+| P6-D · el menú flotante mide 380 px | OK | 1 de 10 (p6-b) |
+| P6-E · el encuadre no deja espacio para el menú flotante | OK | 1 de 10 (p6-c) |
+| P6-F · los tres pasos de «Así funciona» con el mismo tono | OK | 1 de 10 (p6-d) |
+| P6-G · sin la letra más chica en teléfonos angostos | OK | 3 de 10 (p6-e a 320, 360 y 374 px) |
+| P6-H · la letra chica también a 390 px (cambiaría la primera pantalla de D-53) | OK | 2 de 10 (p6-e a 375 y 390 px) |
+| P6-I · el menú del teléfono sin el icono nuevo | OK | 1 de 10 (p6-f) |
+| P6-J · el icono de la cápsula apunta a un archivo que no existe | OK | 1 de 10 (p6-a) |
+
+El icono de la maqueta es solo `comun/icono-sjdr-bus.svg` (la carpeta `icono/` solo trae la hoja de comparación en PNG, no versiones
+para instalar): se copió a `web/public/iconos/icono-sjdr-bus.svg` para la cápsula y el menú. **No se tocaron** `icono.svg`,
+`icono-maskable.svg`, los PNG ni `manifest.webmanifest` (la maqueta no trae esas versiones; un icono maskable propio sería diseñar
+algo no aprobado, lección 14). Queda como pregunta.
+
+La maqueta aprobada manda sobre v0.8 en computadora (el menú ahora flota sobre el mapa y no lo recorre; el mapa llega hasta arriba;
+la cabecera ya no es una barra verde): se actualizaron `b2a` («menú integrado»), `d50` (criterio 2), `d53` (a4 de computadora),
+`d58` (k1: el logo es el icono nuevo), `d59` (c1: cabecera) y `d62` (c1–c3: el zoom a 16 px del borde de arriba).

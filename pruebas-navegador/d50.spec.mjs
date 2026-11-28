@@ -148,7 +148,7 @@ test('criterio 6: un extremo FALTANTE no se dibuja y se dice', async ({ page }) 
 test.describe('computadora 1280 × 800', () => {
   test.use({ viewport: { width: 1280, height: 800 }, isMobile: false, hasTouch: false });
 
-  test('criterio 2: al menos 12 tarjetas a la vista; el mapa sigue completo junto al menú', async ({ page }) => {
+  test('criterio 2: al menos 12 tarjetas a la vista; el mapa sigue completo bajo el menú flotante', async ({ page }) => {
     await conZonas(page);
     await abrirMenu(page);
     await expect(page.locator('#hoja')).not.toHaveClass(/cerrada/);
@@ -156,7 +156,10 @@ test.describe('computadora 1280 × 800', () => {
     await expect(async () => {
       const hoja = await page.locator('#hoja').boundingBox();
       const mapa = await page.locator('#mapa').boundingBox();
-      expect(mapa.x).toBeGreaterThanOrEqual(hoja.x + hoja.width - 1);
+      // v0.9 parte 6 (maqueta aprobada): el menú flota sobre el mapa; el mapa sigue completo.
+      expect(hoja.x).toBe(16);
+      expect(mapa.x).toBe(0);
+      expect(mapa.width).toBe(1280);
     }).toPass();
     await captura(page, '5-tarjetas-1280');
     await page.locator(`#tarjetas .tarjeta-ruta[data-ruta="${rutas[0].route_id}"]`).click();

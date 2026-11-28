@@ -59,3 +59,23 @@ Borradas: 0. **Código sin uso que queda a propósito:** las reglas viejas de D-
 `.fila-salida`, `.ubicacion`, `.parada-hallada`, `.ver-parada`, `.otra`, `.resultado`, `.lista-lugares`, `.elegir-salida`, `.campo`,
 `.bloque`, `.nota-parada`…) ya no tienen elementos en el HTML (los reemplazó `.calc-*`, como en la maqueta, que las trae igual).
 No se borraron: borrar un bloque sin inventario fue la lección 13; se retiran todas juntas en una limpieza aparte, con su prueba.
+
+## Parte 6 · cabecera de computadora, icono nuevo, «Así funciona» en tres tonos, búsqueda en teléfonos angostos
+Aquí SÍ se editó texto que ya existía (la maqueta aprobada los reemplaza en el mismo lugar). Cada edición se hizo por texto exacto
+(nunca por número de línea) y se listan los selectores de lo que salió y dónde queda cada uno:
+- **Bloque `@media (min-width: 768px) and (min-height: 501px)` (computadora) reemplazado completo** por el de la maqueta. Salieron y
+  su destino: `.barra` (fondo verde, 60 px de alto, de lado a lado → cápsulas flotantes: `top: 16px; left: 16px; right: auto`),
+  `.boton-menu` (fondo transparente y blanco, 48 px → vuelve al círculo blanco de 52 px del teléfono: sin regla propia),
+  `.boton-menu:focus-visible` (sin regla: usa el foco del teléfono), `.marca-barra` (texto blanco suelto → cápsula blanca con icono y
+  «SJDR Bus»), `.buscar` (460 px, 44 px de alto → 260 px de ancho, 52 de alto del teléfono), `.boton-paradas` y
+  `.boton-paradas[aria-pressed="true"]` (44 px, verde y blanco, mostaza solo al encender → mostaza siempre, con aro oscuro al encender),
+  `.leaflet-top.leaflet-right` (`margin-top: 0` → `4px`), `.mapa { top: 60px; transition: left }` (el mapa llega hasta arriba: sin regla),
+  `.app.menu-abierto .mapa { left: 400px }` (el mapa ya no se recorre: sin regla), `.app.menu-abierto .aviso-mapa` (400 → 416 px),
+  `.hoja` (pegada a la izquierda y sin esquina → tarjeta flotante: `top: 84px; bottom: 40px; left: 16px; border-radius: 22px; overflow: hidden`).
+  Se quedan igual (están en el mismo bloque, copiados sin cambio): `.pie`, `.aviso-mapa { bottom }`, `.chip-ruta`, `.velo`, `.hoja-cabeza`,
+  `.pestanas button`, `.rejilla`, `.rejilla.cerca`, `.tarjeta-ruta.partida`, `.bienvenida`, `.bienvenida h2`.
+- **Nuevo** `.marca-barra img`, `.logo img`, y `@media (max-width: 374px) { .buscar }` (ajuste 3.3).
+- **Reemplazadas en el mismo lugar:** `.logo` (círculo verde de 34 px → icono de 36 px sin fondo) y `.pasos li:nth-child(3) .num`
+  (acento mostaza) por las tres reglas `.pasos li:nth-child(1|2|3) .num` (tres tonos del verde).
+- **Parte 2:** `.app.menu-abierto .ficha-est { left }` de computadora: `400px` → `416px` (el panel flotante; la parte 2 había dejado dicho que era a propósito).
+Prueba de que no se perdió ningún selector en uso: la suite completa de navegador (ver `validacion.md`, parte 6).

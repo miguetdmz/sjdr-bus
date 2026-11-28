@@ -63,14 +63,16 @@ for (const [ancho, alto] of [[1280, 800], [1024, 768]]) {
   test.describe(`computadora ${ancho} × ${alto}`, () => {
     test.use({ viewport: { width: ancho, height: alto }, isMobile: false, hasTouch: false });
 
-    test('c1–c3: zoom arriba a la derecha bajo la barra y el círculo abajo; nada se encima', async ({ page }) => {
+    test('c1–c3: zoom arriba a la derecha y el círculo abajo; nada se encima', async ({ page }) => {
       const revisar = async () => {
         const barra = await caja(page, '#barra');
         const zoom = await caja(page, ZOOM);
         expect(zoom, 'el zoom se ve').not.toBeNull();
-        const bajoBarra = zoom.y - (barra.y + barra.height);
-        expect(bajoBarra, 'espacio barra → zoom').toBeGreaterThanOrEqual(8);
-        expect(bajoBarra, 'espacio barra → zoom').toBeLessThanOrEqual(16);
+        // v0.9 parte 6 (maqueta aprobada): el mapa llega hasta arriba y las cápsulas flotan a la izquierda; el zoom queda a
+        // 16 px del borde de arriba (4 px del margen + 12 px del control), del otro lado de la pantalla.
+        expect(barra.x + barra.width, 'la cabecera no llega al zoom').toBeLessThan(zoom.x);
+        expect(zoom.y, 'espacio borde de arriba → zoom').toBeGreaterThanOrEqual(12);
+        expect(zoom.y, 'espacio borde de arriba → zoom').toBeLessThanOrEqual(20);
         const orilla = ancho - (zoom.x + zoom.width);
         expect(orilla, 'espacio zoom → orilla derecha').toBeGreaterThanOrEqual(8);
         expect(orilla, 'espacio zoom → orilla derecha').toBeLessThanOrEqual(16);
@@ -89,7 +91,7 @@ for (const [ancho, alto] of [[1280, 800], [1024, 768]]) {
       expect(choca(zoom, chip), 'zoom × chip').toBe(false);
       expect(choca(c, chip), 'círculo × chip').toBe(false);
       await captura(page, '2-ruta');
-      // c3: con el menú abierto (el mapa se recorre), siguen a la vista y sin tapar.
+      // c3: con el menú abierto (flota sobre el mapa), siguen a la vista y sin tapar.
       await page.locator('#boton-menu').click();
       await expect(page.locator('#hoja')).not.toHaveClass(/cerrada/);
       await page.waitForTimeout(400);

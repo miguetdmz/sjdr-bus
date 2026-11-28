@@ -255,7 +255,9 @@ test.describe('computadora 1280 × 800', () => {
     await expect(async () => {
       const hoja = await page.locator('#hoja').boundingBox();
       const mapa = await page.locator('#mapa').boundingBox();
-      expect(mapa.x).toBeGreaterThanOrEqual(hoja.x + hoja.width - 1);
+      // v0.9 parte 6 (maqueta aprobada): el menú es una tarjeta flotante; el mapa no se recorre.
+      expect(hoja.x).toBe(16);
+      expect(mapa.x).toBe(0);
     }).toPass();
     expect(await sinTapar(page, OSM_COPYRIGHT)).toBe(true);
     await captura(page, '2-menu');

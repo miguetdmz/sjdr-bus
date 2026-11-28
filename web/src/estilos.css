@@ -73,6 +73,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-size: 16px; font-weight: 600; color: var(--suave); text-align: left; white-space: nowrap; overflow: hidden;
 }
 .buscar svg { flex: none; }
+/* Ajuste 3 (D-77 v0.9 parte 6): en teléfonos angostos (< 375 px) la letra de «¿A dónde quieres ir?» baja para leerse completa. A 390 px no cambia. */
+@media (max-width: 374px) {
+  .buscar { font-size: 12.5px; gap: 8px; padding: 0 10px; }
+}
 
 /* ── Pie legal único (D-53, ajustes 1 y 2): chico, verde, sin fondo, abajo.
    Lleva la atribución de Leaflet y OpenStreetMap (regla 6). ── */
@@ -160,7 +164,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   transition: transform 280ms cubic-bezier(.2, .8, .2, 1), opacity 280ms ease, visibility 0s linear 280ms;
 }
 .hoja-cabeza { flex: none; display: flex; align-items: center; gap: 10px; padding-bottom: 10px; }
-.logo { flex: none; width: 34px; height: 34px; border-radius: 50%; /* D-58: círculo (antes 10px) */ background: var(--primario); display: grid; place-items: center; }
+/* Ajuste 1 (D-77 v0.9 parte 6): el icono nuevo de la app (iconos/icono-sjdr-bus.svg) reemplaza al camión en círculo verde. */
+.logo { flex: none; width: 36px; height: 36px; display: grid; place-items: center; }
+.logo img { display: block; width: 36px; height: 36px; }
 .hoja-marca { flex: 1; min-width: 0; }
 .nombre { margin: 0; font-size: 16px; line-height: 1.2; letter-spacing: -0.01em; }
 .leyenda { margin: 0; font-size: 11px; color: var(--suave); }
@@ -400,7 +406,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .pasos li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; font-size: 14.5px; line-height: 1.35; }
 .num { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 15px; background: var(--primario-suave); color: var(--primario); }
-.pasos li:nth-child(3) .num { background: var(--acento-suave); color: #8a5300; }
+/* Ajuste 4 (D-77 v0.9 parte 6): tres tonos del verde de la app, de claro a fuerte (progreso 1 → 3); número con contraste ≥ 4.5:1. */
+.pasos li:nth-child(1) .num { background: #d3ece8; color: #0a5a54; }
+.pasos li:nth-child(2) .num { background: #7cc4ba; color: #08312e; }
+.pasos li:nth-child(3) .num { background: #0d7a72; color: #fff; }
 .acciones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
 .acciones button { min-height: 46px; border-radius: 999px; /* D-58: píldora (antes 12px) */ font-size: 14px; font-weight: 700; }
 .acciones .lleno { border: 0; background: var(--primario); color: #fff; }
@@ -436,33 +445,33 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .hoja, .hoja.cerrada, .mapa { transition: none; }
 }
 
-/* ── Computadora: barra verde a todo lo ancho con ☰ y nombre; el menú queda
-   pegado a la izquierda, debajo de la barra, y el mapa se recorre. ── */
+/* ── Computadora (ajuste 1): sin barra verde de lado a lado. El mapa llega hasta arriba y flotan encima ☰, la
+   cápsula blanca con el icono y «SJDR Bus», la búsqueda y el botón de paradas en mostaza; el panel
+   (Rutas / Calcula tu ruta) es una tarjeta flotante a la izquierda, debajo de la cápsula. ── */
 /* D-59, 2: computadora = ancho de 768 px o más Y alto de más de 500 px. Un teléfono
    acostado (unos 844 × 390) se queda con la vista de teléfono. Igual en main.ts. */
 @media (min-width: 768px) and (min-height: 501px) {
-  .barra {
-    top: 0; left: 0; right: 0; height: 60px; padding: 0 12px; gap: 10px; z-index: 1300;
-    background: var(--primario); box-shadow: 0 2px 10px rgba(18, 38, 45, 0.18);
+  .barra { top: 16px; left: 16px; right: auto; gap: 12px; z-index: 1300; }
+  .marca-barra {
+    display: flex; align-items: center; flex: none; gap: 10px; height: 52px; padding: 0 22px 0 10px; border-radius: 26px;
+    background: var(--tarjeta); box-shadow: var(--sombra); color: var(--tinta); white-space: nowrap;
+    font-size: 18px; font-weight: 800; letter-spacing: -0.01em;
   }
-  .boton-menu { width: 48px; height: 48px; border-radius: 12px; background: transparent; box-shadow: none; color: #fff; }
-  .boton-menu:focus-visible { outline-color: #fff; }
-  .marca-barra { display: block; color: #fff; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; margin-right: 16px; }
-  .buscar { flex: 0 1 460px; height: 44px; box-shadow: none; font-size: 15px; }
-  .boton-paradas { width: 44px; height: 44px; box-shadow: none; }
-  .boton-paradas[aria-pressed="true"] { background: var(--acento); color: var(--tinta); }
+  .marca-barra img { display: block; flex: none; width: 32px; height: 32px; }
+  /* Ajuste 2: «¿A dónde quieres ir?» 25 % más larga (208 → 260 px a 1280). */
+  .buscar { flex: 0 1 260px; width: 260px; font-size: 15px; }
+  .boton-paradas, .boton-paradas[aria-pressed="true"] { background: var(--acento); color: var(--tinta); }
+  .boton-paradas[aria-pressed="true"] { box-shadow: var(--sombra), inset 0 0 0 3px var(--tinta); }
   .pie { text-align: right; font-size: 10px; }
   .aviso-mapa { bottom: 16px; }
   .chip-ruta { bottom: 32px; right: auto; width: 420px; left: 50%; transform: translateX(-50%); }
-  /* D-62 ajuste (Miguel, 22 nov 2026, 3:43 pm): zoom y círculo arriba a la derecha,
-     12 px bajo la barra verde (el mapa ya empieza abajo de ella). */
-  .leaflet-top.leaflet-right { margin-top: 0; }
+  /* D-62 ajuste (Miguel, 22 nov 2026, 3:43 pm): zoom y círculo arriba a la derecha (ahora el mapa llega
+     hasta arriba: 4 px + los 12 px del zoom = 16 px del borde). */
+  .leaflet-top.leaflet-right { margin-top: 4px; }
 
-  .mapa { top: 60px; transition: left 280ms cubic-bezier(.2, .8, .2, 1); }
-  .app.menu-abierto .mapa { left: 400px; }
-  .app.menu-abierto .aviso-mapa { transform: none; left: calc(400px + (100% - 400px) / 2); translate: -50% 0; }
+  .app.menu-abierto .aviso-mapa { transform: none; left: calc(416px + (100% - 416px) / 2); translate: -50% 0; }
   .velo { display: none !important; }
-  .hoja { top: 60px; width: 400px; border-radius: 0; box-shadow: 1px 0 0 var(--borde); padding: 0 16px 24px; }
+  .hoja { top: 84px; bottom: 40px; left: 16px; width: 400px; border-radius: 22px; overflow: hidden; box-shadow: var(--sombra); padding: 4px 16px 20px; }
   .hoja-cabeza { display: none; }
   .pestanas button { min-height: 52px; font-size: 14px; }
   /* D-55 (Miguel, 10:20 pm): 3 columnas en computadora (antes 4). Las de «cerca»
@@ -630,7 +639,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .ficha-est { left: 50%; right: auto; width: 440px; transform: translateX(-50%); bottom: 32px; max-height: calc(100% - 120px); }
   .ficha-est.expl { max-height: calc(100% - 120px); }
   /* Con el menú abierto el mapa empieza a 400 px (v0.8): la ficha se centra en lo que queda de mapa. */
-  .app.menu-abierto .ficha-est { left: calc(400px + (100% - 400px) / 2); }
+  .app.menu-abierto .ficha-est { left: calc(416px + (100% - 416px) / 2); }
 }
 @media (max-height: 500px) {
   .ficha-est { left: max(12px, env(safe-area-inset-left)); right: auto; width: 320px; bottom: calc(var(--abajo) + 26px); max-height: calc(100% - 80px); }

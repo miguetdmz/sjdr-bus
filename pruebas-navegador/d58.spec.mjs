@@ -127,7 +127,9 @@ test('z1–z4 (390 px): zoom en píldora, funciona y no se encima con el chip de
 test('k1–k3 (390 px): píldoras en el detalle, las tarjetas y «Calcula tu ruta»', async ({ page }) => {
   await cerrarBienvenida(page);
   await page.locator('#boton-menu').click();
-  await esCirculo(page, '.hoja-cabeza .logo');
+  // v0.9 parte 6 (ajuste 1 de la maqueta aprobada): el logo del menú es el icono nuevo (36 px), ya no el círculo verde.
+  const logo = await page.locator('.hoja-cabeza .logo img').boundingBox();
+  expect([Math.round(logo.width), Math.round(logo.height)], 'icono nuevo en el menú').toEqual([36, 36]);
   await esPildora(page, '#tarjetas .tarjeta-ruta.partida .insignia');
   await tarjetasSuaves(page, 70);
   await captura(page, '4-tarjetas');

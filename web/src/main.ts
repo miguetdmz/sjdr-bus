@@ -215,7 +215,8 @@ function pintarBotonParadas(): void {
   const activo = deRuta ? rutasUI.paradasVisibles() : mapa.hasLayer(capaParadas);
   botonParadas.setAttribute('aria-pressed', String(activo));
   // La ventana del camión toma el color del fondo del botón.
-  botonParadas.innerHTML = iconoBus(activo ? (escritorio() ? '#f0a032' : '#0d7a72') : '#fff');
+  // En computadora el botón es mostaza siempre (ajuste 1 de D-77): la ventana del camión toma ese color.
+  botonParadas.innerHTML = iconoBus(escritorio() ? '#f0a032' : activo ? '#0d7a72' : '#fff');
   avisoParadas.hidden = deRuta || !activo;
   avisoParadas.textContent = !deRuta && activo ? `${paradas.length} paradas de OpenStreetMap · por verificar en campo` : '';
 }
@@ -262,8 +263,13 @@ function dibujarZona(capa: L.LayerGroup, clase: string, etiqueta: string, centro
 // luego el destino), gana el último. Leaflet ignora un acercamiento nuevo
 // mientras anima el anterior, así que se espera a que termine (zoomend).
 let encuadrePendiente: number | undefined;
+// Computadora (v0.9 parte 6, maqueta aprobada): el menú es una tarjeta flotante de 16 + 400 px sobre el mapa; el encuadre de
+// la ruta deja ese espacio libre y, al abrir o cerrar el menú, se repite con la última caja.
+const PANEL_ANCHO = 416;
+let ultimaCaja: L.LatLngBounds[] | null = null;
 function encuadrar(limites: L.LatLngBounds[]): void {
   if (!limites.length) return;
+  ultimaCaja = limites;
   const todo = limites.reduce((a, b) => a.extend(b), L.latLngBounds(limites[0].getSouthWest(), limites[0].getNorthEast()));
   const aplicar = () => {
     if ((mapa as unknown as { _animatingZoom?: boolean })._animatingZoom) {
@@ -281,7 +287,7 @@ function encuadrar(limites: L.LatLngBounds[]): void {
       mapa.fitBounds(todo, { paddingTopLeft: L.point(izquierda, m.arriba.y + 4), paddingBottomRight: L.point(70, 34), maxZoom: 16 });
       return;
     }
-    mapa.fitBounds(todo, { paddingTopLeft: L.point(44, m.arriba.y + 30), paddingBottomRight: L.point(44, Math.max(m.abajo.y, 100) + 20), maxZoom: 16 });
+    mapa.fitBounds(todo, { paddingTopLeft: L.point(44 + (escritorio() && panelAbierto() ? PANEL_ANCHO : 0), m.arriba.y + 30), paddingBottomRight: L.point(44, Math.max(m.abajo.y, 100) + 20), maxZoom: 16 });
   };
   // Después de que el mapa se recorre (menú en computadora), con margen para la
   // barra de arriba y el aviso de abajo.
@@ -559,6 +565,7 @@ let osmEstabaActiva = false;
 function mostrarRuta(): void {
   const ruta = estado.ruta;
   estUI.cerrarSinAviso();
+  ultimaCaja = null;
   rutasUI.limpiar();
   bus.detener();
   ponerChip(ruta);
@@ -676,6 +683,8 @@ function ponerPanel(abierto: boolean, enfocar = true): void {
   velo.hidden = !abierto;
   chip.hidden = abierto || !estado.ruta || estUI.abierta();
   botonMenu.setAttribute('aria-expanded', String(abierto));
+  // Computadora: el menú flota sobre el mapa (no lo recorre): se vuelve a encuadrar la ruta fuera de él.
+  if (escritorio() && ultimaCaja && estado.ruta) encuadrar(ultimaCaja);
   if (abierto && enfocar) cerrarMenu.focus({ preventScroll: true });
 }
 

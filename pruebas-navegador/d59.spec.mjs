@@ -87,8 +87,9 @@ test.describe('teléfono acostado 844 × 390', () => {
 test.describe('computadora 1280 × 800', () => {
   test.use({ viewport: { width: 1280, height: 800 }, isMobile: false, hasTouch: false });
 
-  test('c1: la barra de computadora sigue igual (fondo verde y marca)', async ({ page }) => {
-    expect(await estilo(page, '#barra', 'backgroundColor')).toBe('rgb(13, 122, 114)');
+  test('c1: la cabecera de computadora (v0.9 parte 6, maqueta aprobada): sin fondo verde y con la marca en su cápsula blanca', async ({ page }) => {
+    expect(await estilo(page, '#barra', 'backgroundColor')).toBe('rgba(0, 0, 0, 0)');
     await expect(page.locator('.marca-barra')).toBeVisible();
+    expect(await estilo(page, '.marca-barra', 'backgroundColor')).toBe('rgb(255, 255, 255)');
   });
 });

@@ -218,7 +218,7 @@ test.describe('teléfono con pantalla baja', () => {
 test.describe('computadora 1280 × 800', () => {
   test.use({ viewport: { width: 1280, height: 800 }, isMobile: false, hasTouch: false });
 
-  test('menú integrado: no tapa el mapa; el pie sigue a la vista', async ({ page }) => {
+  test('menú integrado: flota sobre el mapa sin recorrerlo; el pie sigue a la vista', async ({ page }) => {
     await expect(page.locator('.marca-barra')).toHaveText('SJDR Bus');
     await expect(page.locator('#hoja')).toHaveClass(/cerrada/);
     await elegirRuta(page, 'U-001');
@@ -226,7 +226,9 @@ test.describe('computadora 1280 × 800', () => {
     await expect(async () => {
       const hoja = await page.locator('#hoja').boundingBox();
       const mapa = await page.locator('#mapa').boundingBox();
-      expect(mapa.x, 'el mapa empieza donde termina el menú').toBeGreaterThanOrEqual(hoja.x + hoja.width - 1);
+      // v0.9 parte 6 (maqueta aprobada): el menú es una tarjeta flotante sobre el mapa; el mapa ya no se recorre.
+      expect(hoja.x, 'el menú flota a la izquierda, a 16 px del borde').toBe(16);
+      expect(mapa.x, 'el mapa llega completo, sin recorrerse').toBe(0);
       const seg = await page.locator('#segmento').boundingBox();
       expect(seg.x >= hoja.x && seg.x + seg.width <= hoja.x + hoja.width, 'el sentido va dentro del menú').toBe(true);
     }).toPass();
