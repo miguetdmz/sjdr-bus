@@ -2714,3 +2714,21 @@ Miguel).
   - Animación sin salto (lección 5).
 - **Dónde se trabaja:** en el chat siguiente, como maqueta (Fase A), antes de construir; luego entra a v0.9 junto con lo
   ya aprobado.
+
+## D-80 · Revisión final por un agente Fable antes del PR de v0.9 (27 nov 2026)
+- **Pedido de Miguel (9:59 pm):** que el último evaluador, el que use la app de punta a punta y valide, sea un agente
+  con el modelo Fable (el más capaz). Una corrida larga (~2 h) haciéndose pasar por distintos usuarios, para encontrar
+  fallas que nosotros no vemos.
+- **Cómo (Fase C del chat que construye v0.9):** al terminar la construcción y con la puerta de calidad en verde, el
+  orquestador lanza **un** subagente con `model: fable`.
+  - **Personas, al menos 8:** adulto mayor con letra grande, estudiante con prisa, usuario sin ubicación, Android
+    angosto (Galaxy S9+), iPhone grande, computadora, teléfono horizontal y ruta sin datos.
+  - **Cómo las recorre:** las 6 de la matriz D-78, más las que proponga, solo con toques y escribiendo como usuario.
+    Que intente romperla (toques rápidos, girar el teléfono, volver atrás, sin red).
+  - **Qué puede y qué no:** solo lee el código de la app y escribe en `docs/evidencia/v09-fable/` (guiones, capturas y
+    reporte). **No arregla nada.**
+  - **Tope:** 2 horas o lo que termine primero.
+- **Entrega:** lista de hallazgos ordenada por gravedad (tipo Pareto), cada uno con su captura y sus pasos para
+  repetirlo. El orquestador los corrige; Fable vuelve a probar solo lo corregido. Lo que no se corrija se le presenta
+  a Miguel antes del PR.
+- **Costo:** $0. Usa el límite semanal de Fable del plan Pro (iba en 3 % el 27 nov), no dinero.
