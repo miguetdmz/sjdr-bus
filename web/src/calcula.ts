@@ -201,11 +201,13 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
     const ult = o.ruta.sentidos[o.sentido].paradas;
     const hacia = bonito(ult[ult.length - 1].nombre);
     const sel = !!elegida && elegida.ruta.route_id === o.ruta.route_id && elegida.sentido === o.sentido;
-    return `<button type="button" class="calc-ruta${sel ? ' sel' : ''}${o.directa ? '' : ' no'}" data-ruta="${i}">
+    // D-80 H-06: si después de tu parada hay paradas SIN PUNTO no se sabe si te acerca: no se afirma que «no te acerca».
+    const incierta = !o.directa && (o.sinPuntoDespues ?? 0) > 0;
+    return `<button type="button" class="calc-ruta${sel ? ' sel' : ''}${o.directa ? '' : incierta ? ' no incierta' : ' no'}" data-ruta="${i}">
         <span class="calc-camion" style="--c:${col.fondo};--ct:${col.texto}">${BUS}<strong>${esc(o.ruta.insignia)}</strong></span>
         <span class="calc-ruta-txt"><b>${esc(o.ruta.nombre)}</b>
           <small>${o.sentido} · hacia ${esc(hacia)}</small>
-          <small class="${o.directa ? 'si' : 'nope'}">${o.directa ? `Te deja a ${mTxt(o.caminaD as number)} de tu destino` : 'Pasa aquí, pero no te acerca a tu destino'}</small></span></button>`;
+          <small class="${o.directa ? 'si' : incierta ? 'incierta' : 'nope'}">${o.directa ? `Te deja a ${mTxt(o.caminaD as number)} de tu destino` : incierta ? 'Pasa aquí; su final aún no está en el mapa' : 'Pasa aquí, pero no te acerca a tu destino'}</small></span></button>`;
   }
 
   // C) siguiente camión: el componente compartido (proximo.ts), el MISMO de la ficha de parada (lección 3).
@@ -275,13 +277,13 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
     const est = '<span class="calc-etq mini">ESTIMADO</span>';
     const li = (n: number, ico: string, html: string) => `<li><span class="calc-num">${n}</span><span class="calc-paso-ic">${ico}</span><span class="calc-paso">${html}</span></li>`;
     const caminaA = plan.caminaA as number;
-    let h = li(1, IC.pie, `Desde <b>${esc(plan.origen.nombre)}</b> camina <b>${mTxt(caminaA)}</b> a tu parada · ~${minTxt(caminaA)} min ${est}`);
+    let h = li(1, IC.pie, `Desde <b>${esc(plan.origen.nombre)}</b> camina <b>${mTxt(caminaA)}</b> a tu parada · ≈ ${minTxt(caminaA)} min ${est}`);
     // Con una ruta elegida, el paso 2 nombra ESA ruta: lo que se ve junto es la misma ruta (ajuste 1, punto 4).
     h += li(2, BUS, elegida && elegida.directa ? `Toma la <b>${esc(elegida.ruta.insignia)}</b>` : `Ahí puedes tomar: <b>${esc(rutasTxt)}</b>`);
     if (elegida && elegida.directa) {
       const baj = elegida.bajada!;
       h += li(3, BUS, `Bájate en <b>${esc(bonito(baj.nombre))}</b> · ${elegida.nParadas} ${elegida.nParadas === 1 ? 'parada' : 'paradas'}${baj.estado !== 'UBICADO' ? ' (ubicación aproximada)' : ''}`);
-      h += li(4, IC.pie, `Camina <b>${mTxt(elegida.caminaD as number)}</b> a ${esc(plan.destino.nombre)} · ~${minTxt(elegida.caminaD as number)} min ${est}`);
+      h += li(4, IC.pie, `Camina <b>${mTxt(elegida.caminaD as number)}</b> a ${esc(plan.destino.nombre)} · ≈ ${minTxt(elegida.caminaD as number)} min ${est}`);
     } else {
       h += '<li class="calc-pend"><span class="calc-num">3</span><span class="calc-paso-ic"></span><span class="calc-paso"><small>Elige una ruta para ver dónde bajarte y cuánto caminar.</small></span></li>';
     }
@@ -302,7 +304,7 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
     let h = '';
     if (plan.tipo === 'caminar') {
       h = `<div class="calc-tarjeta"><b>Está cerca: ${mTxt(plan.directaMetros)} en línea recta</b>
-          <p class="calc-nota">A ${mTxt(plan.directaMetros)} (~${minTxt(plan.directaMetros)} min a pie, ESTIMADO) conviene caminar; no hace falta camión.</p></div>`;
+          <p class="calc-nota">A ${mTxt(plan.directaMetros)} (≈ ${minTxt(plan.directaMetros)} min a pie, ESTIMADO) conviene caminar; no hace falta camión.</p></div>`;
     } else if (plan.tipo === 'sin-parada') {
       h = `<div class="calc-tarjeta aviso"><b>No hay una parada ubicada cerca de ti</b>
           <p class="calc-nota">${esc(plan.motivo)}. Hay ${plan.rutasConPunto} de ${totalRutas} rutas con paradas ubicadas; el resto sigue por ubicar.</p></div>`;
@@ -318,17 +320,21 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
       const opciones = plan.opciones as Opcion[];
       const usados = elegida ? [elegida] : opciones.filter((o) => o.directa);
       const nivel = nivelDe(usados);
-      const otras = opciones.map((o, i) => ({ o, i })).filter((x) => !x.o.directa);
+      // D-80 H-06: las que pasan por tu parada y todavía tienen paradas sin punto después de ella van aparte (no se sabe si te acercan).
+      const inciertas = opciones.map((o, i) => ({ o, i })).filter((x) => !x.o.directa && (x.o.sinPuntoDespues ?? 0) > 0);
+      const otras = opciones.map((o, i) => ({ o, i })).filter((x) => !x.o.directa && !((x.o.sinPuntoDespues ?? 0) > 0));
       h = `<div class="calc-destino-ok"><span class="calc-mini">Destino</span> <b>${esc(plan.destino.nombre)}</b>
             <span class="calc-etq" title="Nivel ${nivel} (ver «¿Cómo se calcula?»)">ESTIMADO</span></div>
           <button type="button" class="calc-parada${S.abierta ? ' abierta' : ''}" data-acc="parada" aria-expanded="${S.abierta}"${elegida ? ' aria-label="Tu parada: toca para cambiar de ruta"' : ''}>
             <span class="calc-parada-ic">${BUS}</span>
             <span class="calc-parada-txt"><span class="calc-mini">Tu parada</span><b>${esc(bonito(p.nombre))}</b>
-              <small>a ${mTxt(plan.caminaA as number)} de ti, en línea recta · ESTIMADO</small></span>
+              <small>a ${mTxt(plan.caminaA as number)} de ${S.origen?.gps ? 'ti' : esc(plan.origen.nombre)}, en línea recta · ESTIMADO</small></span>
             <span class="calc-chev">${IC.flecha}</span></button>
           ${
             S.abierta
               ? `<div class="calc-rutas" role="list"><p class="calc-mini">Rutas que pasan por esta parada</p>${opciones.map((o, i) => (o.directa ? tarjetaRutaHTML(o, i, elegida) : '')).join('')}${
+                  inciertas.length ? `<p class="calc-mini" data-r="inciertas">Pasan aquí; su final aún no está en el mapa</p>${inciertas.map(({ o, i }) => tarjetaRutaHTML(o, i, elegida)).join('')}` : ''
+                }${
                   otras.length
                     ? (S.verOtras ? otras.map(({ o, i }) => tarjetaRutaHTML(o, i, elegida)).join('') : '') +
                       `<button type="button" class="calc-vermas" data-acc="otras">${S.verOtras ? 'Ocultar' : 'Ver'} ${otras.length} ${otras.length === 1 ? 'ruta que pasa' : 'rutas que pasan'} aquí sin acercarte a tu destino</button>`
