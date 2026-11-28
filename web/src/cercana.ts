@@ -16,7 +16,8 @@
 //    Con «reducir movimiento» no hay animación.
 import L from 'leaflet';
 import type { Config } from './config';
-import { estimar, type Estimado } from './estimador';
+import { esFueraDeHorario, esLlegando, estimar, horarioDeMotivo, TEXTO_LLEGANDO, textoMinutos, type Estimado } from './estimador';
+import { RADIO_SALIDA_M } from './calcula-plan';
 import type { DatosTrazos } from './trazos';
 
 const M_POR_MIN = 80; // caminando, ESTIMADO
@@ -84,6 +85,7 @@ export interface Fila {
   conNumero: boolean;
   n: number | null;
   motivo: string;
+  fuera: boolean; // D-80 H-02/H-08: fuera del horario (se dice igual en la cápsula y en el tablero)
 }
 interface FilaVista {
   el: HTMLButtonElement;
@@ -170,7 +172,7 @@ export function montarCercana(o: MontajeCercana) {
       const destino = ex.length === 2 ? (x.key === 'IDA' ? ex[1] : ex[0]) : x.key === 'IDA' ? 'Ida' : 'Vuelta';
       const conNumero = !!(e && e.mostrable && e.proximo_min != null);
       const motivo = !e || e.mostrable ? 'Sin más salidas hoy' : /^Dato por capturar/i.test(e.motivo ?? '') ? 'dato por capturar' : (e.motivo as string);
-      items.push({ k, route_id: x.route_id, key: x.key, orden: x.orden, total: x.total, idxRuta: x.idxRuta, insignia: m.insignia, nombre: m.nombre, destino, e, conNumero, n: conNumero ? (e!.proximo_min as number) : null, motivo });
+      items.push({ k, route_id: x.route_id, key: x.key, orden: x.orden, total: x.total, idxRuta: x.idxRuta, insignia: m.insignia, nombre: m.nombre, destino, e, conNumero, n: conNumero ? (e!.proximo_min as number) : null, motivo, fuera: esFueraDeHorario(e) });
     }
     // Con número primero (por proximo_min); sin dato al final y sin número. Empates: orden de routes.txt.
     const peso = (i: Fila) => (i.conNumero ? 0 : /por capturar/.test(i.motivo) ? 2 : 1);
@@ -200,14 +202,28 @@ export function montarCercana(o: MontajeCercana) {
   ico.innerHTML = SVG_PARADA;
   const nombreP = el('span', 'cn-nombre');
   const pie = el('span', 'cn-pie');
+  // D-80 H-04: lo primero que se recorta es el nombre, luego la distancia («150 m ·»); los minutos y sus etiquetas, nunca.
+  const pieFila = el('span', 'cn-pie-fila');
   const pieTxt = el('span', 'cn-pie-txt');
+  const pieDist = el('span', 'cn-dist');
+  const pieMin = el('span', 'cn-min-pie');
+  pieTxt.append(pieDist, pieMin);
   const apie = el('span', 'cn-apie', ' a pie');
-  pie.innerHTML = SVG_PIE;
-  pie.append(pieTxt, apie);
+  pieFila.innerHTML = SVG_PIE;
+  pieFila.append(pieTxt, apie);
+  // D-80 H-03: los minutos a pie son ESTIMADOS (regla 2), también con la cápsula plegada.
+  const pieEst = el('span', 'cn-chips cn-pie-est');
+  pieEst.append(el('i', 'est', 'ESTIMADO'));
+  pie.append(pieFila, pieEst);
   const primera = el('span', 'cn-primera');
   const chev = el('span', 'cn-chev');
   chev.innerHTML = SVG_CHEV;
   cab.append(ico, nombreP, pie, primera, chev);
+  // D-80 H-03: fuera de las paradas con punto (más de 1500 m, el mismo tope que «Calcula tu ruta») no se inventa una parada «cercana».
+  const lejos = el('p', 'cn-lejos', `Ninguna parada a menos de ${(RADIO_SALIDA_M / 1000).toFixed(1)} km`);
+  lejos.id = 'cercana-lejos';
+  lejos.setAttribute('role', 'status');
+  lejos.hidden = true;
 
   const cuerpo = el('div', 'cn-cuerpo');
   const cuerpoIn = el('div', 'cn-cuerpo-in');
@@ -219,7 +235,7 @@ export function montarCercana(o: MontajeCercana) {
   piePanel.append(masTxt, el('span', 'cn-nota', 'A pie ≈ 80 m/min · ESTIMADO'));
   cuerpoIn.append(lista, piePanel);
   cuerpo.append(cuerpoIn);
-  caja.append(cab, cuerpo);
+  caja.append(lejos, cab, cuerpo);
   raiz.append(pill, caja);
   app.append(raiz);
 
@@ -234,6 +250,16 @@ export function montarCercana(o: MontajeCercana) {
   let centrarPendiente = false;
   const filas = new Map<string, FilaVista>();
 
+  // D-80 H-04: si la cápsula no cabe (zoom o letra grande), se recorta en este orden: primero el nombre (ya se corta solo con «…»),
+  // luego la distancia, y al final el icono. Los minutos y sus etiquetas (ESTIMADO, EJEMPLO) nunca se recortan (reglas 1 y 2).
+  function ajustar(): void {
+    cab.classList.remove('cn-sin-dist', 'cn-sin-ico');
+    if (caja.hidden || cab.hidden) return;
+    const sobra = () => cab.scrollWidth > cab.clientWidth + 0.5;
+    if (sobra()) cab.classList.add('cn-sin-dist');
+    if (sobra()) cab.classList.add('cn-sin-ico');
+  }
+
   // ── Filas ────────────────────────────────────────────────────────────────────
   function ponerColor(e: HTMLElement, c: { fondo: string; texto: string } | undefined): void {
     if (!c) return;
@@ -247,7 +273,15 @@ export function montarCercana(o: MontajeCercana) {
     if (e && e.tipo === 'EJEMPLO') c.append(el('i', 'eje', 'EJEMPLO'));
     return c;
   }
-  const valorTexto = (n: number): string => (n >= 1 ? String(n) : 'llegando');
+  const valorTexto = (n: number): string => (esLlegando(n) ? TEXTO_LLEGANDO : String(n)); // D-80 H-01: la misma función que las demás pantallas
+  // D-80 H-02 y H-08: el motivo sin número, igual en la cápsula plegada y en el tablero. Fuera de horario lleva EJEMPLO junto (regla 1).
+  const motivoCorto = (it: Fila): string => (it.fuera ? 'Fuera del horario' : it.motivo);
+  const motivoLargo = (it: Fila): string => (it.fuera ? `Fuera del horario (${horarioDeMotivo(it.e) ?? ''})` : it.motivo);
+  const chipEjemplo = (): HTMLElement => {
+    const c = el('span', 'cn-chips');
+    c.append(el('i', 'eje', 'EJEMPLO'));
+    return c;
+  };
 
   function crearFila(it: Fila): FilaVista {
     const b = el('button', 'cn-fila');
@@ -295,7 +329,7 @@ export function montarCercana(o: MontajeCercana) {
     const ej = it.e && it.e.tipo === 'EJEMPLO';
     f.el.setAttribute(
       'aria-label',
-      `${it.insignia}, ${it.nombre}, hacia ${it.destino}: ` + (it.conNumero ? ((it.n as number) >= 1 ? `llega en unos ${it.n} minutos` : 'llegando') + ', ESTIMADO' + (ej ? ', con valores de EJEMPLO' : '') : `${it.motivo}, sin número`),
+      `${it.insignia}, ${it.nombre}, hacia ${it.destino}: ` + (it.conNumero ? (esLlegando(it.n as number) ? TEXTO_LLEGANDO : `llega en unos ${it.n} minutos`) + ', ESTIMADO' + (ej ? ', con valores de EJEMPLO' : '') : `${motivoLargo(it)}${it.fuera && ej ? ', con horario de EJEMPLO' : ''}, sin número`),
     );
     if (it.conNumero) {
       const v = valorTexto(it.n as number);
@@ -313,11 +347,12 @@ export function montarCercana(o: MontajeCercana) {
         rodar(f.num as HTMLElement, v);
         f.valor = v;
       }
-      f.tiempo.classList.toggle('cn-llegando', (it.n as number) < 1);
+      f.tiempo.classList.toggle('cn-llegando', esLlegando(it.n as number));
       const c = f.tiempo.querySelector('.cn-chips') as HTMLElement;
       if (!!c.querySelector('.eje') !== !!ej) c.replaceWith(chips(it.e));
     } else if (f.modo !== 'sin' || f.motivoTxt !== it.motivo) {
-      f.tiempo.replaceChildren(el('span', 'cn-sin', it.motivo));
+      f.tiempo.replaceChildren(el('span', 'cn-sin', motivoLargo(it)));
+      if (it.fuera && it.e && it.e.tipo === 'EJEMPLO') f.tiempo.append(chipEjemplo());
       f.tiempo.classList.remove('cn-llegando');
       f.modo = 'sin';
       f.num = null;
@@ -352,7 +387,8 @@ export function montarCercana(o: MontajeCercana) {
     items = calcular(parada);
     const m = parada.metros;
     nombreP.textContent = parada.nombre;
-    pieTxt.textContent = `${textoMetros(m)} · ${minAPie(m)} min`;
+    pieDist.textContent = `${textoMetros(m)} · `;
+    pieMin.textContent = `${minAPie(m)} min`;
     raiz.dataset.codigo = parada.numero; // solo en el atributo: nunca a la vista
     raiz.dataset.ciclo = String(ciclo);
 
@@ -362,13 +398,17 @@ export function montarCercana(o: MontajeCercana) {
     if (p1 && p1.conNumero) {
       const ins = el('span', 'cn-mini-ins', p1.insignia);
       ponerColor(ins, o.colorRuta(p1.route_id));
-      primera.append(ins, el('span', 'cn-mini-t', (p1.n as number) >= 1 ? `≈ ${p1.n} min` : 'llegando'), chips(p1.e));
+      primera.append(ins, el('span', 'cn-mini-t', textoMinutos(p1.n as number)), chips(p1.e));
       primera.dataset.proximo = String(p1.n);
     } else {
-      primera.append(el('span', 'cn-mini-sin', 'dato por capturar'));
+      // D-80 H-08: el mismo motivo que dice el tablero (no siempre «dato por capturar»).
+      primera.append(el('span', 'cn-mini-sin', p1 ? motivoCorto(p1) : 'dato por capturar'));
+      if (p1 && p1.fuera && p1.e && p1.e.tipo === 'EJEMPLO') primera.append(chipEjemplo());
       primera.dataset.proximo = 'sin-dato';
     }
     cab.setAttribute('aria-label', `Tu parada más cercana: ${parada.nombre}, a ${textoMetros(m)}, unos ${minAPie(m)} minutos a pie, ESTIMADO. ${abierto ? 'Plegar' : 'Abrir el tablero'}`);
+    cab.hidden = false;
+    lejos.hidden = true;
 
     // Filas: las 2 primeras. Se conservan las que ya estaban (por ruta-sentido) para reacomodarlas sin saltos.
     const top = items.slice(0, 2);
@@ -411,6 +451,7 @@ export function montarCercana(o: MontajeCercana) {
     masTxt.textContent = resto ? `+${resto} ${resto === 1 ? 'ruta más' : 'rutas más'}` : '';
     masTxt.hidden = !resto;
     raiz.dataset.rutas = String(items.length);
+    ajustar();
   }
 
   // ── Abrir / plegar ───────────────────────────────────────────────────────────
@@ -422,6 +463,7 @@ export function montarCercana(o: MontajeCercana) {
     pintar({ animarEntrada: v });
     if (v) filas.forEach((f, k) => entrarFila(f, items.findIndex((i) => i.k === k), 120));
     if (!silencio && alCambiar) alCambiar();
+    window.setTimeout(ajustar, 340); // al terminar de plegarse o abrirse (la cápsula cambia de ancho)
   }
   const plegar = (): void => poner(false);
   cab.addEventListener('click', () => poner(!abierto));
@@ -437,17 +479,30 @@ export function montarCercana(o: MontajeCercana) {
     if (!idx) return; // los trazos todavía se leen; refrescar() lo retoma
     const p = masCercanaA(idx, ubic);
     if (!p) return;
-    parada = p;
     raiz.dataset.estado = 'con';
     pill.hidden = true;
     caja.hidden = false;
     app.classList.add('cercana-con');
-    if (nueva || !marcaParada) {
-      pintar();
-      if (animar && !reducir()) caja.animate([{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 360, easing: EASE, fill: 'backwards' });
-    } else pintar();
     marcaParada?.remove();
-    marcaParada = L.circleMarker([p.lat, p.lon], { radius: 9, color: '#0d7a72', weight: 4, fillColor: '#fff', fillOpacity: 1, interactive: false, className: 'cn-marca-parada' }).addTo(mapa);
+    marcaParada = null;
+    if (p.metros > RADIO_SALIDA_M) {
+      // D-80 H-03: demasiado lejos de toda parada: se dice, sin nombre ni minutos (nada inventado).
+      parada = null;
+      items = [];
+      raiz.dataset.estado = 'lejos';
+      delete raiz.dataset.codigo;
+      if (abierto) poner(false, { silencio: true });
+      cab.hidden = true;
+      lejos.hidden = false;
+      if (nueva && animar && !reducir()) caja.animate([{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 360, easing: EASE, fill: 'backwards' });
+    } else {
+      parada = p;
+      if (nueva) {
+        pintar();
+        if (animar && !reducir()) caja.animate([{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 360, easing: EASE, fill: 'backwards' });
+      } else pintar();
+      marcaParada = L.circleMarker([p.lat, p.lon], { radius: 9, color: '#0d7a72', weight: 4, fillColor: '#fff', fillOpacity: 1, interactive: false, className: 'cn-marca-parada' }).addTo(mapa);
+    }
     if (centrarPendiente && !hayRuta()) mapa.setView([ubic.lat, ubic.lon], Math.max(mapa.getZoom(), 15), { animate: animar });
     centrarPendiente = false;
     window.clearInterval(timer);
@@ -463,6 +518,7 @@ export function montarCercana(o: MontajeCercana) {
   // El zoom y «mi ubicación» (arriba a la derecha en teléfono parado) bajan lo que mide el tablero: así nada se encima.
   new ResizeObserver(() => {
     if (!caja.hidden) document.documentElement.style.setProperty('--cercana-alto', `${Math.round(caja.getBoundingClientRect().height)}px`);
+    ajustar();
   }).observe(caja);
 
   // Con la ficha de parada abierta y el teléfono acostado no hay lugar: el tablero se pliega y se aparta.
@@ -479,7 +535,7 @@ export function montarCercana(o: MontajeCercana) {
     if (!ubic || raiz.hidden || caja.hidden || raiz.classList.contains('cn-tapada')) return null;
     const m = app.getBoundingClientRect();
     const r = raiz.getBoundingClientRect();
-    const alto = cab.offsetHeight + (abierto ? cuerpoIn.scrollHeight : 0);
+    const alto = (cab.hidden ? lejos.offsetHeight : cab.offsetHeight) + (abierto ? cuerpoIn.scrollHeight : 0);
     return { abajo: r.top - m.top + alto, derecha: r.right - m.left, abierto };
   }
 

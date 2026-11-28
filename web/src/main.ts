@@ -873,7 +873,9 @@ function ubicarmeEnMapa(): void {
       );
       botonUbicame.disabled = false;
     },
-    { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 },
+    // D-80 H-14: tocar «mi ubicación» pide una lectura nueva (no la guardada hasta 60 s); la cápsula y el tablero se recalculan en ponerYo.
+    // Sigue siendo una lectura por toque: no hay seguimiento continuo.
+    { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 },
   );
 }
 botonUbicame.addEventListener('click', ubicarmeEnMapa);

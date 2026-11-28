@@ -1030,3 +1030,32 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   .cercana *, .cercana { transition: none !important; animation: none !important; }
 }
+
+/* ════════════════════════════════════════════════════════════════════════════
+   D-80 · correcciones de la auditoría de tercera parte (v0.9). Solo se AGREGA (lección 13): ninguna regla anterior se borra.
+   ════════════════════════════════════════════════════════════════════════════ */
+/* H-01: «llegando» en lugar de «≈ 0 min» en la ficha de parada (y en Calcula, que usa el mismo componente). */
+.proximo-llegando b { font-size: 30px; letter-spacing: 0; }
+.proximo > .proximo-chips { margin-top: 2px; }
+.formula-fuera { margin: 6px 0 0; }
+.formula-fuera .px-chip { margin-left: 2px; }
+
+/* H-03 y H-04 (cápsula): los minutos a pie con su ESTIMADO; el nombre se corta primero, luego la distancia, nunca las etiquetas. */
+.cn-pie { display: inline-grid; justify-items: start; gap: 1px; }
+.cn-pie-fila { display: inline-flex; align-items: center; gap: 4px; }
+.cn-pie-txt { display: inline; }
+.cn-nombre { min-width: 0; }
+.cn-cab.cn-sin-dist .cn-dist { display: none; }
+.cn-cab.cn-sin-ico .cn-ico { display: none; }
+.cn-lejos { margin: 0; min-height: 44px; display: flex; align-items: center; padding: 6px 14px; font-size: 12.5px; font-weight: 700; color: var(--tinta); }
+.cn-lejos[hidden] { display: none; }
+/* H-16: en el tablero abierto el nombre de la parada va completo (hasta 2 renglones, a lo ancho: la distancia baja a su propio renglón);
+   plegada se sigue cortando con «…». */
+.cercana[data-abierto="true"] .cn-cab { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 8px; row-gap: 2px; align-items: center; height: auto; min-height: 44px; padding-top: 5px; padding-bottom: 5px; }
+.cercana[data-abierto="true"] .cn-ico { grid-column: 1; grid-row: 1; }
+.cercana[data-abierto="true"] .cn-nombre { grid-column: 2; grid-row: 1; white-space: normal; overflow: hidden; text-overflow: clip; line-height: 1.25; line-clamp: 2; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.cercana[data-abierto="true"] .cn-chev { grid-column: 3; grid-row: 1; }
+.cercana[data-abierto="true"] .cn-pie { grid-column: 2 / span 2; grid-row: 2; display: inline-flex; align-items: center; gap: 6px; }
+.cercana[data-abierto="true"] .cn-primera { display: none; }
+/* O-01: «+N rutas más» no hace nada: se lee como texto normal, no como enlace. */
+.cn-mas { color: var(--suave); }

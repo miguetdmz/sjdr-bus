@@ -352,7 +352,7 @@ test('p7-m: computadora (1280 × 800): bajo la cabecera, de 400 px, y oculta con
 });
 
 for (const [ancho, alto] of [[390, 844], [360, 780], [320, 658]]) {
-  test(`p7-n: a ${ancho} px la cápsula plegada y el tablero no se salen del ancho; el nombre largo se corta con «…»`, async ({ browser }) => {
+  test(`p7-n: a ${ancho} px la cápsula plegada y el tablero no se salen del ancho; el nombre largo se corta con «…» plegada y va completo abierto (D-80 H-16)`, async ({ browser }) => {
     const { ctx, page } = await abrir(browser, { ancho, alto, permiso: 'concedido' });
     await expect(capsula(page)).toBeVisible();
     // lo que se VE se mide con su propia caja: plegado, la cabecera; abierto, la cabecera sin lo plegado y el cuerpo
@@ -368,8 +368,11 @@ for (const [ancho, alto] of [[390, 844], [360, 780], [320, 658]]) {
       const m = await medir(abierto);
       expect(m.desborde, JSON.stringify(m)).toBeLessThanOrEqual(0);
       expect(m.fuera, `abierto=${abierto} ${JSON.stringify(m)}`).toEqual([]);
-      expect(m.elipsis).toBe('ellipsis');
-      expect(m.cortado, 'el nombre de la parada es largo: debe cortarse').toBe(true);
+      // D-80 H-16 (D-79: «se corta en la cápsula plegada y va completo en el tablero»): plegada se corta con «…»; abierto va completo.
+      if (!abierto) {
+        expect(m.elipsis).toBe('ellipsis');
+        expect(m.cortado, 'el nombre de la parada es largo: plegada debe cortarse').toBe(true);
+      } else expect(m.cortado, 'abierto el nombre va completo (la prueba fa-06 de v09-fable-a lo mide a fondo)').toBe(false);
     }
     await ctx.close();
   });
