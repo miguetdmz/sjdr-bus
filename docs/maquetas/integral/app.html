@@ -12,9 +12,10 @@
          autobús ESTIMADO. La primera pantalla y el menú de tarjetas no cambian (lección 14).
          Mapa real: Leaflet + OpenStreetMap con atribución (regla 6). Sin Google ni consultas en vivo (regla 7).
          Vistas para capturas: ?vista=inicio | bienvenida | menu | ruta | ruta-mapa | ruta-regreso |
-         regreso-mapa | parada | formula | config | autobus | calcula | verificacion | sin-dato
+         regreso-mapa | parada | formula | config | autobus | autobus-mueve | ruta-trazo | calcula | verificacion | sin-dato
          Reloj de la demostración: ?hora=HH:MM (sin ?vista= corre en tiempo real; con ?vista= queda fijo). -->
     <link rel="stylesheet" href="../../../node_modules/leaflet/dist/leaflet.css" />
+    <link rel="stylesheet" href="comun/proximo.css" />
     <link rel="stylesheet" href="app.css" />
   </head>
   <body>
@@ -22,7 +23,7 @@
       <main id="mapa" class="mapa" aria-label="Mapa de San Juan del Río"></main>
       <header class="barra" id="barra">
         <button type="button" class="redondo boton-menu" id="boton-menu" aria-label="Menú de rutas" aria-expanded="false" aria-controls="hoja"></button>
-        <span class="marca-barra">SJDR Bus</span>
+        <span class="marca-barra"><img src="comun/icono-sjdr-bus.svg" alt="" width="32" height="32" />SJDR Bus</span>
         <button type="button" class="buscar" id="boton-destino" aria-controls="hoja"></button>
         <button type="button" class="redondo boton-paradas" id="boton-paradas" aria-label="Ver paradas de la ruta elegida" aria-pressed="false"></button>
       </header>
@@ -54,7 +55,7 @@
       <aside class="hoja cerrada" id="hoja" aria-label="Menú de SJDR Bus">
         <div class="hoja-cabeza">
           <div class="logo" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 21v-3M16 21v-3"/><circle cx="8" cy="14.5" r=".6" fill="#fff"/><circle cx="16" cy="14.5" r=".6" fill="#fff"/></svg>
+            <img src="comun/icono-sjdr-bus.svg" alt="" width="36" height="36" />
           </div>
           <div class="hoja-marca">
             <h1 class="nombre">SJDR Bus</h1>
@@ -253,7 +254,7 @@
           alToque: (info) => { const d = rutasUI.sentido(info.route_id, info.sentido); if (!d) return; quitarPanelEnTelefono(); chip.hidden = true; estUI.abrirBus(estado.entrada, KEY(), d, info); },
         });
         estUI = window.SJDR_EST_UI.montar({
-          cont: ficha, config: CONFIG, est: EST, reloj: RELOJ,
+          cont: ficha, config: CONFIG, est: EST, reloj: RELOJ, colorRuta: (id) => colores.get(id),
           alCerrar: () => { rutasUI.resaltar(null); chip.hidden = !estado.entrada || panelAbierto(); },
           alCambiar: () => cambioConfig(),
         });
@@ -270,6 +271,8 @@
           velo.hidden = !abierto;
           chip.hidden = abierto || !estado.entrada || fichaAbierta();
           botonMenu.setAttribute('aria-expanded', String(abierto));
+          // Computadora: el panel es una tarjeta flotante sobre el mapa (no lo recorre): se reencuadra la ruta.
+          if (escritorio() && ultimaCaja && estado.entrada) encuadrar(ultimaCaja);
           if (abierto && enfocar) cerrarMenu.focus({ preventScroll: true });
         }
         function quitarPanelEnTelefono() { if (panelAbierto() && !escritorio()) ponerPanel(false, false); }
@@ -333,7 +336,7 @@
           const d = estado.entrada && rutasUI.sentido(estado.entrada.route_id, KEY());
           const activo = !!d && rutasUI.paradasVisibles();
           botonParadas.setAttribute('aria-pressed', String(activo));
-          botonParadas.innerHTML = iconoBus(activo ? (escritorio() ? '#f0a032' : '#0d7a72') : '#fff');
+          botonParadas.innerHTML = iconoBus(escritorio() ? '#f0a032' : activo ? '#0d7a72' : '#fff');
           if (activo) {
             const con = d.paradas.filter((p) => p.lat != null).length;
             avisoParadas.textContent = `${con} de ${d.paradas.length} paradas con punto · ESTIMADO`;
@@ -427,6 +430,8 @@
           if (span.textContent !== t) span.textContent = t;
         }
         setInterval(pintarEstadoBus, 1000);
+        // La barra de la ficha del camión toma su porcentaje del mismo camión del mapa (lección 3).
+        setInterval(() => estUI.actualizarBus(bus.infos()), 500);
 
         function ponerChip() {
           chip.replaceChildren();
@@ -439,7 +444,7 @@
           const sub = document.createElement('small');
           const d = rutasUI.sentido(m.route_id, KEY());
           const sen = estado.sentido === 'ida' ? 'Ida' : 'Vuelta';
-          sub.textContent = d ? `${sen} · ESTIMADO · Nivel C` : `${sen} · recorrido en verificación`;
+          sub.textContent = d ? `${sen} · ESTIMADO` : `${sen} · recorrido en verificación`;
           nombre.append(sub);
           const ver = document.createElement('button'); ver.type = 'button'; ver.className = 'ver'; ver.id = 'ver-detalle';
           ver.textContent = 'Ver detalle'; ver.setAttribute('aria-controls', 'hoja');
@@ -454,16 +459,18 @@
           const abajo = !ficha.hidden ? m.bottom - ficha.getBoundingClientRect().top : chip.hidden ? 40 : m.bottom - chip.getBoundingClientRect().top;
           return { arriba, abajo };
         }
-        let encuadrePendiente;
+        let encuadrePendiente, ultimaCaja = null;
+        const PANEL_ANCHO = 416; // tarjeta flotante de computadora: 16 px de margen + 400 px
         function encuadrar(limites) {
           if (!limites || !limites.length) return;
+          ultimaCaja = limites;
           const caja = L.latLngBounds(limites);
           const aplicar = () => {
             mapa.invalidateSize();
             const m = margenes();
             const op = vistaParam ? { animate: false } : {};
             if (acostado.matches) mapa.fitBounds(caja, { ...op, paddingTopLeft: L.point(((parseFloat(getComputedStyle(chip).maxWidth) || 190) + 24), m.arriba + 4), paddingBottomRight: L.point(70, 34), maxZoom: 16 });
-            else mapa.fitBounds(caja, { ...op, paddingTopLeft: L.point(44, m.arriba + 30), paddingBottomRight: L.point(44, Math.max(m.abajo, 100) + 20), maxZoom: 16 });
+            else mapa.fitBounds(caja, { ...op, paddingTopLeft: L.point(44 + (escritorio() && panelAbierto() ? PANEL_ANCHO : 0), m.arriba + 30), paddingBottomRight: L.point(44, Math.max(m.abajo, 100) + 20), maxZoom: 16 });
           };
           window.clearTimeout(encuadrePendiente);
           if (vistaParam) aplicar(); else encuadrePendiente = window.setTimeout(aplicar, 330);
@@ -475,7 +482,7 @@
           const p = mapa.latLngToContainerPoint(latlng);
           const arriba = (barra.getBoundingClientRect().bottom - m.top) + 24;
           const abajo = (ficha.hidden ? m.bottom : ficha.getBoundingClientRect().top) - m.top - 28;
-          const izq = panelAbierto() && !escritorio() ? hoja.getBoundingClientRect().right - m.left + 20 : 24;
+          const izq = panelAbierto() ? hoja.getBoundingClientRect().right - m.left + 20 : 24;
           const dx = p.x < izq ? p.x - izq : p.x > m.width - 70 ? p.x - (m.width - 70) : 0;
           const dy = p.y < arriba ? p.y - arriba : p.y > abajo ? p.y - abajo : 0;
           if (dx || dy) mapa.panBy([dx, dy], { animate: !vistaParam });
@@ -499,7 +506,7 @@
           estadoBus.className = 'bus-estado'; estadoBus.id = 'bus-estado';
           estadoBus.append(document.createElement('span'));
           if (d && d.estado === 'con trazo') {
-            const b = document.createElement('button'); b.type = 'button'; b.className = 'sec'; b.id = 'detalle-mueve';
+            const b = document.createElement('button'); b.type = 'button'; b.className = 'enlace'; b.id = 'detalle-mueve';
             b.textContent = '¿Qué lo mueve?';
             b.addEventListener('click', () => { quitarPanelEnTelefono(); chip.hidden = true; estUI.abrirBus(estado.entrada, KEY(), d, null); });
             estadoBus.append(b);
@@ -512,6 +519,7 @@
         function mostrarRuta() {
           const m = estado.entrada;
           estUI.cerrarSinAviso();
+          ultimaCaja = null;
           rutasUI.limpiar(); bus.detener();
           ponerChip();
           chip.hidden = !m || panelAbierto();
@@ -579,6 +587,12 @@
             cerrarBienvenida(false); elegirRuta('U-001', 'IDA'); ponerPanel(false, false);
             window.setTimeout(() => { const i = bus.infos()[0]; if (i) { chip.hidden = true; estUI.abrirBus(estado.entrada, KEY(), rutasUI.sentido('U-001', 'IDA'), i); } }, 500);
           },
+          // Ajuste 1: la ficha del camión con «¿Qué lo mueve?» abierto, y la ruta con «¿Cómo obtenemos el trazo?» abierto.
+          'autobus-mueve': () => {
+            cerrarBienvenida(false); elegirRuta('U-001', 'IDA'); ponerPanel(false, false);
+            window.setTimeout(() => { const i = bus.infos()[0]; if (i) { chip.hidden = true; estUI.abrirBus(estado.entrada, KEY(), rutasUI.sentido('U-001', 'IDA'), i); estUI.verMueve(true); } }, 500);
+          },
+          'ruta-trazo': () => { cerrarBienvenida(false); elegirRuta('U-001', 'IDA'); const b = $('#boton-trazo'); if (b) b.click(); },
           calcula: () => { cerrarBienvenida(false); ponerModo('calcula'); ponerPanel(true, false); },
           verificacion: () => { cerrarBienvenida(false); elegirRuta('U-002', 'IDA'); },
           // Un sentido «sin trazo» de los datos reales (hoy las dos intermunicipales: sin ningún punto).
@@ -628,7 +642,7 @@
         const q = new URLSearchParams(location.search);
         const soloPiloto = q.get('datos') === 'piloto' || q.get('vista') === 'verificacion';
         window.SJDR_FUENTE_DATOS = !soloPiloto && (await cargar('datos/rutas-trazos.js')) ? 'rutas-trazos.js' : 'piloto.js';
-        for (const f of ['datos/config.js', 'comun/estimador.js', 'modulos/autobus.js', 'modulos/rutas.js', 'modulos/estimador-ui.js']) {
+        for (const f of ['datos/config.js', 'comun/estimador.js', 'comun/proximo.js', 'modulos/autobus.js', 'modulos/rutas.js', 'modulos/estimador-ui.js']) {
           if (!(await cargar(f))) throw new Error('Falta ' + f);
         }
         // Lo que «Calcula tu ruta» necesita: la lista de lugares de OSM (copia guardada) y las zonas (B2).

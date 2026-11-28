@@ -160,7 +160,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   transition: transform 280ms cubic-bezier(.2, .8, .2, 1), opacity 280ms ease, visibility 0s linear 280ms;
 }
 .hoja-cabeza { flex: none; display: flex; align-items: center; gap: 10px; padding-bottom: 10px; }
-.logo { flex: none; width: 34px; height: 34px; border-radius: 50%; /* D-58: círculo (antes 10px) */ background: var(--primario); display: grid; place-items: center; }
+/* Ajuste 1: el icono nuevo de la app (comun/icono-sjdr-bus.svg) reemplaza al camión en círculo verde. */
+.logo { flex: none; width: 36px; height: 36px; display: grid; place-items: center; }
+.logo img { display: block; width: 36px; height: 36px; }
 .hoja-marca { flex: 1; min-width: 0; }
 .nombre { margin: 0; font-size: 16px; line-height: 1.2; letter-spacing: -0.01em; }
 .leyenda { margin: 0; font-size: 11px; color: var(--suave); }
@@ -436,33 +438,32 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .hoja, .hoja.cerrada, .mapa { transition: none; }
 }
 
-/* ── Computadora: barra verde a todo lo ancho con ☰ y nombre; el menú queda
-   pegado a la izquierda, debajo de la barra, y el mapa se recorre. ── */
+/* ── Computadora (ajuste 1): sin barra verde de lado a lado. El mapa llega hasta arriba y flotan encima ☰, la
+   cápsula blanca con el icono y «SJDR Bus», la búsqueda y el botón de paradas en mostaza; el panel
+   (Rutas / Calcula tu ruta) es una tarjeta flotante a la izquierda, debajo de la cápsula. ── */
 /* D-59, 2: computadora = ancho de 768 px o más Y alto de más de 500 px. Un teléfono
    acostado (unos 844 × 390) se queda con la vista de teléfono. Igual en main.ts. */
 @media (min-width: 768px) and (min-height: 501px) {
-  .barra {
-    top: 0; left: 0; right: 0; height: 60px; padding: 0 12px; gap: 10px; z-index: 1300;
-    background: var(--primario); box-shadow: 0 2px 10px rgba(18, 38, 45, 0.18);
+  .barra { top: 16px; left: 16px; right: auto; gap: 12px; z-index: 1300; }
+  .marca-barra {
+    display: flex; align-items: center; flex: none; gap: 10px; height: 52px; padding: 0 22px 0 10px; border-radius: 26px;
+    background: var(--tarjeta); box-shadow: var(--sombra); color: var(--tinta); white-space: nowrap;
+    font-size: 18px; font-weight: 800; letter-spacing: -0.01em;
   }
-  .boton-menu { width: 48px; height: 48px; border-radius: 12px; background: transparent; box-shadow: none; color: #fff; }
-  .boton-menu:focus-visible { outline-color: #fff; }
-  .marca-barra { display: block; color: #fff; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; margin-right: 16px; }
-  .buscar { flex: 0 1 460px; height: 44px; box-shadow: none; font-size: 15px; }
-  .boton-paradas { width: 44px; height: 44px; box-shadow: none; }
-  .boton-paradas[aria-pressed="true"] { background: var(--acento); color: var(--tinta); }
+  .marca-barra img { display: block; flex: none; width: 32px; height: 32px; }
+  .buscar { flex: 0 1 460px; font-size: 15px; }
+  .boton-paradas, .boton-paradas[aria-pressed="true"] { background: var(--acento); color: var(--tinta); }
+  .boton-paradas[aria-pressed="true"] { box-shadow: var(--sombra), inset 0 0 0 3px var(--tinta); }
   .pie { text-align: right; font-size: 10px; }
   .aviso-mapa { bottom: 16px; }
   .chip-ruta { bottom: 32px; right: auto; width: 420px; left: 50%; transform: translateX(-50%); }
-  /* D-62 ajuste (Miguel, 22 nov 2026, 3:43 pm): zoom y círculo arriba a la derecha,
-     12 px bajo la barra verde (el mapa ya empieza abajo de ella). */
-  .leaflet-top.leaflet-right { margin-top: 0; }
+  /* D-62 ajuste (Miguel, 22 nov 2026, 3:43 pm): zoom y círculo arriba a la derecha (ahora el mapa llega
+     hasta arriba: 4 px + los 12 px del zoom = 16 px del borde). */
+  .leaflet-top.leaflet-right { margin-top: 4px; }
 
-  .mapa { top: 60px; transition: left 280ms cubic-bezier(.2, .8, .2, 1); }
-  .app.menu-abierto .mapa { left: 400px; }
-  .app.menu-abierto .aviso-mapa { transform: none; left: calc(400px + (100% - 400px) / 2); translate: -50% 0; }
+  .app.menu-abierto .aviso-mapa { transform: none; left: calc(416px + (100% - 416px) / 2); translate: -50% 0; }
   .velo { display: none !important; }
-  .hoja { top: 60px; width: 400px; border-radius: 0; box-shadow: 1px 0 0 var(--borde); padding: 0 16px 24px; }
+  .hoja { top: 84px; bottom: 40px; left: 16px; width: 400px; border-radius: 22px; overflow: hidden; box-shadow: var(--sombra); padding: 4px 16px 20px; }
   .hoja-cabeza { display: none; }
   .pestanas button { min-height: 52px; font-size: 14px; }
   /* D-55 (Miguel, 10:20 pm): 3 columnas en computadora (antes 4). Las de «cerca»
@@ -537,25 +538,43 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .detalle-filas .fila dd { font-size: 14px; }
 .en-verificacion { padding: 10px 12px; border-radius: 14px; background: var(--tarjeta); font-size: 13px; line-height: 1.4; }
 .en-verificacion p { margin: 4px 0 0; color: var(--suave); font-size: 12px; }
-.trazo-info { display: grid; gap: 6px; padding: 10px 12px; border-radius: 14px; background: var(--tarjeta); font-size: 12px; line-height: 1.4; }
-.trazo-info p { margin: 0; color: var(--suave); }
+.trazo-info { display: grid; gap: 4px; font-size: 12px; line-height: 1.4; }
+.trazo-fila { display: flex; align-items: center; flex-wrap: wrap; gap: 0 10px; }
+.trazo-pill { font-size: 9px; padding: 0 6px; }
+.trazo-explica { display: grid; gap: 6px; padding: 10px 12px; border-radius: 14px; background: var(--tarjeta); }
+.trazo-explica p { margin: 0; color: var(--suave); }
 .trazo-etiquetas { display: flex; flex-wrap: wrap; gap: 6px; }
+/* EJEMPLO / ESTIMADO en el detalle de la ruta: chips más chicos (ajuste 1). */
+.detalle-filas .etiqueta { font-size: 9px; padding: 0 6px; }
+/* Enlace discreto (ajuste 1): ≈13 px, subrayado y color primario; el área táctil mide 44 px de alto con su padding. */
+.enlace { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--primario); font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.enlace:focus-visible { outline: 3px solid var(--primario); outline-offset: 1px; border-radius: 6px; }
 .bus-estado { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; line-height: 1.35; color: var(--primario); }
 .bus-estado > span { flex: 1 1 150px; min-width: 0; }
 
-/* Lista de paradas en orden, con su número oficial. */
-.paradas-lista summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 700; font-size: 13px; color: var(--primario); list-style: none; }
-.paradas-lista summary::-webkit-details-marker { display: none; }
-.paradas-lista summary::before { content: '▾'; margin-right: 6px; transition: transform 160ms; }
-.paradas-lista:not([open]) summary::before { transform: rotate(-90deg); }
-.paradas-lista ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-.parada-fila { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 5px 12px 5px 8px; border: 0; border-radius: 22px; background: var(--tarjeta); text-align: left; }
+/* Lista de paradas (ajuste 1): línea de tiempo vertical, círculos unidos por una línea y el nombre a la
+   derecha. Sin código de parada. El estado se ve en el círculo: lleno = en el mapa, contorno punteado =
+   aproximado, hueco gris = sin punto. Primera y última con el círculo más marcado. */
+.linea-paradas { list-style: none; margin: 0; padding: 0; }
+.linea-paradas li { position: relative; }
+.linea-paradas li::before { content: ''; position: absolute; left: 17px; top: 0; bottom: 0; width: 2px; background: #a9d6cf; }
+.linea-paradas li.primera::before { top: 50%; }
+.linea-paradas li.ultima::before { bottom: 50%; }
+.linea-paradas li.primera.ultima::before { display: none; }
+.parada-fila { position: relative; width: 100%; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 10px 4px 6px; border: 0; border-radius: 14px; background: none; text-align: left; }
 .parada-fila:focus-visible { outline: 3px solid var(--primario); outline-offset: 2px; }
-.parada-fila[aria-current] { box-shadow: inset 0 0 0 2px var(--primario); }
-.parada-fila .ord { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--primario-suave); color: var(--primario); display: grid; place-items: center; font-weight: 800; font-size: 12px; }
-.pf-texto { min-width: 0; }
-.pf-texto b { display: block; font-size: 12px; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
-.pf-texto small { display: block; font-size: 10.5px; color: var(--suave); }
+.parada-fila[aria-current] { background: rgba(13, 122, 114, .12); box-shadow: inset 0 0 0 2px var(--primario); }
+.pf-nombre { min-width: 0; font-size: 13px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.primera .pf-nombre, .ultima .pf-nombre { font-weight: 800; }
+.pf-nodo { flex: none; box-sizing: border-box; width: 12px; height: 12px; margin: 0 6px; border-radius: 50%; box-shadow: 0 0 0 3px var(--primario-suave); }
+.pf-nodo.ubicado { background: var(--primario); border: 2px solid var(--primario); }
+.pf-nodo.aprox { background: #fff; border: 2px dashed var(--primario); }
+.pf-nodo.sinpunto { background: #fff; border: 2px solid #aab5b9; }
+.primera .pf-nodo, .ultima .pf-nodo { width: 18px; height: 18px; margin: 0 3px; border-width: 3px; box-shadow: 0 0 0 3px var(--primario-suave), 0 0 0 5px rgba(13, 122, 114, .35); }
+.primera .pf-nodo.sinpunto, .ultima .pf-nodo.sinpunto { box-shadow: 0 0 0 3px var(--primario-suave), 0 0 0 5px #aab5b9; }
+.lp-leyenda { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 6px 0 0 4px; font-size: 10.5px; line-height: 1.4; color: var(--suave); }
+.lp-ley-item { display: inline-flex; align-items: center; gap: 5px; }
+.lp-ley-item .pf-nodo { width: 10px; height: 10px; margin: 0; box-shadow: none; border-width: 1.5px; }
 
 /* Casillas de configuración. */
 .config { margin-top: 12px; padding: 12px 14px; border-radius: 16px; background: var(--fondo); display: grid; gap: 10px; }
@@ -580,10 +599,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .config .borrar { background: var(--tarjeta); box-shadow: inset 0 0 0 2px var(--borde); }
 
 /* Botón secundario de contorno (¿Cómo se calcula?, ¿Qué lo mueve?). */
-button.sec { min-height: 44px; padding: 0 14px; border: 0; border-radius: 22px; background: none; box-shadow: inset 0 0 0 2px var(--primario); color: var(--primario); font-weight: 700; font-size: 13.5px; }
-button.sec[aria-expanded="true"] { background: var(--primario-suave); }
-button.sec:focus-visible { outline: 3px solid var(--primario); outline-offset: 2px; }
-
 /* Ficha del estimador: abajo, sobre el mapa, en el lugar del chip de la ruta. */
 .ficha-est {
   position: absolute; z-index: 1100; left: 12px; right: 12px; bottom: calc(var(--abajo) + 44px);
@@ -595,28 +610,48 @@ button.sec:focus-visible { outline: 3px solid var(--primario); outline-offset: 2
 .ficha-orden { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--primario); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 13px; }
 .ficha-est-titulo { flex: 1; min-width: 0; }
 .ficha-est-titulo b { display: block; font-size: 13.5px; line-height: 1.25; overflow-wrap: anywhere; }
-.ficha-est-titulo small { display: block; font-size: 11.5px; color: var(--suave); line-height: 1.3; }
 .ficha-est .cerrar { background: var(--fondo); }
-.est-num { display: grid; gap: 2px; }
-.est-linea { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-.est-rot { font-size: 12px; font-weight: 700; color: var(--suave); text-transform: uppercase; letter-spacing: .05em; }
-.est-gran { font-size: 15px; font-weight: 700; line-height: 1.2; }
-.est-gran.chica { font-size: 14px; }
-.est-nowrap { display: inline-flex; align-items: baseline; white-space: nowrap; }
-.est-nowrap .approx { font-size: 24px; font-weight: 700; }
-.est-nowrap .est-min { font-size: 36px; font-weight: 800; line-height: 1.1; }
-.est-nowrap .min { font-size: 16px; font-weight: 700; margin-left: 4px; }
-.est-nowrap .approx { margin-right: 3px; }
-.est-rango { margin: 4px 0 0; font-size: 12.5px; font-weight: 600; line-height: 1.4; }
-.est-rango small { display: block; margin-top: 2px; font-size: 11px; font-weight: 500; color: var(--suave); }
 .est-sin { padding: 10px 12px; border-radius: 14px; background: var(--acento-suave); font-size: 13px; line-height: 1.4; }
 .est-sin p { margin: 4px 0 0; }
 .est-sin .nota { color: var(--suave); }
-.ficha-botones { display: flex; flex-wrap: wrap; gap: 8px; }
 .formula, .mueve { padding: 10px 12px; border-radius: 14px; background: var(--primario-suave); font-size: 12.5px; line-height: 1.4; }
 .formula ol { margin: 6px 0; padding-left: 18px; display: grid; gap: 4px; }
 .formula small { display: block; margin-top: 6px; color: var(--suave); font-size: 11px; }
 .mueve p { margin: 4px 0 0; }
+.formula-frec { margin: 6px 0 0; }
+/* Explicación abierta: la ficha crece hasta ~85 % del alto, sin pasar bajo la barra de arriba (sin transición). */
+.ficha-est.expl { max-height: min(85%, calc(100% - var(--abajo) - 44px - 80px)); }
+.ficha-enlaces { display: flex; flex-wrap: wrap; gap: 0 14px; margin: -4px 0 -6px; }
+/* Mini iconos de la ficha (ajuste 1): «5/29», sentido (flecha), insignia y el mosaico del camión. */
+.ficha-minis { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; margin-top: 4px; }
+.mini-orden { display: inline-flex; align-items: center; gap: 3px; padding: 1px 7px 1px 5px; border-radius: 999px; background: var(--primario-suave); color: var(--primario); font-size: 11.5px; line-height: 1.3; }
+.mini-orden b { font-weight: 800; }
+.mini-sentido { display: inline-grid; place-items: center; width: 24px; height: 20px; border-radius: 999px; background: var(--primario-suave); color: var(--primario); }
+.mini-insignia { padding: 1px 8px; border-radius: 999px; background: var(--primario); color: #fff; font-size: 11.5px; font-weight: 800; line-height: 1.3; letter-spacing: -0.02em; }
+.bus-mosaico { flex: none; display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 12px; background: var(--primario); color: #fff; box-shadow: 0 3px 8px rgba(13, 122, 114, .35); }
+.bus-mosaico svg { width: 21px; height: 21px; }
+.ficha-bus-id { flex: 1; min-width: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; }
+.ficha-bus-id .etiqueta { font-size: 10px; }
+/* Barra de progreso del recorrido (ficha del camión): el camión montado en el porcentaje del MISMO camión del mapa. */
+.prog { display: grid; gap: 6px; padding: 4px 0 0; }
+.prog-cab { display: flex; align-items: baseline; gap: 3px; color: var(--tinta); line-height: 1; }
+.prog-num { font-size: 46px; font-weight: 800; letter-spacing: -1.5px; }
+.prog-pct { font-size: 24px; font-weight: 700; }
+.prog-de { margin-left: 8px; font-size: 13px; font-weight: 600; color: var(--suave); }
+.prog-pista { position: relative; height: 50px; margin: 0 20px; }
+.prog-hecho, .prog-falta { position: absolute; top: 50%; border-radius: 999px; }
+.prog-hecho { left: 0; height: 8px; margin-top: -4px; background: var(--primario); transition: width 1s linear; }
+.prog-falta { right: 0; height: 3px; margin-top: -1.5px; background: #cdd7da; transition: left 1s linear; }
+.prog-marca { position: absolute; top: 50%; box-sizing: border-box; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: #fff; border: 2px solid #b9c6ca; transition: left 1s linear; }
+.prog-marca.sig { border-color: var(--primario); }
+.prog-marca.pasada { background: var(--primario); border-color: var(--primario); }
+.prog-marca.extremo { width: 16px; height: 16px; margin: -8px 0 0 -8px; border-width: 3px; }
+.prog-bus { position: absolute; top: 50%; width: 38px; height: 38px; margin: -19px 0 0 -19px; z-index: 2; border: 2px solid #fff; box-sizing: border-box; transition: left 1s linear; }
+.prog-extremos { display: flex; justify-content: space-between; gap: 14px; font-size: 10.5px; line-height: 1.25; color: var(--suave); }
+.prog-extremos span { flex: 1 1 0; min-width: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.prog-extremos span:last-child { text-align: right; }
+.prog-nota { margin: 0; font-size: 11.5px; color: var(--suave); }
+@media (prefers-reduced-motion: reduce) { .prog-hecho, .prog-falta, .prog-bus, .prog-marca { transition: none; } }
 .insumos { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 4px; font-size: 12px; }
 
 /* Marcadores de paradas del recorrido (numeradas por orden) y camión estimado. */
@@ -632,18 +667,22 @@ button.sec:focus-visible { outline: 3px solid var(--primario); outline-offset: 2
 .parada-num.fin span { background: #a8432a; color: #fff; border-color: #fff; }
 .parada-num.elegida span { background: var(--tinta); color: #fff; border-color: #fff; transform: scale(1.3); }
 .bus-mapa { background: none; border: 0; transition: opacity 450ms ease; display: grid; place-items: center; }
-.bus-ico { display: block; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff); }
+.bus-mosaico-mapa { width: 40px; height: 40px; border-radius: 14px; border: 2px solid #fff; box-sizing: border-box; box-shadow: 0 6px 16px rgba(18, 38, 45, .28), 0 2px 5px rgba(13, 122, 114, .4); }
+.bus-mosaico-mapa svg { width: 23px; height: 23px; }
 .bus-rotulo {
-  position: absolute; left: 50%; top: 40px; transform: translateX(-50%); white-space: nowrap; padding: 2px 6px; border-radius: 999px;
-  background: #fff; border: 1.2px solid var(--tinta); color: var(--tinta); font-size: 9.5px; font-weight: 800; line-height: 1.1; letter-spacing: .02em;
+  position: absolute; left: 50%; top: 37px; transform: translateX(-50%); white-space: nowrap; padding: 1px 6px; border-radius: 999px;
+  background: var(--acento-suave); border: 1px solid #f3cf95; color: #8a5300; font-size: 8.5px; font-weight: 800; line-height: 1.3; letter-spacing: .03em;
+  box-shadow: 0 2px 6px rgba(18, 38, 45, .18);
 }
 .en-construccion { padding: 8px 0; }
 .en-construccion p { margin: 0 0 6px; font-size: 14px; }
 
 @media (min-width: 768px) and (min-height: 501px) {
   .ficha-est { left: 50%; right: auto; width: 440px; transform: translateX(-50%); bottom: 32px; max-height: calc(100% - 120px); }
-  .app.menu-abierto .ficha-est { left: calc(400px + (100% - 400px) / 2); }
+  .ficha-est.expl { max-height: calc(100% - 120px); }
+  .app.menu-abierto .ficha-est { left: calc(416px + (100% - 416px) / 2); }
 }
 @media (max-height: 500px) {
   .ficha-est { left: max(12px, env(safe-area-inset-left)); right: auto; width: 320px; bottom: calc(var(--abajo) + 26px); max-height: calc(100% - 80px); }
+  .ficha-est.expl { max-height: calc(100% - 80px); }
 }

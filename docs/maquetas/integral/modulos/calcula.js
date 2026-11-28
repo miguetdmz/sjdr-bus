@@ -155,6 +155,10 @@
     x: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
     flecha: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
     pie: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="13" cy="4.5" r="2"/><path d="M11 21l2-6-3-3 1-5 4 2 2 3M9 12l-3 2"/></svg>',
+    ida: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>',
+    vuelta: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>',
+    paradas: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><path d="M6 8v8"/></svg>',
+    mapa: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>',
     reloj: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
   };
 
@@ -295,23 +299,47 @@
           <small class="${o.directa ? 'si' : 'nope'}">${o.directa ? `Te deja a ${mTxt(o.caminaD)} de tu destino` : 'Pasa aquí, pero no te acerca a tu destino'}</small></span></button>`;
     }
 
-    // C) siguiente camión
-    function bloqueSiguiente(o) {
+    // C) siguiente camión: el componente compartido SJDR_PROXIMO (comun/proximo.js), el MISMO de la ficha de parada (lección 3).
+    // Si el estimador no trae «próximo» (ya no hay más salidas hoy) no se le pasa un número inventado: se le pasa el motivo.
+    function cajaSiguiente(o) {
       const s = o.ruta.sentidos[o.sentido];
       const e = est.estimar({ config, route_id: o.ruta.route_id, sentido: o.sentido, paradasTotal: s.paradas.length, ordenMiParada: o.subida.orden, ahora: ahora() });
-      if (!e.mostrable) {
-        return `<div class="calc-sig vacio"><div class="calc-sig-t">${IC.reloj}<b>Siguiente camión</b></div>
-          <p class="calc-sin-num">Sin número por ahora.</p><p class="calc-motivo">${esc(e.motivo)}.</p>
-          <p class="calc-nota">Sin el dato real no se calcula; no se inventa un tiempo (regla 2).</p></div>`;
+      const caja = document.createElement('div');
+      caja.className = 'calc-sig';
+      if (!g.SJDR_PROXIMO) { caja.textContent = 'Falta comun/proximo.js'; return caja; }
+      const dato = e.mostrable && e.proximo_min == null ? { mostrable: false, motivo: 'Ya no hay más salidas hoy' } : e;
+      caja.append(g.SJDR_PROXIMO.crear(dato));
+      // Cómo se calcula: enlace chico y discreto (ajuste 1, punto 5). Lo largo va dentro.
+      if (e.mostrable && e.formula) {
+        const d = document.createElement('details');
+        d.className = 'calc-enlace';
+        d.innerHTML = `<summary>¿Cómo se calcula?</summary><ul>${e.formula.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
+          <p>Sin GPS no se sabe dónde va el camión: es una estimación${e.tipo === 'EJEMPLO' ? ', con valores de EJEMPLO' : ''}, no su posición real.</p>`;
+        caja.append(d);
       }
-      const ej = e.tipo === 'EJEMPLO';
-      const rango = `${e.rango.min}–${e.rango.max} min`;   // el ÚNICO rango que se muestra (CONTRATO.md)
-      const num = e.proximo_min == null ? null : e.proximo_min;
-      return `<div class="calc-sig"><div class="calc-sig-t">${IC.reloj}<b>Siguiente camión</b></div>
-        ${num == null ? '<p class="calc-sin-num">Ya no hay más salidas hoy.</p>'
-          : `<p class="calc-sig-num" data-r="sig-num">≈ ${num} min <span class="calc-etq">ESTIMADO</span>${ej ? ' <span class="calc-etq ej">EJEMPLO</span>' : ''}</p>`}
-        <p class="calc-nota">Rango por frecuencia: ${rango} (ESTIMADO${ej ? ' · valores de EJEMPLO' : ''}). Sin GPS no se sabe dónde va el camión: es una estimación, no su posición real.</p>
-        <details class="calc-formula"><summary>¿Cómo se calcula?</summary><ul>${e.formula.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></details></div>`;
+      const mapaBtn = document.createElement('button');
+      mapaBtn.type = 'button'; mapaBtn.className = 'calc-enlace-mapa'; mapaBtn.dataset.acc = 'mapa';
+      mapaBtn.innerHTML = `${IC.mapa}<span>Ver en el mapa</span>`;
+      caja.append(mapaBtn);
+      return caja;
+    }
+    // La ruta recomendada, anunciada con iconos: insignia grande con el camión, sentido, paradas y caminata.
+    function bloqueRuta(o, plan) {
+      const col = colorRuta(config, o.ruta.route_id);
+      const s = o.ruta.sentidos[o.sentido];
+      const vuelta = o.sentido === 'REGRESO';
+      const camion = (g.SJDR_PROXIMO && g.SJDR_PROXIMO.ICONO_BUS) || BUS;
+      const caminar = o.directa ? plan.caminaA + o.caminaD : plan.caminaA;
+      return `<div class="calc-ruta-ficha" data-r="ruta-recomendada">
+        <div class="calc-ruta-cab">
+          <span class="calc-insignia" style="--c:${col.fondo};--ct:${col.texto}" aria-label="Ruta ${esc(o.ruta.insignia)}"><span class="calc-insignia-bus">${camion}</span><strong>${esc(o.ruta.insignia)}</strong></span>
+          <ul class="calc-iconos">
+            <li data-r="ic-sentido" aria-label="${vuelta ? 'Vuelta' : 'Ida'}">${vuelta ? IC.vuelta : IC.ida}<span>${vuelta ? 'Vuelta' : 'Ida'}</span></li>
+            <li data-r="ic-paradas" aria-label="${s.paradas.length} paradas">${IC.paradas}<span>${s.paradas.length} paradas</span></li>
+            <li data-r="ic-pie" aria-label="Caminas ${mTxt(caminar)}">${IC.pie}<span>${mTxt(caminar)}</span><span class="calc-etq mini">ESTIMADO</span></li>
+          </ul>
+        </div>
+        <div data-r="hueco-sig"></div></div>`;
     }
 
     // Ficha de la ruta elegida (su información)
@@ -333,16 +361,18 @@
     }
 
     function pasos(plan, elegida) {
-      const p = plan.parada;
-      const rutasTxt = plan.opciones.filter((o) => o.directa).map((o) => o.ruta.insignia).join(', ');
+      const directas = plan.opciones.filter((o) => o.directa);
+      const rutasTxt = directas.map((o) => o.ruta.insignia).join(' · ');
+      const est_ = '<span class="calc-etq mini">ESTIMADO</span>';
       const li = (n, ico, html) => `<li><span class="calc-num">${n}</span><span class="calc-paso-ic">${ico}</span><span class="calc-paso">${html}</span></li>`;
-      let h = li(1, IC.pie, `<b>Estás aquí:</b> ${esc(plan.origen.nombre)}. Camina a esta parada: <b>${mTxt(plan.caminaA)}</b> (~${minTxt(plan.caminaA)} min a pie) <small>en línea recta, ESTIMADO</small>`);
-      h += li(2, BUS, `<b>Ahí puedes tomar:</b> ${esc(rutasTxt)}. <small>${plan.opciones.length} ${plan.opciones.length === 1 ? 'ruta pasa' : 'rutas pasan'} por esa parada; toca la parada para verlas.</small>`);
+      let h = li(1, IC.pie, `Desde <b>${esc(plan.origen.nombre)}</b> camina <b>${mTxt(plan.caminaA)}</b> a tu parada · ~${minTxt(plan.caminaA)} min ${est_}`);
+      // Con una ruta elegida, el paso 2 nombra ESA ruta: lo que se ve junto es la misma ruta (ajuste 1, punto 4).
+      h += li(2, BUS, elegida && elegida.directa ? `Toma la <b>${esc(elegida.ruta.insignia)}</b>` : `Ahí puedes tomar: <b>${esc(rutasTxt)}</b>`);
       if (elegida && elegida.directa) {
-        h += li(3, BUS, `<b>Bájate</b> en la parada <b>${esc(bonito(elegida.bajada.nombre))}</b> (${elegida.nParadas} ${elegida.nParadas === 1 ? 'parada' : 'paradas'} después de la tuya${elegida.bajada.estado !== 'UBICADO' ? ' · ubicación aproximada' : ''}).`);
-        h += li(4, IC.pie, `<b>Camina ${mTxt(elegida.caminaD)}</b> (~${minTxt(elegida.caminaD)} min a pie) hasta ${esc(plan.destino.nombre)}. <small>en línea recta, ESTIMADO</small>`);
+        h += li(3, BUS, `Bájate en <b>${esc(bonito(elegida.bajada.nombre))}</b> · ${elegida.nParadas} ${elegida.nParadas === 1 ? 'parada' : 'paradas'}${elegida.bajada.estado !== 'UBICADO' ? ' (ubicación aproximada)' : ''}`);
+        h += li(4, IC.pie, `Camina <b>${mTxt(elegida.caminaD)}</b> a ${esc(plan.destino.nombre)} · ~${minTxt(elegida.caminaD)} min ${est_}`);
       } else {
-        h += `<li class="calc-pend"><span class="calc-num">3</span><span class="calc-paso-ic"></span><span class="calc-paso"><small>Elige una ruta para ver dónde bajarte y cuánto caminar al final.</small></span></li>`;
+        h += `<li class="calc-pend"><span class="calc-num">3</span><span class="calc-paso-ic"></span><span class="calc-paso"><small>Elige una ruta para ver dónde bajarte y cuánto caminar.</small></span></li>`;
       }
       return `<ol class="calc-pasos">${h}</ol>`;
     }
@@ -371,25 +401,49 @@
         const nivel = nivelDe(usados, rutas);
         const otras = plan.opciones.map((o, i) => ({ o, i })).filter((x) => !x.o.directa);
         h = `<div class="calc-destino-ok"><span class="calc-mini">Destino</span> <b>${esc(plan.destino.nombre)}</b>
-            <span class="calc-etq">ESTIMADO · Nivel ${nivel}</span></div>
-          <button type="button" class="calc-parada${S.abierta ? ' abierta' : ''}" data-acc="parada" aria-expanded="${S.abierta}">
+            <span class="calc-etq" title="Nivel ${nivel} (ver «¿Cómo se calcula?»)">ESTIMADO</span></div>
+          <button type="button" class="calc-parada${S.abierta ? ' abierta' : ''}" data-acc="parada" aria-expanded="${S.abierta}"${elegida ? ' aria-label="Tu parada: toca para cambiar de ruta"' : ''}>
             <span class="calc-parada-ic">${BUS}</span>
             <span class="calc-parada-txt"><span class="calc-mini">Tu parada</span><b>${esc(bonito(p.nombre))}</b>
               <small>a ${mTxt(plan.caminaA)} de ti, en línea recta · ESTIMADO</small></span>
             <span class="calc-chev">${IC.flecha}</span></button>
-          ${S.abierta ? `<div class="calc-rutas" role="list"><p class="calc-mini">Rutas que pasan por esta parada</p>${plan.opciones.map((o, i) => (o.directa ? tarjetaRutaHTML(o, i, elegida) : '')).join('')}${otras.length ? (S.verOtras ? otras.map(({ o, i }) => tarjetaRutaHTML(o, i, elegida)).join('') : '') + `<button type="button" class="calc-vermas" data-acc="otras">${S.verOtras ? 'Ocultar' : 'Ver'} ${otras.length} ${otras.length === 1 ? 'ruta que pasa' : 'rutas que pasan'} aquí sin acercarte a tu destino</button>` : ''}</div>` : '<p class="calc-nota calc-toca">Toca la parada para ver qué rutas pasan.</p>'}
+          ${S.abierta ? `<div class="calc-rutas" role="list"><p class="calc-mini">Rutas que pasan por esta parada</p>${plan.opciones.map((o, i) => (o.directa ? tarjetaRutaHTML(o, i, elegida) : '')).join('')}${otras.length ? (S.verOtras ? otras.map(({ o, i }) => tarjetaRutaHTML(o, i, elegida)).join('') : '') + `<button type="button" class="calc-vermas" data-acc="otras">${S.verOtras ? 'Ocultar' : 'Ver'} ${otras.length} ${otras.length === 1 ? 'ruta que pasa' : 'rutas que pasan'} aquí sin acercarte a tu destino</button>` : ''}</div>` : (elegida ? '' : '<p class="calc-nota calc-toca">Toca la parada para ver qué rutas pasan.</p>')}
           <h3 class="calc-h">Indicaciones</h3>${pasos(plan, elegida)}
-          ${elegida ? `<h3 class="calc-h">La ruta ${esc(elegida.ruta.insignia)}</h3>${bloqueSiguiente(elegida)}${fichaRuta(elegida)}` : ''}`;
+          ${elegida ? `${bloqueRuta(elegida, plan)}${fichaRuta(elegida)}` : ''}`;
       }
       zonaResultado.innerHTML = h;
+      const hueco = zonaResultado.querySelector('[data-r="hueco-sig"]');
+      if (hueco && S.elegida) hueco.replaceWith(cajaSiguiente(S.elegida));
     }
 
     function pintarLeyendas() {
-      zonaLey.innerHTML = `<p>${esc(etiquetaGlobal)}. Distancias en línea recta (sin consultar servicios de internet); a pie ≈ ${CAMINA_M_MIN} m por minuto, supuesto ESTIMADO.</p>
-        <p>Paradas: texto oficial de qrobus.gob.mx; puntos de OpenStreetMap (ODbL). Lugares: OpenStreetMap. Nada de esto viene de un GPS.</p>`;
+      zonaLey.innerHTML = `<details class="calc-enlace"><summary>Fuentes y por qué es ESTIMADO</summary>
+        <p>${esc(etiquetaGlobal)}. Distancias en línea recta (sin consultar servicios de internet); a pie ≈ ${CAMINA_M_MIN} m por minuto, supuesto ESTIMADO.</p>
+        <p>Paradas: texto oficial de qrobus.gob.mx; puntos de OpenStreetMap (ODbL). Lugares: OpenStreetMap. Nada de esto viene de un GPS.</p></details>`;
     }
 
     // ── Acciones ──
+    // Ronda 2: al aparecer la ruta elegida, la hoja se desplaza sola para que el borde inferior del siguiente camión
+    // quede visible, sin pasarse de «Tu parada» (que sigue a la vista). Es el scroll de la hoja, no de la página.
+    function desplazarAResultado() {
+      const sig = cont.querySelector('.calc-sig .proximo') || cont.querySelector('.calc-sig');
+      const parada = cont.querySelector('.calc-parada');
+      if (!sig || !parada) return;
+      let sc = cont.parentElement;
+      while (sc && sc !== document.body && !(sc.scrollHeight > sc.clientHeight + 1 && /(auto|scroll)/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement;
+      if (!sc || sc === document.body) return;
+      const vp = sc.getBoundingClientRect();
+      const falta = sig.getBoundingClientRect().bottom - (vp.bottom - 6);
+      if (falta <= 0) return;
+      // Prioridad: que se vean la ruta recomendada y su siguiente camión (pedido de Miguel). «Tu parada» se queda a la
+      // vista si cabe; en pantallas chicas (320×640) puede subir, pero nunca se pasa del encabezado de la ruta.
+      const ruta = cont.querySelector('[data-r="ruta-recomendada"]') || parada;
+      const tope = ruta.getBoundingClientRect().top - vp.top - 4;
+      const dy = Math.min(falta, Math.max(0, tope));
+      const suave = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      sc.scrollTo({ top: sc.scrollTop + dy, behavior: suave ? 'smooth' : 'auto' });
+    }
+
     function calcular() {
       S.elegida = null; S.abierta = false; S.verOtras = false;
       if (!S.origen || !S.destinoLugar) { S.plan = null; limpiarMapa(); return; }
@@ -398,9 +452,9 @@
     }
     function elegirRuta(i) {
       const o = S.plan.opciones[i];
-      S.elegida = o;
+      S.elegida = o; S.abierta = false;   // la lista se cierra: lo visible es la ruta elegida (no otra tarjeta)
       dibujar(S.plan, o.directa ? o : null);
-      if (typeof irARuta === 'function') irARuta(o.ruta.route_id, o.sentido, o.subida.orden);
+      // Ronda 2: elegir NO manda al mapa; la hoja se queda con indicaciones y siguiente camión. «Ver en el mapa» sí llama a irARuta.
     }
     function todo() { pintarSalida(); pintarCampo(); pintarResultado(); pintarLeyendas(); }
 
@@ -417,7 +471,8 @@
         S.destinoLugar = { nombre: e.B.lugar, lat: e.B.lat, lon: e.B.lon }; S.texto = e.B.lugar;
         calcular(); todo(); return;
       }
-      if (b.dataset.ruta != null) { elegirRuta(+b.dataset.ruta); pintarResultado(); return; }
+      if (b.dataset.ruta != null) { elegirRuta(+b.dataset.ruta); pintarResultado(); desplazarAResultado(); return; }
+      if (acc === 'mapa') { const o = S.elegida; if (o && typeof irARuta === 'function') irARuta(o.ruta.route_id, o.sentido, o.subida.orden); return; }
       if (acc === 'parada') { S.abierta = !S.abierta; pintarResultado(); return; }
       if (acc === 'otras') { S.verOtras = !S.verOtras; pintarResultado(); return; }
       if (acc === 'vermas') { S.verMas++; pintarCampo(); return; }
@@ -467,9 +522,9 @@
       const caja = cont.querySelector('.calc-sig');
       if (!caja || !S.elegida) return;
       if (!cont.isConnected || !(cont.offsetWidth || cont.offsetHeight)) return;     // fuera de la vista: no se recalcula
-      const abierto = !!cont.querySelector('.calc-formula[open]');
-      const nuevo = el(bloqueSiguiente(S.elegida));
-      if (abierto) { const d = nuevo.querySelector('.calc-formula'); if (d) d.open = true; }
+      const abierto = !!caja.querySelector('.calc-enlace[open]');
+      const nuevo = cajaSiguiente(S.elegida);
+      if (abierto) { const d = nuevo.querySelector('.calc-enlace'); if (d) d.open = true; }
       caja.replaceWith(nuevo);
     }
     const reloj = setInterval(() => { if (!cont.isConnected) { clearInterval(reloj); return; } refrescarSiguiente(); }, 15000);

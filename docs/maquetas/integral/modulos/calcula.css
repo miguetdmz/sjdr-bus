@@ -24,6 +24,7 @@
 /* Salida: «Sales de …» + círculos (GPS, otro lugar) */
 .calc-fila-salida { display: flex; align-items: center; gap: 8px; }
 .calc-salida-texto { flex: 1; min-width: 0; display: grid; gap: 2px; justify-items: start; }
+.calc-salida-texto .calc-etq { white-space: normal; }
 .calc-salida-texto b { font-size: 15px; overflow-wrap: anywhere; }
 .calc-redondo {
   flex: none; width: 52px; height: 52px; border: 0; border-radius: 50%; background: var(--calc-pri); color: #fff;
@@ -94,14 +95,16 @@
 .calc-ruta-txt small { line-height: 1.25; overflow-wrap: anywhere; }
 .calc-ruta-txt small.si { color: var(--calc-pri); font-weight: 700; }
 
-/* B) Indicaciones */
-.calc-pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.calc-pasos li { display: grid; grid-template-columns: 26px 22px minmax(0, 1fr); gap: 8px; align-items: start; font-size: 14px; line-height: 1.35; }
-.calc-num { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 13px; background: var(--calc-pri-s); color: var(--calc-pri); }
-.calc-paso-ic { color: var(--calc-pri); display: grid; padding-top: 4px; }
+/* B) Indicaciones: compactas (ajuste 1, punto 1): número e icono chicos, una o dos líneas por paso */
+.calc-pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.calc-pasos li { display: grid; grid-template-columns: 20px 16px minmax(0, 1fr); gap: 6px; align-items: start; font-size: 13px; line-height: 1.25; }
+.calc-num { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 11px; background: var(--calc-pri-s); color: var(--calc-pri); }
+.calc-paso-ic { color: var(--calc-pri); display: grid; padding-top: 1px; }
+.calc-paso-ic svg { width: 16px; height: 16px; }
 .calc-paso { min-width: 0; overflow-wrap: anywhere; }
 .calc-paso small { display: block; }
 .calc-pend { opacity: .8; }
+.calc-etq.mini { padding: 0 5px; font-size: 9px; line-height: 1.5; }
 
 /* Información de la ruta elegida */
 .calc-ficha { margin: 0; display: grid; gap: 4px; padding: 10px 14px; border-radius: 16px; background: var(--calc-fondo); }
@@ -109,19 +112,33 @@
 .calc-ficha dt { font-size: 12.5px; color: var(--calc-suave); }
 .calc-ficha dd { margin: 0; font-weight: 700; text-align: right; min-width: 0; overflow-wrap: anywhere; }
 
-/* C) Siguiente camión */
-.calc-sig { display: grid; gap: 4px; padding: 12px 14px; border-radius: 16px; background: var(--calc-pri-s); box-shadow: inset 0 0 0 2px var(--calc-pri); }
-.calc-sig.vacio { background: var(--calc-acento-s); box-shadow: inset 0 0 0 2px #f3cf95; }
-.calc-sig-t { display: flex; align-items: center; gap: 8px; color: var(--calc-pri); }
-.calc-sig.vacio .calc-sig-t { color: #8a5300; }
-.calc-sig-num { font-size: 26px; font-weight: 800; line-height: 1.15; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
-.calc-sin-num { font-weight: 700; }
-.calc-motivo { font-size: 13px; font-weight: 600; }
-.calc-formula summary { cursor: pointer; font-size: 12px; font-weight: 700; color: var(--calc-pri); min-height: 44px; display: flex; align-items: center; }
-.calc-formula ul { margin: 4px 0 0; padding-left: 18px; font-size: 11.5px; color: var(--calc-suave); }
+/* La ruta recomendada: insignia grande + mini iconos (ajuste 1, punto 2) y el siguiente camión compartido (punto 3) */
+.calc-ruta-ficha { display: grid; gap: 6px; padding: 10px 12px; border-radius: 16px; background: var(--calc-pri-s); box-shadow: inset 0 0 0 2px var(--calc-pri); }
+.calc-ruta-cab { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; }
+.calc-insignia {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px 5px 8px; border-radius: 14px;
+  background: var(--c, var(--calc-pri)); color: var(--ct, #fff); font-size: 22px; font-weight: 800; line-height: 1.1; white-space: nowrap;
+}
+.calc-insignia-bus { display: grid; }
+.calc-insignia-bus svg { width: 24px; height: 24px; }
+.calc-iconos { list-style: none; margin: 0; padding: 0; flex: 1 1 150px; min-width: 0; display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 12.5px; font-weight: 700; }
+.calc-iconos li { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 4px; max-width: 100%; color: var(--calc-tinta); }
+.calc-iconos svg { color: var(--calc-pri); flex: none; }
+.calc-sig { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; min-width: 0; }
+.calc-sig > .proximo { flex: 1 1 100%; }
+.calc-sig > .calc-enlace[open] { flex: 1 1 100%; }
+.calc-enlace-mapa { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 2px; border: 0; background: none; font-size: 11.5px; font-weight: 600; color: var(--calc-suave); text-decoration: underline; }
+.calc-enlace-mapa svg { color: var(--calc-pri); }
+.calc-sig .proximo-fila { gap: 6px 10px; }
+.calc-sig .proximo-num b { font-size: 36px; }
 
-.calc-leyendas { display: grid; gap: 4px; padding-top: 8px; }
-.calc-leyendas p { font-size: 10.5px; line-height: 1.4; color: var(--calc-pri); }
+/* Explicaciones largas: enlaces de texto chicos y discretos (ajuste 1, punto 5). Zona táctil ≥ 44 px sin verse grande. */
+.calc-enlace summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; font-size: 11.5px; font-weight: 600; color: var(--calc-suave); text-decoration: underline; list-style: none; }
+.calc-enlace summary::-webkit-details-marker { display: none; }
+.calc-enlace ul { margin: 0 0 4px; padding-left: 18px; font-size: 11.5px; color: var(--calc-suave); }
+.calc-enlace p { margin: 0 0 4px; font-size: 11.5px; line-height: 1.4; color: var(--calc-suave); }
+
+.calc-leyendas { display: grid; gap: 0; padding-top: 0; }
 
 /* Marcadores del mapa (los dibuja el módulo; la ruta la dibuja irARuta) */
 .calc-pin { background: none; border: 0; }
@@ -135,7 +152,7 @@
 
 /* Toda rejilla del módulo usa una sola columna que puede encogerse (un campo de texto no la ensancha). */
 .calc-bloque, .calc-lugares, .calc-ejemplos, .calc-resultado, .calc-rutas, .calc-pasos, .calc-ficha, .calc-sig, .calc-tarjeta,
-.calc-leyendas, .calc-salida-texto { grid-template-columns: minmax(0, 1fr); }
+.calc-leyendas, .calc-ruta-ficha, .calc-salida-texto { grid-template-columns: minmax(0, 1fr); }
 .calc-campo input { width: 0; }
 
 .calc-pin.abajo span { bottom: auto; top: 9px; }

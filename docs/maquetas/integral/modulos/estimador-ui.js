@@ -1,6 +1,9 @@
 // D-77 · Pantalla del estimador (maqueta integral, B1). Lee SJDR_EST (comun/estimador.js) y SJDR_CONFIG.
-// - Al tocar una parada: «Próximo camión ESTIMADO ≈ N min», con su rango; si el tipo es EJEMPLO, la palabra
-//   EJEMPLO va pegada al número. «¿Cómo se calcula?» abre la fórmula a un toque.
+// - Al tocar una parada: el componente compartido SJDR_PROXIMO.crear(e) (comun/proximo.js: camión llegando,
+//   «≈ N min», ESTIMADO, EJEMPLO y rango). Sin código de parada a la vista (ajuste 1). «¿Cómo se calcula?» y
+//   «¿Qué lo mueve?» son enlaces discretos al pie.
+// - Al tocar el camión: iconos (mosaico, insignia, sentido, ESTIMADO) y una barra de progreso cuyo porcentaje
+//   es el MISMO de bus.infos() que mueve el camión del mapa (no se recalcula aparte; lección 3).
 // - Si falta un dato (POR CAPTURAR) o es fuera de horario: no hay número y se dice el motivo.
 // - Casillas de configuración por ruta y sentido, editables (solo para la demo, en localStorage), cada una
 //   con la etiqueta de su tipo (POR CAPTURAR / EJEMPLO / DATO). Un valor escrito aquí es EJEMPLO: nunca DATO.
@@ -11,6 +14,12 @@
   const NOMBRE_SENTIDO = { IDA: 'Ida', REGRESO: 'Vuelta' };
   const CERRAR = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#12262d" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
 
+  const SENTIDO_FLECHA = {
+    IDA: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>',
+    REGRESO: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg>',
+  };
+  const ICO_PARADA_MINI = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="2.4"/><circle cx="6" cy="18" r="2.4"/><path d="M6 8.6v6.8M13 6h7M13 18h7"/></svg>';
+
   function el(tag, clase, texto) {
     const e = document.createElement(tag);
     if (clase) e.className = clase;
@@ -20,10 +29,10 @@
   const clon = (x) => JSON.parse(JSON.stringify(x));
   function etiqueta(tipo) { return g.SJDR_RUTAS_UI.etiquetaTipo(tipo); }
 
-  function montar({ cont, config, est, reloj, alCerrar, alCambiar }) {
+  function montar({ cont, config, est, reloj, alCerrar, alCambiar, colorRuta }) {
     const original = clon(config);
     let sesion = null; // { modo:'parada'|'bus', entrada, key, datos, orden, info }
-    let verFormula = false, verMueve = false;
+    let verFormula = false, verMueve = false, ultimoAbierto = null;
 
     // ── localStorage de la demo ───────────────────────────────────────
     function cargarGuardado() {
@@ -64,84 +73,113 @@
       return ul;
     }
 
-    function cabecera(titulo, sub, numero) {
+    // Cabecera: lo de la izquierda (nodos) + botón de cerrar.
+    function cabecera(izq, etiquetaAria) {
       const cab = el('div', 'ficha-est-cab');
-      if (numero != null) cab.append(el('span', 'ficha-orden', String(numero)));
-      const t = el('div', 'ficha-est-titulo');
-      t.append(el('b', null, titulo), el('small', null, sub));
-      cab.append(t);
+      if (etiquetaAria) { cab.setAttribute('role', 'group'); cab.setAttribute('aria-label', etiquetaAria); }
+      cab.append(...izq);
       const x = el('button', 'cerrar'); x.type = 'button'; x.id = 'cerrar-ficha-est'; x.setAttribute('aria-label', 'Cerrar');
       x.innerHTML = CERRAR;
       x.addEventListener('click', cerrar);
       cab.append(x);
       return cab;
     }
+    // Mini iconos de la ficha (ajuste 1): sentido (flecha), «5/29» y la insignia de la ruta.
+    function iconoSentido(key) {
+      const s = el('span', 'mini-sentido');
+      s.setAttribute('role', 'img'); s.setAttribute('aria-label', NOMBRE_SENTIDO[key]); s.title = NOMBRE_SENTIDO[key];
+      s.innerHTML = SENTIDO_FLECHA[key];
+      s.dataset.sentido = key;
+      return s;
+    }
+    function pastillaOrden(orden, n) {
+      const s = el('span', 'mini-orden');
+      s.setAttribute('role', 'img'); s.setAttribute('aria-label', 'Parada ' + orden + ' de ' + n); s.title = 'Parada ' + orden + ' de ' + n;
+      s.innerHTML = ICO_PARADA_MINI;
+      s.append(el('b', null, orden + '/' + n));
+      return s;
+    }
+    function insigniaMini(entrada) {
+      const s = el('span', 'mini-insignia', entrada.insignia);
+      const c = colorRuta && colorRuta(entrada.route_id);
+      if (c) { s.style.background = c.fondo; s.style.color = c.texto; }
+      s.setAttribute('aria-label', 'Ruta ' + entrada.insignia);
+      return s;
+    }
+    function mosaico(clase) {
+      const m = el('span', 'bus-mosaico ' + (clase || ''));
+      m.innerHTML = g.SJDR_PROXIMO.ICONO_BUS;
+      m.setAttribute('aria-hidden', 'true');
+      return m;
+    }
 
     function bloqueMueve() {
       const d = el('div', 'mueve');
       d.id = 'mueve-texto';
       d.append(el('b', null, '¿Qué lo mueve?'));
+      d.append(el('p', null, 'Es una posición calculada, no medida: no hay GPS en el camión.'));
       d.append(el('p', null, 'El camión del mapa se mueve con la configuración de esta ruta (unidades, vueltas al día, horario y duración del recorrido), no con un GPS. Sin GPS no se sabe dónde va el camión de verdad: esta posición es ESTIMADA y coincide con el número de «Próximo camión». Cuando haya un GPS real se dirá aparte.'));
       return d;
     }
 
-    function botones(conMueve = true) {
-      const fila = el('div', 'ficha-botones');
-      const f = el('button', 'sec'); f.type = 'button'; f.id = 'boton-formula';
-      f.textContent = '¿Cómo se calcula?';
-      f.setAttribute('aria-expanded', String(verFormula));
-      f.addEventListener('click', () => { verFormula = !verFormula; render(); });
-      fila.append(f);
-      if (conMueve) {
-        const m = el('button', 'sec'); m.type = 'button'; m.id = 'boton-mueve';
-        m.textContent = '¿Qué lo mueve?';
-        m.setAttribute('aria-expanded', String(verMueve));
-        m.addEventListener('click', () => { verMueve = !verMueve; render(); });
-        fila.append(m);
-      }
+    // Enlaces discretos al pie (≈13 px, subrayados); el área táctil mide 44 px de alto con padding.
+    function enlace(id, texto, abierto, alTocar) {
+      const b = el('button', 'enlace'); b.type = 'button'; b.id = id;
+      b.textContent = texto;
+      b.setAttribute('aria-expanded', String(abierto));
+      b.addEventListener('click', alTocar);
+      return b;
+    }
+    function enlaces(conFormula) {
+      const fila = el('div', 'ficha-enlaces');
+      if (conFormula) fila.append(enlace('boton-formula', '¿Cómo se calcula?', verFormula, () => { verFormula = !verFormula; ultimoAbierto = 'formula'; render(); }));
+      fila.append(enlace('boton-mueve', '¿Qué lo mueve?', verMueve, () => { verMueve = !verMueve; ultimoAbierto = 'mueve'; render(); }));
       return fila;
     }
 
+    // Al abrir una explicación la ficha crece (hasta ~85 % del alto visible, clase .expl) y desplaza sola su
+    // contenido para que el PRIMER párrafo del bloque abierto («Sale un camión cada…», «no hay GPS…») quede a
+    // la vista. Al cerrar vuelve a su tamaño. Sin animación: el último cuadro es el reposo (lección 5).
     function render() {
+      pintar();
+      if (!sesion) return;
+      const f = verFormula && sesion.modo === 'parada', m = verMueve;
+      const abierto = f || m;
+      cont.classList.toggle('expl', abierto);
+      if (!abierto) { cont.scrollTop = 0; return; }
+      const bloque = cont.querySelector(m && (!f || ultimoAbierto !== 'formula') ? '.mueve' : '.formula');
+      const p = bloque && bloque.querySelector('p');
+      if (!p) return;
+      const rc = cont.getBoundingClientRect(), rp = p.getBoundingClientRect();
+      const exceso = rp.bottom - (rc.bottom - 12);
+      if (exceso > 0) cont.scrollTop += exceso;
+    }
+
+    function pintar() {
       cont.replaceChildren();
+      sesion && (sesion.vista = null);
       if (!sesion) { cont.hidden = true; return; }
       cont.hidden = false;
       const { entrada, key, datos } = sesion;
       const n = datos.paradas.length;
       if (sesion.modo === 'bus') return renderBus(n);
       const p = datos.paradas.find((x) => x.orden === sesion.orden);
-      cont.append(cabecera(p.nombre, p.numero + ' · parada ' + p.orden + ' de ' + n + ' · ' + NOMBRE_SENTIDO[key] + ' · ' + entrada.insignia, p.orden));
+      // El código de parada (P-xxxx) no se muestra: queda solo en data-* para las pruebas.
+      cont.dataset.codigo = p.numero;
+      const t = el('div', 'ficha-est-titulo');
+      const sub = el('div', 'ficha-minis');
+      sub.append(pastillaOrden(p.orden, n), iconoSentido(key), insigniaMini(entrada));
+      t.append(el('b', null, p.nombre), sub);
+      cont.append(cabecera([el('span', 'ficha-orden', String(p.orden)), t], 'Parada ' + p.orden + ' de ' + n + ': ' + p.nombre + ', ' + NOMBRE_SENTIDO[key] + ', ruta ' + entrada.insignia));
       const r = estimar();
 
       if (!r.mostrable) {
-        const sin = el('div', 'est-sin');
-        sin.append(el('b', null, 'Sin estimación'));
-        sin.append(el('p', 'est-motivo', r.motivo));
-        sin.append(el('p', 'nota', 'No hay número hasta tener el dato: no se inventa. Se captura en «Datos del estimador», en el menú.'));
-        cont.append(sin);
+        cont.append(g.SJDR_PROXIMO.crear(r));
+        cont.append(el('p', 'nota', 'No hay número hasta tener el dato: no se inventa. Se captura en «Datos del estimador», en el menú.'));
       } else {
-        const num = el('div', 'est-num');
-        const linea = el('div', 'est-linea');
-        linea.append(el('span', 'est-rot', 'Próximo camión'), el('span', 'etiqueta', 'ESTIMADO'));
-        num.append(linea);
-        if (r.proximo_min != null) {
-          const gran = el('div', 'est-gran');
-          const nowrap = el('span', 'est-nowrap');
-          nowrap.append(el('span', 'approx', '≈ '), el('b', 'est-min', String(r.proximo_min)), el('span', 'min', ' min'));
-          if (r.tipo === 'EJEMPLO') nowrap.append(el('span', 'etiqueta ejemplo pegada', 'EJEMPLO'));
-          gran.append(nowrap);
-          num.append(gran);
-        } else {
-          num.append(el('div', 'est-gran chica', 'Sin más salidas ESTIMADAS hoy en este sentido'));
-        }
-        const rango = el('p', 'est-rango');
-        rango.append('Rango ESTIMADO: de ' + r.rango.min + ' a ' + r.rango.max + ' min');
-        if (r.tipo === 'EJEMPLO') rango.append(' ', el('span', 'etiqueta ejemplo pegada', 'EJEMPLO'));
-        rango.append(el('small', null, 'Sale un camión cada ' + r.frecuencia_min.toFixed(0) + ' min; sin GPS no se sabe en qué punto va. Es un rango, no un minuto exacto.'));
-        num.append(rango);
-        cont.append(num);
+        cont.append(g.SJDR_PROXIMO.crear(r));
       }
-      cont.append(botones());
+      cont.append(enlaces(true));
       if (verFormula) cont.append(bloqueFormula(r, entrada, key));
       if (verMueve) cont.append(bloqueMueve());
     }
@@ -151,6 +189,7 @@
       d.id = 'formula-texto';
       d.append(el('b', null, 'Así se calcula (todo ESTIMADO)'));
       if (r.mostrable) {
+        d.append(el('p', 'formula-frec', 'Sale un camión cada ' + r.frecuencia_min.toFixed(0) + ' min; sin GPS no se sabe en qué punto va. Es un rango, no un minuto exacto.'));
         const ol = el('ol');
         r.formula.forEach((l) => ol.append(el('li', null, l)));
         d.append(ol);
@@ -160,22 +199,72 @@
       return d;
     }
 
+    // ── Ficha del autobús: iconos + barra de progreso ──────────────────────────
+    const acotar = (x) => Math.min(1, Math.max(0, x));
+    function pintarBarra(v, info, n) {
+      const f = acotar(info.fraccion);
+      const pct = Math.round(f * 100);
+      v.caja.setAttribute('aria-label', 'Autobús ESTIMADO al ' + pct + ' % del recorrido, rumbo a la parada ' + info.siguiente + ' de ' + n);
+      v.caja.dataset.pct = String(pct);
+      v.num.textContent = String(pct);
+      v.bus.style.left = (f * 100) + '%';
+      v.hecho.style.width = (f * 100) + '%';
+      v.falta.style.left = (f * 100) + '%';
+      v.primera.classList.add('pasada'); v.ultima.classList.toggle('pasada', f >= 1 - 1e-9);
+      v.sig.style.left = (n > 1 ? ((info.siguiente - 1) / (n - 1)) * 100 : 100) + '%';
+      v.nota.textContent = 'Rumbo a la parada ' + info.siguiente + ' de ' + n;
+    }
+    function barraProgreso(info, datos) {
+      const n = datos.paradas.length;
+      const caja = el('div', 'prog'); caja.setAttribute('role', 'img');
+      const cab = el('div', 'prog-cab');
+      const num = el('b', 'prog-num');
+      cab.append(num, el('span', 'prog-pct', '%'), el('span', 'prog-de', 'del recorrido'));
+      const pista = el('div', 'prog-pista');
+      const hecho = el('span', 'prog-hecho'), falta = el('span', 'prog-falta');
+      pista.append(hecho, falta);
+      // Solo tres marcas, para que la pista quede limpia: primera, última y la parada siguiente del camión.
+      const primera = el('span', 'prog-marca extremo'); primera.style.left = '0%';
+      const ultima = el('span', 'prog-marca extremo'); ultima.style.left = '100%';
+      const sig = el('span', 'prog-marca sig');
+      pista.append(primera, ultima, sig);
+      const bus = mosaico('prog-bus'); pista.append(bus);
+      const ext = el('div', 'prog-extremos');
+      const a = el('span', null, datos.paradas[0].nombre), z = el('span', null, datos.paradas[n - 1].nombre);
+      a.title = datos.paradas[0].nombre; z.title = datos.paradas[n - 1].nombre;
+      ext.append(a, z);
+      const nota = el('p', 'prog-nota');
+      caja.append(cab, pista, ext, nota);
+      const v = { caja, num, bus, hecho, falta, primera, ultima, sig, nota };
+      pintarBarra(v, info, n);
+      return { caja, v };
+    }
+
     function renderBus(n) {
-      const { entrada, key, info } = sesion;
-      cont.append(cabecera('Autobús ' + entrada.insignia, NOMBRE_SENTIDO[key] + ' · ESTIMADO', null));
-      const num = el('div', 'est-num');
-      const l = el('div', 'est-linea');
-      l.append(el('span', 'est-rot', 'Posición'), el('span', 'etiqueta', 'ESTIMADO'));
-      if (config[entrada.route_id] && est.insumos(config, entrada.route_id, key).tipo === 'EJEMPLO') l.append(el('span', 'etiqueta ejemplo', 'EJEMPLO'));
-      num.append(l);
+      const { entrada, key, info, datos } = sesion;
+      const izq = el('div', 'ficha-bus-id');
+      const ej = config[entrada.route_id] && est.insumos(config, entrada.route_id, key).tipo === 'EJEMPLO';
+      izq.append(mosaico(), insigniaMini(entrada), iconoSentido(key), el('span', 'etiqueta', 'ESTIMADO'));
+      if (ej) izq.append(el('span', 'etiqueta ejemplo', 'EJEMPLO'));
+      cont.append(cabecera([izq], 'Autobús ' + entrada.insignia + ', ' + NOMBRE_SENTIDO[key] + ', ESTIMADO' + (ej ? ', con valores de EJEMPLO' : '')));
       if (info) {
-        const pct = Math.round(info.fraccion * 100);
-        num.append(el('div', 'est-gran chica', 'Va al ' + pct + ' % del recorrido, rumbo a la parada ' + info.siguiente + ' de ' + n));
+        const b = barraProgreso(info, datos);
+        sesion.vista = b.v;
+        cont.append(b.caja);
       }
-      num.append(el('p', 'est-rango', 'Es una posición calculada, no medida: no hay GPS en el camión.'));
-      cont.append(num);
-      const mueve = bloqueMueve();
-      cont.append(mueve);
+      cont.append(enlaces(false));
+      if (verMueve) cont.append(bloqueMueve());
+    }
+
+    // El camión del mapa se mueve: la barra toma de bus.infos() el MISMO camión (el más cercano a su última
+    // posición), sin calcular nada aparte.
+    function actualizarBus(infos) {
+      if (!sesion || sesion.modo !== 'bus' || !sesion.info || !sesion.vista) return;
+      let mejor = null, md = 0.12;
+      for (const i of infos || []) { const d = Math.abs(i.fraccion - sesion.info.fraccion); if (d <= md) { md = d; mejor = i; } }
+      if (!mejor || mejor.fraccion === sesion.info.fraccion) return;
+      sesion.info = mejor;
+      pintarBarra(sesion.vista, mejor, sesion.datos.paradas.length);
     }
 
     function abrirParada(entrada, key, datos, orden) {
@@ -184,7 +273,7 @@
       render();
     }
     function abrirBus(entrada, key, datos, info) {
-      verMueve = true;
+      verMueve = !info; // desde «¿Qué lo mueve?» del menú (sin camión tocado) se abre la explicación; al tocar el camión, solo con el enlace
       sesion = { modo: 'bus', entrada, key, datos, info };
       render();
     }
@@ -308,10 +397,10 @@
     }
 
     return {
-      abrirParada, abrirBus, cerrar, cerrarSinAviso, refrescar, pintarConfig,
+      abrirParada, abrirBus, cerrar, cerrarSinAviso, refrescar, pintarConfig, actualizarBus,
       abierta: () => !!sesion, sesion: () => sesion,
-      verFormula(b) { verFormula = !!b; render(); },
-      verMueve(b) { verMueve = !!b; render(); },
+      verFormula(b) { verFormula = !!b; ultimoAbierto = 'formula'; render(); },
+      verMueve(b) { verMueve = !!b; ultimoAbierto = 'mueve'; render(); },
       estimar: (route_id, key, n, orden) => est.estimar({ config, route_id, sentido: key, paradasTotal: n, ordenMiParada: orden, ahora: reloj.ahora() }),
     };
   }

@@ -2,266 +2,583 @@
  "resultados": [
   {
    "paso": "a",
-   "titulo": "Al abrir: mapa completo, ☰, «¿A dónde quieres ir?» y botón de paradas, sin scroll",
+   "titulo": "Al abrir: mapa completo con ☰, «¿A dónde quieres ir?» y botón de paradas, sin scroll",
    "ok": true,
-   "vio": "mapa sí (ocupa 100 % de la pantalla), ☰ sí, «¿A dónde quieres ir?» sí, botón de paradas sí, bienvenida cerrada sí; pantalla 390×664, scroll de lado 0, de alto 0",
+   "vio": "mapa sí (ocupa 100 %), ☰ sí, «¿A dónde quieres ir?» sí, botón de paradas sí, bienvenida cerrada sí; pantalla 390×664, scroll de lado 0, de alto 0",
    "notas": [
-    "Sale «Así funciona» (bienvenida) la primera vez: sí",
-    "Con la bienvenida: 2 toques < 40 px: a «Leaflet» 30×11 | a «colaboradores de OpenStreetMap» 149×11",
-    "toques < 40 px: a «Leaflet» 30×11 | a «colaboradores de OpenStreetMap» 149×11"
+    "Sale «Así funciona» la primera vez: sí"
    ],
    "capturas": [
     "01-a-al-abrir.jpg",
     "02-a-inicio-sin-bienvenida.jpg"
-   ],
-   "medida": {
-    "W": 390,
-    "H": 664,
-    "scrollLado": 0,
-    "scrollAlto": 0,
-    "chicos": [
-     "a «Leaflet» 30×11",
-     "a «colaboradores de OpenStreetMap» 149×11"
-    ],
-    "tapados": [],
-    "fuera": []
-   }
+   ]
   },
   {
    "paso": "b",
-   "titulo": "Quiero ver la ruta 1: ☰ y tarjeta R1; trazo punteado y «ESTIMADO · Nivel C»",
+   "titulo": "Abre ☰: icono nuevo junto a «SJDR Bus»; elige la R1",
    "ok": true,
-   "vio": "menú: «Tipo Urbana Paradas 29 paradas Duración del recorrido en este sentido 20 min EJEMPLO Horario de servicio 05:30 a 22:00 EJEMPLO ESTIMADO · NIVEL C CALL…»; «ESTIMADO · Nivel C» en el menú: sí; chip: «R1 Pedregoso – Centro Ida · ESTIMADO · Nivel C Ver detalle»; trazo punteado en el mapa: sí (dasharray 10px, 9px)",
+   "vio": "icono cargado 36×36, a la izquierda de «SJDR Bus» en la misma fila: sí; tras tocar R1, encabezado «R1 Pedregoso – Centro»",
    "notas": [
-    "Tarjetas de ruta con insignia R en el menú: 42 (en total, con las T)",
-    "Tarjeta: R1: Pedregoso – Centro",
-    "[menú] toques < 40 px: a «Leaflet» 30×11 | a «colaboradores de OpenStreetMap» 149×11",
-    "[mapa] toques < 40 px: a «Leaflet» 30×11 | a «colaboradores de OpenStreetMap» 149×11",
-    "R1 IDA: 29 paradas, duración 20 min (en el menú)"
+    "Icono en el menú: {\"carga\":true,\"w\":36,\"h\":36,\"izq\":true,\"mismaFila\":true,\"titulo\":\"SJDR Bus\",\"src\":\"comun/icono-sjdr-bus.svg\"}",
+    "Tarjeta: R1: Pedregoso – Centro"
    ],
    "capturas": [
-    "04-b-detalle-R1-menu.jpg",
-    "05-b-mapa-con-trazo.jpg"
-   ],
-   "medida": {
-    "W": 390,
-    "H": 664,
-    "scrollLado": 0,
-    "scrollAlto": 0,
-    "chicos": [
-     "a «Leaflet» 30×11",
-     "a «colaboradores de OpenStreetMap» 149×11"
-    ],
-    "tapados": [],
-    "fuera": []
-   }
+    "03-b-menu-abierto.jpg",
+    "04-b-ruta-elegida.jpg"
+   ]
   },
   {
    "paso": "c",
-   "titulo": "¿Cuándo pasa el camión por mi parada? (R1, parada 5): próximo camión, ESTIMADO, EJEMPLO y «¿Cómo se calcula?»",
+   "titulo": "Panel de la ruta: paradas en línea vertical con nombre, SIN códigos P-xxxx; «¿Cómo obtenemos el trazo?» y ESTIMADO junto al trazo",
    "ok": true,
-   "vio": "ficha (hora 17:54): «5 AV. LOMAS DE SAN JUAN-UNIDAD DE MEDICINA NO. 7 P-3107 · parada 5 de 29 · Ida · R1 PRÓXIMO CAMIÓN ESTIMADO ≈ 1 min EJEMPLO Rango ESTIMADO: de 0 a 31 min EJEMPLO Sale un camión cada 31 min; sin GPS no se sabe en qué punto va. Es un rango, no un minuto exacto. »; fórmula: «Así se calcula (todo ESTIMADO) frecuencia = 990 min de servicio ÷ (4 unidades × 8 vueltas) = 30.9 min tiempo por tramo = 20 min ÷ 28 tramos = 43 s en ruta a tu parada = 43 s × 4 tramos = 2.9 min espera = entre 0 y 31 min (sin GPS no se sabe dónde va el camión) próximo ≈ suponiendo salidas parejas cada 31 min desde las 05:30 Dato»",
+   "vio": "29 paradas en línea vertical (misma columna true, apiladas true, con nombre 29); encabezado «Paradas en orden» ya no sale; códigos P-xxxx visibles: no; pastilla del trazo «TRAZO ESTIMADO»; enlace sí; explicación: «ESTIMADO · NIVEL C CALLES OSM (OSRM) Trazo punteado ESTIMADO sobre calles de OpenStreetMap, calculado al construir el dato (no durante el uso). 21 de 29 paradas»",
    "notas": [
-    "Parada tocada: Parada 5: AV. LOMAS DE SAN JUAN-UNIDAD DE MEDICINA NO. 7, P-3107, APROXIMADO",
-    "próximo camión: ≈ 1 min; ESTIMADO sí; EJEMPLO sí",
-    "[ficha] toques < 40 px: a «Leaflet» 30×11 | a «colaboradores de OpenStreetMap» 149×11",
-    "[ficha con fórmula] toques < 40 px: a «Leaflet» 30×11 | a «colaboradores de OpenStreetMap» 149×11",
-    "✕ de la ficha: el dedo cae en el ✕; la ficha se cerró; zoom del mapa 13 → 13"
+    "Lista: {\"n\":29,\"conNombre\":29,\"mismaColumna\":true,\"apilados\":true,\"primeros\":[\"LABRADORITA-GALEANA\",\"LABRADORITA-PRIMARIA FEDERAL PROCORO\",\"PEDREGOSO-CIRÓN\"],\"encabezadoRepetido\":false}"
    ],
    "capturas": [
-    "07-c-ficha-parada.jpg",
-    "08-c-formula.jpg"
-   ],
-   "medida": {
-    "W": 390,
-    "H": 664,
-    "scrollLado": 0,
-    "scrollAlto": 0,
-    "chicos": [
-     "a «Leaflet» 30×11",
-     "a «colaboradores de OpenStreetMap» 149×11"
-    ],
-    "tapados": [],
-    "fuera": []
-   }
+    "05-c-panel-ruta-arriba.jpg",
+    "06-c-trazo-explicado.jpg",
+    "07-c-lista-paradas.jpg"
+   ]
   },
   {
    "paso": "d",
-   "titulo": "Cambiar a la vuelta: ¿cambian paradas, conteo y duración? (regla 10)",
+   "titulo": "Toca una parada: ficha con mini iconos (5/N, flecha, R1), «≈ N min» grande, ESTIMADO y EJEMPLO; «¿Cómo se calcula?» → «Sale un camión cada…»",
    "ok": true,
-   "vio": "IDA: 29 paradas, 20 min. VUELTA: 21 paradas, 18 min; selector «Ida Pedregoso → Centro Vuelta Centro → Pedregoso»; chip «R1 Pedregoso – Centro Vuelta · ESTIMADO · Nivel C Ver detalle»; 1.ª parada de la vuelta: «Parada 1: 5 DE MAYO-HEROICO COLEGIO MILITAR, P-3434, UBICADO»; última: «Parada 21: GELEANA-LABRADORITA, P-3539, UBICADO»; lista con 21 filas",
+   "vio": "ficha de «AV. LOMAS DE SAN JUAN-UNIDAD DE MEDICINA NO. 7»: 5/29, sentido IDA (con flecha), R1; «≈ 27 min» (44 px); chips [\"ESTIMADO\",\"EJEMPLO\"]; «Sale un camión cada…» antes de tocar: no (bien); dentro de «¿Cómo se calcula?»: «Así se calcula (todo ESTIMADO) Sale un camión cada 31 min; sin GPS no se sabe en qué punto va. Es un rango, no un minuto exacto. frecuencia = 990 min de servicio ÷ (4 unidades × 8 vueltas) = 30.9 min »",
    "notas": [
-    "Cada sentido con SU conteo y SU duración: conteo distinto, duración distinta",
-    "[menú vuelta] toques < 40 px: a «Leaflet» 30×11 | a «colaboradores de OpenStreetMap» 149×11",
-    "[mapa vuelta] toques < 40 px: a «Leaflet» 30×11 | a «colaboradores de OpenStreetMap» 149×11"
+    "Parada tocada: Parada 5: AV. LOMAS DE SAN JUAN-UNIDAD DE MEDICINA NO. 7, ubicación aproximada",
+    "Ficha: {\"orden\":\"5/29\",\"sentido\":\"IDA (con flecha)\",\"insignia\":\"R1\",\"numPx\":44,\"minTxt\":\"≈ 27 min\",\"data\":\"27\",\"chips\":[\"ESTIMADO\",\"EJEMPLO\"],\"anim\":true,\"nombre\":\"AV. LOMAS DE SAN JUAN-UNIDAD DE MEDICINA NO. 7\"}",
+    "Zona táctil «¿Cómo se calcula?»: {\"w\":125,\"h\":44}; «¿Qué lo mueve?»: {\"w\":107,\"h\":44}",
+    "Aspereza: «Sale un camión cada…» sin deslizar la ficha por dentro: {\"falta_px\":0,\"fichaDesliza\":true}"
    ],
    "capturas": [
-    "10-d-vuelta-menu.jpg",
-    "11-d-vuelta-mapa.jpg"
-   ],
-   "medida": {
-    "W": 390,
-    "H": 664,
-    "scrollLado": 0,
-    "scrollAlto": 0,
-    "chicos": [
-     "a «Leaflet» 30×11",
-     "a «colaboradores de OpenStreetMap» 149×11"
-    ],
-    "tapados": [],
-    "fuera": []
-   }
+    "08-d-ficha-parada.jpg",
+    "09-d-formula.jpg"
+   ]
   },
   {
    "paso": "e",
-   "titulo": "Ruta sin datos (la segunda tarjeta): «dato por capturar» y NO minutos",
+   "titulo": "Cierra la ficha y toca el camión del mapa: barra con %, nota «Rumbo a la parada…»; explicación solo tras «¿Qué lo mueve?»; sin «EN VIVO»",
    "ok": true,
-   "vio": "R2: Pedregoso – Universidad Tecnológica (UTSJR); detalle: «Tipo Urbana Paradas 40 paradas Duración del recorrido en este sentido Duración: dato por capturar POR CAPTURAR Horario de servicio Horario: dato por capturar POR CAPTURAR ESTIMADO · NIVEL C CALLES OSM»; ficha de parada: «3 AV. LOMAS DE SAN JUAN-UNIDAD DE MEDICINA NO. 7 P-3107 · parada 3 de 40 · Ida · R2 Sin estimación Dato por capturar: unidades, vueltas al día, horario de servicio, duración de IDA, duración de REGRESO No hay número hast»; ¿«≈ N min» en pantalla?: no",
+   "vio": "camión con «R1 · ESTIMADO», mosaico verde; ficha: barra sí con 34 %, nota «Rumbo a la parada 11 de 29», título de texto «Autobús R1» no; explicación visible antes de tocar: no (bien); tras «¿Qué lo mueve?»: «¿Qué lo mueve? Es una posición calculada, no medida: no hay GPS en el camión. El camión del mapa se mueve con la configuración de esta ruta »; «EN VIVO»: no aparece",
    "notas": [
-    "Segunda tarjeta del menú: R2: Pedregoso – Universidad Tecnológica (UTSJR)",
-    "toques < 40 px: a «Leaflet» 30×11 | a «colaboradores de OpenStreetMap» 149×11"
+    "Camión del mapa: pastilla «R1 · ESTIMADO», mosaico rgb(13, 122, 114) (verde)",
+    "Ficha del camión (antes de «¿Qué lo mueve?»): {\"pct\":\"34\",\"numTxt\":\"34\",\"barra\":true,\"busEncima\":true,\"nota\":\"Rumbo a la parada 11 de 29\",\"mueveVisible\":false,\"chips\":[\"ESTIMADO\",\"EJEMPLO\"],\"titulo\":false}",
+    "Aspereza: texto de «¿Qué lo mueve?» sin deslizar la ficha por dentro: {\"falta_px\":0,\"fichaDesliza\":false}"
    ],
    "capturas": [
-    "13-e-detalle-sin-datos.jpg",
-    "14-e-ficha-sin-datos.jpg"
-   ],
-   "medida": {
-    "W": 390,
-    "H": 664,
-    "scrollLado": 0,
-    "scrollAlto": 0,
-    "chicos": [
-     "a «Leaflet» 30×11",
-     "a «colaboradores de OpenStreetMap» 149×11"
-    ],
-    "tapados": [],
-    "fuera": []
-   }
+    "10-e-mapa-con-camion.jpg",
+    "11-e-ficha-camion.jpg",
+    "12-e-que-lo-mueve.jpg"
+   ]
   },
   {
    "paso": "f",
-   "titulo": "«Calcula tu ruta» en app.html: escribir «centro», elegir el lugar, tocar la parada, tocar la ruta, leer el siguiente camión",
+   "titulo": "«Calcula tu ruta»: «centro» → destino de la lista → tu parada → indicaciones compactas → ruta con iconos y siguiente camión, sin scroll",
    "ok": true,
-   "vio": "ruta tocada «R4 Col. Industrial Nuevo San Juan – Centro IDA · hacia 5 de Mayo-Prof. Mercedes Camacho Te deja a 120 m de tu destino»; siguiente camión: sin número: «dato por capturar» (ruta sin datos)",
+   "vio": "lugar «Centro Inicio o fin de ruta · zona aprox» → parada «TU PARADA Pedregoso-Cirón a 120 m de ti, en línea recta · ESTIMADO» → ruta «R1 Pedregoso – Centro IDA · hacia 5 de Mayo-Prof. Mercedes C»; indicaciones: 4 pasos (135 px de alto); iconos de la ruta 3; siguiente camión: ≈ 26 min (data-proximo); ruta recomendada visible sin scroll: true; siguiente camión sin scroll: true (faltan 0 px de scroll para verlo completo)",
    "notas": [
-    "Panel recién abierto: «SALES DE Pedregoso UBICACIÓN DE EJEMPLO ¿A DÓNDE QUIERES IR? UN RESULTADO YA CALCULADO, PARA VERLO Granjas Banthí → Centro Calculado con las paradas de hoy · ESTIMADO · EJEMPLO Pedregoso → Centro Calc»",
-    "Lugares ofrecidos para «centro»: 5. Texto del panel: «SALES DE Pedregoso UBICACIÓN DE EJEMPLO ¿A DÓNDE QUIERES IR? Centro Inicio o fin de ruta · zona aproximada · POR VERIFICAR Centro de Rehabilitacion Integral Hospital · OpenStreetMap Centro de Salud de Oriente Hospital · OpenStreet»",
-    "toques < 40 px: a «Leaflet» 30×11 | a «colaboradores de OpenStreetMap» 149×11",
-    "Otras palabras (lugares ofrecidos): {\"hospital\":3,\"plaza\":5,\"pedregoso\":5,\"terminal\":0}",
-    "«Salgo de otro lugar» + «pedregoso»: 5 lugares ofrecidos",
-    "Botones «un resultado ya calculado» (ejemplos): 0",
-    "toques < 40 px: a «Leaflet» 30×11 | a «colaboradores de OpenStreetMap» 149×11"
+    "Lugares ofrecidos para «centro»: 5",
+    "Rutas que pasan por la parada: 4: [\"R4 Col. Industrial Nuevo San Juan – Centro IDA · h\",\"R1 Pedregoso – Centro IDA · hacia 5 de Mayo-Prof. \",\"R31 Pedregoso – PITSA IDA · hacia 5 de Mayo-Prof. \",\"R5 Pedregoso 2ª Sección – Central de Autobuses IDA\"]",
+    "Justo tras tocar la ruta: {\"hojaAbierta\":true,\"ficha\":false,\"fichaProximo\":null}",
+    "Vista de la hoja con la ruta elegida (sin scroll del usuario): {\"faltaScroll\":0,\"cuerpo\":{\"top\":127,\"bottom\":628},\"H\":664,\"ruta\":{\"top\":394,\"bottom\":582,\"completo\":true},\"sig\":{\"top\":447,\"bottom\":572,\"completo\":true},\"pasos\":{\"top\":249,\"bottom\":384,\"completo\":true},\"proximo\":\"26\",\"iconos\":3,\"nPasos\":4,\"pasosAlto\":134.71875}"
    ],
    "capturas": [
-    "16-f-escrito-centro.jpg",
-    "20-f-ruta-elegida.jpg"
-   ],
-   "medida": {
-    "W": 390,
-    "H": 664,
-    "scrollLado": 0,
-    "scrollAlto": 0,
-    "chicos": [
-     "a «Leaflet» 30×11",
-     "a «colaboradores de OpenStreetMap» 149×11"
-    ],
-    "tapados": [],
-    "fuera": []
-   }
-  },
-  {
-   "paso": "f2",
-   "titulo": "(arnés, no es camino del usuario) «Calcula tu ruta» con catálogo: centro → lugar → parada → ruta → siguiente camión",
-   "ok": true,
-   "vio": "parada «TU PARADA Pedregoso-Cirón a 130 m de ti, en línea recta · ESTIMADO»; ruta {\"route_id\":\"U-001\",\"sentido\":\"IDA\",\"orden\":3}; siguiente camión: «≈ 10 min ESTIMADO EJEMPLO»",
-   "notas": [
-    "Lugares ofrecidos para «centro»: 5: [\"Centro Inicio o fin de ruta · zona aproximada · POR VERIFICAR\",\"Centro de Rehabilitacion Integral Hospital · OpenStreetMap\",\"Centro de Salud de Oriente Hospital · OpenStreetMap\",\"Centro Médico \\\"Coscami\\\" Clínica · OpenStreetMap\",\"Centro comercial \\\"Galerías San Juan del Río\\\" Tienda · OpenStreetMap\"]",
-    "Parada recomendada: «TU PARADA Pedregoso-Cirón a 130 m de ti, en línea recta · ESTIMADO». Rutas que pasan: [\"R1 Pedregoso – Centro IDA · hacia 5 de Mayo-Prof. Mercedes Camacho Te deja a 120 m de tu destino\"]",
-    "toques < 40 px: a «OpenStreetMap» 69×11"
-   ],
-   "capturas": [
-    "25-f2-ruta-elegida.jpg"
-   ],
-   "medida": {
-    "W": 390,
-    "H": 664,
-    "scrollLado": 0,
-    "scrollAlto": 0,
-    "chicos": [
-     "a «OpenStreetMap» 69×11"
-    ],
-    "tapados": [],
-    "fuera": []
-   }
+    "13-f-calcula-abierta.jpg",
+    "14-f-escrito-centro.jpg",
+    "15-f-lugar-elegido.jpg",
+    "16-f-parada-tocada.jpg",
+    "17-f-tras-tocar-ruta.jpg",
+    "18-f-ruta-elegida.jpg"
+   ]
   },
   {
    "paso": "g",
-   "titulo": "Abrir ficha.html: escribir en una casilla de la R1 y «Copiar como texto»",
+   "titulo": "CONSISTENCIA (lección 3): data-proximo de la ficha = el de Calcula (misma ruta, sentido, parada, hora); % de la barra = posición del camión en el mapa",
    "ok": true,
-   "vio": "la casilla traía «4» (EJEMPLO); la borré y escribí 5 → «5», etiqueta «DATO»; «Copiar como texto» → aviso «Copiado: pégalo en el chat.»; texto generado (955 caracteres): «R1 · Pedregoso – Centro [U-001] ⏎   unidades: 5 | vueltas al día: 8 (EJEMPLO) | horario: 05:30–22:00 (EJEMPLO) ⏎   IDA: 20 min (EJEMPLO) | REGRESO: 18 min (EJEMPLO) | hora pico: por capturar»",
+   "vio": "R1 IDA parada 3: ficha ≈ 26 min vs Calcula ≈ 26 min; camión: barra 33 %, a 0 px del punto del trazo al 33 %; 8 iguales, 0 diferencias",
+   "notas": [],
+   "capturas": []
+  },
+  {
+   "paso": "g2",
+   "titulo": "CONSISTENCIA (datos): conteo de paradas por sentido (detalle y lista del menú), tarjetas, chip y encabezado de las 42 rutas vs datos/rutas-trazos.js",
+   "ok": true,
+   "vio": "84 ruta-sentidos y 42 tarjetas revisados: 0 diferencias",
+   "notas": [],
+   "capturas": []
+  },
+  {
+   "paso": "a@320",
+   "titulo": "Al abrir: mapa completo con ☰, «¿A dónde quieres ir?» y botón de paradas, sin scroll",
+   "ok": true,
+   "vio": "mapa sí (ocupa 100 %), ☰ sí, «¿A dónde quieres ir?» sí, botón de paradas sí, bienvenida cerrada sí; pantalla 320×640, scroll de lado 0, de alto 0",
    "notas": [
-    "Casillas numéricas en la página: 168",
-    "Lo que se mandó al portapapeles: 955 caracteres (igual al texto de la página: true)",
-    "toques < 40 px: input «INPUT» 20×40"
+    "Sale «Así funciona» la primera vez: sí"
    ],
    "capturas": [
-    "27-g-ficha-copiada.jpg"
+    "101-w320-a-al-abrir.jpg",
+    "102-w320-a-inicio-sin-bienvenida.jpg"
+   ]
+  },
+  {
+   "paso": "b@320",
+   "titulo": "Abre ☰: icono nuevo junto a «SJDR Bus»; elige la R1",
+   "ok": true,
+   "vio": "icono cargado 36×36, a la izquierda de «SJDR Bus» en la misma fila: sí; tras tocar R1, encabezado «R1 Pedregoso – Centro»",
+   "notas": [
+    "Icono en el menú: {\"carga\":true,\"w\":36,\"h\":36,\"izq\":true,\"mismaFila\":true,\"titulo\":\"SJDR Bus\",\"src\":\"comun/icono-sjdr-bus.svg\"}",
+    "Tarjeta: R1: Pedregoso – Centro"
    ],
-   "medida": {
-    "W": 390,
-    "H": 664,
-    "scrollLado": 0,
-    "scrollAlto": 30087,
-    "chicos": [
-     "input «INPUT» 20×40"
-    ],
-    "tapados": [],
-    "fuera": []
-   }
+   "capturas": [
+    "103-w320-b-menu-abierto.jpg",
+    "104-w320-b-ruta-elegida.jpg"
+   ]
+  },
+  {
+   "paso": "c@320",
+   "titulo": "Panel de la ruta: paradas en línea vertical con nombre, SIN códigos P-xxxx; «¿Cómo obtenemos el trazo?» y ESTIMADO junto al trazo",
+   "ok": true,
+   "vio": "29 paradas en línea vertical (misma columna true, apiladas true, con nombre 29); encabezado «Paradas en orden» ya no sale; códigos P-xxxx visibles: no; pastilla del trazo «TRAZO ESTIMADO»; enlace sí; explicación: «ESTIMADO · NIVEL C CALLES OSM (OSRM) Trazo punteado ESTIMADO sobre calles de OpenStreetMap, calculado al construir el dato (no durante el uso). 21 de 29 paradas»",
+   "notas": [
+    "Lista: {\"n\":29,\"conNombre\":29,\"mismaColumna\":true,\"apilados\":true,\"primeros\":[\"LABRADORITA-GALEANA\",\"LABRADORITA-PRIMARIA FEDERAL PROCORO\",\"PEDREGOSO-CIRÓN\"],\"encabezadoRepetido\":false}"
+   ],
+   "capturas": [
+    "105-w320-c-panel-ruta-arriba.jpg",
+    "106-w320-c-trazo-explicado.jpg",
+    "107-w320-c-lista-paradas.jpg"
+   ]
+  },
+  {
+   "paso": "d@320",
+   "titulo": "Toca una parada: ficha con mini iconos (5/N, flecha, R1), «≈ N min» grande, ESTIMADO y EJEMPLO; «¿Cómo se calcula?» → «Sale un camión cada…»",
+   "ok": true,
+   "vio": "ficha de «AV. LOMAS DE SAN JUAN-UNIDAD DE MEDICINA NO. 7»: 5/29, sentido IDA (con flecha), R1; «≈ 27 min» (44 px); chips [\"ESTIMADO\",\"EJEMPLO\"]; «Sale un camión cada…» antes de tocar: no (bien); dentro de «¿Cómo se calcula?»: «Así se calcula (todo ESTIMADO) Sale un camión cada 31 min; sin GPS no se sabe en qué punto va. Es un rango, no un minuto exacto. frecuencia = 990 min de servicio ÷ (4 unidades × 8 vueltas) = 30.9 min »",
+   "notas": [
+    "Parada tocada: Parada 5: AV. LOMAS DE SAN JUAN-UNIDAD DE MEDICINA NO. 7, ubicación aproximada",
+    "Ficha: {\"orden\":\"5/29\",\"sentido\":\"IDA (con flecha)\",\"insignia\":\"R1\",\"numPx\":44,\"minTxt\":\"≈ 27 min\",\"data\":\"27\",\"chips\":[\"ESTIMADO\",\"EJEMPLO\"],\"anim\":true,\"nombre\":\"AV. LOMAS DE SAN JUAN-UNIDAD DE MEDICINA NO. 7\"}",
+    "Zona táctil «¿Cómo se calcula?»: {\"w\":125,\"h\":44}; «¿Qué lo mueve?»: {\"w\":107,\"h\":44}",
+    "Aspereza: «Sale un camión cada…» sin deslizar la ficha por dentro: {\"falta_px\":0,\"fichaDesliza\":true}"
+   ],
+   "capturas": [
+    "108-w320-d-ficha-parada.jpg",
+    "109-w320-d-formula.jpg"
+   ]
+  },
+  {
+   "paso": "e@320",
+   "titulo": "Cierra la ficha y toca el camión del mapa: barra con %, nota «Rumbo a la parada…»; explicación solo tras «¿Qué lo mueve?»; sin «EN VIVO»",
+   "ok": true,
+   "vio": "camión con «R1 · ESTIMADO», mosaico verde; ficha: barra sí con 34 %, nota «Rumbo a la parada 11 de 29», título de texto «Autobús R1» no; explicación visible antes de tocar: no (bien); tras «¿Qué lo mueve?»: «¿Qué lo mueve? Es una posición calculada, no medida: no hay GPS en el camión. El camión del mapa se mueve con la configuración de esta ruta »; «EN VIVO»: no aparece",
+   "notas": [
+    "Camión del mapa: pastilla «R1 · ESTIMADO», mosaico rgb(13, 122, 114) (verde)",
+    "Ficha del camión (antes de «¿Qué lo mueve?»): {\"pct\":\"34\",\"numTxt\":\"34\",\"barra\":true,\"busEncima\":true,\"nota\":\"Rumbo a la parada 11 de 29\",\"mueveVisible\":false,\"chips\":[\"ESTIMADO\",\"EJEMPLO\"],\"titulo\":false}",
+    "Aspereza: texto de «¿Qué lo mueve?» sin deslizar la ficha por dentro: {\"falta_px\":0,\"fichaDesliza\":false}"
+   ],
+   "capturas": [
+    "110-w320-e-mapa-con-camion.jpg",
+    "111-w320-e-ficha-camion.jpg",
+    "112-w320-e-que-lo-mueve.jpg"
+   ]
+  },
+  {
+   "paso": "f@320",
+   "titulo": "«Calcula tu ruta»: «centro» → destino de la lista → tu parada → indicaciones compactas → ruta con iconos y siguiente camión, sin scroll",
+   "ok": false,
+   "vio": "lugar «Centro Inicio o fin de ruta · zona aprox» → parada «TU PARADA Pedregoso-Cirón a 120 m de ti, en línea recta · ESTIMADO» → ruta «R1 Pedregoso – Centro IDA · hacia 5 de Mayo-Prof. Mercedes C»; indicaciones: 4 pasos (151 px de alto); iconos de la ruta 3; siguiente camión: ≈ 26 min (data-proximo); ruta recomendada visible sin scroll: false; siguiente camión sin scroll: false (faltan 21 px de scroll para verlo completo)",
+   "notas": [
+    "Lugares ofrecidos para «centro»: 5",
+    "Rutas que pasan por la parada: 4: [\"R4 Col. Industrial Nuevo San Juan – Centro IDA · h\",\"R1 Pedregoso – Centro IDA · hacia 5 de Mayo-Prof. \",\"R31 Pedregoso – PITSA IDA · hacia 5 de Mayo-Prof. \",\"R5 Pedregoso 2ª Sección – Central de Autobuses IDA\"]",
+    "Justo tras tocar la ruta: {\"hojaAbierta\":true,\"ficha\":false,\"fichaProximo\":null}",
+    "Vista de la hoja con la ruta elegida (sin scroll del usuario): {\"faltaScroll\":21,\"cuerpo\":{\"top\":128,\"bottom\":604},\"H\":640,\"ruta\":{\"top\":363,\"bottom\":635,\"completo\":false},\"sig\":{\"top\":456,\"bottom\":625,\"completo\":false},\"pasos\":{\"top\":202,\"bottom\":353,\"completo\":true},\"proximo\":\"26\",\"iconos\":3,\"nPasos\":4,\"pasosAlto\":150.96875}"
+   ],
+   "capturas": [
+    "113-w320-f-calcula-abierta.jpg",
+    "114-w320-f-escrito-centro.jpg",
+    "115-w320-f-lugar-elegido.jpg",
+    "116-w320-f-parada-tocada.jpg",
+    "117-w320-f-tras-tocar-ruta.jpg",
+    "118-w320-f-ruta-elegida.jpg"
+   ]
+  },
+  {
+   "paso": "h@320",
+   "titulo": "Ancho 320 px: sin desborde horizontal (scrollWidth ≤ 320) en las vistas de los pasos a, c, d, e y f",
+   "ok": true,
+   "vio": "ancho de la ventana 320 px; los pasos repetidos a 320: a@320 PASA, b@320 PASA, c@320 PASA, d@320 PASA, e@320 PASA, f@320 FALLA",
+   "notas": [
+    "a: 2 vistas (a-al-abrir: sw 320, der 320; a-inicio-sin-bienvenida: sw 320, der 320)",
+    "c: 3 vistas (c-panel-ruta-arriba: sw 320, der 320; c-trazo-explicado: sw 320, der 320; c-lista-paradas: sw 320, der 320)",
+    "d: 2 vistas (d-ficha-parada: sw 320, der 320; d-formula: sw 320, der 320)",
+    "e: 3 vistas (e-mapa-con-camion: sw 320, der 320; e-ficha-camion: sw 320, der 320; e-que-lo-mueve: sw 320, der 320)",
+    "f: 6 vistas (f-calcula-abierta: sw 320, der 320; f-escrito-centro: sw 320, der 320; f-lugar-elegido: sw 320, der 320; f-parada-tocada: sw 320, der 320; f-tras-tocar-ruta: sw 320, der 320; f-ruta-elegida: sw 320, der 320)"
+   ],
+   "capturas": []
   }
  ],
  "errores": [],
- "ida": {
-  "paradas": "29",
-  "dur": "20",
-  "texto": "Tipo Urbana Paradas 29 paradas Duración del recorrido en este sentido 20 min EJEMPLO Horario de servicio 05:30 a 22:00 EJEMPLO ESTIMADO · NIVEL C CALLES OSM (OSRM) Trazo punteado ESTIMADO sobre calles de OpenStreetMap, calculado al construir el dato (no durante el uso). 21 de 29 paradas con punto; las SIN PUNTO no entran al trazo. Paradas en orden · 29 1 LABRADORITA-GALEANA P-3537 · UBICADO 2 LABRADORITA-PRIMARIA FEDERAL PROCORO P-3358 · SIN PUNTO 3 PEDREGOSO-CIRÓN P-3425 · UBICADO 4 PEDREGOSO-CUARZO P-3423 · UBICADO 5 AV. LOMAS DE SAN JUAN-UNIDAD DE MEDICINA NO. 7 P-3107 · APROXIMADO 6 AV. LOMAS DE SAN JUAN-CALLE SIERRA PARACAIMA P-3068 · SIN PUNTO 7 AV. LOMAS DE SAN JUAN-RAÚL RAMÍREZ P-3064 · UBICADO 8 RÍO MOCTEZUMA-PARQUE LAS GARZAS P-3103 · APROXIMADO 9 AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ COBARUBIAS P-3117 · UBICADO 10 AV. RÍO MOCTEZUMA-PROFESOR MANUEL ANAYA P-3519 · UBICADO 11 AV. RÍO MOCTEZUMA-LIC. MANUEL GÓMEZ MORÍN P-3086 · UBICADO 12 AV. RÍO MOCTEZUMA-RÍO CARIBE P-3088 · UBICADO 13 AV. RÍO MOCTEZUMA-RÍO LERMA P-3087 · UBICADO 14 AV. RÍO MOCTEZUMA-RÍO NEGRO P-3089 · SIN PUNTO 15 AV. RÍO MOCTEZUMA-CARR. SAN JUAN DEL RÍO P-3083 · UBICADO 16 PASEO CENTRAL-OFFICE DEPOT P-3008 · APROXIMADO 17 CARR. SAN JUAN DEL RÍO-OTOÑO P-3011 · UBICADO 18 CARR. SAN JUAN DEL RÍO-AV. BENITO JUÁREZ ORIENTE P-3056 · UBICADO 19 PLAZA MORELOS ORIENTE-AGUSTÍN MELGAR P-3141 · SIN PUNTO 20 AV. BENITO JUÁREZ ORIENTE-PRIMAVERA P-3143 · UBICADO 21 PLAZA MORELOS ORIENTE-CASTILLO DE CHAPULTEPEC P-3140 · SIN PUNTO 22 PLAZA MORELOS ORIENTE-ARTICULO 3° P-3136 · SIN PUNTO 23 PLAZA MORELOS ORIENTE-PANAMERICANA P-3135 · SIN PUNTO 24 INDEPENDENCIA-VICENTE RIVAPALACIO P-3139 · UBICADO 25 AV. BENITO JUÁREZ ORIENTE-GENERAL VICENTE GUERRERO P-3144 · UBICADO 26 CALLE FRANCISCO JAVIER MINA-EMILIANO CARRANZA P-3322 · UBICADO 27 CALLE FRANCISCO JAVIER MINA-LEONARDO BRAVO P-3323 · UBICADO 28 CALLE FRANCISCO JAVIER MINA P-3524 · SIN PUNTO 29 5 DE MAYO-PROF. MERCEDES CAMACHO P-3538 · UBICADO NIVEL C Datos en proceso de validación Paradas oficiales por sentido; el punto en el mapa es ESTIMADO (OpenStreetMap). Las que dicen SIN PUNTO no se dibujan. 1 autobús ESTIMADO en este sentido a las 17:54 (con valores EJEMPLO). ¿Qué lo mueve?",
-  "proximoApp": "1",
-  "horaApp": "17:54",
-  "fichaTxt": "5 AV. LOMAS DE SAN JUAN-UNIDAD DE MEDICINA NO. 7 P-3107 · parada 5 de 29 · Ida · R1 PRÓXIMO CAMIÓN ESTIMADO ≈ 1 min EJEMPLO Rango ESTIMADO: de 0 a 31 min EJEMPLO Sale un camión cada 31 min; sin GPS no se sabe en qué punto va. Es un rango, no un minuto exacto. ¿Cómo se calcula? ¿Qué lo mueve?",
-  "vuelta": {
-   "paradas": "21",
-   "dur": "18"
-  },
-  "vueltaLista": [
-   "Parada 1: 5 DE MAYO-HEROICO COLEGIO MILITAR, P-3434, UBICADO",
-   "Parada 2: 5 DE MAYO-EMILIANO ZAPATA, P-3314, UBICADO",
-   "Parada 3: 5 DE MAYO-SEUZ, P-3290, SIN PUNTO",
-   "Parada 4: CASTILLO DE CHAPULTEPEC-C. NIÑOS HÉROES, P-3205, UBICADO",
-   "Parada 5: CASTILLO DE CHAPULTEPEC-FRANCISCO VILLA, P-3204, UBICADO",
-   "Parada 6: JOSE MARIA ARTEAGA-PASEO CENTRAL, P-3324, UBICADO",
-   "Parada 7: AV. UNIVERSIDAD-CARR. SAN JUAN DEL RÍO, P-3104, UBICADO",
-   "Parada 8: AV. UNIVERSIDAD-RÍO GRANDE, P-3123, UBICADO",
-   "Parada 9: AV. UNIVERSIDAD-RÍO LERMA, P-3121, UBICADO",
-   "Parada 10: AV. UNIVERSIDAD-RÍO CARIBE, P-3122, UBICADO",
-   "Parada 11: AV. UNIVERSIDAD-LIC. MANUEL GÓMEZ MORÍN, P-3115, UBICADO",
-   "Parada 12: PROF. MERCEDES CAMACHO-ARQUITECTURA, P-3435, UBICADO",
-   "Parada 13: PROF. MERCEDES CAMACHO-FERNANDO DÍAZ R., P-3432, UBICADO",
-   "Parada 14: AV. RIO MOCTEZUMA-PROF. MERCEDES CAMACHO, P-3371, UBICADO",
-   "Parada 15: AV. RÍO MOCTEZUMA-ARQUITECTO FEDERICO E. MARISCAL, P-3085, UBICADO",
-   "Parada 16: AV. LOMAS DE SAN JUAN-RAÚL RAMÍREZ, P-3063, UBICADO",
-   "Parada 17: AV. LOMAS DE SAN JUAN-SIERRA TEZONCO, P-3065, SIN PUNTO",
-   "Parada 18: AV. LOMAS DE SAN JUAN-CTO. MONTES PIRINEOS, P-3066, UBICADO",
-   "Parada 19: AV. LOMAS DE SAN JUAN-AV. LOMAS DEL PEDREGOSO, P-3067, UBICADO",
-   "Parada 20: GALENA-PEDERNAL, P-3271, UBICADO",
-   "Parada 21: GELEANA-LABRADORITA, P-3539, UBICADO"
-  ],
-  "calcula": {
-   "sig": "≈ 10 min ESTIMADO EJEMPLO",
-   "ult": {
-    "route_id": "U-001",
-    "sentido": "IDA",
-    "orden": 3
+ "anchos": {
+  "a": [
+   {
+    "vista": "a-al-abrir",
+    "W": 390,
+    "scrollLado": 0,
+    "bodySW": 390,
+    "cuerpoSW": 0,
+    "maxDer": 390,
+    "quienMaxDer": ".app"
+   },
+   {
+    "vista": "a-inicio-sin-bienvenida",
+    "W": 390,
+    "scrollLado": 0,
+    "bodySW": 390,
+    "cuerpoSW": 0,
+    "maxDer": 390,
+    "quienMaxDer": ".app"
    }
+  ],
+  "b": [
+   {
+    "vista": "b-menu-abierto",
+    "W": 390,
+    "scrollLado": 0,
+    "bodySW": 390,
+    "cuerpoSW": 0,
+    "maxDer": 390,
+    "quienMaxDer": ".app"
+   },
+   {
+    "vista": "b-ruta-elegida",
+    "W": 390,
+    "scrollLado": 0,
+    "bodySW": 390,
+    "cuerpoSW": 0,
+    "maxDer": 390,
+    "quienMaxDer": ".app"
+   }
+  ],
+  "c": [
+   {
+    "vista": "c-panel-ruta-arriba",
+    "W": 390,
+    "scrollLado": 0,
+    "bodySW": 390,
+    "cuerpoSW": 0,
+    "maxDer": 390,
+    "quienMaxDer": ".app"
+   },
+   {
+    "vista": "c-trazo-explicado",
+    "W": 390,
+    "scrollLado": 0,
+    "bodySW": 390,
+    "cuerpoSW": 0,
+    "maxDer": 390,
+    "quienMaxDer": ".app"
+   },
+   {
+    "vista": "c-lista-paradas",
+    "W": 390,
+    "scrollLado": 0,
+    "bodySW": 390,
+    "cuerpoSW": 0,
+    "maxDer": 390,
+    "quienMaxDer": ".app"
+   }
+  ],
+  "d": [
+   {
+    "vista": "d-ficha-parada",
+    "W": 390,
+    "scrollLado": 0,
+    "bodySW": 390,
+    "cuerpoSW": 0,
+    "maxDer": 390,
+    "quienMaxDer": ".app"
+   },
+   {
+    "vista": "d-formula",
+    "W": 390,
+    "scrollLado": 0,
+    "bodySW": 390,
+    "cuerpoSW": 0,
+    "maxDer": 390,
+    "quienMaxDer": ".app"
+   }
+  ],
+  "e": [
+   {
+    "vista": "e-mapa-con-camion",
+    "W": 390,
+    "scrollLado": 0,
+    "bodySW": 390,
+    "cuerpoSW": 0,
+    "maxDer": 390,
+    "quienMaxDer": ".app"
+   },
+   {
+    "vista": "e-ficha-camion",
+    "W": 390,
+    "scrollLado": 0,
+    "bodySW": 390,
+    "cuerpoSW": 0,
+    "maxDer": 390,
+    "quienMaxDer": ".app"
+   },
+   {
+    "vista": "e-que-lo-mueve",
+    "W": 390,
+    "scrollLado": 0,
+    "bodySW": 390,
+    "cuerpoSW": 0,
+    "maxDer": 390,
+    "quienMaxDer": ".app"
+   }
+  ],
+  "f": [
+   {
+    "vista": "f-calcula-abierta",
+    "W": 390,
+    "scrollLado": 0,
+    "bodySW": 390,
+    "cuerpoSW": 0,
+    "maxDer": 390,
+    "quienMaxDer": ".app"
+   },
+   {
+    "vista": "f-escrito-centro",
+    "W": 390,
+    "scrollLado": 0,
+    "bodySW": 390,
+    "cuerpoSW": 0,
+    "maxDer": 390,
+    "quienMaxDer": ".app"
+   },
+   {
+    "vista": "f-lugar-elegido",
+    "W": 390,
+    "scrollLado": 0,
+    "bodySW": 390,
+    "cuerpoSW": 0,
+    "maxDer": 390,
+    "quienMaxDer": ".app"
+   },
+   {
+    "vista": "f-parada-tocada",
+    "W": 390,
+    "scrollLado": 0,
+    "bodySW": 390,
+    "cuerpoSW": 0,
+    "maxDer": 390,
+    "quienMaxDer": ".app"
+   },
+   {
+    "vista": "f-tras-tocar-ruta",
+    "W": 390,
+    "scrollLado": 0,
+    "bodySW": 390,
+    "cuerpoSW": 0,
+    "maxDer": 390,
+    "quienMaxDer": ".app"
+   },
+   {
+    "vista": "f-ruta-elegida",
+    "W": 390,
+    "scrollLado": 0,
+    "bodySW": 390,
+    "cuerpoSW": 0,
+    "maxDer": 390,
+    "quienMaxDer": ".app"
+   }
+  ],
+  "@320a": [
+   {
+    "vista": "a-al-abrir",
+    "W": 320,
+    "scrollLado": 0,
+    "bodySW": 320,
+    "cuerpoSW": 0,
+    "maxDer": 320,
+    "quienMaxDer": ".app"
+   },
+   {
+    "vista": "a-inicio-sin-bienvenida",
+    "W": 320,
+    "scrollLado": 0,
+    "bodySW": 320,
+    "cuerpoSW": 0,
+    "maxDer": 320,
+    "quienMaxDer": ".app"
+   }
+  ],
+  "@320b": [
+   {
+    "vista": "b-menu-abierto",
+    "W": 320,
+    "scrollLado": 0,
+    "bodySW": 320,
+    "cuerpoSW": 0,
+    "maxDer": 320,
+    "quienMaxDer": ".app"
+   },
+   {
+    "vista": "b-ruta-elegida",
+    "W": 320,
+    "scrollLado": 0,
+    "bodySW": 320,
+    "cuerpoSW": 0,
+    "maxDer": 320,
+    "quienMaxDer": ".app"
+   }
+  ],
+  "@320c": [
+   {
+    "vista": "c-panel-ruta-arriba",
+    "W": 320,
+    "scrollLado": 0,
+    "bodySW": 320,
+    "cuerpoSW": 0,
+    "maxDer": 320,
+    "quienMaxDer": ".app"
+   },
+   {
+    "vista": "c-trazo-explicado",
+    "W": 320,
+    "scrollLado": 0,
+    "bodySW": 320,
+    "cuerpoSW": 0,
+    "maxDer": 320,
+    "quienMaxDer": ".app"
+   },
+   {
+    "vista": "c-lista-paradas",
+    "W": 320,
+    "scrollLado": 0,
+    "bodySW": 320,
+    "cuerpoSW": 0,
+    "maxDer": 320,
+    "quienMaxDer": ".app"
+   }
+  ],
+  "@320d": [
+   {
+    "vista": "d-ficha-parada",
+    "W": 320,
+    "scrollLado": 0,
+    "bodySW": 320,
+    "cuerpoSW": 0,
+    "maxDer": 320,
+    "quienMaxDer": ".app"
+   },
+   {
+    "vista": "d-formula",
+    "W": 320,
+    "scrollLado": 0,
+    "bodySW": 320,
+    "cuerpoSW": 0,
+    "maxDer": 320,
+    "quienMaxDer": ".app"
+   }
+  ],
+  "@320e": [
+   {
+    "vista": "e-mapa-con-camion",
+    "W": 320,
+    "scrollLado": 0,
+    "bodySW": 320,
+    "cuerpoSW": 0,
+    "maxDer": 320,
+    "quienMaxDer": ".app"
+   },
+   {
+    "vista": "e-ficha-camion",
+    "W": 320,
+    "scrollLado": 0,
+    "bodySW": 320,
+    "cuerpoSW": 0,
+    "maxDer": 320,
+    "quienMaxDer": ".app"
+   },
+   {
+    "vista": "e-que-lo-mueve",
+    "W": 320,
+    "scrollLado": 0,
+    "bodySW": 320,
+    "cuerpoSW": 0,
+    "maxDer": 320,
+    "quienMaxDer": ".app"
+   }
+  ],
+  "@320f": [
+   {
+    "vista": "f-calcula-abierta",
+    "W": 320,
+    "scrollLado": 0,
+    "bodySW": 320,
+    "cuerpoSW": 0,
+    "maxDer": 320,
+    "quienMaxDer": ".app"
+   },
+   {
+    "vista": "f-escrito-centro",
+    "W": 320,
+    "scrollLado": 0,
+    "bodySW": 320,
+    "cuerpoSW": 0,
+    "maxDer": 320,
+    "quienMaxDer": ".app"
+   },
+   {
+    "vista": "f-lugar-elegido",
+    "W": 320,
+    "scrollLado": 0,
+    "bodySW": 320,
+    "cuerpoSW": 0,
+    "maxDer": 320,
+    "quienMaxDer": ".app"
+   },
+   {
+    "vista": "f-parada-tocada",
+    "W": 320,
+    "scrollLado": 0,
+    "bodySW": 320,
+    "cuerpoSW": 0,
+    "maxDer": 320,
+    "quienMaxDer": ".app"
+   },
+   {
+    "vista": "f-tras-tocar-ruta",
+    "W": 320,
+    "scrollLado": 0,
+    "bodySW": 320,
+    "cuerpoSW": 0,
+    "maxDer": 320,
+    "quienMaxDer": ".app"
+   },
+   {
+    "vista": "f-ruta-elegida",
+    "W": 320,
+    "scrollLado": 0,
+    "bodySW": 320,
+    "cuerpoSW": 0,
+    "maxDer": 320,
+    "quienMaxDer": ".app"
+   }
+  ]
+ },
+ "todosTextos": {
+  "codigo": [],
+  "enVivo": []
+ },
+ "estado": {
+  "nParadas": 29,
+  "data5": "27",
+  "pctBus": "34",
+  "f": {
+   "ruta": "R1 Pedregoso – Centro IDA · hacia 5 de Mayo-Prof. Mercedes Camacho Te deja a 120 m de tu destino",
+   "proximo": "26"
   }
  }
 }

@@ -1,0 +1,136 @@
+ok    servidor de la app real (vite preview de web/dist)
+línea base v0.8 (tarjetas con letra al piso al abrir el menú): {"320":24,"390":0,"1280":0}
+── Vistas: capturas y medidas ──
+ok    inicio 390x844
+ok    bienvenida 390x844
+ok    menu 390x844
+ok    ruta 390x844
+ok    ruta-mapa 390x844
+ok    ruta-regreso 390x844
+ok    regreso-mapa 390x844
+ok    parada 390x844
+ok    formula 390x844
+ok    config 390x844
+ok    autobus 390x844
+ok    autobus-mueve 390x844
+ok    ruta-trazo 390x844
+ok    calcula 390x844
+ok    verificacion 390x844
+ok    sin-trazo 390x844
+ok    sin-dato 390x844
+ok    inicio 1280x800
+ok    bienvenida 1280x800
+ok    menu 1280x800
+ok    ruta 1280x800
+ok    ruta-mapa 1280x800
+ok    ruta-regreso 1280x800
+ok    regreso-mapa 1280x800
+ok    parada 1280x800
+ok    formula 1280x800
+ok    config 1280x800
+ok    autobus 1280x800
+ok    autobus-mueve 1280x800
+ok    ruta-trazo 1280x800
+ok    calcula 1280x800
+ok    verificacion 1280x800
+ok    sin-trazo 1280x800
+ok    sin-dato 1280x800
+ok    inicio 320x640 · tarjetas con letra al piso: 24 (v0.8: 24)
+ok    bienvenida 320x640 · tarjetas con letra al piso: 24 (v0.8: 24)
+ok    menu 320x640 · tarjetas con letra al piso: 24 (v0.8: 24)
+ok    ruta 320x640
+ok    ruta-mapa 320x640
+ok    ruta-regreso 320x640
+ok    regreso-mapa 320x640
+ok    parada 320x640
+ok    formula 320x640
+ok    config 320x640
+ok    autobus 320x640
+ok    autobus-mueve 320x640
+ok    ruta-trazo 320x640
+ok    calcula 320x640
+ok    verificacion 320x640
+ok    sin-trazo 320x640
+ok    sin-dato 320x640
+ok    parada-lista 1280x800 (menú abierto + ficha)
+── Comparación con la app v0.8 (web/dist) ──
+diff inicio 390x844: 0 px distintos de 1316640 (0.000 %) · idéntica
+ok    primera pantalla en teléfono (390×844) idéntica a la app v0.8 (D-53) · 0 px distintos
+diff bienvenida 390x844: 0 px distintos de 1316640 (0.000 %) · idéntica
+diff menu 390x844: 9092 px distintos de 1316640 (0.691 %) · filas 36–107 (px a escala 2)
+diff inicio 1280x800: 2109620 px distintos de 4096000 (51.504 %) · filas 0–1599 (px a escala 2)
+diff bienvenida 1280x800: 1872392 px distintos de 4096000 (45.713 %) · filas 0–1599 (px a escala 2)
+diff menu 1280x800: 2712336 px distintos de 4096000 (66.219 %) · filas 0–1599 (px a escala 2)
+── Comportamiento ──
+datos en uso: rutas-trazos.js
+ok    42 tarjetas en el orden de routes.txt · 42 tarjetas
+ok    tarjetas con insignia (R1, T62) y nombre, sin «Ruta 001»
+ok    trazo de 001 IDA punteado (verde azulado y borde blanco), nunca continuo · {"trazos":2,"verde":"rgb(13, 122, 114)"}
+ok    trazo con «ESTIMADO · Nivel C» y su origen dicho (OSRM) a la vista
+ok    junto al trazo siempre se ve la palabra ESTIMADO/ESQUEMÁTICO en chico (reglas 2 y 8) · Trazo ESTIMADO
+ok    la explicación del trazo va tras el enlace «¿Cómo obtenemos el trazo?» (13 px, 44 px de alto) · {"pill":"Trazo ESTIMADO","cerrado":true,"aria":"false","txt":"¿Cómo obtenemos el trazo?","alto":44,"fuente":13,"cajaVisible":false}
+ok    al tocar el enlace se despliega el mismo texto de antes (Nivel C, origen y explicación) · ESTIMADO · Nivel Ccalles OSM (OSRM)Trazo punteado ESTIMADO sobre calles de OpenStreetMap, 
+ok    IDA: 29 paradas y 20 min (EJEMPLO) · lista 29
+ok    REGRESO: 21 paradas y 18 min, sin restos de la IDA · lista 21
+ok    cambiar de sentido cambia trazo y marcadores (sin duplicar) · marcadores IDA 21/21 · REGRESO 19/19
+ok    ficha: componente compartido «≈ N min» con ESTIMADO a la vista · data-proximo=20 · Próximo camión, ESTIMADO, en unos 20 minutos, con valores de EJEMPLO
+ok    EJEMPLO junto al número y rango «Puede variar de 0 a N min» · 5 | AV. LOMAS DE SAN JUAN-UNIDAD DE MEDICINA NO. 7 | 5/29 | R1 | ≈ | 20 | min | ESTIMADO | EJEMPLO | Puede variar de 0 a 31 min | ¿Cómo se c
+ok    ficha sin código de parada a la vista (queda en data-codigo para pruebas) · data-codigo=P-3107
+ok    mini iconos: «5/29», flecha de sentido (aria «Ida») y mini insignia R1; sin «parada 5 de 29», «Ida» ni «PRÓXIMO CAMIÓN» escritos · {"orden":"5/29","sentido":"Ida","flechaSVG":true,"insignia":"R1"}
+ok    «Sale un camión cada…» no está a la vista (va dentro de «¿Cómo se calcula?»)
+ok    «¿Cómo se calcula?» y «¿Qué lo mueve?»: enlaces chicos subrayados, en una línea, de 44 px de alto · [{"t":"¿Cómo se calcula?","h":44,"fs":13,"sub":"underline","borde":"0px","bg":"rgba(0, 0, 0, 0)","linea":750},{"t":"¿Qué lo mueve?","h":44,"fs":13,"sub":"underline","borde":"0px","bg":"rgba(0, 0, 0, 0)","linea":750}]
+ok    en teléfono la ficha cierra el menú para ver el mapa
+ok    fórmula a un toque (5 renglones de SJDR_EST) con «Sale un camión cada…» dentro · frecuencia = 990 min de servicio ÷ (4 unidades × 8 vueltas) = 30.9 min
+ok    el número y el camión cuadran (mismo supuesto) · próximo = 20 min; el camión pasa por la parada en 20.00 min; el dibujo cae a 0.00 m del punto del trazo junto a la parada (el trazo queda a 18.3 m de la parada)
+ok    casilla editada queda como EJEMPLO (nunca DATO) · EJEMPLO
+ok    con 2 unidades el número se recalcula al momento · ≈ 51 min (antes 20)
+ok    casilla vacía = POR CAPTURAR
+ok    sin dato: no hay número, dice el motivo y no hay camión · 5AV. LOMAS DE SAN JUAN-UNIDAD DE MEDICINA NO. 75/29R1Dato por capturar: unidadesNo hay número hasta tener el d
+ok    valor 0 se rechaza (aria-invalid) y no se guarda · {"valor":null,"tipo":"POR CAPTURAR"}
+ok    la demo guarda en localStorage
+ok    restablecer vuelve al valor EJEMPLO original (4) y limpia lo guardado
+ok    ruta sin configuración: «dato por capturar», casillas, sin camión (el trazo sí se dibuja) · trazos 1
+ok    ninguna pantalla dice «en vivo»
+ok    sin errores de página en las pruebas
+ok    84 ruta-sentidos: trazo punteado con ESTIMADO · Nivel C, marcadores y lista exactos, sin restos (80 con trazo, 4 sin trazo)
+ok    sin errores de página en las 84
+ok    datos=piloto usa piloto.js
+ok    piloto: 39 rutas dicen «recorrido en verificación» sin dibujar nada; las 3 piloto, trazo ESQUEMÁTICO
+ok    sin errores de página con el piloto
+ok    autobús del mapa: el camión del botón de paradas en BLANCO dentro de un mosaico redondeado verde (#0d7a72) con sombra, con «R1 · ESTIMADO» · {"hay":true,"txt":"R1 · ESTIMADO","bg":"rgb(13, 122, 114)","radio":14,"sombra":true,"color":"rgb(255, 255, 255)","trazo":"rgb(255, 255, 255)","igual":true,"ancho":40,"pegada":true,"rotuloAlto":15,"rotuloFuente":8.5}
+ok    la pastilla ESTIMADO va pegada al mosaico y chica · fuente 8.5 px, mosaico 40 px
+ok    animación ×300: sin saltos ni retrocesos, no pasa de 1, sale por el final y entra por el inicio · {"cuadros":218,"entradas":1,"salidas":1,"max":0.9967,"saltoMax":0.005,"retro":0,"salieronAntes":0,"entraronTarde":0}
+ok    sin errores en la animación
+ok    ficha del camión: título en iconos (mosaico, insignia R1, flecha «Ida», chip ESTIMADO) y sin «Autobús R1» escrito · {"mosaico":true,"insignia":"R1","sentido":"Ida","chips":["ESTIMADO","EJEMPLO"]}
+ok    barra de progreso: porcentaje, posición del camión y «rumbo a» salen del MISMO dato del camión del mapa (bus.infos) · barra 69 % · camión del mapa 68.75 % · Rumbo a la parada 21 de 29
+ok    la barra lleva 3 marcas (primera, última y parada siguiente), nombres de primera y última en los extremos y ocupa casi todo el ancho de la ficha · 3 marcas · ["LABRADORITA-GALEANA","5 DE MAYO-PROF. MERCEDES CAMACHO"] · ancho 100 %
+ok    la explicación («no hay GPS…») solo aparece tras el enlace «¿Qué lo mueve?»
+ok    al tocar el enlace se abre la explicación completa · ¿Qué lo mueve?
+
+Es una posición calculada, no medida: no hay GPS en el camión.
+
+
+ok    en vivo (×60): el porcentaje de la barra avanza con el camión del mapa, sin retroceder · {"n":33,"maxDif":2.666666666666515,"sube":true,"retro":false}
+ok    sin errores en la ficha del camión
+ok    390x844 lista: sin «Paradas en orden · 29», sin códigos P-xxxx y sin el estado escrito (queda «29 paradas» arriba) · {"n":29,"resumen":false,"encabezado":false,"codigos":false,"estadoEnTexto":false}
+ok    390x844 lista: círculos alineados y unidos por una línea, primera y última más marcadas, nombre a la derecha, filas de 44 px, leyenda de 3 · {"misma_x":true,"extremos":true,"linea":true,"altos":44,"leyenda":["En el mapa","Aproximado","Sin punto"],"aria":"Parada 4: PEDREGOSO-CUARZO, en el mapa"}
+ok    390x844 tocar una parada de la lista abre su ficha
+ok    390x844 lista sin errores
+ok    1280x800 lista: sin «Paradas en orden · 29», sin códigos P-xxxx y sin el estado escrito (queda «29 paradas» arriba) · {"n":29,"resumen":false,"encabezado":false,"codigos":false,"estadoEnTexto":false}
+ok    1280x800 lista: círculos alineados y unidos por una línea, primera y última más marcadas, nombre a la derecha, filas de 44 px, leyenda de 3 · {"misma_x":true,"extremos":true,"linea":true,"altos":44,"leyenda":["En el mapa","Aproximado","Sin punto"],"aria":"Parada 4: PEDREGOSO-CUARZO, en el mapa"}
+ok    1280x800 tocar una parada de la lista abre su ficha
+ok    1280x800 lista sin errores
+ok    estado de cada parada en el círculo (lleno / punteado / hueco gris) en todas las ruta-sentidos con paradas · 84 ruta-sentidos · {"UBICADO":1539,"APROXIMADO":111,"SIN PUNTO":553} 
+ok    sin errores de página al recorrer las listas
+ok    computadora: ya no hay barra verde de lado a lado; el mapa llega hasta arriba y no se recorre con el panel abierto · {"bg":"rgba(0, 0, 0, 0)","ancho":506,"mapaTop":0,"mapaAlto":800,"mapaLeft":0}
+ok    cápsula blanca con el icono nuevo (32 px) y «SJDR Bus», búsqueda y botón de paradas mostaza, en ese orden · {"bg":"rgb(255, 255, 255)","texto":"SJDR Bus","img":true,"w":32,"radio":26,"sombra":true} paradas rgb(240, 160, 50)
+ok    panel lateral: tarjeta flotante a la izquierda bajo la cápsula; el logo del menú es el icono nuevo · {"top":84,"left":16,"radio":22,"barraBottom":68,"sombra":true}
+ok    WebKit iPhone 13 390×664 · formula: primer párrafo («Sale un camión cada 31 min; si…») dentro de la ficha, ficha ≤ 85 % del alto, y al cerrar vuelve a su tamaño · {"antes":221,"alto":540,"vh":664,"pctAlto":81,"top":80,"expl":true,"faltaAbajo":-255,"faltaArriba":-250,"dentro":true,"texto":"Sale un camión cada 31 min; si","cerrado":{"alto":221,"expl":false,"scroll":0}}
+ok    WebKit iPhone 13 390×664 · formula: con el defecto puesto la medida FALLA (el párrafo queda fuera: ficha sin crecer ni desplazar) · el párrafo queda 25 px bajo el borde de la ficha
+ok    WebKit iPhone 13 390×664 · mueve: primer párrafo («Es una posición calculada, no …») dentro de la ficha, ficha ≤ 85 % del alto, y al cerrar vuelve a su tamaño · {"antes":273,"alto":467,"vh":664,"pctAlto":70,"top":153,"expl":true,"faltaAbajo":-131,"faltaArriba":-301,"dentro":true,"texto":"Es una posición calculada, no ","cerrado":{"alto":273,"expl":false,"scroll":0}}
+ok    WebKit iPhone 13 390×664 · mueve: con el defecto puesto la medida FALLA (el párrafo queda fuera: ficha sin crecer ni desplazar) · el párrafo queda 76 px bajo el borde de la ficha
+ok    Chromium 320×640 · formula: primer párrafo («Sale un camión cada 31 min; si…») dentro de la ficha, ficha ≤ 85 % del alto, y al cerrar vuelve a su tamaño · {"antes":238,"alto":516,"vh":640,"pctAlto":81,"top":80,"expl":true,"faltaAbajo":-196,"faltaArriba":-267,"dentro":true,"texto":"Sale un camión cada 31 min; si","cerrado":{"alto":238,"expl":false,"scroll":0}}
+ok    Chromium 320×640 · formula: con el defecto puesto la medida FALLA (el párrafo queda fuera: ficha sin crecer ni desplazar) · el párrafo queda 60 px bajo el borde de la ficha
+ok    Chromium 320×640 · mueve: primer párrafo («Es una posición calculada, no …») dentro de la ficha, ficha ≤ 85 % del alto, y al cerrar vuelve a su tamaño · {"antes":285,"alto":514,"vh":640,"pctAlto":80,"top":82,"expl":true,"faltaAbajo":-166,"faltaArriba":-313,"dentro":true,"texto":"Es una posición calculada, no ","cerrado":{"alto":285,"expl":false,"scroll":0}}
+ok    Chromium 320×640 · mueve: con el defecto puesto la medida FALLA (el párrafo queda fuera: ficha sin crecer ni desplazar) · el párrafo queda 88 px bajo el borde de la ficha
+fail 0

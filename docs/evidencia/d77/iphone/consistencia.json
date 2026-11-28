@@ -1,184 +1,112 @@
 {
  "filas": [
   {
-   "tema": "R1 IDA parada 3 a las 10:00: «Próximo camión» (ficha de parada, app) vs «Siguiente camión» (Calcula, arnés)",
-   "a": "≈ 10 min",
-   "b": "≈ 10 min",
+   "tema": "R1 IDA parada 3 («PEDREGOSO-CIRÓN») a las 10:15: data-proximo de la ficha vs de Calcula",
+   "a": "26",
+   "b": "26",
+   "tol": 0,
+   "igual": true,
+   "nota": "mismo componente SJDR_PROXIMO; reloj de la demo en los dos"
+  },
+  {
+   "tema": "Rango «Puede variar de A a B min»: mínimo ficha vs Calcula",
+   "a": 0,
+   "b": 0,
+   "tol": 0,
    "igual": true,
    "nota": ""
   },
   {
-   "tema": "R1 IDA parada 3 a las 10:00: «rango» de la ficha de parada (app) vs «rango» de Calcula (arnés)",
-   "a": "0 a 31 min",
-   "b": "0–31 min",
-   "igual": false,
-   "nota": "misma hora, misma ruta, sentido y parada"
-  },
-  {
-   "tema": "R1 IDA parada 3 a las 10:00: ficha 390 px vs 1280 px («próximo» y rango)",
-   "a": "10 min · 0 a 31 min",
-   "b": "10 min · 0 a 31 min",
+   "tema": "Rango «Puede variar de A a B min»: máximo ficha vs Calcula",
+   "a": 31,
+   "b": 31,
+   "tol": 0,
    "igual": true,
    "nota": ""
   },
   {
-   "tema": "En app.html (390 px, ?hora=10:00): ficha de parada vs Calcula, misma ruta/sentido/parada ({\"orden\":3,\"key\":\"IDA\",\"ruta\":\"U-001\"})",
-   "a": "≈ 10 min (reloj de la app 10:00)",
-   "b": "≈ 10 min (reloj real)",
-   "igual": false,
-   "nota": "Calcula no recibe el reloj de la demostración"
-  },
-  {
-   "tema": "En app.html (1280 px, ?hora=10:00): ficha de parada vs Calcula, misma ruta/sentido/parada ({\"orden\":3,\"key\":\"IDA\",\"ruta\":\"U-001\"})",
-   "a": "≈ 10 min (reloj de la app 10:00)",
-   "b": "≈ 10 min (reloj real)",
-   "igual": false,
-   "nota": "Calcula no recibe el reloj de la demostración"
-  },
-  {
-   "tema": "En app.html (390 px, ?hora=06:15): ficha de parada vs Calcula",
-   "a": "≈ 18 min (reloj de la app 06:15)",
-   "b": "≈ 18 min",
-   "igual": true,
-   "nota": "Calcula usa el reloj real"
-  },
-  {
-   "tema": "En app.html (390 px, sin ?hora, hora real): ficha de parada vs Calcula",
-   "a": "≈ 28 min (reloj de la app 17:57)",
-   "b": "≈ 28 min",
-   "igual": true,
-   "nota": "los dos con hora real"
-  },
-  {
-   "tema": "Conteo de paradas por sentido (detalle, filas y resumen del menú) y chip/encabezado vs datos/rutas-trazos.js: diferencias",
-   "a": "0",
-   "b": "0",
-   "igual": true,
-   "nota": "de 84 ruta-sentidos"
-  },
-  {
-   "tema": "Insignia + nombre de la tarjeta del menú vs datos/rutas-trazos.js: diferencias",
-   "a": "0",
-   "b": "0",
-   "igual": true,
-   "nota": "de 42 rutas"
-  },
-  {
-   "tema": "Insignia + nombre + orden de las rutas en ficha.html vs datos/rutas-trazos.js: diferencias",
-   "a": "0",
-   "b": "0",
-   "igual": true,
-   "nota": "de 42 rutas; ficha.html trae 42"
-  },
-  {
-   "tema": "R1: insignia y nombre en los datos vs chip y encabezado en app.html (390)",
-   "a": "R1 · Pedregoso – Centro",
-   "b": "chip «R1Pedregoso – CentroIda · ESTIMADO · Nivel CVer detalle» / encabezado «R1 Pedregoso – Centro»",
+   "tema": "Nombre de la parada: Calcula vs ficha (comparado sin acentos ni mayúsculas, 1 = igual)",
+   "a": 1,
+   "b": 1,
+   "tol": 0,
    "igual": true,
    "nota": ""
   },
   {
-   "tema": "R1: conteo IDA en datos vs detalle de app.html (390 y 1280)",
-   "a": "29",
-   "b": "29 / 29",
+   "tema": "% de la barra (data-pct) vs el % que se lee en pantalla",
+   "a": "33",
+   "b": "33",
+   "tol": 0,
    "igual": true,
    "nota": ""
   },
   {
-   "tema": "R1: duración IDA en el detalle (app.html) 390 vs 1280",
-   "a": "20 min",
-   "b": "20 min",
+   "tema": "% de la barra vs % del camión según bus.infos() (el mismo que mueve el marcador), tolerancia 1",
+   "a": "33",
+   "b": 33,
+   "tol": 1,
    "igual": true,
    "nota": ""
   },
   {
-   "tema": "R1 IDA: paradas del recorrido que dice Calcula («Paradas de este sentido») vs el detalle de app.html",
-   "a": "29",
-   "b": "29",
+   "tema": "Distancia en px entre el camión dibujado en el mapa y el punto del trazo al % de la barra",
+   "a": 0,
+   "b": 0,
+   "tol": 3,
    "igual": true,
-   "nota": "Calcula en el arnés con ?datos=trazos"
+   "nota": "tolerancia 3 px"
   },
   {
-   "tema": "R1 IDA: duración que dice Calcula (arnés) vs el detalle de app.html",
-   "a": "20",
-   "b": "20",
+   "tema": "«Rumbo a la parada N»: N de la nota vs N de bus.infos()",
+   "a": 11,
+   "b": 11,
+   "tol": 0,
+   "igual": true,
+   "nota": ""
+  },
+  {
+   "tema": "Conteo de paradas, chip, encabezado y sin códigos, 84 ruta-sentidos y 42 tarjetas: diferencias",
+   "a": 0,
+   "b": 0,
+   "tol": 0,
    "igual": true,
    "nota": ""
   }
  ],
- "diferencias": [
-  "R1 IDA parada 3 a las 10:00: «rango» de la ficha de parada (app) vs «rango» de Calcula (arnés): 0 a 31 min ≠ 0–31 min",
-  "En app.html (390 px, ?hora=10:00): ficha de parada vs Calcula, misma ruta/sentido/parada ({\"orden\":3,\"key\":\"IDA\",\"ruta\":\"U-001\"}): ≈ 10 min (reloj de la app 10:00) ≠ ≈ 10 min (reloj real)",
-  "En app.html (1280 px, ?hora=10:00): ficha de parada vs Calcula, misma ruta/sentido/parada ({\"orden\":3,\"key\":\"IDA\",\"ruta\":\"U-001\"}): ≈ 10 min (reloj de la app 10:00) ≠ ≈ 10 min (reloj real)"
- ],
- "appCalcula390": {
-  "B": {
-   "tarjetas": [
-    "R4 Col. Industrial Nuevo San Juan – Centro IDA · hacia 5 de Mayo-Prof. Mercedes Camacho Te deja a 120 m de tu destino",
-    "R1 Pedregoso – Centro IDA · hacia 5 de Mayo-Prof. Mercedes Camacho Te deja a 120 m de tu destino",
-    "R31 Pedregoso – PITSA IDA · hacia 5 de Mayo-Prof. Mercedes Camacho Te deja a 120 m de tu destino",
-    "R5 Pedregoso 2ª Sección – Central de Autobuses IDA · hacia Hidalgo Te deja a 280 m de tu destino"
+ "diferencias": [],
+ "datos": {
+  "fichaAlTocarRuta": null,
+  "calcula": {
+   "insignia": "R1",
+   "sentido": "IDA",
+   "parada": "Pedregoso-Cirón",
+   "data_proximo": "26",
+   "rango": "Puede variar de 0 a 31 min"
+  },
+  "orden": 3,
+  "ficha": {
+   "nombre": "PEDREGOSO-CIRÓN",
+   "cab": "3/29 R1",
+   "data_proximo": "26",
+   "rango": "Puede variar de 0 a 31 min",
+   "hora_app": "10:15"
+  },
+  "camiones": 1,
+  "camion": {
+   "pct": "33",
+   "pctTxt": "33",
+   "nota": "Rumbo a la parada 11 de 29",
+   "fracciones": [
+    33
    ],
-   "iR1": 1,
-   "sig": "≈ 10 min ESTIMADO EJEMPLO",
-   "nota": "Rango por frecuencia: 0–31 min (ESTIMADO · valores de EJEMPLO). Sin GPS no se sabe dónde va el camión: es una estimación, no su posición real.",
-   "fichaRuta": "SentidoIDA Paradas de este sentido29 (lista oficial) Duración del recorrido20 min EJEMPLO Horario de servicio05:30–22:00 EJEMPLO Unidades4 EJEMPLO Vueltas al día8 EJEMPLO",
-   "cab": "La ruta R1",
-   "parada": "",
-   "ultima": null,
-   "horaApp": "10:00",
-   "ordenApp": {
-    "orden": 3,
-    "key": "IDA",
-    "ruta": "U-001"
-   },
-   "fichaApp": "3 PEDREGOSO-CIRÓN P-3425 · parada 3 de 29 · Ida · R1 PRÓXIMO CAMIÓN ESTIMADO ≈ 10 min EJEMPLO Rango ESTIMADO: de 0 a 31 min EJEMPLO Sale un camión cada 31 min; sin GPS no se sabe en qué punto va. Es un rango, no un minuto exacto. ¿Cómo se calcula? ¿Qué lo mueve?",
-   "chipApp": "R1Pedregoso – CentroIda · ESTIMADO · Nivel CVer detalle"
-  },
-  "calc": {
-   "min": "10",
-   "rango": null,
-   "cada": null
-  },
-  "fic": {
-   "min": "10",
-   "rango": "0 a 31 min",
-   "cada": "31"
-  }
- },
- "appCalcula1280": {
-  "B": {
-   "tarjetas": [
-    "R4 Col. Industrial Nuevo San Juan – Centro IDA · hacia 5 de Mayo-Prof. Mercedes Camacho Te deja a 120 m de tu destino",
-    "R1 Pedregoso – Centro IDA · hacia 5 de Mayo-Prof. Mercedes Camacho Te deja a 120 m de tu destino",
-    "R31 Pedregoso – PITSA IDA · hacia 5 de Mayo-Prof. Mercedes Camacho Te deja a 120 m de tu destino",
-    "R5 Pedregoso 2ª Sección – Central de Autobuses IDA · hacia Hidalgo Te deja a 280 m de tu destino"
+   "infoPct": [
+    33
    ],
-   "iR1": 1,
-   "sig": "≈ 10 min ESTIMADO EJEMPLO",
-   "nota": "Rango por frecuencia: 0–31 min (ESTIMADO · valores de EJEMPLO). Sin GPS no se sabe dónde va el camión: es una estimación, no su posición real.",
-   "fichaRuta": "SentidoIDA Paradas de este sentido29 (lista oficial) Duración del recorrido20 min EJEMPLO Horario de servicio05:30–22:00 EJEMPLO Unidades4 EJEMPLO Vueltas al día8 EJEMPLO",
-   "cab": "La ruta R1",
-   "parada": "",
-   "ultima": null,
-   "horaApp": "10:00",
-   "ordenApp": {
-    "orden": 3,
-    "key": "IDA",
-    "ruta": "U-001"
-   },
-   "fichaApp": "3 PEDREGOSO-CIRÓN P-3425 · parada 3 de 29 · Ida · R1 PRÓXIMO CAMIÓN ESTIMADO ≈ 10 min EJEMPLO Rango ESTIMADO: de 0 a 31 min EJEMPLO Sale un camión cada 31 min; sin GPS no se sabe en qué punto va. Es un rango, no un minuto exacto. ¿Cómo se calcula? ¿Qué lo mueve?",
-   "chipApp": "R1Pedregoso – CentroIda · ESTIMADO · Nivel CVer detalle"
-  },
-  "calc": {
-   "min": "10",
-   "rango": null,
-   "cada": null
-  },
-  "fic": {
-   "min": "10",
-   "rango": "0 a 31 min",
-   "cada": "31"
+   "siguiente": [
+    11
+   ],
+   "distMinPx": 0,
+   "n": 1
   }
  },
  "barrido": {
@@ -188,6 +116,5 @@
    "n": 42,
    "dif": []
   }
- },
- "difFicha": []
+ }
 }

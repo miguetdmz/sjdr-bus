@@ -5,7 +5,7 @@
 // - Comparación contra la app real v0.8 (web/dist servido un momento con `vite preview`, y apagado al terminar).
 // - Pruebas de comportamiento: trazo punteado, EJEMPLO pegado, sentido sin restos, el número y el camión
 //   cuadran, casillas editables, 39 rutas «en verificación», 42 tarjetas en orden, sin «en vivo», animación.
-import { chromium } from 'playwright';
+import { chromium, webkit, devices } from 'playwright';
 import { spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -15,7 +15,9 @@ const aqui = dirname(fileURLToPath(import.meta.url));
 const raiz = join(aqui, '..', '..', '..');
 const url = pathToFileURL(join(aqui, 'app.html')).href;
 const cap = (n) => join(aqui, 'capturas', n);
-const VISTAS = ['inicio', 'bienvenida', 'menu', 'ruta', 'ruta-mapa', 'ruta-regreso', 'regreso-mapa', 'parada', 'formula', 'config', 'autobus', 'calcula', 'verificacion', 'sin-trazo', 'sin-dato'];
+// Ajuste 1: 'formula' = «¿Cómo se calcula?» abierto; 'autobus-mueve' = ficha del camión con «¿Qué lo mueve?» abierto;
+// 'ruta-trazo' = ruta con «¿Cómo obtenemos el trazo?» abierto.
+const VISTAS = ['inicio', 'bienvenida', 'menu', 'ruta', 'ruta-mapa', 'ruta-regreso', 'regreso-mapa', 'parada', 'formula', 'config', 'autobus', 'autobus-mueve', 'ruta-trazo', 'calcula', 'verificacion', 'sin-trazo', 'sin-dato'];
 const TAMANOS = [[390, 844], [1280, 800], [320, 640]];
 
 let fallas = 0;
@@ -30,6 +32,9 @@ const esperarMapa = async (p, extra = 700) => {
   await p.waitForFunction(() => ![...document.querySelectorAll('.leaflet-tile')].some((t) => !t.classList.contains('leaflet-tile-loaded')), null, { timeout: 12000 }).catch(() => {});
   await p.waitForTimeout(extra);
 };
+// Capturas: la mini animación del próximo camión se congela al 70 % del ciclo (2800 ms), cuando el camión ya se ve.
+// Se fija con un estilo (no con pausa): si la ficha se vuelve a pintar, la pausa se pierde (pasó en «formula»).
+const congelar = (p) => p.addStyleTag({ content: '.px-bus{animation:none!important;transform:translateX(22px)!important;opacity:1!important}' });
 async function pagina(w, h, vista, extra = '') {
   const ctx = await navegador.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2 });
   const p = await ctx.newPage();
@@ -71,26 +76,36 @@ console.log('── Vistas: capturas y medidas ──');
 for (const [w, h] of TAMANOS) {
   for (const v of VISTAS) {
     const { p, ctx, errores } = await pagina(w, h, v);
-    await esperarMapa(p, v === 'autobus' ? 1500 : 800);
+    await esperarMapa(p, /^autobus/.test(v) ? 1500 : 800);
     const m = await p.evaluate(() => {
       const dePagina = document.documentElement.scrollWidth - innerWidth;
       const cuerpo = document.getElementById('cuerpo');
       const deCuerpo = cuerpo ? cuerpo.scrollWidth - cuerpo.clientWidth : 0;
       const visible = (e) => e.getClientRects().length > 0;
       // Texto cortado: la caja es más angosta que su contenido, o el contenido se sale del alto de una caja fija.
-      const sel = '.parada-fila, .pf-texto b, .pf-texto small, .cfg-fila, .cfg-campos, .detalle-filas .fila dd, .trazo-info, .trazo-etiquetas, .bus-estado, .chip-ruta, .chip-ruta .nombre-chip, .ficha-est, .ficha-est *, .enc-nombre, .enc-ruta, .segmento span, .en-verificacion, .config .nota, .etiqueta';
+      const sel = '.parada-fila, .pf-nombre, .enlace, .prog-extremos span, .mini-orden, .ficha-minis, .ficha-bus-id, .proximo, .cfg-fila, .cfg-campos, .detalle-filas .fila dd, .trazo-info, .trazo-etiquetas, .bus-estado, .chip-ruta, .chip-ruta .nombre-chip, .ficha-est, .ficha-est *, .enc-nombre, .enc-ruta, .segmento span, .en-verificacion, .config .nota, .etiqueta';
       const cortados = [...document.querySelectorAll(sel)].filter(visible).filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflow !== 'visible' || (e.classList.contains('etiqueta') && e.scrollWidth > e.clientWidth + 1))
         .map((e) => e.className || e.tagName);
       cortados.push(...[...document.querySelectorAll('.cfg-campos input, .cfg-campos select')].filter(visible).filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => 'casilla ' + e.id));
       const tarjetas = [...document.querySelectorAll('.tarjeta-nombre')].filter(visible)
         .filter((n) => n.firstElementChild && (n.firstElementChild.scrollWidth > n.clientWidth + 1 || n.firstElementChild.getBoundingClientRect().height > n.clientHeight + 1)).length;
       // Ficha y chip no se salen de la pantalla.
-      const fuera = [...document.querySelectorAll('.ficha-est:not([hidden]), .chip-ruta:not([hidden]), .barra, .bienvenida:not([hidden])')].filter(visible)
+      const fuera = [...document.querySelectorAll('.ficha-est:not([hidden]), .chip-ruta:not([hidden]), .barra, .marca-barra, .bienvenida:not([hidden])')].filter(visible)
         .filter((e) => { const r = e.getBoundingClientRect(); return r.left < -1 || r.right > innerWidth + 1 || r.top < -1 || r.bottom > innerHeight + 1; }).map((e) => e.className);
-      return { dePagina, deCuerpo, cortados, tarjetas, fuera };
+      // Ajuste 1: el código de parada (P-3107) no se ve en la ficha ni en la lista (solo en data-*), y todo lo
+      // que se toca en la ficha y en la lista mide 44 px de alto o más.
+      const visibleTxt = [...document.querySelectorAll('#ficha-est, #detalle-datos')].filter(visible).map((e) => e.innerText).join(' ');
+      const codigos = (visibleTxt.match(/\bP-\d{3,}/g) || []).length;
+      const chicos = [...document.querySelectorAll('.ficha-est button, .ficha-est .enlace, #detalle-datos .parada-fila, #detalle-datos .enlace')].filter(visible)
+        .filter((e) => e.getBoundingClientRect().height < 43.5).map((e) => (e.id || e.className) + ' ' + Math.round(e.getBoundingClientRect().height));
+      // Cabecera de computadora: sin barra verde a todo lo ancho (la barra es transparente y no ocupa de lado a lado).
+      const b = document.getElementById('barra'); const cb = getComputedStyle(b);
+      const barraVerde = innerWidth >= 768 && innerHeight > 500 && (cb.backgroundColor !== 'rgba(0, 0, 0, 0)' || b.getBoundingClientRect().width > innerWidth * 0.9);
+      return { dePagina, deCuerpo, cortados, tarjetas, fuera, codigos, chicos, barraVerde };
     });
-    const ok = m.dePagina <= 0 && m.deCuerpo <= 0 && !m.cortados.length && m.tarjetas <= baseTarjetas[w] && !m.fuera.length && !errores.length;
+    const ok = m.dePagina <= 0 && m.deCuerpo <= 0 && !m.cortados.length && m.tarjetas <= baseTarjetas[w] && !m.fuera.length && !errores.length && !m.codigos && !m.chicos.length && !m.barraVerde;
     dicen(ok, `${v} ${w}x${h}`, ok ? (m.tarjetas ? `tarjetas con letra al piso: ${m.tarjetas} (v0.8: ${baseTarjetas[w]})` : '') : JSON.stringify({ ...m, errores }));
+    await congelar(p);
     await p.screenshot({ path: cap(`b1-${v}-${w}x${h}.jpg`), type: 'jpeg', quality: 82 });
     await ctx.close();
   }
@@ -101,6 +116,7 @@ for (const [w, h] of TAMANOS) {
   await esperarMapa(p, 600);
   await p.locator('.parada-fila[data-orden="5"]').click();
   await p.waitForTimeout(900);
+  await congelar(p);
   await p.screenshot({ path: cap('b1-parada-lista-1280x800.jpg'), type: 'jpeg', quality: 82 });
   dicen(!errores.length, 'parada-lista 1280x800 (menú abierto + ficha)', errores.join('|'));
   await ctx.close();
@@ -141,6 +157,8 @@ try {
         }, [buf[`real-${que}-${w}`].toString('base64'), buf[`maq-${que}-${w}`].toString('base64')]);
         await hoja.close();
         console.log(`diff ${que} ${w}x${h}: ${d.n} px distintos de ${d.total} (${(100 * d.n / d.total).toFixed(3)} %)` + (d.n ? ` · filas ${d.filaMin}–${d.filaMax} (px a escala 2)` : ' · idéntica'));
+        // D-53: la primera pantalla en teléfono (390 px) no cambia con el ajuste 1 (lección 14).
+        if (que === 'inicio' && w === 390) dicen(d.n === 0, 'primera pantalla en teléfono (390×844) idéntica a la app v0.8 (D-53)', d.n + ' px distintos');
       }
     }
   }
@@ -185,6 +203,19 @@ const fuenteDatos = async (p) => p.evaluate(() => window.SJDR_FUENTE_DATOS);
   const ida = await hoy(p);
   dicen(ida.trazos === 2 && ida.discontinuos && ida.verde === 'rgb(13, 122, 114)', 'trazo de 001 IDA punteado (verde azulado y borde blanco), nunca continuo', JSON.stringify({ trazos: ida.trazos, verde: ida.verde }));
   dicen(/ESTIMADO · Nivel C/.test(ida.txt) && (osrm ? /calles OSM \(OSRM\)/ : /ESQUEMÁTICO/).test(ida.txt), `trazo con «ESTIMADO · Nivel C» y su origen dicho (${osrm ? 'OSRM' : 'ESQUEMÁTICO'}) a la vista`);
+  {
+    const t = await p.evaluate(() => {
+      const pill = document.querySelector('.trazo-pill'); const ex = document.getElementById('trazo-texto'); const b = document.getElementById('boton-trazo');
+      const visible = (e) => e.getClientRects().length > 0;
+      return { pill: pill && visible(pill) && pill.textContent, cerrado: ex.hidden, aria: b.getAttribute('aria-expanded'), txt: b.textContent, alto: Math.round(b.getBoundingClientRect().height), fuente: parseFloat(getComputedStyle(b).fontSize), cajaVisible: visible(ex) };
+    });
+    dicen(t.pill === 'Trazo ESTIMADO' || t.pill === 'Trazo ESQUEMÁTICO', 'junto al trazo siempre se ve la palabra ESTIMADO/ESQUEMÁTICO en chico (reglas 2 y 8)', t.pill);
+    dicen(t.cerrado && !t.cajaVisible && t.aria === 'false' && t.txt === '¿Cómo obtenemos el trazo?' && t.alto >= 44 && t.fuente <= 13.5, 'la explicación del trazo va tras el enlace «¿Cómo obtenemos el trazo?» (13 px, 44 px de alto)', JSON.stringify(t));
+    await p.click('#boton-trazo');
+    const t2 = await p.evaluate(() => { const ex = document.getElementById('trazo-texto'); return { vis: ex.getClientRects().length > 0, txt: ex.textContent }; });
+    dicen(t2.vis && /ESTIMADO · Nivel C/.test(t2.txt) && /calles OSM \(OSRM\)|ESQUEMÁTICO/.test(t2.txt) && /Trazo punteado/.test(t2.txt), 'al tocar el enlace se despliega el mismo texto de antes (Nivel C, origen y explicación)', t2.txt.slice(0, 90));
+    await p.click('#boton-trazo');
+  }
   dicen(ida.lista === 29 && /29 paradas/.test(ida.txt) && /20 min/.test(ida.txt) && /EJEMPLO/.test(ida.txt), 'IDA: 29 paradas y 20 min (EJEMPLO)', `lista ${ida.lista}`);
   const trazoIda = await p.evaluate(() => document.querySelector('path.trazo-punteado').getAttribute('d'));
   const conPuntoIda = await p.evaluate(() => window.SJDR_APP.rutasUI.sentido('U-001', 'IDA').paradas.filter((x) => x.lat != null).length);
@@ -198,24 +229,36 @@ const fuenteDatos = async (p) => p.evaluate(() => window.SJDR_FUENTE_DATOS);
   dicen(reg.trazos === 2 && trazoReg !== trazoIda && reg.paradasMapa === conPuntoReg && ida.paradasMapa === conPuntoIda, 'cambiar de sentido cambia trazo y marcadores (sin duplicar)', `marcadores IDA ${ida.paradasMapa}/${conPuntoIda} · REGRESO ${reg.paradasMapa}/${conPuntoReg}`);
   await p.click('.segmento label:nth-child(1)'); await p.waitForTimeout(500);
 
-  // Estimador: tocar una parada → ficha con «Próximo camión ESTIMADO ≈ N min» y EJEMPLO pegado.
+  // Estimador: tocar una parada → ficha con el componente compartido (SJDR_PROXIMO.crear).
   await p.locator('.parada-fila[data-orden="5"]').click(); await p.waitForTimeout(700);
   const f = await p.evaluate(() => {
-    const nw = document.querySelector('.est-nowrap');
+    const fe = document.getElementById('ficha-est'); const pr = fe.querySelector('.proximo');
+    const visible = (e) => e && e.getClientRects().length > 0;
     return {
-      visible: !document.getElementById('ficha-est').hidden, texto: document.getElementById('ficha-est').textContent,
-      ultimoEsEjemplo: !!nw && nw.lastElementChild.classList.contains('ejemplo') && nw.lastElementChild.textContent === 'EJEMPLO',
-      min: nw && Number(nw.querySelector('.est-min').textContent), menu: !document.getElementById('hoja').classList.contains('cerrada'),
+      visible: !fe.hidden, texto: fe.innerText, ruta: fe.textContent,
+      proximo: pr && pr.getAttribute('data-proximo'), aria: pr && pr.getAttribute('aria-label'),
+      ejemploEnChips: !!fe.querySelector('.proximo-chips .px-ejemplo'), estimadoEnChips: !!fe.querySelector('.proximo-chips .px-estimado'),
+      componenteIgual: !!pr && !!pr.querySelector('.proximo-anim') && !!pr.querySelector('.proximo-num'),
+      min: pr && Number(pr.getAttribute('data-proximo')), menu: !document.getElementById('hoja').classList.contains('cerrada'),
+      codigoVisible: /P-\d{3,}/.test(fe.innerText), codigoData: fe.dataset.codigo,
+      mini: { orden: !!fe.querySelector('.mini-orden') && fe.querySelector('.mini-orden').textContent.trim(), sentido: fe.querySelector('.mini-sentido') && fe.querySelector('.mini-sentido').getAttribute('aria-label'), flechaSVG: !!fe.querySelector('.mini-sentido svg'), insignia: fe.querySelector('.mini-insignia') && fe.querySelector('.mini-insignia').textContent },
+      palabras: { parada5de29: /parada 5 de 29/.test(fe.innerText), ida: /\bIda\b/.test(fe.innerText), proximoRot: /PRÓXIMO CAMIÓN/i.test(fe.innerText), cadaMin: /Sale un camión cada/.test(fe.innerText) },
+      enlaces: [...fe.querySelectorAll('.ficha-enlaces .enlace')].map((e) => ({ t: e.textContent, h: Math.round(e.getBoundingClientRect().height), fs: parseFloat(getComputedStyle(e).fontSize), sub: getComputedStyle(e).textDecorationLine, borde: getComputedStyle(e).borderTopWidth, bg: getComputedStyle(e).backgroundColor, linea: e.getBoundingClientRect().top })),
+      botonesSec: fe.querySelectorAll('button.sec').length,
     };
   });
-  dicen(f.visible && /Próximo camión/.test(f.texto) && /ESTIMADO/.test(f.texto) && /≈\s*\d+\s*min/.test(f.texto), 'ficha: «Próximo camión ESTIMADO ≈ N min»', f.texto.slice(0, 120));
-  dicen(f.ultimoEsEjemplo && /Rango ESTIMADO: de \d+ a \d+ min/.test(f.texto), 'EJEMPLO pegado al número y rango de min a max');
+  dicen(f.visible && f.componenteIgual && f.proximo && /^\d+$/.test(f.proximo) && /ESTIMADO/.test(f.aria) && f.estimadoEnChips && /≈\s*\d+\s*min/.test(f.ruta), 'ficha: componente compartido «≈ N min» con ESTIMADO a la vista', `data-proximo=${f.proximo} · ${f.aria}`);
+  dicen(f.ejemploEnChips && /Puede variar de \d+ a \d+ min/.test(f.texto), 'EJEMPLO junto al número y rango «Puede variar de 0 a N min»', f.texto.replace(/\n+/g, ' | ').slice(0, 140));
+  dicen(!f.codigoVisible && f.codigoData === 'P-3107', 'ficha sin código de parada a la vista (queda en data-codigo para pruebas)', 'data-codigo=' + f.codigoData);
+  dicen(f.mini.orden === '5/29' && f.mini.sentido === 'Ida' && f.mini.flechaSVG && f.mini.insignia === 'R1' && !f.palabras.parada5de29 && !f.palabras.ida && !f.palabras.proximoRot, 'mini iconos: «5/29», flecha de sentido (aria «Ida») y mini insignia R1; sin «parada 5 de 29», «Ida» ni «PRÓXIMO CAMIÓN» escritos', JSON.stringify(f.mini));
+  dicen(!f.palabras.cadaMin, '«Sale un camión cada…» no está a la vista (va dentro de «¿Cómo se calcula?»)');
+  dicen(f.enlaces.length === 2 && f.enlaces.every((e) => e.h >= 44 && e.fs <= 13.5 && /underline/.test(e.sub) && e.borde === '0px' && e.bg === 'rgba(0, 0, 0, 0)') && f.enlaces[0].t === '¿Cómo se calcula?' && f.enlaces[1].t === '¿Qué lo mueve?' && f.enlaces[0].linea === f.enlaces[1].linea && f.botonesSec === 0, '«¿Cómo se calcula?» y «¿Qué lo mueve?»: enlaces chicos subrayados, en una línea, de 44 px de alto', JSON.stringify(f.enlaces));
   dicen(!f.menu, 'en teléfono la ficha cierra el menú para ver el mapa');
 
-  // «¿Cómo se calcula?» a un toque.
+  // «¿Cómo se calcula?» a un toque: la fórmula y, dentro, «Sale un camión cada…».
   await p.click('#boton-formula'); await p.waitForTimeout(200);
-  const form = await p.evaluate(() => [...document.querySelectorAll('#formula-texto ol li')].map((x) => x.textContent));
-  dicen(form.length === 5 && /frecuencia = 990 min de servicio ÷ \(4 unidades × 8 vueltas\)/.test(form[0]), 'fórmula visible a un toque (5 renglones de SJDR_EST)', form[0]);
+  const form = await p.evaluate(() => ({ li: [...document.querySelectorAll('#formula-texto ol li')].map((x) => x.textContent), frec: document.getElementById('formula-texto').textContent }));
+  dicen(form.li.length === 5 && /frecuencia = 990 min de servicio ÷ \(4 unidades × 8 vueltas\)/.test(form.li[0]) && /Sale un camión cada \d+ min; sin GPS/.test(form.frec), 'fórmula a un toque (5 renglones de SJDR_EST) con «Sale un camión cada…» dentro', form.li[0]);
 
   // El número y el camión cuadran: a la hora del «próximo» el camión dibujado está en esa parada.
   const cuadra = await p.evaluate(() => {
@@ -242,14 +285,14 @@ const fuenteDatos = async (p) => p.evaluate(() => window.SJDR_FUENTE_DATOS);
   const tras = await p.evaluate(() => document.querySelector('#cfg-unidades').closest('.cfg-fila').querySelector('.etiqueta').textContent);
   dicen(tras === 'EJEMPLO', 'casilla editada queda como EJEMPLO (nunca DATO)', tras);
   await p.locator('.parada-fila[data-orden="5"]').click(); await p.waitForTimeout(500);
-  const min2 = await p.evaluate(() => Number(document.querySelector('.est-min') ? document.querySelector('.est-min').textContent : NaN));
+  const min2 = await p.evaluate(() => { const x = document.querySelector('#ficha-est .proximo'); return x ? Number(x.getAttribute('data-proximo')) : NaN; });
   dicen(Number.isFinite(min2) && min2 !== f.min, 'con 2 unidades el número se recalcula al momento', `≈ ${min2} min (antes ${f.min})`);
   await p.click('#cerrar-ficha-est'); await p.click('#boton-menu'); await p.waitForTimeout(400);
   await p.fill('#cfg-unidades', ''); await p.waitForTimeout(200);
   dicen((await p.evaluate(() => document.querySelector('#cfg-unidades').closest('.cfg-fila').querySelector('.etiqueta').textContent)) === 'POR CAPTURAR', 'casilla vacía = POR CAPTURAR');
   await p.locator('.parada-fila[data-orden="5"]').click(); await p.waitForTimeout(500);
-  const sin = await p.evaluate(() => ({ t: document.getElementById('ficha-est').textContent, hayNum: !!document.querySelector('.est-min'), buses: window.SJDR_APP.bus.infos().length }));
-  dicen(!sin.hayNum && /Sin estimación/.test(sin.t) && /ato por capturar: unidades/.test(sin.t) && sin.buses === 0, 'sin dato: no hay número, dice el motivo y no hay camión', sin.t.slice(0, 110));
+  const sin = await p.evaluate(() => ({ t: document.getElementById('ficha-est').textContent, marca: (document.querySelector('#ficha-est .proximo') || {}).dataset && document.querySelector('#ficha-est .proximo').dataset.proximo, hayNum: !!document.querySelector('#ficha-est .proximo-num'), buses: window.SJDR_APP.bus.infos().length }));
+  dicen(!sin.hayNum && sin.marca === 'sin-dato' && /ato por capturar: unidades/.test(sin.t) && sin.buses === 0, 'sin dato: no hay número, dice el motivo y no hay camión', sin.t.slice(0, 110));
   await p.click('#cerrar-ficha-est'); await p.click('#boton-menu'); await p.waitForTimeout(300);
   await p.fill('#cfg-unidades', '0');
   const inval = await p.evaluate(() => ({ a: document.querySelector('#cfg-unidades').getAttribute('aria-invalid'), cfg: JSON.stringify(window.SJDR_CONFIG['U-001'].unidades) }));
@@ -316,15 +359,19 @@ const fuenteDatos = async (p) => p.evaluate(() => window.SJDR_FUENTE_DATOS);
   await ctx.close();
 }
 
-// 3.D · Autobús: ESTIMADO, monocromo; animación sin saltos, sin pasarse del final.
+// 3.D · Autobús: mosaico verde con el camión blanco (ajuste 1), ESTIMADO; animación sin saltos, sin pasarse del final.
 {
   const { p, ctx, errores } = await pagina(1280, 800, 'ruta-mapa', 'hora=11:55');
   await esperarMapa(p, 1200);
   const a = await p.evaluate(() => {
-    const m = document.querySelector('.bus-mapa');
-    return { hay: !!m, txt: m && m.textContent, rellenos: [...m.querySelectorAll('svg *')].map((x) => x.getAttribute('fill')).filter(Boolean), trazo: m.querySelector('svg').getAttribute('stroke'), grosor: m.querySelector('svg').getAttribute('stroke-width') };
+    const m = document.querySelector('.bus-mapa'); const mo = m.querySelector('.bus-mosaico'); const cs = getComputedStyle(mo); const sv = mo.querySelector('svg');
+    const r = m.querySelector('.bus-rotulo').getBoundingClientRect(), rm = mo.getBoundingClientRect();
+    return { hay: !!m, txt: m.textContent, bg: cs.backgroundColor, radio: parseFloat(cs.borderTopLeftRadius), sombra: cs.boxShadow !== 'none', color: cs.color, trazo: getComputedStyle(sv).stroke,
+      igual: sv.outerHTML === window.SJDR_PROXIMO.ICONO_BUS.replace(/^<svg /, '<svg ').trim() || sv.innerHTML === new DOMParser().parseFromString(window.SJDR_PROXIMO.ICONO_BUS, 'text/html').body.firstChild.innerHTML,
+      ancho: Math.round(rm.width), pegada: r.top <= rm.bottom + 1 && r.top >= rm.top, rotuloAlto: Math.round(r.height), rotuloFuente: parseFloat(getComputedStyle(m.querySelector('.bus-rotulo')).fontSize) };
   });
-  dicen(a.hay && /R1 · ESTIMADO/.test(a.txt) && a.trazo === '#12262d' && Number(a.grosor) <= 1.6 && a.rellenos.every((x) => x === 'none'), 'autobús: icono de línea monocromo (#12262d, trazo fino, sin rellenos), con su insignia y «ESTIMADO»', JSON.stringify({ txt: a.txt, trazo: a.trazo, grosor: a.grosor }));
+  dicen(a.hay && /R1 · ESTIMADO/.test(a.txt) && a.bg === 'rgb(13, 122, 114)' && a.radio >= 12 && a.sombra && a.color === 'rgb(255, 255, 255)' && a.trazo === 'rgb(255, 255, 255)' && a.igual, 'autobús del mapa: el camión del botón de paradas en BLANCO dentro de un mosaico redondeado verde (#0d7a72) con sombra, con «R1 · ESTIMADO»', JSON.stringify(a));
+  dicen(a.pegada && a.rotuloFuente <= 9 && a.ancho >= 38, 'la pastilla ESTIMADO va pegada al mosaico y chica', `fuente ${a.rotuloFuente} px, mosaico ${a.ancho} px`);
   // ×300 durante 3.6 s (≈ 18 min de la demostración).
   const mov = await p.evaluate(async () => {
     const A = window.SJDR_APP; A.RELOJ.fijar('11:55'); A.RELOJ.congelar(false); A.RELOJ.velocidad(300);
@@ -348,6 +395,164 @@ const fuenteDatos = async (p) => p.evaluate(() => window.SJDR_FUENTE_DATOS);
   dicen(mov.salidas >= 1 && mov.entradas >= 1 && mov.retro === 0 && mov.max <= 1 && mov.saltoMax < 0.02 && !mov.salieronAntes && !mov.entraronTarde, 'animación ×300: sin saltos ni retrocesos, no pasa de 1, sale por el final y entra por el inicio', JSON.stringify(mov));
   dicen(!errores.length, 'sin errores en la animación', errores.join('|'));
   await ctx.close();
+}
+
+// 3.E · Ficha del camión (ajuste 1): iconos, barra de progreso con el MISMO porcentaje del camión del mapa, explicación tras el enlace.
+{
+  const { p, ctx, errores } = await pagina(390, 844, 'ruta-mapa', 'hora=11:55');
+  await esperarMapa(p, 1200);
+  await p.evaluate(() => document.querySelector('.bus-mapa').click()); await p.waitForTimeout(500);
+  const e = await p.evaluate(() => {
+    const A = window.SJDR_APP; const fe = document.getElementById('ficha-est'); const inf = A.bus.infos()[0];
+    const pr = fe.querySelector('.prog'); const pista = fe.querySelector('.prog-pista');
+    const d = A.rutasUI.sentido('U-001', 'IDA'); const ext = [...fe.querySelectorAll('.prog-extremos span')].map((x) => x.textContent);
+    const bus = fe.querySelector('.prog-bus'); const rp = pista.getBoundingClientRect(), rb = bus.getBoundingClientRect(), rf = fe.getBoundingClientRect();
+    return {
+      visible: !fe.hidden, texto: fe.innerText,
+      cab: { mosaico: !!fe.querySelector('.ficha-bus-id .bus-mosaico svg'), insignia: (fe.querySelector('.ficha-bus-id .mini-insignia') || {}).textContent, sentido: (fe.querySelector('.ficha-bus-id .mini-sentido') || {}).ariaLabel, chips: [...fe.querySelectorAll('.ficha-bus-id .etiqueta')].map((x) => x.textContent) },
+      pct: Number(pr.dataset.pct), fraccion: inf.fraccion, siguiente: inf.siguiente, n: inf.nParadas,
+      busLeft: parseFloat(bus.style.left), pctVisible: fe.querySelector('.prog-num').textContent,
+      busDentro: rb.left >= rp.left - 20 && rb.right <= rp.right + 20 && rb.left >= rf.left && rb.right <= rf.right,
+      marcas: fe.querySelectorAll('.prog-marca').length, sigMarca: fe.querySelector('.prog-marca.sig').style.left, ext, primera: d.paradas[0].nombre, ultima: d.paradas[d.paradas.length - 1].nombre,
+      nota: fe.querySelector('.prog-nota').textContent, anchoRel: fe.querySelector('.prog').getBoundingClientRect().width / (rf.width - 28),
+      mueveEnDom: !!document.getElementById('mueve-texto'), enlace: (fe.querySelector('#boton-mueve') || {}).textContent, enlaceAlto: Math.round(fe.querySelector('#boton-mueve').getBoundingClientRect().height),
+      aria: fe.querySelector('.prog').getAttribute('aria-label'),
+    };
+  });
+  dicen(e.visible && e.cab.mosaico && e.cab.insignia === 'R1' && e.cab.sentido === 'Ida' && e.cab.chips.includes('ESTIMADO') && !/Autobús R1|Ida · ESTIMADO/.test(e.texto), 'ficha del camión: título en iconos (mosaico, insignia R1, flecha «Ida», chip ESTIMADO) y sin «Autobús R1» escrito', JSON.stringify(e.cab));
+  dicen(e.pct === Math.round(e.fraccion * 100) && Math.abs(e.busLeft - e.fraccion * 100) < 0.01 && e.pctVisible === String(e.pct) && e.nota === 'Rumbo a la parada ' + e.siguiente + ' de ' + e.n && e.busDentro, 'barra de progreso: porcentaje, posición del camión y «rumbo a» salen del MISMO dato del camión del mapa (bus.infos)', `barra ${e.pct} % · camión del mapa ${(e.fraccion * 100).toFixed(2)} % · ${e.nota}`);
+  dicen(e.marcas === 3 && e.ext[0] === e.primera && e.ext[1] === e.ultima && e.anchoRel > 0.9 && !/Va al/.test(e.texto), 'la barra lleva 3 marcas (primera, última y parada siguiente), nombres de primera y última en los extremos y ocupa casi todo el ancho de la ficha', `${e.marcas} marcas · ${JSON.stringify(e.ext)} · ancho ${(e.anchoRel * 100).toFixed(0)} %`);
+  dicen(!e.mueveEnDom && !/no hay GPS|GPS/.test(e.texto) && e.enlace === '¿Qué lo mueve?' && e.enlaceAlto >= 44, 'la explicación («no hay GPS…») solo aparece tras el enlace «¿Qué lo mueve?»');
+  await p.click('#boton-mueve'); await p.waitForTimeout(200);
+  const m1 = await p.evaluate(() => { const x = document.getElementById('mueve-texto'); return x && x.innerText; });
+  dicen(m1 && /Es una posición calculada, no medida: no hay GPS en el camión/.test(m1) && /ESTIMADA/.test(m1), 'al tocar el enlace se abre la explicación completa', (m1 || '').slice(0, 80));
+  // En vivo (reloj de la demostración a ×60): el porcentaje de la barra sigue al camión del mapa.
+  await p.click('#boton-mueve');
+  const vivo = await p.evaluate(async () => {
+    const A = window.SJDR_APP; A.RELOJ.congelar(false); A.RELOJ.velocidad(60);
+    const lec = []; const t0 = performance.now();
+    await new Promise((ok) => { const f = () => { const fe = document.querySelector('.prog'); const inf = A.bus.infos(); const prev = lec.length ? lec[lec.length - 1].f : 0; const cerca = inf.reduce((b, x) => (Math.abs(x.fraccion - prev) < Math.abs(b.fraccion - prev) ? x : b), inf[0]); lec.push({ pct: Number(fe.dataset.pct), f: cerca.fraccion }); if (performance.now() - t0 > 3200) ok(); else setTimeout(f, 100); }; f(); });
+    A.RELOJ.velocidad(1); A.RELOJ.congelar(true);
+    return { n: lec.length, maxDif: Math.max(...lec.map((x) => Math.abs(x.pct - x.f * 100))), sube: lec[lec.length - 1].pct > lec[0].pct, retro: lec.some((x, i) => i && x.pct < lec[i - 1].pct) };
+  });
+  dicen(vivo.sube && !vivo.retro && vivo.maxDif <= 3.5, 'en vivo (×60): el porcentaje de la barra avanza con el camión del mapa, sin retroceder', JSON.stringify(vivo));
+  dicen(!errores.length, 'sin errores en la ficha del camión', errores.join('|'));
+  await ctx.close();
+}
+
+// 3.F · Lista de paradas (ajuste 1): línea de tiempo, estado en el círculo, sin códigos ni encabezado repetido.
+{
+  for (const [w, h] of [[390, 844], [1280, 800]]) {
+    const { p, ctx, errores } = await pagina(w, h, 'ruta');
+    await esperarMapa(p, 500);
+    const r = await p.evaluate(() => {
+      const A = window.SJDR_APP; const d = A.rutasUI.sentido('U-001', 'IDA');
+      const filas = [...document.querySelectorAll('.linea-paradas .parada-fila')];
+      const nodos = filas.map((f) => f.querySelector('.pf-nodo'));
+      const rn = nodos.map((n) => n.getBoundingClientRect());
+      const li = document.querySelector('.linea-paradas li:nth-child(5)'); const bef = getComputedStyle(li, '::before');
+      const txt = document.querySelector('.linea-paradas').innerText + ' ' + document.querySelector('.lp-leyenda').innerText;
+      return {
+        n: filas.length, esperadas: d.paradas.length, resumen: !!document.querySelector('.paradas-lista, summary'), encabezado: /Paradas en orden/.test(document.getElementById('detalle-datos').innerText),
+        codigos: /P-\d{3,}/.test(document.getElementById('detalle-datos').innerText), estadoEnTexto: /UBICADO|APROXIMADO|SIN PUNTO/.test(txt),
+        misma_x: Math.max(...rn.map((x) => x.left + x.width / 2)) - Math.min(...rn.map((x) => x.left + x.width / 2)) < 1,
+        extremos: rn[0].width > rn[1].width && rn[rn.length - 1].width > rn[1].width, linea: bef.content !== 'none' && parseFloat(bef.width) === 2,
+        altos: Math.min(...filas.map((f) => f.getBoundingClientRect().height)), leyenda: [...document.querySelectorAll('.lp-ley-item')].map((x) => x.textContent),
+        nombres: filas.every((f, i) => f.querySelector('.pf-nombre').textContent === d.paradas[i].nombre), aria: filas[3].getAttribute('aria-label'),
+        paradasTit: /29 paradas/.test(document.getElementById('detalle-datos').textContent),
+      };
+    });
+    dicen(r.n === r.esperadas && !r.resumen && !r.encabezado && r.paradasTit && !r.codigos && !r.estadoEnTexto, `${w}x${h} lista: sin «Paradas en orden · 29», sin códigos P-xxxx y sin el estado escrito (queda «29 paradas» arriba)`, JSON.stringify({ n: r.n, resumen: r.resumen, encabezado: r.encabezado, codigos: r.codigos, estadoEnTexto: r.estadoEnTexto }));
+    dicen(r.misma_x && r.extremos && r.linea && r.nombres && r.altos >= 44 && r.leyenda.length === 3, `${w}x${h} lista: círculos alineados y unidos por una línea, primera y última más marcadas, nombre a la derecha, filas de 44 px, leyenda de 3`, JSON.stringify({ misma_x: r.misma_x, extremos: r.extremos, linea: r.linea, altos: r.altos, leyenda: r.leyenda, aria: r.aria }));
+    await p.locator('.parada-fila[data-orden="5"]').click(); await p.waitForTimeout(500);
+    dicen(await p.evaluate(() => !document.getElementById('ficha-est').hidden && document.getElementById('ficha-est').dataset.codigo === 'P-3107'), `${w}x${h} tocar una parada de la lista abre su ficha`);
+    dicen(!errores.length, `${w}x${h} lista sin errores`, errores.join('|'));
+    await ctx.close();
+  }
+  // Los 3 estados en el círculo, contra el dato de cada parada, en las 84 ruta-sentidos.
+  const { p, ctx, errores } = await pagina(390, 844, 'inicio');
+  await esperarMapa(p, 300);
+  const r = await p.evaluate((ids) => {
+    const A = window.SJDR_APP; const malos = []; let n = 0; const tot = { UBICADO: 0, APROXIMADO: 0, 'SIN PUNTO': 0 };
+    const clase = { UBICADO: 'ubicado', APROXIMADO: 'aprox', 'SIN PUNTO': 'sinpunto' };
+    for (const id of ids) for (const k of ['IDA', 'REGRESO']) {
+      A.elegirRuta(id, k); A.ponerPanel(false, false);
+      const d = A.rutasUI.sentido(id, k); if (!d) continue; n++;
+      const filas = [...document.querySelectorAll('.linea-paradas .parada-fila')];
+      if (filas.length !== d.paradas.length) { malos.push(id + ' ' + k + ' filas'); continue; }
+      filas.forEach((f, i) => { const e = d.paradas[i].estado; tot[e]++; if (!f.querySelector('.pf-nodo').classList.contains(clase[e]) || f.dataset.estado !== e) malos.push(id + ' ' + k + ' #' + (i + 1)); });
+      if (/P-\d{3,}/.test(document.getElementById('detalle-datos').innerText)) malos.push(id + ' ' + k + ' código visible');
+    }
+    return { n, malos, tot };
+  }, idsOficiales);
+  dicen(r.n > 0 && !r.malos.length && r.tot.UBICADO > 0 && r.tot.APROXIMADO > 0 && r.tot['SIN PUNTO'] > 0, 'estado de cada parada en el círculo (lleno / punteado / hueco gris) en todas las ruta-sentidos con paradas', `${r.n} ruta-sentidos · ${JSON.stringify(r.tot)} ${r.malos.slice(0, 3).join('|')}`);
+  dicen(!errores.length, 'sin errores de página al recorrer las listas', errores.join('|'));
+  await ctx.close();
+}
+
+// 3.G · Cabecera de computadora (ajuste 1): sin barra verde, mapa hasta arriba, cápsula con el icono nuevo, panel flotante.
+{
+  const { p, ctx, errores } = await pagina(1280, 800, 'ruta');
+  await esperarMapa(p, 700);
+  const c = await p.evaluate(() => {
+    const r = (s) => document.querySelector(s).getBoundingClientRect(); const cs = (s) => getComputedStyle(document.querySelector(s));
+    const img = document.querySelector('.marca-barra img'); const logo = document.querySelector('.logo img');
+    return {
+      barraBg: cs('#barra').backgroundColor, barraAncho: Math.round(r('#barra').width), mapaTop: Math.round(r('#mapa').top), mapaAlto: Math.round(r('#mapa').height), mapaLeft: Math.round(r('#mapa').left),
+      capsula: { bg: cs('.marca-barra').backgroundColor, texto: document.querySelector('.marca-barra').textContent.trim(), img: img.naturalWidth > 0, w: Math.round(img.getBoundingClientRect().width), radio: parseFloat(cs('.marca-barra').borderTopLeftRadius), sombra: cs('.marca-barra').boxShadow !== 'none' },
+      buscar: document.getElementById('boton-destino').textContent.trim(), paradas: cs('#boton-paradas').backgroundColor,
+      hoja: { top: Math.round(r('#hoja').top), left: Math.round(r('#hoja').left), radio: parseFloat(cs('#hoja').borderTopLeftRadius), barraBottom: Math.round(r('#barra').bottom), sombra: cs('#hoja').boxShadow !== 'none' },
+      logoOk: logo.naturalWidth > 0 && /icono-sjdr-bus/.test(logo.src), logoViejo: !!document.querySelector('.logo svg'),
+      orden: ['#boton-menu', '.marca-barra', '#boton-destino', '#boton-paradas'].map((s) => Math.round(r(s).left)),
+    };
+  });
+  dicen(c.barraBg === 'rgba(0, 0, 0, 0)' && c.barraAncho < 900 && c.mapaTop === 0 && c.mapaAlto === 800 && c.mapaLeft === 0, 'computadora: ya no hay barra verde de lado a lado; el mapa llega hasta arriba y no se recorre con el panel abierto', JSON.stringify({ bg: c.barraBg, ancho: c.barraAncho, mapaTop: c.mapaTop, mapaAlto: c.mapaAlto, mapaLeft: c.mapaLeft }));
+  dicen(c.capsula.bg === 'rgb(255, 255, 255)' && c.capsula.texto === 'SJDR Bus' && c.capsula.img && c.capsula.w === 32 && c.capsula.radio >= 20 && c.capsula.sombra && c.buscar === '¿A dónde quieres ir?' && c.paradas === 'rgb(240, 160, 50)' && c.orden.every((x, i, a) => !i || x > a[i - 1]), 'cápsula blanca con el icono nuevo (32 px) y «SJDR Bus», búsqueda y botón de paradas mostaza, en ese orden', JSON.stringify(c.capsula) + ' paradas ' + c.paradas);
+  dicen(c.hoja.left === 16 && c.hoja.top >= c.hoja.barraBottom && c.hoja.radio >= 20 && c.hoja.sombra && c.logoOk && !c.logoViejo, 'panel lateral: tarjeta flotante a la izquierda bajo la cápsula; el logo del menú es el icono nuevo', JSON.stringify(c.hoja));
+  await ctx.close();
+}
+
+// 3.H · Explicaciones abiertas (ronda 3): el primer párrafo de «¿Cómo se calcula?» y de «¿Qué lo mueve?» queda DENTRO de la
+// ficha visible, en WebKit con iPhone 13 (390×664) y a 320×640. Validada con el defecto puesto (lección 15): con el tope
+// de alto de antes y sin desplazar, el párrafo queda fuera.
+{
+  const medir = async (p, caso, defecto) => {
+    await p.goto(url + '?vista=' + (caso === 'formula' ? 'parada' : 'autobus'));
+    await p.waitForFunction(() => document.body.dataset.listo === '1');
+    await p.waitForTimeout(caso === 'formula' ? 900 : 1800);
+    // Defecto puesto: sin crecer (tope bajo, 260 px) y sin desplazar el contenido.
+    if (defecto) await p.addStyleTag({ content: '.ficha-est.expl{max-height:260px!important}' });
+    const antes = await p.evaluate(() => Math.round(document.getElementById('ficha-est').getBoundingClientRect().height));
+    await p.click(caso === 'formula' ? '#boton-formula' : '#boton-mueve');
+    await p.waitForTimeout(250);
+    if (defecto) await p.evaluate(() => { const f = document.getElementById('ficha-est'); f.scrollTop = 0; });
+    const r = await p.evaluate((c) => {
+      const f = document.getElementById('ficha-est'); const rf = f.getBoundingClientRect();
+      const par = document.querySelector(c === 'formula' ? '#formula-texto .formula-frec' : '#mueve-texto p');
+      const rp = par.getBoundingClientRect();
+      return { alto: Math.round(rf.height), vh: innerHeight, pctAlto: Math.round(100 * rf.height / innerHeight), top: Math.round(rf.top), expl: f.classList.contains('expl'),
+        faltaAbajo: Math.round(rp.bottom - rf.bottom), faltaArriba: Math.round(rf.top - rp.top), dentro: rp.top >= rf.top - 1 && rp.bottom <= rf.bottom + 1, texto: par.textContent.slice(0, 30) };
+    }, caso);
+    await p.click(caso === 'formula' ? '#boton-formula' : '#boton-mueve'); await p.waitForTimeout(250);
+    const cerrado = await p.evaluate(() => { const f = document.getElementById('ficha-est'); return { alto: Math.round(f.getBoundingClientRect().height), expl: f.classList.contains('expl'), scroll: f.scrollTop }; });
+    return { antes, ...r, cerrado };
+  };
+  const wk = await webkit.launch();
+  const sitios = [['WebKit iPhone 13 390×664', () => wk.newContext({ ...devices['iPhone 13'] })], ['Chromium 320×640', () => navegador.newContext({ viewport: { width: 320, height: 640 }, deviceScaleFactor: 2 })]];
+  for (const [nombre, abrir] of sitios) {
+    for (const caso of ['formula', 'mueve']) {
+      for (const defecto of [false, true]) {
+        const ctx = await abrir(); const p = await ctx.newPage(); p.setDefaultTimeout(12000);
+        const errores = []; p.on('pageerror', (e) => errores.push(e.message));
+        const m = await medir(p, caso, defecto);
+        const bien = m.dentro && m.expl && m.pctAlto <= 86 && m.top >= 64 && !m.cerrado.expl && Math.abs(m.cerrado.alto - m.antes) <= 1 && m.cerrado.scroll === 0 && !errores.length;
+        if (defecto) dicen(!m.dentro, `${nombre} · ${caso}: con el defecto puesto la medida FALLA (el párrafo queda fuera: ficha sin crecer ni desplazar)`, `el párrafo queda ${m.faltaAbajo} px bajo el borde de la ficha`);
+        else dicen(bien, `${nombre} · ${caso}: primer párrafo («${m.texto}…») dentro de la ficha, ficha ≤ 85 % del alto, y al cerrar vuelve a su tamaño`, JSON.stringify(m) + errores.join('|'));
+        await ctx.close();
+      }
+    }
+  }
+  await wk.close();
 }
 
 await navegador.close();

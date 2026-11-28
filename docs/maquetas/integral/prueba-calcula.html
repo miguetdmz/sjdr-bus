@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Arnés de prueba · Calcula tu ruta (D-77, B2)</title>
 <link rel="stylesheet" href="../../../node_modules/leaflet/dist/leaflet.css">
+<link rel="stylesheet" href="comun/proximo.css">
 <link rel="stylesheet" href="modulos/calcula.css">
 <style>
 :root { --tinta: #12262d; --primario: #0d7a72; --primario-suave: #e3f2ef; --acento-suave: #fdf0dc; --fondo: #f4f2ec; --suave: #566870; --borde: #e3e0d8;
@@ -51,7 +52,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; }
   function cargar(src, ok, mal) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = mal; document.head.appendChild(s); }
   function seguir() {
     cargar('../d56f2-resultados/lugares-maqueta.js', function () {
-      cargar('comun/estimador.js', function () { cargar('modulos/calcula.js', iniciar, function () { document.title = 'ERROR calcula.js'; }); });
+      cargar('comun/estimador.js', function () { cargar('comun/proximo.js', function () { cargar('modulos/calcula.js', iniciar, function () { document.title = 'ERROR calcula.js'; }); }, function () { document.title = 'ERROR proximo.js'; }); });
     }, function () { document.title = 'ERROR lugares'; });
   }
   var D = Q.get('datos'), ARCH = { piloto: 'datos/piloto.js', trazos: 'datos/rutas-trazos.js' };

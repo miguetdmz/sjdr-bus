@@ -1,7 +1,9 @@
 // D-77 · Autobús ESTIMADO sobre el trazo (maqueta integral, B1).
-// Icono de línea monocromo (Q-3): trazo fino, un solo color oscuro, sin rellenos de color; se distingue
-// por su insignia de ruta. Va marcado ESTIMADO y nunca dice que sea en tiempo real (regla 2): sale de la
-// configuración (unidades, vueltas, horario, duración), no de un GPS.
+// Ajuste 1 (Miguel, 27 nov 2026): el camión del mapa se ve como el botón de paradas: el MISMO dibujo de
+// camión (SJDR_PROXIMO.ICONO_BUS, de línea y de un solo color) en BLANCO dentro de un mosaico redondeado
+// verde (#0d7a72) con sombra suave (cambia Q-3 solo para el autobús del mapa). Se distingue por su insignia
+// de ruta. Va marcado ESTIMADO (pastilla pegada al mosaico) y nunca dice que sea en tiempo real (regla 2):
+// sale de la configuración (unidades, vueltas, horario, duración), no de un GPS.
 // Las fracciones salen de SJDR_EST.posicionesBuses (el mismo supuesto que el «Próximo camión» del
 // estimador: lección 3 global, el número y el camión cuadran). Como el estimador reparte el tiempo en
 // tramos iguales entre paradas, la fracción de TIEMPO se convierte a distancia por tramos entre las
@@ -33,9 +35,8 @@
     hhmm() { const d = this.ahora(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); },
   };
 
-  const ICONO_BUS =
-    '<svg class="bus-ico" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#12262d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-    '<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14"/><circle cx="9" cy="13.5" r=".8"/><circle cx="15" cy="13.5" r=".8"/><path d="M8 20v-3M16 20v-3"/></svg>';
+  // El dibujo del camión es el del componente compartido (comun/proximo.js), no una copia.
+  const ICONO_BUS = () => g.SJDR_PROXIMO.ICONO_BUS;
 
   const rad = Math.PI / 180;
   function metros(a, b) {
@@ -101,7 +102,7 @@
     function icono(insignia) {
       return L.divIcon({
         className: 'bus-mapa', iconSize: [44, 44], iconAnchor: [22, 22],
-        html: ICONO_BUS + '<span class="bus-rotulo">' + rotulo(insignia) + '</span>',
+        html: '<span class="bus-mosaico bus-mosaico-mapa" aria-hidden="true">' + ICONO_BUS() + '</span><span class="bus-rotulo">' + rotulo(insignia) + '</span>',
       });
     }
     function nuevo(f) {

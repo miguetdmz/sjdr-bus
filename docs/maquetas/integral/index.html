@@ -45,14 +45,46 @@ footer{font-size:14px;color:var(--suave)}
 </head>
 <body>
 <header class="band">
-  <p class="sub">SJDR Bus · B3 Trazos → B4 Estimador → B6 Calcula tu ruta · desde v0.8 · D-77 · 26 nov 2026</p>
+  <p class="sub">SJDR Bus · B3 Trazos → B4 Estimador → B6 Calcula tu ruta · desde v0.8 · D-77 · 26 nov 2026 · <b>ajuste 1: 27 nov 2026</b></p>
   <h1>Maqueta integral: la app con rutas en el mapa, próximo camión y autobús animado</h1>
   <p>Así se vería la app completa. La primera pantalla <b>no cambia</b>: mapa, ☰, «¿A dónde quieres ir?» y botón de paradas, igual que v0.8 (medido: 0 píxeles de diferencia). Lo nuevo aparece al elegir una ruta o una parada. Es una <b>maqueta</b>: nada de esto está publicado; con tu sí se construye en la app.</p>
   <p>Todos los tiempos dicen <span class="marca est">ESTIMADO</span>. Los de 001, 011 y 014 usan valores <span class="marca">EJEMPLO</span> inventados para enseñar la pantalla; las otras 39 rutas dicen «dato por capturar» y no muestran minutos. <b>Ningún número inventado se presenta como real.</b></p>
 </header>
 <nav class="nav" aria-label="Secciones">
-  <a href="#rutas">1 · Rutas en el mapa</a><a href="#estimador">2 · Próximo camión</a><a href="#autobus">3 · Autobús animado</a><a href="#calcula">4 · Calcula tu ruta</a><a href="#ficha">5 · Datos que necesito</a><a href="#decisiones">6 · Lo que te toca</a>
+  <a href="#ajuste">Lo que cambió</a><a href="#rutas">1 · Rutas en el mapa</a><a href="#estimador">2 · Próximo camión</a><a href="#autobus">3 · Autobús animado</a><a href="#calcula">4 · Calcula tu ruta</a><a href="#ficha">5 · Datos que necesito</a><a href="#decisiones">6 · Lo que te toca</a>
 </nav>
+
+<section class="band" id="ajuste">
+  <h2>Lo que cambió con tus comentarios (27 nov): antes → después</h2>
+  <p>Solo se cambió lo que pediste. La primera pantalla en teléfono sigue idéntica a v0.8 (medido: 0 píxeles de diferencia). La palabra <span class="marca est">ESTIMADO</span> se queda junto a cada tiempo y al camión (regla 2) y <span class="marca">EJEMPLO</span> junto a cada valor de muestra (regla 1), en chico; lo que se fue a enlaces son sus explicaciones.</p>
+  <div class="fila">
+    <figure><img src="capturas/antes/b1-parada-390x844.jpg" alt="Ficha de parada antes" loading="lazy"><figcaption>Antes: código P-3107, «parada 5 de 29 · Ida · R1» en texto, botones grandes.</figcaption></figure>
+    <figure><img src="capturas/b1-parada-390x844.jpg" alt="Ficha de parada después" loading="lazy"><figcaption>Después: mini iconos 5/29, → y R1; el camión llega a la parada y «≈ 20 min» grande; enlaces chicos.</figcaption></figure>
+    <figure><img src="capturas/b1-formula-390x844.jpg" alt="Cómo se calcula" loading="lazy"><figcaption>«Sale un camión cada 31 min, sin GPS» ahora vive dentro de «¿Cómo se calcula?».</figcaption></figure>
+  </div>
+  <div class="fila">
+    <figure><img src="capturas/antes/b1-autobus-390x844.jpg" alt="Autobús antes" loading="lazy"><figcaption>Antes: «Autobús R1», «va al 69 %» en texto y la explicación completa a la vista.</figcaption></figure>
+    <figure><img src="capturas/b1-autobus-390x844.jpg" alt="Autobús después" loading="lazy"><figcaption>Después: el camión en su mosaico verde (como el botón de paradas), barra de progreso al 69 % y «rumbo a la parada 21» en chico.</figcaption></figure>
+    <figure><img src="capturas/b1-autobus-mueve-390x844.jpg" alt="Qué lo mueve" loading="lazy"><figcaption>La explicación «no hay GPS» solo al tocar «¿Qué lo mueve?».</figcaption></figure>
+  </div>
+  <div class="fila">
+    <figure><img src="capturas/antes/b1-ruta-390x844.jpg" alt="Ruta antes" loading="lazy"><figcaption>Antes: caja «ESTIMADO · Nivel C» y «Paradas en orden · 29» repetido, con códigos.</figcaption></figure>
+    <figure><img src="capturas/b1-ruta-390x844.jpg" alt="Ruta después" loading="lazy"><figcaption>Después: paradas en línea vertical con su nombre; el círculo dice si está en el mapa; «¿Cómo obtenemos el trazo?» como enlace.</figcaption></figure>
+    <figure><img src="capturas/b1-ruta-trazo-390x844.jpg" alt="Cómo obtenemos el trazo" loading="lazy"><figcaption>Al tocar el enlace: la explicación del trazo ESTIMADO.</figcaption></figure>
+  </div>
+  <div class="fila">
+    <figure><img src="capturas/antes/calcula-3-indicaciones-B-390x844.jpg" alt="Calcula antes" loading="lazy"><figcaption>Antes: las indicaciones llenaban la pantalla y la R14 quedaba abajo.</figcaption></figure>
+    <figure><img src="capturas/calcula-3-indicaciones-B-390x844.jpg" alt="Calcula después" loading="lazy"><figcaption>Después: indicaciones compactas; la R14 con iconos (→ Ida, 30 paradas, 410 m a pie) y su siguiente camión con el mismo diseño de la ficha, sin scroll.</figcaption></figure>
+  </div>
+  <div class="fila">
+    <figure class="ancha"><img src="capturas/antes/b1-inicio-1280x800.jpg" alt="Computadora antes" loading="lazy"><figcaption>Computadora antes: barra verde de lado a lado.</figcaption></figure>
+    <figure class="ancha"><img src="capturas/b1-inicio-1280x800.jpg" alt="Computadora después" loading="lazy"><figcaption>Después: el mapa llega hasta arriba; cápsula con el icono nuevo y «SJDR Bus», búsqueda y botón de paradas en mostaza.</figcaption></figure>
+    <figure class="ancha"><img src="icono/hoja-1280x800.png" alt="Icono nuevo" loading="lazy"><figcaption>Icono nuevo: frente de camión y una ruta punteada (ESTIMADA) que llega a una parada. Se reconoce a 16 px.</figcaption></figure>
+  </div>
+  <div class="toca"><h3>Tu duda: ¿qué es «puede variar de 0 a 31 min»?</h3>
+  <p>Es la espera posible en tu parada. Sin GPS no sabemos dónde va el camión; solo sabemos que, con los datos de EJEMPLO, sale uno cada 31 min. Es como llegar a una estación con takt de 31 min sin ver la línea: la siguiente pieza puede salir en ese momento (0 min) o tardar un ciclo completo (31 min). El «≈ 20 min» es el número del centro: supone que los camiones salen parejos desde la hora de inicio. Cuando haya GPS o datos de campo, el rango se cierra.</p></div>
+</section>
+<hr>
 
 <section class="band" id="rutas">
   <h2>1 · Las 42 rutas ya se dibujan en calles reales, punteadas y marcadas ESTIMADO</h2>
@@ -66,7 +98,7 @@ footer{font-size:14px;color:var(--suave)}
   </div>
   <div class="fila">
     <figure><img src="capturas/b1-inicio-390x844.jpg" alt="Primera pantalla sin cambios" loading="lazy"><figcaption>Primera pantalla: igual que v0.8.</figcaption></figure>
-    <figure><img src="capturas/b1-ruta-mapa-390x844.jpg" alt="R1 ida punteada" loading="lazy"><figcaption>R1 Ida: punteada, «ESTIMADO · Nivel C», 21 de 29 paradas con punto.</figcaption></figure>
+    <figure><img src="capturas/b1-ruta-mapa-390x844.jpg" alt="R1 ida punteada" loading="lazy"><figcaption>R1 Ida: punteada, «Trazo ESTIMADO», 21 de 29 paradas con punto.</figcaption></figure>
     <figure><img src="capturas/b1-regreso-mapa-390x844.jpg" alt="R1 vuelta" loading="lazy"><figcaption>Vuelta: su propio trazo y sus 21 paradas (regla 10).</figcaption></figure>
     <figure><img src="capturas/b1-ruta-regreso-390x844.jpg" alt="Detalle de la vuelta" loading="lazy"><figcaption>Detalle con el sentido adentro (D-53).</figcaption></figure>
   </div>
@@ -82,7 +114,7 @@ en ruta a tu parada = tiempo por tramo × tramos que faltan
 espera            = entre 0 y una frecuencia completa</pre>
   <p>Cada ruta y sentido lleva sus casillas: unidades, vueltas al día, horario de servicio y duración de la ida y de la vuelta por separado. Cada casilla dice si es <span class="marca">EJEMPLO</span>, POR CAPTURAR o DATO (tuyo o de campo). Si falta una, no hay número: dice cuál falta.</p>
   <div class="fila">
-    <figure><img src="capturas/b1-parada-390x844.jpg" alt="Ficha de parada" loading="lazy"><figcaption>Parada 5 de la R1: ≈ 20 min, rango 0–31 min, EJEMPLO. El camión del mapa ya pasó por ella; el siguiente aún no sale.</figcaption></figure>
+    <figure><img src="capturas/b1-parada-390x844.jpg" alt="Ficha de parada" loading="lazy"><figcaption>Parada 5 de la R1: ≈ 20 min, puede variar de 0 a 31 min, EJEMPLO. El camión del mapa ya pasó por ella; el siguiente aún no sale.</figcaption></figure>
     <figure><img src="capturas/b1-formula-390x844.jpg" alt="Fórmula" loading="lazy"><figcaption>«¿Cómo se calcula?»: la fórmula con los números.</figcaption></figure>
     <figure><img src="capturas/b1-config-390x844.jpg" alt="Casillas" loading="lazy"><figcaption>Casillas por ruta y sentido, cada una con su etiqueta.</figcaption></figure>
     <figure><img src="capturas/b1-sin-dato-390x844.jpg" alt="Sin dato" loading="lazy"><figcaption>Sin dato: no hay número ni camión, dice qué falta.</figcaption></figure>
@@ -91,11 +123,11 @@ espera            = entre 0 y una frecuencia completa</pre>
 <hr>
 
 <section class="band" id="autobus">
-  <h2>3 · Un autobús de línea monocromo avanza por el trazo, siempre ESTIMADO</h2>
-  <p>El icono es de trazo fino y un solo color, con su insignia (R1), como lo decidiste el 15 nov. Se mueve con la configuración de la ruta (supone salidas parejas desde el inicio del servicio), <b>no con un GPS</b>: por eso nunca dice «en vivo». El número de «próximo camión» y el autobús del mapa salen del mismo cálculo, así que siempre cuadran (medido: el camión llega a la parada justo a los 20.00 min que dice la ficha).</p>
+  <h2>3 · Un autobús avanza por el trazo, siempre ESTIMADO</h2>
+  <p>El camión va en un mosaico verde, como el botón de paradas (ajuste del 27 nov, cambia lo del 15 nov solo para el mapa), con su pastilla «R1 · ESTIMADO». Se mueve con la configuración de la ruta (supone salidas parejas desde el inicio del servicio), <b>no con un GPS</b>: por eso nunca dice «en vivo». El número de «próximo camión» y el autobús del mapa salen del mismo cálculo, así que siempre cuadran (medido: el camión llega a la parada justo a los 20.00 min que dice la ficha).</p>
   <p><b>Qué necesita de ti para dejar de ser EJEMPLO:</b> unidades que trabajan la ruta, vueltas al día de cada unidad, hora de la primera y la última salida, y cuánto tarda la ida y cuánto la vuelta.</p>
   <div class="fila">
-    <figure><img src="capturas/b1-autobus-390x844.jpg" alt="Autobús" loading="lazy"><figcaption>Al tocar el camión: «posición calculada, no medida» y «¿Qué lo mueve?».</figcaption></figure>
+    <figure><img src="capturas/b1-autobus-390x844.jpg" alt="Autobús" loading="lazy"><figcaption>Al tocar el camión: barra de progreso y «¿Qué lo mueve?».</figcaption></figure>
     <figure class="ancha"><img src="capturas/b1-parada-lista-1280x800.jpg" alt="Computadora" loading="lazy"><figcaption>En computadora: menú con la lista de paradas y la ficha a la vez.</figcaption></figure>
   </div>
 </section>
@@ -107,7 +139,7 @@ espera            = entre 0 y una frecuencia completa</pre>
   <div class="fila">
     <figure><img src="capturas/b1-calcula-390x844.jpg" alt="Calcula" loading="lazy"><figcaption>La pestaña dentro de la app.</figcaption></figure>
     <figure><img src="capturas/calcula-3-indicaciones-B-390x844.jpg" alt="Indicaciones" loading="lazy"><figcaption>B: indicaciones paso a paso.</figcaption></figure>
-    <figure><img src="capturas/calcula-4-siguiente-C-390x844.jpg" alt="Siguiente camión" loading="lazy"><figcaption>C: siguiente camión con su rango. (Mapa sin fondo: captura del banco de pruebas.)</figcaption></figure>
+    <figure><img src="capturas/calcula-4-siguiente-C-390x844.jpg" alt="Siguiente camión" loading="lazy"><figcaption>C: siguiente camión con su rango. </figcaption></figure>
   </div>
 </section>
 <hr>
@@ -125,6 +157,11 @@ espera            = entre 0 y una frecuencia completa</pre>
 <section class="band" id="decisiones">
   <h2>6 · Lo que te toca decidir</h2>
   <div class="toca"><h3>Primero: ¿apruebas la maqueta para construirla en la app?</h3><p>Con tu sí, se construye en <code>web/</code> por partes (rutas → próximo camión → autobús → Calcula tu ruta), cada una con su prueba en iPhone, y se publica como v0.9.</p></div>
+  <div class="toca"><h3>Dudas chicas del ajuste 1 (no apliqué nada sin tu sí)</h3><ol>
+    <li><b>El rango «puede variar de 0 a 31 min»:</b> hoy va en chico bajo el número. ¿Se queda ahí o se va dentro de «¿Cómo se calcula?»?</li>
+    <li><b>El «5» sale dos veces</b> en la ficha de parada (círculo y 5/29). ¿Quito el círculo?</li>
+    <li><b>Nombre:</b> escribiste «San Juan del Río Bus»; la cápsula dice «SJDR Bus», el nombre aprobado (D-28). ¿Se queda?</li>
+  </ol></div>
   <div class="toca"><h3>Datos (ordenados por cuántas paradas afectan)</h3><ol>
     <li><b>319 paradas «calle + negocio»</b> (Plaza Morelos, Aurrera…) que OSM no tiene: ¿se ponen APROXIMADAS (nivel C) sobre su calle, entre sus vecinas? Hoy quedan sin punto.</li>
     <li><b>88 paradas con una sola calle</b> («HIDALGO»): ¿aproximar sobre la calle o dejarlas sin punto? (25 dicen «SIN REFERENCIA»: propuesta, dejarlas.)</li>
@@ -133,7 +170,7 @@ espera            = entre 0 y una frecuencia completa</pre>
     <li><b>La ficha</b>: llenarla cuando tengas los datos (unidades, vueltas, horario, duración por sentido).</li>
   </ol></div>
   <div class="toca"><h3>Pantalla</h3><ol>
-    <li>¿«Ida / Vuelta» (lo aprobado) o «Ida / Regreso» (como dice qrobus)?</li>
+    <li>¿«Ida / Vuelta» (lo aprobado) o «Ida / Regreso» (como dice qrobus)? Hoy la lista de rutas de Calcula dice IDA/REGRESO y el resto de la app Ida/Vuelta: con tu respuesta se unifica.</li>
     <li>Al elegir ruta, el menú tapa casi todo el mapa en teléfono: ¿se queda (aprobado) o un menú más angosto?</li>
     <li>Calcula tu ruta: ¿la parada empieza cerrada (un toque para ver rutas) o abierta? ¿Caminar a 80 m/min y buscar parada a 1.5 km te parece bien?</li>
   </ol></div>
@@ -142,7 +179,7 @@ espera            = entre 0 y una frecuencia completa</pre>
 
 <footer class="band">
   <p>Iniciativa ciudadana independiente · no oficial · datos en proceso de validación. Paradas: texto público de qrobus.gob.mx (la AMEQ no opera ni respalda esta app). Mapa y calles: © colaboradores de OpenStreetMap (ODbL). Recorridos: OSRM, calculados una sola vez al construir el dato.</p>
-  <p>Prueba como usuario (WebKit, iPhone 13, desde cero y solo con toques): 7 de 7 pasos, 0 errores. Antes de los arreglos fallaban 2 (Calcula sin lugares; ✕ tapado por el zoom): corregidos antes de mostrártela. Puerta de calidad: TODO PASÓ.</p>
+  <p>Prueba como usuario del ajuste 1 (WebKit, iPhone 13, desde cero y solo con toques): <b>todos los pasos pasan en el iPhone 13</b> (8 de 8, con la consistencia del mismo dato entre ficha, Calcula y camión), 0 errores. A 320 px pasan 6 de 7: en Calcula, la ruta y «≈ 26 min» se ven completos, pero el enlace «Ver en el mapa» queda 21 px abajo. Antes de mostrártela fallaban 2 cosas, ya corregidas (F-04): la R14 no cabía en el alto real del iPhone y, al elegir la ruta, la hoja se cerraba. La mini animación no tiene salto: 0 píxeles de diferencia entre el primer y el último cuadro.</p>
   <p>En la Mac, la maqueta navegable está en <code>docs/maquetas/integral/app.html</code> y la ficha en <code>ficha.html</code>.</p>
 </footer>
 </body>

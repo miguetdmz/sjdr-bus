@@ -11,6 +11,8 @@ Lo comparten todos los módulos. Lo escribió el orquestador; nadie lo cambia si
 | `modulos/calcula.js`, `modulos/calcula.css`, `ficha.html` | subagente B2 (Calcula tu ruta y ficha) |
 | `datos/rutas-trazos.js` | subagente A (datos) |
 | `index.html` (explicación inicial), capturas, prueba iPhone | orquestador (fase C) |
+| `comun/proximo.js`, `comun/proximo.css` (próximo camión, ajuste 1) | orquestador |
+| `comun/icono-sjdr-bus.svg`, `icono/` (icono de la app, ajuste 1) | subagente Icono |
 
 ## Datos: `window.SJDR_RUTAS`
 `datos/piloto.js` (3 rutas, mientras) y `datos/rutas-trazos.js` (84 ruta-sentidos, al final) tienen
@@ -55,3 +57,13 @@ el campo, con `fuente` y `fecha`). Hoy no hay ningún `'DATO'`: todo es POR CAPT
 - `SJDR_EST.posicionesBuses({ config, route_id, sentido, ahora })` → `[fraccion 0..1]` sobre el trazo.
 Si un insumo es POR CAPTURAR: `mostrable: false` y el motivo dice cuál falta. Si alguno es EJEMPLO:
 `tipo: 'EJEMPLO'` y la pantalla lo dice junto al número.
+
+## Ajuste 1 (27 nov 2026): `comun/proximo.js`
+`SJDR_PROXIMO.crear(e)` con `e` = salida de `SJDR_EST.estimar` → elemento `.proximo` (mini animación de un
+camión llegando, «≈ N min» grande, chip ESTIMADO, chip EJEMPLO si aplica y «Puede variar de 0 a N min» en
+chico). Sin dato: «Dato por capturar…» sin número. Atributo `data-proximo` = el número (o `sin-dato`) para
+las pruebas de consistencia. `SJDR_PROXIMO.ICONO_BUS` = el dibujo del camión del botón de paradas.
+Ficha de parada y Calcula usan ESTE componente: no se copia ni se reescribe.
+- Autobús del mapa (ajuste 1, cambia Q-3 solo aquí): el dibujo `ICONO_BUS` en blanco dentro de un mosaico
+  verde (#0d7a72) con la pastilla «R1 · ESTIMADO». Nunca EN VIVO.
+- Ningún código de parada (P-xxxx) es visible para el usuario; solo en atributos `data-codigo`.

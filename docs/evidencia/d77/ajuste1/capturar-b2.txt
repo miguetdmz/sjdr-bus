@@ -1,0 +1,59 @@
+ok    calcula-1-buscar 390x844 
+ok    calcula-2-resultado-A 390x844 
+ok    calcula-3-indicaciones-B 390x844 
+ok    calcula-4-siguiente-C 390x844 
+ok    calcula-5-por-capturar 390x844 
+ok    calcula-6-fuera-horario 390x844 
+ok    calcula-7-sin-directa 390x844 
+ok    calcula-1-buscar 1280x800 
+ok    calcula-2-resultado-A 1280x800 
+ok    calcula-3-indicaciones-B 1280x800 
+ok    calcula-4-siguiente-C 1280x800 
+ok    calcula-5-por-capturar 1280x800 
+ok    calcula-6-fuera-horario 1280x800 
+ok    calcula-7-sin-directa 1280x800 
+ok    calcula-1-buscar 320x640 
+ok    calcula-2-resultado-A 320x640 
+ok    calcula-3-indicaciones-B 320x640 
+ok    calcula-4-siguiente-C 320x640 
+ok    calcula-5-por-capturar 320x640 
+ok    calcula-6-fuera-horario 320x640 
+ok    calcula-7-sin-directa 320x640 
+ok    ficha-1-arriba 390x844 
+ok    ficha-2-rutas 390x844 
+ok    ficha-3-texto 390x844 
+ok    ficha-1-arriba 1280x800 
+ok    ficha-2-rutas 1280x800 
+ok    ficha-3-texto 1280x800 
+ok    ficha-1-arriba 320x640 
+ok    ficha-2-rutas 320x640 
+ok    ficha-3-texto 320x640 
+ok    datos prueba-calcula.js: 4 rutas, ejemplos ofrecidos 2, «≈ 1 min ESTIMADO EJEMPLO Puede variar de 0 a 30 min ¿Cómo se calcula? » 
+ok    datos piloto.js: 3 rutas, ejemplos ofrecidos 2, «≈ 1 min ESTIMADO EJEMPLO Puede variar de 0 a 30 min ¿Cómo se calcula? » 
+ok    datos rutas-trazos.js: 42 rutas, ejemplos ofrecidos 2, «≈ 3 min ESTIMADO EJEMPLO Puede variar de 0 a 30 min ¿Cómo se calcula? » 
+ok    punto 1 WebKit iPhone 13 (390x664): {"bordeProximo":623,"bordeHoja":628,"paradaArriba":221,"hojaArriba":127,"ok":true}, hoja abierta true 
+ok    «Ver en el mapa» WebKit iPhone 13 (390x664): zona 119x44, lleva al mapa true
+ok    punto 1 Chromium 390x844: {"bordeProximo":713,"bordeHoja":808,"paradaArriba":311,"hojaArriba":127,"ok":true}, hoja abierta true 
+ok    «Ver en el mapa» Chromium 390x844: zona 119x44, lleva al mapa true
+ok    coherencia (app.html): [{"lista":0,"ficha":"R14","paso2":"Toma la R14","proximo":3,"ruta":"R14"}] 
+ok    coherencia (arnés): [{"lista":0,"ficha":"R14","paso2":"Toma la R14","proximo":1,"ruta":"R14"},{"lista":0,"ficha":"R11","paso2":"Toma la R11","proximo":27,"ruta":"R11"}] 
+ok    reloj: 10:00 → ≈ 10 min; reloj a 10:05 sin esperar → ≈ 10; a los 16.5 s → ≈ 5 (esperado 5); rango «Puede variar de 0 a 31 min» 
+ok    iPhone 13 WebKit · 1. Abrir la página: se ve «¿A dónde quieres ir?» y de dónde sales
+ok    iPhone 13 WebKit · 2. Tocar el campo y escribir «centro» → 5 lugares
+ok    iPhone 13 WebKit · 3. Tocar el lugar «Centro» de la lista → Pedregoso-Cirón
+ok    iPhone 13 WebKit · 4. Se ve UNA sola parada recomendada
+ok    iPhone 13 WebKit · 5. Tocar la parada: salen las rutas que pasan ahí → R1
+ok    iPhone 13 WebKit · 6. Tocar la ruta: sale su información y las indicaciones completas (bajarse y caminar)
+ok    iPhone 13 WebKit · 7. Tocar «Ver en el mapa»: la ruta se pidió al mapa (irARuta con ruta, sentido y orden) → {"route_id":"U-001","sentido":"IDA","orden":3}
+ok    iPhone 13 WebKit · 8. Se ve el siguiente camión «≈ N min» con ESTIMADO y EJEMPLO → ≈ 10 min ESTIMADO EJEMPLO
+ok    iPhone 13 WebKit · 9. Se puede abrir «¿Cómo se calcula?» con un toque
+ok    iPhone 13 WebKit · 10. Borrar el destino con la X y volver a empezar
+WebKit iPhone 13: 10 de 10 pasos; errores de página: 0 
+MEDIDA punto 1 (borde inferior de la ruta recomendada contra el alto visible, sin scroll):
+  calcula-3-indicaciones-B 390x844: {"bordeProximo":713,"bordeHoja":808,"paradaArriba":311,"hojaArriba":127,"ok":true}
+  calcula-3-indicaciones-B 1280x800: {"bordeProximo":684,"bordeHoja":740,"paradaArriba":337,"hojaArriba":153,"ok":true}
+  calcula-3-indicaciones-B 320x640: {"bordeProximo":598,"bordeHoja":604,"paradaArriba":124,"hojaArriba":128,"ok":false}
+  WebKit iPhone 13 (390x664): {"bordeProximo":623,"bordeHoja":628,"paradaArriba":221,"hojaArriba":127,"ok":true} hojaAbierta=true
+  Chromium 390x844: {"bordeProximo":713,"bordeHoja":808,"paradaArriba":311,"hojaArriba":127,"ok":true} hojaAbierta=true
+vistas 41, fallas 0
+fail 0

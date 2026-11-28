@@ -38,3 +38,13 @@ Cómo se agrega una: la registra un subagente, con fecha y hora sacadas de `TZ=A
 - **Regla propuesta:** todo reporte de pruebas de una pieza dice en qué archivo se corrieron; solo cuentan las hechas en la app integrada (`app.html`), no en un arnés aparte.
 - **Control posible:** que la prueba de usuario de la fase C corra antes de aceptar el reporte de cualquier subagente de pantalla.
 - **Estado:** PENDIENTE (domingo 29 nov).
+
+## F-04 · Una medida de alto se tomó en el tamaño de captura y no en el teléfono real
+
+- **Fecha:** 27 nov 2026, 6:01 pm (`TZ=America/Mexico_City date` al anotarla).
+- **Bloque · Tarea:** B3 · maqueta integral (D-77), ajuste 1.
+- **Qué pasó:** el subagente de «Calcula tu ruta» midió que la ruta recomendada y su siguiente camión cabían sin scroll a 390×844 (borde 767 ≤ 808) y lo reportó como hecho. La prueba de usuario en WebKit con iPhone 13 (viewport real 390×664) mostró que faltaban 129 px; además, al elegir la ruta, la app cerraba la hoja y el usuario nunca veía las indicaciones.
+- **Causa raíz:** se midió en un tamaño de captura (390×844) y no en el alto visible real del teléfono (iPhone 13 en Playwright: 390×664), y la medida se hizo en el arnés de captura, no recorriendo el flujo como usuario.
+- **Cómo se detectó:** la prueba de usuario del orquestador (`docs/evidencia/d77/probar-iphone.mjs`, capturas `iphone/17` y `iphone/18`) antes de mostrarle nada a Miguel.
+- **Arreglo:** en curso en la misma sesión.
+- **Estado:** PENDIENTE (se presenta el domingo 29 nov).

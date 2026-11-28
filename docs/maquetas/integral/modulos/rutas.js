@@ -1,7 +1,7 @@
 // D-77 · Ruta y sentido en el mapa y en el detalle (maqueta integral, B1).
 // - Trazo siempre PUNTEADO (estilo D-30: verde azulado #0d7a72 con borde blanco), nunca continuo (regla 8),
 //   con «ESTIMADO · Nivel C» a la vista y el origen del trazo dicho tal cual (ESQUEMÁTICO u OSRM).
-// - Paradas en orden con su número oficial; cada sentido trae SU conteo, SU duración y SU trazo (regla 10).
+// - Paradas en orden (línea de tiempo, sin código a la vista); cada sentido trae SU conteo, SU duración y SU trazo (regla 10).
 //   Cambiar de sentido reemplaza todo: no quedan restos del anterior.
 (function (g) {
   'use strict';
@@ -26,6 +26,8 @@
 
   const puntosDuracion = (min) => Math.max(3, Math.floor(min / 10) + 1);
   const TIPOS = { urbana: 'Urbana', intermunicipal: 'Intermunicipal' };
+  const ESTADO_CLASE = { UBICADO: 'ubicado', APROXIMADO: 'aprox', 'SIN PUNTO': 'sinpunto' };
+  const ESTADO_TXT = { UBICADO: 'en el mapa', APROXIMADO: 'ubicación aproximada', 'SIN PUNTO': 'sin punto en el mapa' };
 
   function montar({ mapa, L, config, alParada }) {
     const capaTrazo = L.layerGroup().addTo(mapa);
@@ -34,6 +36,7 @@
     let realce = null;
     let actual = null;              // { route_id, key, datos }
     let paradasVisibles = true;
+    let trazoAbierto = false;       // «¿Cómo obtenemos el trazo?»: se cierra al cambiar de ruta o sentido
 
     function ruta(route_id) { return (g.SJDR_RUTAS && g.SJDR_RUTAS.rutas || []).find((r) => r.route_id === route_id) || null; }
     // Los datos del sentido pedido; nunca los del otro (regla 10). null = «recorrido en verificación».
@@ -55,6 +58,7 @@
     // Dibuja el trazo punteado y las paradas con punto de ese sentido. Devuelve { limites } o null.
     function dibujar(route_id, key) {
       limpiar();
+      trazoAbierto = false;
       const d = sentido(route_id, key);
       actual = { route_id, key, datos: d };
       if (!d) return null;
@@ -144,49 +148,62 @@
         return;
       }
 
-      // Trazo: etiqueta de nivel y origen dichos tal cual.
+      // Trazo (ajuste 1): una mini pastilla con la palabra ESTIMADO (o ESQUEMÁTICO) siempre a la vista y un enlace
+      // discreto que despliega el nivel, el origen y la explicación (mismo texto de antes; reglas 2 y 8).
       const traz = el('div', 'trazo-info');
+      const fila = el('div', 'trazo-fila');
+      const conTrazo = d.estado === 'con trazo';
+      const esq = d.trazo_origen === 'ESQUEMÁTICO';
+      fila.append(el('span', 'etiqueta trazo-pill' + (conTrazo && esq ? ' esq' : ''), !conTrazo ? 'Sin trazo' : esq ? 'Trazo ESQUEMÁTICO' : 'Trazo ESTIMADO'));
+      const bt = el('button', 'enlace'); bt.type = 'button'; bt.id = 'boton-trazo';
+      bt.textContent = '¿Cómo obtenemos el trazo?';
+      bt.setAttribute('aria-expanded', String(trazoAbierto)); bt.setAttribute('aria-controls', 'trazo-texto');
+      fila.append(bt);
+      const expl = el('div', 'trazo-explica'); expl.id = 'trazo-texto'; expl.hidden = !trazoAbierto;
       const e1 = el('div', 'trazo-etiquetas');
       e1.append(el('span', 'etiqueta', 'ESTIMADO · Nivel C'));
-      if (d.estado === 'con trazo') e1.append(el('span', 'etiqueta ' + (d.trazo_origen === 'ESQUEMÁTICO' ? 'esq' : 'osrm'), d.trazo_origen === 'ESQUEMÁTICO' ? 'ESQUEMÁTICO' : 'calles OSM (OSRM)'));
-      traz.append(e1);
+      if (conTrazo) e1.append(el('span', 'etiqueta ' + (esq ? 'esq' : 'osrm'), esq ? 'ESQUEMÁTICO' : 'calles OSM (OSRM)'));
+      expl.append(e1);
       const con = d.paradas.filter((p) => p.lat != null).length;
       let txt;
-      if (d.estado !== 'con trazo') txt = 'Sin trazo: ' + (d.motivo || 'falta el dato') + '.';
-      else if (d.trazo_origen === 'ESQUEMÁTICO') txt = 'Trazo punteado ESQUEMÁTICO: ' + d.motivo + '. No sigue las calles ni es el recorrido real.';
+      if (!conTrazo) txt = 'Sin trazo: ' + (d.motivo || 'falta el dato') + '.';
+      else if (esq) txt = 'Trazo punteado ESQUEMÁTICO: ' + d.motivo + '. No sigue las calles ni es el recorrido real.';
       else txt = 'Trazo punteado ESTIMADO sobre calles de OpenStreetMap, calculado al construir el dato (no durante el uso). ' + con + ' de ' + d.paradas.length + ' paradas con punto; las SIN PUNTO no entran al trazo.';
-      traz.append(el('p', null, txt));
+      expl.append(el('p', null, txt));
+      bt.addEventListener('click', () => { trazoAbierto = !trazoAbierto; expl.hidden = !trazoAbierto; bt.setAttribute('aria-expanded', String(trazoAbierto)); });
+      traz.append(fila, expl);
       cont.append(traz);
 
-      // Paradas en orden con su número oficial.
-      const det = el('details', 'paradas-lista');
-      det.open = true;
-      det.append(el('summary', null, 'Paradas en orden · ' + d.paradas.length));
-      const ol = el('ol');
+      // Paradas en orden (ajuste 1): línea de tiempo vertical, círculos unidos por una línea y el nombre a la
+      // derecha; sin código de parada. El estado se ve en el círculo (lleno / punteado / hueco gris).
+      const n = d.paradas.length;
+      const ol = el('ol', 'linea-paradas');
       for (const p of d.paradas) {
-        const li = el('li');
+        const li = el('li', p.orden === 1 ? 'primera' : p.orden === n ? 'ultima' : '');
         const b = el('button', 'parada-fila');
         b.type = 'button'; b.dataset.orden = String(p.orden);
-        b.setAttribute('aria-label', 'Parada ' + p.orden + ': ' + p.nombre + ', ' + p.numero + ', ' + p.estado);
-        b.append(el('span', 'ord', String(p.orden)));
-        const t = el('span', 'pf-texto');
-        t.append(el('b', null, p.nombre));
-        t.append(el('small', null, p.numero + ' · ' + p.estado));
-        b.append(t);
+        b.dataset.codigo = p.numero; b.dataset.estado = p.estado; // solo para pruebas: nunca visible
+        b.setAttribute('aria-label', 'Parada ' + p.orden + ': ' + p.nombre + ', ' + (ESTADO_TXT[p.estado] || p.estado));
+        b.append(el('span', 'pf-nodo ' + (ESTADO_CLASE[p.estado] || 'sinpunto')), el('span', 'pf-nombre', p.nombre));
+        b.querySelector('.pf-nodo').setAttribute('aria-hidden', 'true');
         b.addEventListener('click', () => alParada && alParada(p.orden));
         li.append(b);
         ol.append(li);
       }
-      det.append(ol);
-      cont.append(det);
+      cont.append(ol);
+      const ley = el('p', 'lp-leyenda');
+      for (const [clase, txt2] of [['ubicado', 'En el mapa'], ['aprox', 'Aproximado'], ['sinpunto', 'Sin punto']]) {
+        const it = el('span', 'lp-ley-item'); it.append(el('span', 'pf-nodo ' + clase), txt2); ley.append(it);
+      }
+      cont.append(ley);
       cont.append(pie(d));
     }
 
     function pie(d) {
       const p = el('div', 'detalle-pie');
-      p.append(el('span', 'etiqueta', 'Nivel C'));
+      p.append(el('span', 'etiqueta', 'ESTIMADO'));
       p.append(el('p', 'detalle-aviso', 'Datos en proceso de validación'));
-      if (d) p.append(el('p', 'detalle-aviso', 'Paradas oficiales por sentido; el punto en el mapa es ESTIMADO (OpenStreetMap). Las que dicen SIN PUNTO no se dibujan.'));
+      if (d) p.append(el('p', 'detalle-aviso', 'Paradas oficiales por sentido; el punto en el mapa es ESTIMADO (OpenStreetMap). Las de círculo hueco gris (sin punto) no se dibujan.'));
       return p;
     }
 

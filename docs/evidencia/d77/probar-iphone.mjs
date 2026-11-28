@@ -1,59 +1,85 @@
-// D-77 · fase C: prueba de usuario en WebKit (motor de Safari) con devices['iPhone 13'], solo con toques y teclado,
-// como la usaría un sanjuanense la primera vez. Abre app.html por file:// SIN parámetros y localiza todo por su
-// texto visible o su rol. No evalúa JS para avanzar (solo para MEDIR: tamaños de toque y desbordes).
-// Uso: node docs/evidencia/d77/probar-iphone.mjs        (capturas en docs/evidencia/d77/iphone/)
+// D-77 · Ajuste 1 · prueba de USUARIO en WebKit (motor de Safari) con devices['iPhone 13'], desde cero, solo con toques
+// y teclado, como la usaría un sanjuanense la primera vez (lección 5). Abre app.html por file://. Localiza todo por su
+// texto visible o su rol. El JS solo se usa para MEDIR (tamaños, desbordes, textos) y para congelar el reloj de la demo
+// en los pasos de medición (e y g), nunca para avanzar por la app.
+// Uso:  node docs/evidencia/d77/probar-iphone.mjs            (capturas en docs/evidencia/d77/iphone/)
+//       DEFECTO=1 node docs/evidencia/d77/probar-iphone.mjs  (lección 15: inyecta «P-3107» y «EN VIVO» y exige que los
+//                                                              pasos c y e pasen a FALLA; no escribe capturas ni json)
 import { webkit, devices } from 'playwright';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import vm from 'node:vm';
 
+const DEFECTO = process.env.DEFECTO === '1';
 const aqui = dirname(fileURLToPath(import.meta.url));
 const dirCap = join(aqui, 'iphone');
 mkdirSync(dirCap, { recursive: true });
+if (!DEFECTO) for (const f of readdirSync(dirCap)) if (/\.(jpg|json)$/.test(f)) rmSync(join(dirCap, f));   // capturas viejas: no se mezclan
 const raiz = join(aqui, '..', '..', 'maquetas', 'integral');
-const URL_APP = pathToFileURL(join(raiz, 'app.html')).href;       // SIN parámetros
-const URL_FICHA = pathToFileURL(join(raiz, 'ficha.html')).href;
+const URL_APP = pathToFileURL(join(raiz, 'app.html')).href;
+const RE_CODIGO = /P-\d{3,}/;            // código de parada a la vista (ajuste 1: no debe verse)
+const RE_ENVIVO = /EN\s+VIVO/i;          // regla 2: nunca
 
 const b = await webkit.launch();
-const ctx = await b.newContext({ ...devices['iPhone 13'] });
-let p = await ctx.newPage();
+const IPHONE = { ...devices['iPhone 13'] };
+const IPHONE_320 = { ...devices['iPhone 13'], viewport: { width: 320, height: 640 }, screen: { width: 320, height: 640 } };
 const errores = [];
-p.on('pageerror', (e) => errores.push(e.message));
-p.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource|net::ERR/.test(m.text())) errores.push(m.text()); });
+let p = null;
+function nuevoContexto(opciones, etq) {
+  return b.newContext(opciones).then(async (c) => {
+    const pg = await c.newPage();
+    pg.on('pageerror', (e) => errores.push(`[${etq}] ${e.message}`));
+    pg.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource|net::ERR/.test(m.text())) errores.push(`[${etq}] ${m.text()}`); });
+    return { c, pg };
+  });
+}
 
-const resultados = [];   // { paso, ok, vio, notas[] }
+let ETQ = '';        // '' (390) o '@320'
 let nCap = 0;
 async function cap(nombre) {
+  if (DEFECTO) return '(sin captura en modo DEFECTO)';
   nCap++;
-  const f = `${String(nCap).padStart(2, '0')}-${nombre}.jpg`;
+  const f = `${String(nCap).padStart(2, '0')}-${ETQ ? 'w320-' : ''}${nombre}.jpg`;
   await p.screenshot({ path: join(dirCap, f), type: 'jpeg', quality: 80, scale: 'css' });
   return f;
 }
 
-// El dedo: desliza hasta el elemento (como lo haría el usuario) y toca en su centro con un toque real de pantalla.
-// Si en ese punto hay OTRA cosa encima (por ejemplo los botones +/− del mapa), el toque caería en ella:
-// se reporta como «tapado» y no se toca, salvo con { aunTapado: true } (para ver qué pasa de verdad).
-async function dedo(loc, desc, { aunTapado = false } = {}) {
+// El dedo: desliza hasta el elemento y toca en su centro con un toque real de pantalla. Si en ese punto hay OTRA cosa
+// encima, el toque caería en ella: se reporta «tapado» y no se toca.
+async function dedo(loc, desc) {
   const el = loc.first();
   await el.waitFor({ state: 'attached', timeout: 4000 });
   await el.evaluate((e) => e.scrollIntoView({ block: 'center', inline: 'nearest' }));
-  await p.waitForTimeout(300);
+  await p.waitForTimeout(250);
   const box = await el.boundingBox();
   if (!box || !box.width || !box.height) throw new Error(`«${desc}» no tiene tamaño visible`);
   const x = box.x + box.width / 2, y = box.y + box.height / 2;
   const golpe = await el.evaluate((e, [x, y]) => {
     const t = document.elementFromPoint(x, y);
-    const ok = !!t && (e === t || e.contains(t) || t.contains(e) || (!!e.closest('label') && e.closest('label').contains(t)));
-    const quien = t ? ((t.closest('button,a,label,summary,select,input') || t).getAttribute('aria-label') || (t.closest('button,a,label,summary,select,input') || t).title || t.className || t.tagName) : 'nada';
-    return { ok, quien: String(quien).slice(0, 50) };
+    const ok = !!t && (e === t || e.contains(t) || t.contains(e));
+    const q = t && (t.closest('button,a,label,summary,select,input') || t);
+    return { ok, quien: String(q ? (q.getAttribute('aria-label') || q.title || q.className || q.tagName) : 'nada').slice(0, 50) };
   }, [x, y]);
-  if (!golpe.ok && !aunTapado) throw new Error(`al tocar «${desc}» el dedo cae en otra cosa: «${golpe.quien}» (tapado)`);
+  if (!golpe.ok) throw new Error(`al tocar «${desc}» el dedo cae en otra cosa: «${golpe.quien}» (tapado)`);
   await p.touchscreen.tap(x, y);
   return golpe;
 }
 
-// Medidas: todo lo tocable y visible mide ≥ 40 px; nada interactivo se sale de la pantalla; sin scroll de lado.
+const visible = async (loc, ms = 1500) => { try { await loc.first().waitFor({ state: 'visible', timeout: ms }); return true; } catch (e) { return false; } };
+const texto = async (loc) => ((await loc.first().innerText().catch(() => '')) || '').replace(/\s+/g, ' ').trim();
+const pagina = () => p.evaluate(() => document.body.innerText.replace(/\s+/g, ' '));
+// Textos que ve o lee el usuario: lo visible (innerText) y lo que lee un lector de pantalla (aria-label, title, alt).
+const atributos = () => p.evaluate(() => [...document.querySelectorAll('[aria-label],[title],[alt]')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.height && getComputedStyle(e).visibility !== 'hidden'; }).map((e) => [e.getAttribute('aria-label'), e.title, e.getAttribute('alt')].filter(Boolean).join(' | ')).join(' || '));
+
+// Defecto de la lección 15: un nodo VISIBLE con el texto prohibido, puesto desde aquí, sin tocar la maqueta.
+async function inyectar(txt) {
+  if (!DEFECTO) return;
+  await p.evaluate((t) => { const d = document.createElement('div'); d.id = 'defecto-inyectado'; d.textContent = t; d.style.cssText = 'position:fixed;left:4px;top:120px;z-index:99999;background:#fff;padding:2px;font:12px sans-serif'; document.body.append(d); }, txt);
+}
+async function quitarInyectado() { if (DEFECTO) await p.evaluate(() => document.getElementById('defecto-inyectado')?.remove()); }
+
+// Medidas: tocables ≥ 40 px, nada interactivo fuera de pantalla, sin scroll de lado, nada desborda a lo ancho.
 async function medir() {
   return p.evaluate(() => {
     const W = innerWidth, H = innerHeight;
@@ -64,477 +90,498 @@ async function medir() {
       if (r.bottom <= 0 || r.top >= H || r.right <= 0 || r.left >= W) return null;
       const cx = Math.min(Math.max(r.left + r.width / 2, 1), W - 1), cy = Math.min(Math.max(r.top + r.height / 2, 1), H - 1);
       const t = document.elementFromPoint(cx, cy);
-      if (!t || !(e === t || e.contains(t) || t.contains(e))) return null;   // tapado o recortado por otro elemento
+      if (!t || !(e === t || e.contains(t) || t.contains(e))) return null;
       return r;
     };
-    const objetivos = document.querySelectorAll('button, a[href], select, summary, [role=button], .leaflet-marker-icon, input:not([type=radio]):not([type=hidden]), label:has(input[type=radio])');
-    for (const e of objetivos) {
+    for (const e of document.querySelectorAll('button, a[href], select, summary, [role=button], .leaflet-marker-icon, input:not([type=radio]):not([type=hidden]), label:has(input[type=radio])')) {
       const r = vis(e); if (!r) continue;
+      if (e.closest('.pie')) continue;   // atribución legal de Leaflet/OSM (obligatoria, regla 6): no cuenta como botón
       const nombre = (e.getAttribute('aria-label') || e.title || e.textContent || e.className || e.tagName).trim().replace(/\s+/g, ' ').slice(0, 40);
       if (r.width < 40 || r.height < 40) chicos.push(`${e.tagName.toLowerCase()} «${nombre}» ${Math.round(r.width)}×${Math.round(r.height)}`);
       if (r.right > W + 0.5 || r.left < -0.5) fuera.push(`${nombre} ${Math.round(r.left)}–${Math.round(r.right)}`);
     }
-    // Botones de las capas flotantes que otra cosa tapa (el dedo caería en lo de encima).
-    const tapados = [];
-    const menuAbierto = !!document.querySelector('#hoja') && !document.querySelector('#hoja').classList.contains('cerrada');
-    const bienvenidaAbierta = !!document.querySelector('#bienvenida') && !document.querySelector('#bienvenida').hidden;
-    const sel = bienvenidaAbierta ? '.bienvenida button' : menuAbierto ? '' : '.ficha-est button, .chip-ruta button, .barra button';
-    for (const e of (sel ? document.querySelectorAll(sel) : [])) {
-      if (e.closest('[hidden]')) continue;
-      const r = e.getBoundingClientRect(); if (!r.width || !r.height || r.bottom <= 0 || r.top >= H) continue;
-      const t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-      if (t && !(e === t || e.contains(t) || t.contains(e))) tapados.push(`«${(e.getAttribute('aria-label') || e.textContent).trim().slice(0, 30)}» (${Math.round(r.width)}×${Math.round(r.height)}) tapado por «${(t.closest('button,a') || t).getAttribute('aria-label') || t.title || t.className || t.tagName}»`);
+    // Cualquier elemento visible cuyo borde derecho pase del ancho (desborde horizontal real, no solo de lo tocable).
+    let maxDer = 0, quien = '';
+    for (const e of document.querySelectorAll('body *')) {
+      if (e.closest('.leaflet-container') && !e.closest('.leaflet-control, .bus-mapa')) continue;   // mosaicos del mapa: recortados por el mapa
+      if (e.closest('svg') && e.tagName !== 'svg') continue;
+      const r = e.getBoundingClientRect(); const cs = getComputedStyle(e);
+      if (!r.width || !r.height || cs.display === 'none' || cs.visibility === 'hidden') continue;
+      if (e.closest('[hidden], .cerrada')) continue;
+      if (r.right > maxDer) { maxDer = r.right; quien = (e.className && e.className.baseVal === undefined ? '.' + String(e.className).split(' ')[0] : e.tagName); }
     }
-    // Textos de las capas visibles (ficha, barra, chip, menú abierto, bienvenida): no se salen de su caja ni de la pantalla.
-    const cajas = [...document.querySelectorAll('.barra, .chip-ruta, .ficha-est, .bienvenida, .aviso-mapa, .pie, .hoja:not(.cerrada)')].filter((c) => !c.hidden && c.getBoundingClientRect().width);
-    for (const c of cajas) {
-      const rc = c.getBoundingClientRect();
-      if (rc.right > W + 0.5 || rc.left < -0.5) fuera.push(`caja .${c.className.split(' ')[0]} ${Math.round(rc.left)}–${Math.round(rc.right)}`);
-      if (c.matches('.ficha-est, .chip-ruta') && rc.bottom > H + 0.5) fuera.push(`caja .${c.className.split(' ')[0]} baja hasta ${Math.round(rc.bottom)} (pantalla ${H})`);
-      for (const e of c.querySelectorAll('*')) {
-        if (e.closest('svg') && e.tagName !== 'svg') continue;
-        const r = e.getBoundingClientRect(); if (!r.width || !r.height) continue;
-        if (e.closest('[hidden]')) continue;
-        const dentroScroll = c.matches('.hoja') && (r.bottom > rc.bottom + 1 || r.top < rc.top - 1);
-        if (dentroScroll) continue;
-        if (r.right > rc.right + 1.5 || r.left < rc.left - 1.5) fuera.push(`${(e.className && e.className.baseVal === undefined ? '.' + e.className : e.tagName)} sale de .${c.className.split(' ')[0]} (${Math.round(r.left)}–${Math.round(r.right)} vs ${Math.round(rc.left)}–${Math.round(rc.right)})`);
-      }
-    }
-    return { W, H, scrollLado: document.documentElement.scrollWidth - W, scrollAlto: document.documentElement.scrollHeight - H, chicos: [...new Set(chicos)], tapados, fuera: [...new Set(fuera)].slice(0, 8) };
+    const cuerpo = document.querySelector('#hoja .hoja-cuerpo');
+    return { W, H, scrollLado: document.documentElement.scrollWidth - W, scrollAlto: document.documentElement.scrollHeight - H,
+      bodySW: document.body.scrollWidth, cuerpoSW: cuerpo ? cuerpo.scrollWidth - cuerpo.clientWidth : 0, maxDer: Math.round(maxDer * 10) / 10, quienMaxDer: quien,
+      chicos: [...new Set(chicos)], fuera: [...new Set(fuera)].slice(0, 8) };
   });
 }
 
+const resultados = [];   // { paso, titulo, ok, vio, notas[], capturas[] }
+const anchos = {};       // `${etq}${paso}` → medida de ancho
 async function paso(id, titulo, fn) {
-  const r = { paso: id, titulo, ok: false, vio: '', notas: [], capturas: [], medida: null };
-  console.log(`\n── ${id}) ${titulo}`);
+  const r = { paso: id + ETQ, titulo, ok: false, vio: '', notas: [], capturas: [] };
+  console.log(`\n── ${r.paso}) ${titulo}`);
   try { await fn(r); }
-  catch (e) { r.ok = false; r.notas.push('ERROR: ' + String(e.message).split('\n')[0].slice(0, 220)); try { r.capturas.push(await cap(`${id}-error`)); } catch (_) { /* nada */ } }
+  catch (e) { r.ok = false; r.notas.push('ERROR: ' + String(e.message).split('\n')[0].slice(0, 240)); try { r.capturas.push(await cap(`${id}-error`)); } catch (_) { /* nada */ } }
+  await quitarInyectado().catch(() => {});
   resultados.push(r);
-  console.log(`${r.ok ? 'PASA ' : 'FALLA'} ${id}) vio: ${r.vio}`);
+  console.log(`${r.ok ? 'PASA ' : 'FALLA'} ${r.paso}) vio: ${r.vio}`);
   for (const n of r.notas) console.log('     · ' + n);
-  for (const c of r.capturas) console.log('     📷 ' + c);
+  for (const c of r.capturas) console.log('     foto ' + c);
 }
-const visible = async (loc, ms = 1500) => { try { await loc.first().waitFor({ state: 'visible', timeout: ms }); return true; } catch (e) { return false; } };
-const texto = async (loc) => ((await loc.first().innerText().catch(() => '')) || '').replace(/\s+/g, ' ').trim();
-const pagina = () => p.evaluate(() => document.body.innerText.replace(/\s+/g, ' '));
-async function conMedida(r, nombre) { const m = await medir(); r.medida = m; r.capturas.push(await cap(nombre)); return m; }
-function anotarMedida(r, m, etq = '') {
-  const pre = etq ? `[${etq}] ` : '';
-  if (m.scrollLado > 0) { r.ok = false; r.notas.push(pre + `scroll de lado: ${m.scrollLado} px`); }
-  if (m.fuera.length) { r.ok = false; r.notas.push(pre + 'fuera de pantalla: ' + m.fuera.join(' | ')); }
-  if (m.tapados && m.tapados.length) { r.ok = false; r.notas.push(pre + 'botón TAPADO: ' + m.tapados.join(' | ')); }
+// Captura + medida + desborde. Si hay desborde horizontal el paso FALLA (también a 390).
+async function medirYCapturar(r, id, nombre) {
+  const m = await medir();
+  r.capturas.push(await cap(nombre));
+  anchos[`${ETQ}${id}`] = anchos[`${ETQ}${id}`] || [];
+  anchos[`${ETQ}${id}`].push({ vista: nombre, W: m.W, scrollLado: m.scrollLado, bodySW: m.bodySW, cuerpoSW: m.cuerpoSW, maxDer: m.maxDer, quienMaxDer: m.quienMaxDer });
+  if (m.scrollLado > 0 || m.bodySW > m.W || m.cuerpoSW > 0 || m.maxDer > m.W + 0.5) { r.ok = false; r.notas.push(`[${nombre}] DESBORDE horizontal: scrollWidth-ancho=${m.scrollLado}, body=${m.bodySW}, hoja=${m.cuerpoSW}, borde derecho máx ${m.maxDer} (${m.quienMaxDer}) vs ${m.W}`); r.desborde = true; }
+  if (m.fuera.length) { r.notas.push(`[${nombre}] tocables fuera de pantalla: ` + m.fuera.join(' | ')); }
   if (m.chicos.length) {
     const marc = m.chicos.filter((c) => /^div «Parada /.test(c)), resto = m.chicos.filter((c) => !/^div «Parada /.test(c));
-    r.notas.push(pre + `toques < 40 px: ` + [marc.length ? `${marc.length} marcadores de parada en el mapa (24×24)` : '', ...resto].filter(Boolean).join(' | '));
+    r.notas.push(`[${nombre}] tocables < 40 px: ` + [marc.length ? `${marc.length} marcadores de parada del mapa` : '', ...resto].filter(Boolean).join(' | '));
   }
+  return m;
 }
-const reloj = () => p.evaluate(() => new Date().toTimeString().slice(0, 5));
+async function chequeoTextos(r, nombre) {
+  const t = await pagina(), a = await atributos();
+  const cod = t.match(RE_CODIGO), codA = a.match(RE_CODIGO), viv = t.match(RE_ENVIVO), vivA = a.match(RE_ENVIVO);
+  if (cod || codA) r.notas.push(`[${nombre}] CÓDIGO de parada visible: ${cod ? '«' + cod[0] + '» en el texto' : ''} ${codA ? '«' + codA[0] + '» en etiquetas de accesibilidad' : ''}`);
+  if (viv || vivA) r.notas.push(`[${nombre}] «EN VIVO» presente: ${viv ? 'en el texto' : ''} ${vivA ? 'en etiquetas' : ''}`);
+  return { texto: t, codigo: !!(cod || codA), enVivo: !!(viv || vivA) };
+}
+const todosTextos = { codigo: [], enVivo: [] };   // pantallas donde apareció, para el cierre
+const acumular = (nombre, ch) => { if (ch.codigo) todosTextos.codigo.push(ETQ + nombre); if (ch.enVivo) todosTextos.enVivo.push(ETQ + nombre); };
 
-let ida = {};   // datos del sentido IDA de la R1 para comparar con la vuelta
 
-// ═════════ a) Al abrir ═════════
-await paso('a', 'Al abrir: mapa completo, ☰, «¿A dónde quieres ir?» y botón de paradas, sin scroll', async (r) => {
-  await p.goto(URL_APP); await p.waitForTimeout(2500);
-  const hayBienvenida = await visible(p.getByRole('dialog'));
-  r.notas.push('Sale «Así funciona» (bienvenida) la primera vez: ' + (hayBienvenida ? 'sí' : 'no'));
-  const m0 = await conMedida(r, 'a-al-abrir');   // con la bienvenida encima, como la ve el usuario
-  r.notas.push('Con la bienvenida: ' + (m0.chicos.length ? m0.chicos.length + ' toques < 40 px: ' + m0.chicos.join(' | ') : 'todos los toques ≥ 40 px') + (m0.fuera.length ? ' | FUERA: ' + m0.fuera.join(' | ') : ''));
-  if (hayBienvenida) await p.getByRole('button', { name: 'Cerrar', exact: true }).tap();
-  await p.waitForTimeout(500);
-  const menu = p.getByRole('button', { name: 'Menú de rutas' });
-  const buscar = p.getByRole('button', { name: '¿A dónde quieres ir?' });
-  const paradas = p.getByRole('button', { name: 'Ver paradas de la ruta elegida' });
-  const mapa = p.getByRole('main', { name: /Mapa de San Juan del Río/ });
-  const v = { mapa: await visible(mapa), menu: await visible(menu), buscar: await visible(buscar), paradas: await visible(paradas), dialogo: await visible(p.getByRole('dialog'), 300) };
-  const m = await conMedida(r, 'a-inicio-sin-bienvenida');
-  const cuadro = await mapa.first().boundingBox();
-  const ocupa = Math.round(100 * cuadro.width * cuadro.height / (m.W * m.H));
-  r.vio = `mapa ${v.mapa ? 'sí' : 'NO'} (ocupa ${ocupa} % de la pantalla), ☰ ${v.menu ? 'sí' : 'NO'}, «¿A dónde quieres ir?» ${v.buscar ? 'sí' : 'NO'}, botón de paradas ${v.paradas ? 'sí' : 'NO'}, bienvenida cerrada ${!v.dialogo ? 'sí' : 'NO'}; pantalla ${m.W}×${m.H}, scroll de lado ${m.scrollLado}, de alto ${m.scrollAlto}`;
-  r.ok = v.mapa && v.menu && v.buscar && v.paradas && !v.dialogo && m.scrollLado <= 0 && m.scrollAlto <= 0 && ocupa >= 99;
-  anotarMedida(r, m);
-});
+// ¿El texto recién desplegado cabe en la ficha sin tener que deslizarla por dentro? (aspereza, no veredicto)
+async function cabeEnFicha(sel) {
+  return p.evaluate((sel) => {
+    const e = document.querySelector(sel), c = document.querySelector('#ficha-est'); if (!e || !c) return null;
+    const r = e.getBoundingClientRect(), rc = c.getBoundingClientRect();
+    const limite = Math.min(rc.bottom, innerHeight - 24);
+    return { falta_px: Math.max(0, Math.round(r.bottom - limite)), fichaDesliza: c.scrollHeight > c.clientHeight + 1 };
+  }, sel);
+}
 
-// ═════════ b) «Quiero ver la ruta 1» ═════════
-await paso('b', 'Quiero ver la ruta 1: ☰ y tarjeta R1; trazo punteado y «ESTIMADO · Nivel C»', async (r) => {
-  await dedo(p.getByRole('button', { name: 'Menú de rutas' }), '☰'); await p.waitForTimeout(700);
-  r.notas.push(`Tarjetas de ruta con insignia R en el menú: ${await p.getByLabel('Las rutas').getByRole('button').count()} (en total, con las T)`);
-  await cap('b-menu-abierto');
-  const r1 = p.getByLabel('Las rutas').getByRole('button', { name: /^R1: / });
-  r.notas.push('Tarjeta: ' + (await r1.first().getAttribute('aria-label')));
-  await dedo(r1, 'tarjeta R1'); await p.waitForTimeout(900);
-  const menuTxt = await texto(p.locator('#detalle-datos'));
-  ida = { paradas: (menuTxt.match(/(\d+)\s*paradas/) || [])[1], dur: (menuTxt.match(/(\d+)\s*min/) || [])[1], texto: menuTxt };
-  const estimadoMenu = /ESTIMADO · NIVEL C/i.test(menuTxt);
-  const m = await conMedida(r, 'b-detalle-R1-menu');
-  // Cierra el menú como lo haría un usuario (✕) para ver el mapa y el trazo.
-  await dedo(p.getByRole('button', { name: 'Cerrar el menú' }), '✕ del menú'); await p.waitForTimeout(1300);
-  const chipTxt = await texto(p.locator('.chip-ruta'));
-  const trazo = await p.evaluate(() => { const l = [...document.querySelectorAll('path.trazo-punteado')]; return { n: l.length, dash: l[0] ? getComputedStyle(l[0]).strokeDasharray : null }; });
-  const m2 = await conMedida(r, 'b-mapa-con-trazo');
-  r.vio = `menú: «${menuTxt.slice(0, 150)}…»; «ESTIMADO · Nivel C» en el menú: ${estimadoMenu ? 'sí' : 'NO'}; chip: «${chipTxt}»; trazo punteado en el mapa: ${trazo.n ? 'sí (dasharray ' + trazo.dash + ')' : 'NO'}`;
-  r.ok = estimadoMenu && /ESTIMADO · Nivel C/i.test(chipTxt) && trazo.n > 0 && !!trazo.dash && trazo.dash !== 'none';
-  anotarMedida(r, m, 'menú'); anotarMedida(r, m2, 'mapa');
-  r.notas.push(`R1 IDA: ${ida.paradas} paradas, duración ${ida.dur} min (en el menú)`);
-});
+const cerrarBienvenida = async () => { const d = p.getByRole('button', { name: 'Cerrar', exact: true }); if (await visible(d, 800)) { await dedo(d, 'cerrar bienvenida'); await p.waitForTimeout(400); } };
+const congelar = () => p.evaluate(() => window.SJDR_APP.RELOJ.congelar(true));
+const abrirMenu = async () => { if (!(await p.evaluate(() => !document.querySelector('#hoja').classList.contains('cerrada')))) { await dedo(p.getByRole('button', { name: 'Menú de rutas' }), '☰'); await p.waitForTimeout(700); } };
 
-// ═════════ c) ¿Cuándo pasa el camión por mi parada? ═════════
-await paso('c', '¿Cuándo pasa el camión por mi parada? (R1, parada 5): próximo camión, ESTIMADO, EJEMPLO y «¿Cómo se calcula?»', async (r) => {
-  // El usuario vuelve al menú (☰), baja a la lista «Paradas en orden» y toca una.
-  await dedo(p.getByRole('button', { name: 'Menú de rutas' }), '☰'); await p.waitForTimeout(700);
-  const fila = p.getByRole('button', { name: /^Parada 5: / }).filter({ hasText: 'P-' });
-  r.notas.push('Parada tocada: ' + (await fila.first().getAttribute('aria-label')));
-  await fila.first().evaluate((e) => e.scrollIntoView({ block: 'center' }));
-  await cap('c-lista-paradas');
-  await dedo(fila, 'Parada 5 de la lista'); await p.waitForTimeout(900);
-  const ficha = p.getByRole('region', { name: 'Estimado de la parada' });
-  if (!(await visible(ficha))) throw new Error('no apareció la ficha de la parada');
-  const t = await texto(ficha);
-  const m = await conMedida(r, 'c-ficha-parada');
-  const min = (t.match(/≈\s*(\d+)\s*min/) || [])[1];
-  const tieneEst = /ESTIMADO/i.test(t), tieneEj = /EJEMPLO/.test(t);
-  ida.proximoApp = min; ida.horaApp = await reloj();
-  await dedo(p.getByRole('button', { name: '¿Cómo se calcula?' }), '¿Cómo se calcula?'); await p.waitForTimeout(500);
-  const formula = await texto(p.locator('#formula-texto'));
-  const m2 = await conMedida(r, 'c-formula');
-  r.vio = `ficha (hora ${ida.horaApp}): «${t.slice(0, 260)}»; fórmula: «${formula.slice(0, 330)}»`;
-  r.ok = !!min && tieneEst && tieneEj && /Así se calcula/.test(formula) && formula.length > 60;
-  r.notas.push(`próximo camión: ≈ ${min} min; ESTIMADO ${tieneEst ? 'sí' : 'NO'}; EJEMPLO ${tieneEj ? 'sí' : 'NO'}`);
-  anotarMedida(r, m, 'ficha'); anotarMedida(r, m2, 'ficha con fórmula');
-  // ¿Se puede cerrar la ficha con su ✕? (si otra cosa lo tapa, el toque cae en ella)
-  const zoomAntes = await p.evaluate(() => window.SJDR_APP.mapa.getZoom());
-  const golpe = await dedo(p.getByRole('button', { name: 'Cerrar', exact: true }), '✕ de la ficha', { aunTapado: true });
-  await p.waitForTimeout(700);
-  const sigue = await visible(ficha, 300);
-  const zoomDespues = await p.evaluate(() => window.SJDR_APP.mapa.getZoom());
-  await cap('c-tras-tocar-cerrar');
-  r.notas.push(`✕ de la ficha: el dedo cae en ${golpe.ok ? 'el ✕' : '«' + golpe.quien + '»'}; la ficha ${sigue ? 'SIGUE abierta' : 'se cerró'}; zoom del mapa ${zoomAntes} → ${zoomDespues}`);
-  if (!golpe.ok || sigue) { r.ok = false; r.notas.push('HALLAZGO: la ficha no se puede cerrar con su ✕ (lo tapan los botones del mapa)'); }
-  ida.fichaTxt = t;
-  // Para seguir con el flujo, el usuario cierra la ficha como pueda (vuelve a tocar el ☰ más adelante).
-});
+// ═════════════════════════ EL RECORRIDO DEL USUARIO ═════════════════════════
+const estado = {};   // lo que un paso le pasa al siguiente
+async function recorrido() {
+  // ───── a) Abre la app ─────
+  await paso('a', 'Al abrir: mapa completo con ☰, «¿A dónde quieres ir?» y botón de paradas, sin scroll', async (r) => {
+    await p.goto(URL_APP); await p.waitForTimeout(2500);
+    const hayBienvenida = await visible(p.getByRole('dialog'));
+    r.notas.push('Sale «Así funciona» la primera vez: ' + (hayBienvenida ? 'sí' : 'no'));
+    await medirYCapturar(r, 'a', 'a-al-abrir');
+    if (hayBienvenida) await p.getByRole('button', { name: 'Cerrar', exact: true }).tap();
+    await p.waitForTimeout(500);
+    const mapa = p.getByRole('main', { name: /Mapa de San Juan del Río/ });
+    const v = { mapa: await visible(mapa), menu: await visible(p.getByRole('button', { name: 'Menú de rutas' })), buscar: await visible(p.getByRole('button', { name: '¿A dónde quieres ir?' })), paradas: await visible(p.getByRole('button', { name: 'Ver paradas de la ruta elegida' })), dialogo: await visible(p.getByRole('dialog'), 300) };
+    const ok0 = !r.desborde;
+    r.ok = true;
+    const m = await medirYCapturar(r, 'a', 'a-inicio-sin-bienvenida');
+    const cuadro = await mapa.first().boundingBox();
+    const ocupa = Math.round(100 * cuadro.width * cuadro.height / (m.W * m.H));
+    const ch = await chequeoTextos(r, 'a'); acumular('a', ch);
+    r.vio = `mapa ${v.mapa ? 'sí' : 'NO'} (ocupa ${ocupa} %), ☰ ${v.menu ? 'sí' : 'NO'}, «¿A dónde quieres ir?» ${v.buscar ? 'sí' : 'NO'}, botón de paradas ${v.paradas ? 'sí' : 'NO'}, bienvenida cerrada ${!v.dialogo ? 'sí' : 'NO'}; pantalla ${m.W}×${m.H}, scroll de lado ${m.scrollLado}, de alto ${m.scrollAlto}`;
+    r.ok = ok0 && !r.desborde && v.mapa && v.menu && v.buscar && v.paradas && !v.dialogo && m.scrollLado <= 0 && m.scrollAlto <= 0 && ocupa >= 99;
+    // Un usuario sigue con la app abierta; para que el camión exista a una hora con servicio se reabre con la hora de la demo.
+    await p.goto(URL_APP + '?hora=10:15'); await p.waitForTimeout(2200); await cerrarBienvenida();
+  });
 
-// ═════════ d) Cambiar el sentido a la vuelta ═════════
-await paso('d', 'Cambiar a la vuelta: ¿cambian paradas, conteo y duración? (regla 10)', async (r) => {
-  await dedo(p.getByRole('button', { name: 'Menú de rutas' }), '☰'); await p.waitForTimeout(700);
-  await p.locator('#hoja .hoja-cuerpo').evaluate((e) => { e.scrollTop = 0; });
-  await p.waitForTimeout(200);
-  await dedo(p.getByText('Vuelta', { exact: false }).filter({ hasText: /→/ }), 'Vuelta'); await p.waitForTimeout(900);
-  const menuTxt = await texto(p.locator('#detalle-datos'));
-  const vu = { paradas: (menuTxt.match(/(\d+)\s*paradas/) || [])[1], dur: (menuTxt.match(/(\d+)\s*min/) || [])[1] };
-  const primeras = await p.getByRole('button', { name: /^Parada \d+: / }).filter({ hasText: 'P-' }).evaluateAll((els) => els.map((e) => e.getAttribute('aria-label')));
-  const m = await conMedida(r, 'd-vuelta-menu');
-  const sub = await texto(p.locator('#segmento'));
-  await dedo(p.getByRole('button', { name: 'Cerrar el menú' }), '✕ del menú'); await p.waitForTimeout(1300);
-  const chipTxt = await texto(p.locator('.chip-ruta'));
-  const m2 = await conMedida(r, 'd-vuelta-mapa');
-  r.vio = `IDA: ${ida.paradas} paradas, ${ida.dur} min. VUELTA: ${vu.paradas} paradas, ${vu.dur} min; selector «${sub}»; chip «${chipTxt}»; 1.ª parada de la vuelta: «${primeras[0]}»; última: «${primeras[primeras.length - 1]}»; lista con ${primeras.length} filas`;
-  r.ok = !!vu.paradas && !!vu.dur && (vu.paradas !== ida.paradas || vu.dur !== ida.dur) && /Vuelta/.test(chipTxt) && Number(vu.paradas) === primeras.length;
-  r.notas.push('Cada sentido con SU conteo y SU duración: ' + (vu.paradas !== ida.paradas ? 'conteo distinto' : 'MISMO conteo') + ', ' + (vu.dur !== ida.dur ? 'duración distinta' : 'MISMA duración'));
-  anotarMedida(r, m, 'menú vuelta'); anotarMedida(r, m2, 'mapa vuelta');
-  ida.vuelta = vu; ida.vueltaLista = primeras;
-});
+  // ───── b) ☰: icono junto a «SJDR Bus» y elegir R1 ─────
+  await paso('b', 'Abre ☰: icono nuevo junto a «SJDR Bus»; elige la R1', async (r) => {
+    r.ok = true;
+    await dedo(p.getByRole('button', { name: 'Menú de rutas' }), '☰'); await p.waitForTimeout(800);
+    const ico = await p.evaluate(() => {
+      const img = document.querySelector('#hoja .hoja-cabeza img'), h1 = document.querySelector('#hoja h1.nombre');
+      if (!img || !h1) return null;
+      const a = img.getBoundingClientRect(), t = h1.getBoundingClientRect();
+      return { carga: img.complete && img.naturalWidth > 0, w: Math.round(a.width), h: Math.round(a.height), izq: a.right <= t.left + 2, mismaFila: Math.abs((a.top + a.height / 2) - (t.top + t.height / 2)) < 20, titulo: h1.textContent.trim(), src: img.getAttribute('src') };
+    });
+    r.notas.push('Icono en el menú: ' + JSON.stringify(ico));
+    await medirYCapturar(r, 'b', 'b-menu-abierto');
+    const r1 = p.getByLabel('Las rutas').getByRole('button', { name: /^R1: / });
+    r.notas.push('Tarjeta: ' + (await r1.first().getAttribute('aria-label')));
+    await dedo(r1, 'tarjeta R1'); await p.waitForTimeout(900);
+    const enc = await texto(p.locator('#encabezado-ruta'));
+    await medirYCapturar(r, 'b', 'b-ruta-elegida');
+    const ch = await chequeoTextos(r, 'b'); acumular('b', ch);
+    r.vio = `icono ${ico ? (ico.carga ? 'cargado' : 'NO carga') + ` ${ico.w}×${ico.h}, a la izquierda de «${ico.titulo}» en la misma fila: ${ico.izq && ico.mismaFila ? 'sí' : 'NO'}` : 'NO existe'}; tras tocar R1, encabezado «${enc}»`;
+    r.ok = r.ok && !!ico && ico.carga && ico.izq && ico.mismaFila && ico.titulo === 'SJDR Bus' && /R1/.test(enc) && !ch.enVivo;
+  });
 
-// ═════════ e) Ruta sin datos ═════════
-await paso('e', 'Ruta sin datos (la segunda tarjeta): «dato por capturar» y NO minutos', async (r) => {
-  await dedo(p.getByRole('button', { name: 'Menú de rutas' }), '☰'); await p.waitForTimeout(700);
-  await p.locator('#hoja .hoja-cuerpo').evaluate((e) => { e.scrollTop = 0; });
-  await dedo(p.getByRole('button', { name: 'Cambiar de ruta: volver a las tarjetas' }), 'Cambiar ruta'); await p.waitForTimeout(700);
-  const segunda = p.getByLabel('Las rutas').getByRole('button').nth(1);
-  const nombre = await segunda.getAttribute('aria-label');
-  r.notas.push('Segunda tarjeta del menú: ' + nombre);
-  await cap('e-menu-tarjetas');
-  await dedo(segunda, 'segunda tarjeta'); await p.waitForTimeout(900);
-  const menuTxt = await texto(p.locator('#detalle-datos'));
-  const porCapturar = /dato por capturar/i.test(menuTxt);
-  const m = await conMedida(r, 'e-detalle-sin-datos');
-  // Y una parada de esa ruta
-  const fila = p.getByRole('button', { name: /^Parada 3: / }).filter({ hasText: 'P-' });
-  let fichaTxt = '';
-  if (await fila.count()) {
-    await dedo(fila, 'Parada 3 de la lista'); await p.waitForTimeout(800);
-    fichaTxt = await texto(p.getByRole('region', { name: 'Estimado de la parada' }));
-    await conMedida(r, 'e-ficha-sin-datos');
-  } else r.notas.push('La ruta no tiene lista de paradas');
-  const pag = await pagina();
-  const minutos = /≈\s*\d+\s*min/.test(pag);
-  r.vio = `${nombre}; detalle: «${menuTxt.slice(0, 200)}»; ficha de parada: «${fichaTxt.slice(0, 220)}»; ¿«≈ N min» en pantalla?: ${minutos ? 'SÍ' : 'no'}`;
-  r.ok = porCapturar && !minutos && /por capturar/i.test(fichaTxt || 'por capturar');
-  anotarMedida(r, m);
-});
+  // ───── c) Panel de la ruta ─────
+  await paso('c', 'Panel de la ruta: paradas en línea vertical con nombre, SIN códigos P-xxxx; «¿Cómo obtenemos el trazo?» y ESTIMADO junto al trazo', async (r) => {
+    r.ok = true;
+    const info = await p.evaluate(() => {
+      const li = [...document.querySelectorAll('#detalle-datos .linea-paradas li')];
+      const nodos = li.map((x) => x.querySelector('.pf-nodo')).filter(Boolean).map((n) => n.getBoundingClientRect());
+      const nombres = li.map((x) => (x.querySelector('.pf-nombre') || {}).textContent || '');
+      const izq = nodos.map((n) => Math.round(n.left + n.width / 2));
+      const tops = nodos.map((n) => n.top);
+      return { n: li.length, conNombre: nombres.filter((t) => t.trim().length > 2).length, mismaColumna: new Set(izq).size === 1, apilados: tops.every((t, i) => i === 0 || t > tops[i - 1]), primeros: nombres.slice(0, 3), encabezadoRepetido: /Paradas en orden/i.test(document.querySelector('#detalle-datos').innerText) };
+    });
+    r.notas.push('Lista: ' + JSON.stringify(info));
+    const cuerpo = p.locator('#hoja .hoja-cuerpo');
+    await cuerpo.evaluate((e) => { e.scrollTop = 0; });
+    await inyectar('P-3107');
+    await medirYCapturar(r, 'c', 'c-panel-ruta-arriba');
+    const ch = await chequeoTextos(r, 'c-panel'); acumular('c', ch);
+    await quitarInyectado();
+    // Enlace del trazo
+    const enlace = p.getByRole('button', { name: '¿Cómo obtenemos el trazo?' });
+    const hayEnlace = await visible(enlace, 800);
+    const pillTxt = await texto(p.locator('#detalle-datos .trazo-pill'));
+    let explica = '';
+    if (hayEnlace) {
+      await dedo(enlace, '¿Cómo obtenemos el trazo?'); await p.waitForTimeout(400);
+      explica = await texto(p.locator('#trazo-texto'));
+      await medirYCapturar(r, 'c', 'c-trazo-explicado');
+    }
+    const ch2 = await chequeoTextos(r, 'c-trazo'); acumular('c', ch2);
+    await p.locator('#detalle-datos .linea-paradas').first().evaluate((e) => e.scrollIntoView({ block: 'center' }));
+    await medirYCapturar(r, 'c', 'c-lista-paradas');
+    r.vio = `${info.n} paradas en línea vertical (misma columna ${info.mismaColumna}, apiladas ${info.apilados}, con nombre ${info.conNombre}); encabezado «Paradas en orden» ${info.encabezadoRepetido ? 'AÚN SALE' : 'ya no sale'}; códigos P-xxxx visibles: ${ch.codigo || ch2.codigo ? 'SÍ' : 'no'}; pastilla del trazo «${pillTxt}»; enlace ${hayEnlace ? 'sí' : 'NO'}; explicación: «${explica.slice(0, 160)}»`;
+    r.ok = r.ok && info.n > 5 && info.conNombre === info.n && info.mismaColumna && info.apilados && !info.encabezadoRepetido && !ch.codigo && !ch2.codigo && hayEnlace && /ESTIMADO/.test(pillTxt) && /ESTIMADO/.test(explica) && explica.length > 40;
+    estado.nParadas = info.n;
+  });
 
-// ═════════ f) Calcula tu ruta ═════════
-await paso('f', '«Calcula tu ruta» en app.html: escribir «centro», elegir el lugar, tocar la parada, tocar la ruta, leer el siguiente camión', async (r) => {
-  await p.goto(URL_APP); await p.waitForTimeout(2200);   // un usuario que vuelve a abrir la app
-  await dedo(p.getByRole('button', { name: '¿A dónde quieres ir?' }), '¿A dónde quieres ir?'); await p.waitForTimeout(800);
-  const campo = p.getByRole('textbox', { name: 'Destino' });
-  if (!(await visible(campo))) throw new Error('no se ve el campo de destino');
-  await cap('f-calcula-abierta');
-  const abierta = await texto(p.locator('#modo-calcula'));
-  r.notas.push('Panel recién abierto: «' + abierta.slice(0, 200) + '»');
-  await dedo(campo, 'campo Destino');
-  await p.keyboard.type('centro', { delay: 60 }); await p.waitForTimeout(600);
-  const m1 = await conMedida(r, 'f-escrito-centro');
-  const lugares = p.locator('#modo-calcula').getByRole('button', { name: /centro/i }).filter({ hasText: /·/ });
-  const nLug = await lugares.count();
-  const cuerpo = await texto(p.locator('#modo-calcula'));
-  r.notas.push(`Lugares ofrecidos para «centro»: ${nLug}. Texto del panel: «${cuerpo.slice(0, 230)}»`);
-  anotarMedida(r, m1);
-  // ¿Otros intentos de usuario? otras palabras, y «salgo de otro lugar»
-  const intentos = {};
-  for (const palabra of ['hospital', 'plaza', 'pedregoso', 'terminal']) {
-    await campo.fill(palabra); await p.waitForTimeout(300);
-    intentos[palabra] = await p.locator('#modo-calcula .calc-lugar').count();
-  }
-  r.notas.push('Otras palabras (lugares ofrecidos): ' + JSON.stringify(intentos));
-  await dedo(p.locator('#modo-calcula').getByRole('button', { name: 'Salgo de otro lugar' }), 'Salgo de otro lugar');
-  await p.keyboard.type('pedregoso', { delay: 50 }); await p.waitForTimeout(400);
-  const nOrigen = await p.locator('#modo-calcula [data-o]').count();
-  r.notas.push(`«Salgo de otro lugar» + «pedregoso»: ${nOrigen} lugares ofrecidos`);
-  const ejem = await p.locator('#modo-calcula [data-ej]').count();
-  r.notas.push(`Botones «un resultado ya calculado» (ejemplos): ${ejem}`);
-  await cap('f-sin-lugares');
-  if (!nLug) { r.vio = `escribí «centro» con el teclado y no ofrece ningún lugar («${cuerpo.slice(cuerpo.indexOf('No está'), cuerpo.indexOf('No está') + 120)}»); tampoco «hospital», «plaza», «pedregoso» ni «terminal», ni «Salgo de otro lugar»; no hay forma de calcular una ruta`; r.ok = false; return; }
-  // Corrección del orquestador (26 nov): la exploración de arriba dejó el campo con «terminal» y el
-  // origen cambiado; un usuario vuelve a abrir la app y escribe «centro» antes de elegir.
-  await p.goto(URL_APP); await p.waitForTimeout(2200);
-  await dedo(p.getByRole('button', { name: '¿A dónde quieres ir?' }), '¿A dónde quieres ir?'); await p.waitForTimeout(800);
-  await dedo(campo, 'campo Destino');
-  await p.keyboard.type('centro', { delay: 60 }); await p.waitForTimeout(600);
-  await dedo(lugares, 'lugar Centro'); await p.waitForTimeout(800);
-  await cap('f-lugar-elegido');
-  await dedo(p.locator('#modo-calcula').getByRole('button', { name: /Tu parada/ }), 'Tu parada'); await p.waitForTimeout(500);
-  await cap('f-parada-tocada');
-  const rutaBtn = p.locator('#modo-calcula').getByRole('button', { name: /Te deja a/ }).first();
-  const rutaTxt = await texto(rutaBtn);
-  await dedo(rutaBtn, 'ruta'); await p.waitForTimeout(1200);
-  const pag = await pagina();
-  const sig = (pag.match(/≈\s*\d+\s*min[^.]{0,60}/) || [])[0];
-  const m = await conMedida(r, 'f-ruta-elegida');
-  // Dos respuestas válidas (D-77 criterio 4): un número ESTIMADO, o «dato por capturar» sin número.
-  const porCapturar = /Dato por capturar/i.test(pag) && !sig;
-  r.vio = `ruta tocada «${rutaTxt}»; siguiente camión: ${sig ? '«' + sig + '»' : porCapturar ? 'sin número: «dato por capturar» (ruta sin datos)' : 'no aparece'}`;
-  r.ok = !!sig || porCapturar;
-  anotarMedida(r, m);
-});
+  // ───── d) Ficha de parada ─────
+  await paso('d', 'Toca una parada: ficha con mini iconos (5/N, flecha, R1), «≈ N min» grande, ESTIMADO y EJEMPLO; «¿Cómo se calcula?» → «Sale un camión cada…»', async (r) => {
+    r.ok = true;
+    const fila = p.locator('#detalle-datos .parada-fila[data-orden="5"]');
+    r.notas.push('Parada tocada: ' + (await fila.first().getAttribute('aria-label')));
+    await dedo(fila, 'Parada 5 de la lista'); await p.waitForTimeout(900);
+    const ficha = p.getByRole('region', { name: 'Estimado de la parada' });
+    if (!(await visible(ficha))) throw new Error('no apareció la ficha de la parada');
+    await inyectar('P-3107');
+    const m = await medirYCapturar(r, 'd', 'd-ficha-parada');
+    const ch = await chequeoTextos(r, 'd'); acumular('d', ch);
+    await quitarInyectado();
+    const f = await p.evaluate(() => {
+      const c = document.querySelector('#ficha-est');
+      const q = (s) => c.querySelector(s);
+      const num = q('.proximo-num b');
+      return { orden: (q('.mini-orden b') || {}).textContent, sentido: q('.mini-sentido') ? q('.mini-sentido').dataset.sentido + (q('.mini-sentido svg') ? ' (con flecha)' : ' (sin dibujo)') : null, insignia: (q('.mini-insignia') || {}).textContent,
+        numPx: num ? parseFloat(getComputedStyle(num).fontSize) : 0, minTxt: q('.proximo-num') ? q('.proximo-num').innerText.replace(/\s+/g, ' ') : null, data: (q('[data-proximo]') || {}).dataset ? q('[data-proximo]').dataset.proximo : null,
+        chips: [...c.querySelectorAll('.proximo-chips .px-chip')].map((x) => x.textContent), anim: !!q('.proximo-anim .px-bus'), texto: c.innerText.replace(/\s+/g, ' '), nombre: (q('.ficha-est-titulo b') || {}).textContent };
+    });
+    r.notas.push('Ficha: ' + JSON.stringify({ ...f, texto: undefined }));
+    // zonas táctiles de los dos enlaces
+    const zona = async (id) => { const bx = await p.locator('#' + id).first().boundingBox().catch(() => null); return bx ? { w: Math.round(bx.width), h: Math.round(bx.height) } : null; };
+    const zf = await zona('boton-formula'), zm = await zona('boton-mueve');
+    r.notas.push(`Zona táctil «¿Cómo se calcula?»: ${JSON.stringify(zf)}; «¿Qué lo mueve?»: ${JSON.stringify(zm)}`);
+    estado.data5 = f.data;
+    // «¿Cómo se calcula?» → «Sale un camión cada…»
+    const antes = await p.locator('#formula-texto').count();
+    await dedo(p.getByRole('button', { name: '¿Cómo se calcula?' }), '¿Cómo se calcula?'); await p.waitForTimeout(500);
+    const formula = await texto(p.locator('#formula-texto'));
+    await medirYCapturar(r, 'd', 'd-formula');
+    r.notas.push('Aspereza: «Sale un camión cada…» sin deslizar la ficha por dentro: ' + JSON.stringify(await cabeEnFicha('.formula-frec')));
+    const ch2 = await chequeoTextos(r, 'd-formula'); acumular('d', ch2);
+    const fuera = !/Sale un camión cada/.test(f.texto);
+    r.vio = `ficha de «${f.nombre}»: ${f.orden}, sentido ${f.sentido}, ${f.insignia}; «${f.minTxt}» (${f.numPx} px); chips ${JSON.stringify(f.chips)}; «Sale un camión cada…» antes de tocar: ${fuera ? 'no (bien)' : 'SÍ (debería ir dentro)'}; dentro de «¿Cómo se calcula?»: «${formula.slice(0, 200)}»`;
+    r.ok = r.ok && !!f.orden && new RegExp('^5/\\d+$').test(f.orden) && /IDA/.test(f.sentido || '') && /R1/.test(f.insignia || '') && /≈\s*\d+\s*min/.test(f.minTxt || '') && f.numPx >= 28
+      && f.chips.includes('ESTIMADO') && f.chips.includes('EJEMPLO') && f.anim && antes === 0 && fuera && /Sale un camión cada/.test(formula)
+      && !!zf && !!zm && zf.h >= 44 && zm.h >= 44 && !ch.codigo && !ch2.codigo
+      && !/parada 5 de|\bIda\b/i.test(f.texto.replace(/Sale un camión[^.]*\./, ''));
+    if (!(zf && zm && zf.h >= 44 && zm.h >= 44)) r.notas.push('FALLA zona táctil: se exigen ≥ 44 px de alto');
+  });
 
-// ═════════ f2) Lo mismo en el arnés prueba-calcula.html (con el catálogo cargado) ═════════
-// No es un camino del usuario (es la página de prueba de B2): sirve para saber si el resto del flujo funciona
-// cuando el catálogo de lugares sí está. Se anota aparte; no cuenta como paso a–g.
-const URL_ARNES = pathToFileURL(join(raiz, 'prueba-calcula.html')).href;
-await paso('f2', '(arnés, no es camino del usuario) «Calcula tu ruta» con catálogo: centro → lugar → parada → ruta → siguiente camión', async (r) => {
-  await p.goto(URL_ARNES + '?hora=10:00'); await p.waitForFunction('window.__listo === true', null, { timeout: 8000 });
-  await cap('f2-arnes-abierto');
-  await dedo(p.getByRole('textbox', { name: 'Destino' }), 'campo Destino');
-  await p.keyboard.type('centro', { delay: 60 }); await p.waitForTimeout(500);
-  const lug = p.getByRole('button', { name: /^Centro/ }).filter({ hasText: '·' });
-  const nLug = await lug.count();
-  const lista = await lug.evaluateAll((es) => es.map((e) => e.innerText.replace(/\s+/g, ' ')));
-  r.notas.push(`Lugares ofrecidos para «centro»: ${nLug}: ${JSON.stringify(lista.slice(0, 5))}`);
-  await cap('f2-escrito-centro');
-  await dedo(lug, 'lugar Centro'); await p.waitForTimeout(800);
-  const par = p.getByRole('button', { name: /Tu parada/ });
-  const parTxt = await texto(par);
-  await cap('f2-lugar-elegido');
-  await dedo(par, 'Tu parada'); await p.waitForTimeout(500);
-  await cap('f2-parada-tocada');
-  const rutas = p.getByRole('button', { name: /Te deja a/ });
-  const rutasTxt = await rutas.evaluateAll((es) => es.map((e) => e.innerText.replace(/\s+/g, ' ')));
-  r.notas.push('Parada recomendada: «' + parTxt + '». Rutas que pasan: ' + JSON.stringify(rutasTxt));
-  const rutaBtn = rutas.first();
-  await dedo(rutaBtn, 'ruta'); await p.waitForTimeout(1000);
-  const sig = await texto(p.locator('[data-r="sig-num"]'));
-  const ult = await p.evaluate(() => window.__ultimaRuta);
-  const m = await conMedida(r, 'f2-ruta-elegida');
-  r.vio = `parada «${parTxt}»; ruta ${JSON.stringify(ult)}; siguiente camión: «${sig}»`;
-  r.ok = /≈\s*\d+\s*min/.test(sig) && /ESTIMADO/i.test(sig);
-  ida.calcula = { sig, ult };
-  anotarMedida(r, m);
-});
+  // ───── e) Camión del mapa ─────
+  await paso('e', 'Cierra la ficha y toca el camión del mapa: barra con %, nota «Rumbo a la parada…»; explicación solo tras «¿Qué lo mueve?»; sin «EN VIVO»', async (r) => {
+    r.ok = true;
+    await dedo(p.locator('#cerrar-ficha-est'), '✕ de la ficha'); await p.waitForTimeout(600);
+    if (await visible(p.getByRole('region', { name: 'Estimado de la parada' }), 300)) throw new Error('la ficha no se cerró con su ✕');
+    await congelar();   // medición: que el camión no se mueva entre mirar y tocar
+    // Si el menú quedó abierto (teléfono), el usuario lo cierra con su ✕.
+    if (await p.evaluate(() => !document.querySelector('#hoja').classList.contains('cerrada'))) { await dedo(p.getByRole('button', { name: 'Cerrar el menú' }), '✕ del menú'); await p.waitForTimeout(1300); }
+    await p.waitForTimeout(800);
+    const camion = p.locator('.bus-mapa');
+    const hay = await visible(camion, 3000);
+    await medirYCapturar(r, 'e', 'e-mapa-con-camion');
+    if (!hay) throw new Error('no se ve ningún camión en el mapa a las 10:15');
+    const vis = await p.evaluate(() => { const e = document.querySelector('.bus-mapa'); const m = e.querySelector('.bus-mosaico-mapa'), ro = e.querySelector('.bus-rotulo'); return { rotulo: ro ? ro.textContent.trim() : null, fondo: m ? getComputedStyle(m).backgroundColor : null }; });
+    const rgb = (vis.fondo || '').match(/\d+/g) || [];
+    const verde = rgb.length >= 3 && +rgb[1] > +rgb[0] && +rgb[1] > +rgb[2];
+    r.notas.push(`Camión del mapa: pastilla «${vis.rotulo}», mosaico ${vis.fondo} (${verde ? 'verde' : 'NO verde'})`);
+    await dedo(camion, 'camión del mapa'); await p.waitForTimeout(900);
+    const ficha = p.getByRole('region', { name: 'Estimado de la parada' });
+    if (!(await visible(ficha))) throw new Error('no se abrió la ficha del camión');
+    await inyectar('EN VIVO');
+    await medirYCapturar(r, 'e', 'e-ficha-camion');
+    const ch = await chequeoTextos(r, 'e'); acumular('e', ch);
+    await quitarInyectado();
+    const f = await p.evaluate(() => { const c = document.querySelector('#ficha-est'); const pr = c.querySelector('.prog'); return { pct: pr ? pr.dataset.pct : null, numTxt: (c.querySelector('.prog-num') || {}).textContent, barra: !!c.querySelector('.prog-pista'), busEncima: !!c.querySelector('.prog-bus'), nota: (c.querySelector('.prog-nota') || {}).textContent, mueveVisible: !!c.querySelector('#mueve-texto'), chips: [...c.querySelectorAll('.etiqueta')].map((x) => x.textContent), titulo: /Autobús R1/.test(c.querySelector('.ficha-est-cab').innerText) }; });
+    r.notas.push('Ficha del camión (antes de «¿Qué lo mueve?»): ' + JSON.stringify(f));
+    estado.pctBus = f.pct;
+    await dedo(p.getByRole('button', { name: '¿Qué lo mueve?' }), '¿Qué lo mueve?'); await p.waitForTimeout(500);
+    const mueve = await texto(p.locator('#mueve-texto'));
+    await medirYCapturar(r, 'e', 'e-que-lo-mueve');
+    r.notas.push('Aspereza: texto de «¿Qué lo mueve?» sin deslizar la ficha por dentro: ' + JSON.stringify(await cabeEnFicha('#mueve-texto p:last-child')));
+    const ch2 = await chequeoTextos(r, 'e-mueve'); acumular('e', ch2);
+    r.vio = `camión con «${vis.rotulo}», mosaico ${verde ? 'verde' : 'NO verde'}; ficha: barra ${f.barra ? 'sí' : 'NO'} con ${f.numTxt} %, nota «${f.nota}», título de texto «Autobús R1» ${f.titulo ? 'SÍ (debería ser iconos)' : 'no'}; explicación visible antes de tocar: ${f.mueveVisible ? 'SÍ' : 'no (bien)'}; tras «¿Qué lo mueve?»: «${mueve.slice(0, 140)}»; «EN VIVO»: ${ch.enVivo || ch2.enVivo ? 'APARECE' : 'no aparece'}`;
+    r.ok = r.ok && hay && /R1\s*·\s*ESTIMADO/.test(vis.rotulo || '') && verde && f.barra && f.busEncima && /^\d+$/.test(f.numTxt || '') && /Rumbo a la parada/.test(f.nota || '') && !f.mueveVisible && !f.titulo && f.chips.includes('ESTIMADO') && /posición calculada/.test(mueve) && !ch.enVivo && !ch2.enVivo;
+  });
 
-// ═════════ g) ficha.html ═════════
-await paso('g', 'Abrir ficha.html: escribir en una casilla de la R1 y «Copiar como texto»', async (r) => {
-  // Midiendo lo copiado (Safari simulado no deja leer el portapapeles): se anota lo que la página manda a copiar.
-  await p.addInitScript(() => { window.__copiado = null; const c = navigator.clipboard; if (c && c.writeText) { const o = c.writeText.bind(c); c.writeText = (t) => { window.__copiado = t; return o(t).catch(() => { throw new Error('bloqueado'); }); }; } });
-  await p.goto(URL_FICHA); await p.waitForTimeout(800);
-  await cap('g-ficha-abierta');
-  const casillas = p.getByRole('spinbutton');
-  const nCas = await casillas.count();
-  r.notas.push(`Casillas numéricas en la página: ${nCas}`);
-  const primera = casillas.first();
-  const antes = await primera.inputValue();
-  await dedo(primera, 'primera casilla (R1 · Unidades)');
-  for (let i = 0; i < 4; i++) await p.keyboard.press('Backspace');   // el usuario borra el 4 de ejemplo
-  await p.keyboard.type('5', { delay: 60 });
-  const valor = await primera.inputValue();
-  const etiqueta = await texto(p.locator('article[data-ruta="U-001"] [data-tp="unidades"]'));
-  await dedo(p.getByRole('button', { name: /Copiar como texto/ }), 'Copiar como texto'); await p.waitForTimeout(700);
-  const aviso = await texto(p.locator('#msg'));
-  const copiado = await p.evaluate(() => window.__copiado);
-  const area = await p.locator('#salida-texto').inputValue();
-  const m = await conMedida(r, 'g-ficha-copiada');
-  const lineaR1 = (area.match(/R1 · [^\n]*\n[^\n]*\n[^\n]*/) || [''])[0].replace(/\n/g, ' ⏎ ');
-  r.vio = `la casilla traía «${antes}» (EJEMPLO); la borré y escribí 5 → «${valor}», etiqueta «${etiqueta}»; «Copiar como texto» → aviso «${aviso}»; texto generado (${area.length} caracteres): «${lineaR1}»`;
-  r.ok = valor === '5' && /DATO/.test(etiqueta) && /Copiado/.test(aviso) && /unidades: 5/.test(area);
-  r.notas.push('Lo que se mandó al portapapeles: ' + (copiado ? copiado.length + ' caracteres (igual al texto de la página: ' + (copiado === area) + ')' : 'nada (WebKit simulado lo rechaza; el texto sí quedó en el recuadro)'));
-  anotarMedida(r, m);
-});
+  // ───── f) Calcula tu ruta ─────
+  await paso('f', '«Calcula tu ruta»: «centro» → destino de la lista → tu parada → indicaciones compactas → ruta con iconos y siguiente camión, sin scroll', async (r) => {
+    r.ok = true;
+    await dedo(p.locator('#cerrar-ficha-est'), '✕ de la ficha'); await p.waitForTimeout(500);
+    await dedo(p.getByRole('button', { name: '¿A dónde quieres ir?' }), '¿A dónde quieres ir?'); await p.waitForTimeout(800);
+    const campo = p.getByRole('textbox', { name: /Destino|A dónde/ });
+    if (!(await visible(campo))) throw new Error('no se ve el campo de destino');
+    await medirYCapturar(r, 'f', 'f-calcula-abierta');
+    await dedo(campo, 'campo de destino');
+    await p.keyboard.type('centro', { delay: 60 }); await p.waitForTimeout(600);
+    const lugares = p.locator('#modo-calcula .calc-lugar');
+    const nLug = await lugares.count();
+    r.notas.push(`Lugares ofrecidos para «centro»: ${nLug}`);
+    await medirYCapturar(r, 'f', 'f-escrito-centro');
+    if (!nLug) throw new Error('«centro» no ofrece ningún lugar');
+    const primero = await texto(lugares.first());
+    await dedo(lugares.filter({ hasText: /Inicio o fin de ruta/ }).or(lugares).first(), 'lugar de la lista'); await p.waitForTimeout(800);
+    await medirYCapturar(r, 'f', 'f-lugar-elegido');
+    const parada = p.locator('#modo-calcula .calc-parada');
+    const txtParada = await texto(parada);
+    await dedo(parada, 'Tu parada'); await p.waitForTimeout(500);
+    await medirYCapturar(r, 'f', 'f-parada-tocada');
+    const tarjetas = p.locator('#modo-calcula button.calc-ruta:not(.no)');
+    const nRutas = await tarjetas.count();
+    const rutasTxt = await tarjetas.evaluateAll((es) => es.map((e) => e.innerText.replace(/\s+/g, ' ')));
+    r.notas.push(`Rutas que pasan por la parada: ${nRutas}: ${JSON.stringify(rutasTxt.map((t) => t.slice(0, 50)))}`);
+    if (!nRutas) throw new Error('la parada no ofrece ninguna ruta directa');
+    const ideal = tarjetas.filter({ hasText: /(^|\s)R1\s/ });
+    const elegida = (await ideal.count()) ? ideal : tarjetas;
+    const txtRuta = await texto(elegida);
+    await dedo(elegida, 'ruta recomendada'); await p.waitForTimeout(1200);
+    // Lo que el usuario ve justo al tocar la ruta (la maqueta la lleva al mapa con la ficha de su parada)
+    const tras = await p.evaluate(() => ({ hojaAbierta: !document.querySelector('#hoja').classList.contains('cerrada'), ficha: !document.querySelector('#ficha-est').hidden, fichaProximo: (document.querySelector('#ficha-est [data-proximo]') || {}).dataset ? document.querySelector('#ficha-est [data-proximo]').dataset.proximo : null }));
+    r.notas.push('Justo tras tocar la ruta: ' + JSON.stringify(tras));
+    await medirYCapturar(r, 'f', 'f-tras-tocar-ruta');
+    // Si la hoja se cerró, el usuario la vuelve a abrir como sabe (el botón «¿A dónde quieres ir?») para ver su resultado
+    if (!tras.hojaAbierta) { await dedo(p.getByRole('button', { name: '¿A dónde quieres ir?' }), '¿A dónde quieres ir? (reabrir)'); await p.waitForTimeout(800); }
+    // Sin scroll DEL USUARIO (ajuste 1, ronda 2): la hoja se queda abierta y se desplaza sola al resultado.
+    // Ya no se fuerza scrollTop 0 (eso deshacía el desplazamiento de la app); se espera a que termine el desplazamiento suave.
+    await p.waitForTimeout(900);
+    const m = await medirYCapturar(r, 'f', 'f-ruta-elegida');
+    const vista = await p.evaluate(() => {
+      const cu = document.querySelector('#hoja .hoja-cuerpo').getBoundingClientRect(); const H = innerHeight;
+      const dentro = (sel) => { const e = document.querySelector(sel); if (!e) return null; const r = e.getBoundingClientRect(); if (!r.width) return null; return { top: Math.round(r.top), bottom: Math.round(r.bottom), completo: r.top >= cu.top - 1 && r.bottom <= Math.min(cu.bottom, H) + 1 }; };
+      const sig = document.querySelector('.calc-sig [data-proximo]');
+      const sg = document.querySelector('.calc-sig'); const faltaScroll = sg ? Math.max(0, Math.round(sg.getBoundingClientRect().bottom - Math.min(cu.bottom, H))) : null;
+      return { faltaScroll, cuerpo: { top: Math.round(cu.top), bottom: Math.round(cu.bottom) }, H, ruta: dentro('[data-r="ruta-recomendada"]'), sig: dentro('.calc-sig'), pasos: dentro('.calc-pasos'), proximo: sig ? sig.dataset.proximo : null, iconos: document.querySelectorAll('[data-r="ruta-recomendada"] .calc-iconos li').length, nPasos: document.querySelectorAll('.calc-pasos li').length, pasosAlto: (document.querySelector('.calc-pasos') || { getBoundingClientRect: () => ({ height: 0 }) }).getBoundingClientRect().height };
+    });
+    r.notas.push('Vista de la hoja con la ruta elegida (sin scroll del usuario): ' + JSON.stringify(vista));
+    const pag = await pagina();
+    const ch = await chequeoTextos(r, 'f'); acumular('f', ch);
+    const porCapturar = /Dato por capturar/i.test(await texto(p.locator('.calc-sig'))) && vista.proximo == null;
+    const sigOk = vista.proximo != null || porCapturar;
+    r.vio = `lugar «${primero.slice(0, 40)}» → parada «${txtParada.slice(0, 70)}» → ruta «${txtRuta.slice(0, 60)}»; indicaciones: ${vista.nPasos} pasos (${Math.round(vista.pasosAlto)} px de alto); iconos de la ruta ${vista.iconos}; siguiente camión: ${vista.proximo != null ? '≈ ' + vista.proximo + ' min (data-proximo)' : porCapturar ? '«Dato por capturar» (válido)' : 'NO aparece'}; ruta recomendada visible sin scroll: ${vista.ruta ? vista.ruta.completo : 'no existe'}; siguiente camión sin scroll: ${vista.sig ? vista.sig.completo : 'no existe'} (faltan ${vista.faltaScroll} px de scroll para verlo completo)`;
+    r.ok = r.ok && sigOk && !!vista.ruta && vista.ruta.top >= vista.cuerpo.top - 1 && !!vista.sig && vista.sig.completo && vista.iconos >= 3 && !ch.codigo && !ch.enVivo;
+    estado.f = { ruta: txtRuta, proximo: vista.proximo };
+  });
+}
 
-// ═════════ CONSISTENCIA (parte 2): el mismo dato se ve igual en todas partes ═════════
-// Mide, no navega por el usuario: usa los mismos toques para llegar y lee los números. Salida: iphone/consistencia.json
+// ═════════ CORRIDA 1: iPhone 13 (390 × 844) ═════════
+{
+  const { c, pg } = await nuevoContexto(IPHONE, '390'); p = pg; ETQ = '';
+  await recorrido();
+  await c.close();
+}
+
+if (DEFECTO) {
+  console.log('\n════════ MODO DEFECTO (lección 15) ════════');
+  const get = (id) => resultados.find((x) => x.paso === id);
+  const c = get('c'), e = get('e');
+  console.log(`Paso c con «P-3107» inyectado: ${c.ok ? 'PASA (MAL: la prueba no mide nada)' : 'FALLA (bien)'}; notas con CÓDIGO: ${c.notas.filter((n) => /CÓDIGO/.test(n)).length}`);
+  console.log(`Paso e con «EN VIVO» inyectado: ${e.ok ? 'PASA (MAL: la prueba no mide nada)' : 'FALLA (bien)'}; notas con «EN VIVO»: ${e.notas.filter((n) => /EN VIVO/.test(n)).length}`);
+  const bien = !c.ok && !e.ok;
+  console.log(bien ? 'DEFECTO DETECTADO: las dos comprobaciones fallan con el defecto puesto.' : 'DEFECTO NO DETECTADO.');
+  await b.close();
+  process.exit(bien ? 0 : 1);
+}
+
+// ═════════ g) CONSISTENCIA (lección 3): el mismo dato se ve igual en todas partes ═════════
 const cargarVm = (rel, nombre) => { const w = {}; vm.runInNewContext(readFileSync(join(raiz, rel), 'utf8'), { window: w }); return w[nombre]; };
 const DATOS = cargarVm('datos/rutas-trazos.js', 'SJDR_RUTAS');
-const ZONAS = cargarVm('datos/prueba-calcula.js', 'SJDR_ZONAS');
-const LUGARES = cargarVm('../d56f2-resultados/lugares-maqueta.js', 'LUGARES');
-const num = (t, re) => { const m = (t || '').match(re); return m ? m[1] : null; };
-const C = { filas: [], diferencias: [] };
-const fila = (tema, a, b, nota = '', ok = String(a) === String(b)) => { C.filas.push({ tema, a: String(a), b: String(b), igual: ok, nota }); if (!ok) C.diferencias.push(`${tema}: ${a} ≠ ${b}`); console.log(`${ok ? '=' : '≠'} ${tema}: ${a} | ${b}${nota ? '  (' + nota + ')' : ''}`); };
+const sinAcento = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const C = { filas: [], diferencias: [], datos: {} };
+const nu = (x) => (x == null || x === '' ? null : Number(x));
+// Compara NÚMEROS, no cadenas («0 a 31» vs «0–31» daba falsos positivos); tol = diferencia permitida.
+const fila = (tema, a, b, nota = '', tol = 0) => {
+  const na = nu(a), nb = nu(b);
+  const ok = na != null && nb != null && Number.isFinite(na) && Number.isFinite(nb) && Math.abs(na - nb) <= tol;
+  C.filas.push({ tema, a, b, tol, igual: ok, nota }); if (!ok) C.diferencias.push(`${tema}: ${a} ≠ ${b}`);
+  console.log(`${ok ? '=' : '≠'} ${tema}: ${a} | ${b}${tol ? ` (tol ${tol})` : ''}${nota ? '  — ' + nota : ''}`);
+  return ok;
+};
 
-async function nuevaPagina(opciones, url, inyectarCatalogo = false) {
-  const c = await b.newContext(opciones);
-  const pg = await c.newPage();
-  if (inyectarCatalogo) await pg.addInitScript(([z, l]) => { window.SJDR_ZONAS = z; window.LUGARES = l; }, [ZONAS, LUGARES]);
-  pg.on('pageerror', (e) => errores.push('[consistencia] ' + e.message));
-  await pg.goto(url); await pg.waitForTimeout(2200);
-  return { c, pg };
-}
-async function cerrarBienvenida() { const d = p.getByRole('button', { name: 'Cerrar', exact: true }); if (await visible(d, 800)) { await dedo(d, 'cerrar bienvenida'); await p.waitForTimeout(400); } }
-async function congelar() { await p.evaluate(() => window.SJDR_APP.RELOJ.congelar(true)); }   // medición: que el reloj no avance entre dos lecturas
-// Camino del usuario hasta la ficha de la parada `orden` de R1 en el sentido dado.
-async function aFichaApp(sentidoVuelta, orden) {
-  const abierto = await p.evaluate(() => !document.querySelector('#hoja').classList.contains('cerrada'));
-  if (!abierto) await dedo(p.getByRole('button', { name: 'Menú de rutas' }), '☰');
-  await p.waitForTimeout(500);
-  await dedo(p.getByLabel('Las rutas').getByRole('button', { name: /^R1: / }), 'tarjeta R1'); await p.waitForTimeout(700);
-  if (sentidoVuelta) { await dedo(p.getByText('Vuelta', { exact: false }).filter({ hasText: /→/ }), 'Vuelta'); await p.waitForTimeout(600); }
-  const det = await texto(p.locator('#detalle-datos'));
-  const enc = await texto(p.locator('#encabezado-ruta'));   // con el menú abierto
-  await dedo(p.getByRole('button', { name: new RegExp('^Parada ' + orden + ': ') }).filter({ hasText: 'P-' }), 'Parada ' + orden); await p.waitForTimeout(700);
-  const ficha = await texto(p.getByRole('region', { name: 'Estimado de la parada' }));
-  return { det, ficha, chip: await texto(p.locator('.chip-ruta')), enc };
-}
-const leerFicha = (t) => ({ min: num(t, /≈\s*(\d+)\s*min/), rango: num(t, /Rango ESTIMADO: de (\d+ a \d+ min)/), cada: num(t, /cada (\d+) min/) });
-async function calculaR1(url, { catalogo = false, hora = '10:00', opciones }) {
-  // Devuelve lo que dice «Calcula tu ruta» al llegar a la R1 desde «centro».
-  const { c, pg } = await nuevaPagina(opciones, url + '?hora=' + hora + (url.includes('prueba-calcula') ? '&datos=trazos' : ''), catalogo);
-  p = pg;
+await paso('g', 'CONSISTENCIA (lección 3): data-proximo de la ficha = el de Calcula (misma ruta, sentido, parada, hora); % de la barra = posición del camión en el mapa', async (r) => {
+  r.ok = true;
+  const { c, pg } = await nuevoContexto(IPHONE, 'g'); p = pg;
   try {
-    if (url.includes('app.html')) { await cerrarBienvenida(); await congelar(); await dedo(p.getByRole('button', { name: '¿A dónde quieres ir?' }), '¿A dónde quieres ir?'); }
-    else await p.waitForFunction('window.__listo === true', null, { timeout: 8000 });
-    await p.waitForTimeout(500);
-    await dedo(p.getByRole('textbox', { name: 'Destino' }), 'Destino'); await p.keyboard.type('centro', { delay: 50 }); await p.waitForTimeout(400);
-    await dedo(p.getByRole('button', { name: /^Centro/ }).filter({ hasText: 'Inicio o fin de ruta' }), 'lugar Centro'); await p.waitForTimeout(700);
-    await dedo(p.getByRole('button', { name: /Tu parada/ }), 'Tu parada'); await p.waitForTimeout(400);
-    const tarjetas = await p.getByRole('button', { name: /Te deja a/ }).evaluateAll((es) => es.map((e) => e.innerText.replace(/\s+/g, ' ')));
-    const iR1 = tarjetas.findIndex((t) => /^R1 /.test(t));
-    await dedo(p.getByRole('button', { name: /Te deja a/ }).filter({ hasText: /(^|\s)R1\s/ }), 'tarjeta de ruta R1'); await p.waitForTimeout(1000);
-    const out = { tarjetas, iR1, sig: await texto(p.locator('[data-r="sig-num"]')), nota: await texto(p.locator('.calc-sig .calc-nota')), fichaRuta: await texto(p.locator('.calc-ficha')), cab: await texto(p.locator('.calc-h').last()), parada: await texto(p.getByRole('button', { name: /Tu parada/ })) };
-    out.ultima = await p.evaluate(() => window.__ultimaRuta || null);
-    if (url.includes('app.html')) {
-      out.horaApp = await p.evaluate(() => window.SJDR_APP.RELOJ.hhmm());
-      out.ordenApp = await p.evaluate(() => { const s = window.SJDR_APP.estUI.sesion(); return s ? { orden: s.orden, key: s.key, ruta: s.entrada.route_id } : null; });
-      out.fichaApp = await texto(p.getByRole('region', { name: 'Estimado de la parada' }));
-      out.chipApp = await texto(p.locator('.chip-ruta'));
-    }
-    return out;
-  } finally { p = null; await c.close(); }
-}
+    await p.goto(URL_APP + '?hora=10:15'); await p.waitForTimeout(2200); await cerrarBienvenida(); await congelar();
+    // Camino del usuario por Calcula hasta una ruta
+    await dedo(p.getByRole('button', { name: '¿A dónde quieres ir?' }), '¿A dónde quieres ir?'); await p.waitForTimeout(700);
+    await dedo(p.getByRole('textbox', { name: /Destino|A dónde/ }), 'destino'); await p.keyboard.type('centro', { delay: 50 }); await p.waitForTimeout(500);
+    await dedo(p.locator('#modo-calcula .calc-lugar').filter({ hasText: /Inicio o fin de ruta/ }).or(p.locator('#modo-calcula .calc-lugar')).first(), 'lugar'); await p.waitForTimeout(700);
+    const nombreParada = await texto(p.locator('#modo-calcula .calc-parada b'));
+    await dedo(p.locator('#modo-calcula .calc-parada'), 'Tu parada'); await p.waitForTimeout(400);
+    const tarjetas = p.locator('#modo-calcula button.calc-ruta:not(.no)');
+    const ideal = tarjetas.filter({ hasText: /(^|\s)R1\s/ });
+    const tarj = (await ideal.count()) ? ideal : tarjetas;
+    const insignia = ((await texto(tarj)).match(/^([A-Z]+\d+)/) || [])[1];
+    await dedo(tarj, 'ruta'); await p.waitForTimeout(1000);
+    C.datos.fichaAlTocarRuta = await p.locator('#ficha-est [data-proximo]').first().getAttribute('data-proximo').catch(() => null);
+    if (await p.evaluate(() => document.querySelector('#hoja').classList.contains('cerrada'))) { await dedo(p.getByRole('button', { name: '¿A dónde quieres ir?' }), '¿A dónde quieres ir? (reabrir)'); await p.waitForTimeout(800); }
+    const calcSig = await p.locator('.calc-sig [data-proximo]').first().getAttribute('data-proximo').catch(() => null);
+    const fichaTxt = await texto(p.locator('.calc-ficha'));
+    const sentidoCalc = (fichaTxt.match(/Sentido\s*(IDA|REGRESO)/) || [])[1];
+    const calcRango = await texto(p.locator('.calc-sig .proximo-rango'));
+    await cap('g-calcula-ruta');
+    C.datos.calcula = { insignia, sentido: sentidoCalc, parada: nombreParada, data_proximo: calcSig, rango: calcRango };
+    console.log('Calcula dice:', JSON.stringify(C.datos.calcula));
+    // Qué parada es (orden) en los datos de ese sentido, por nombre
+    const ruta = DATOS.rutas.find((x) => x.insignia === insignia);
+    const par = ruta.sentidos[sentidoCalc].paradas;
+    const objetivo = sinAcento(nombreParada);
+    const hallada = par.find((x) => sinAcento(x.nombre) === objetivo) || par.find((x) => objetivo.includes(sinAcento(x.nombre)) || sinAcento(x.nombre).includes(objetivo));
+    if (!hallada) throw new Error(`no se encontró la parada «${nombreParada}» en ${insignia} ${sentidoCalc}`);
+    C.datos.orden = hallada.orden;
+    // La ficha de esa MISMA parada, por los toques del usuario: pestaña Rutas → (ruta ya elegida) → sentido → fila
+    await dedo(p.locator('#pestana-rutas'), 'pestaña Rutas'); await p.waitForTimeout(500);
+    if (await visible(p.locator('#selector-visual'), 300)) await dedo(p.getByLabel('Las rutas').getByRole('button', { name: new RegExp('^' + insignia + ': ') }), 'tarjeta de la ruta');
+    await p.waitForTimeout(600);
+    const marcado = await p.evaluate(() => (document.querySelector('input[name=sentido]:checked') || {}).value);
+    if ((marcado === 'vuelta') !== (sentidoCalc === 'REGRESO')) { await dedo(p.locator(`#segmento label:has(input[value="${sentidoCalc === 'REGRESO' ? 'vuelta' : 'ida'}"])`), 'sentido'); await p.waitForTimeout(600); }
+    await dedo(p.locator(`#detalle-datos .parada-fila[data-orden="${hallada.orden}"]`), 'fila de la parada'); await p.waitForTimeout(800);
+    const fichaData = await p.locator('#ficha-est [data-proximo]').first().getAttribute('data-proximo');
+    const fichaCab = await texto(p.locator('#ficha-est .ficha-minis')); const fichaNom = await texto(p.locator('#ficha-est .ficha-est-titulo b'));
+    const fichaRango = await texto(p.locator('#ficha-est .proximo-rango'));
+    const horaApp = await p.evaluate(() => window.SJDR_APP.RELOJ.hhmm());
+    await cap('g-ficha-misma-parada');
+    C.datos.ficha = { nombre: fichaNom, cab: fichaCab, data_proximo: fichaData, rango: fichaRango, hora_app: horaApp };
+    console.log('La ficha dice:', JSON.stringify(C.datos.ficha));
+    fila(`${insignia} ${sentidoCalc} parada ${hallada.orden} («${fichaNom}») a las ${horaApp}: data-proximo de la ficha vs de Calcula`, fichaData, calcSig, 'mismo componente SJDR_PROXIMO; reloj de la demo en los dos');
+    // Desde el ajuste 1 (ronda 2), elegir ruta ya no abre la ficha sola (la hoja se queda); solo se compara si se abrió.
+    if (C.datos.fichaAlTocarRuta != null) fila('data-proximo: ficha que se abre sola al tocar la ruta en Calcula vs el de Calcula', C.datos.fichaAlTocarRuta, calcSig);
+    else console.log('Elegir ruta ya no abre la ficha sola: comparación «ficha que se abre sola» no aplica.');
+    const rg = (t) => (t.match(/(\d+)\D+(\d+)\s*min/) || []).slice(1).map(Number);
+    const [f1, f2] = rg(fichaRango), [c1, c2] = rg(calcRango);
+    fila('Rango «Puede variar de A a B min»: mínimo ficha vs Calcula', f1, c1);
+    fila('Rango «Puede variar de A a B min»: máximo ficha vs Calcula', f2, c2);
+    fila('Nombre de la parada: Calcula vs ficha (comparado sin acentos ni mayúsculas, 1 = igual)', sinAcento(nombreParada) === sinAcento(fichaNom) || sinAcento(fichaNom).includes(sinAcento(nombreParada)) ? 1 : 0, 1);
 
-console.log('\n════════ CONSISTENCIA ════════');
-const IPHONE = { ...devices['iPhone 13'] };
-const ESCRITORIO = { viewport: { width: 1280, height: 800 }, hasTouch: true, deviceScaleFactor: 1 };
-try {
-  // 1) Calcula (arnés, mismos datos rutas-trazos) a las 10:00: qué parada recomienda y qué siguiente camión da
-  const A = await calculaR1(URL_ARNES, { hora: '10:00', opciones: IPHONE });
-  const orden = A.ultima.orden;
-  const sigA = leerFicha(A.sig + ' ' + A.nota);
-  console.log('Calcula (arnés, 390, 10:00): ', JSON.stringify({ parada: A.parada, ultima: A.ultima, sig: A.sig, nota: A.nota.slice(0, 120), cab: A.cab }));
-  // 2) La ficha de esa misma parada en app.html a las 10:00 (390 y 1280)
-  const resultadosFicha = {};
-  for (const [nom, op] of [['390', IPHONE], ['1280', ESCRITORIO]]) {
-    const { c, pg } = await nuevaPagina(op, URL_APP + '?hora=10:00'); p = pg;
-    await cerrarBienvenida(); await congelar();
-    const r1 = await aFichaApp(false, orden);
-    resultadosFicha[nom] = { ...r1, ...leerFicha(r1.ficha), paradas: num(r1.det, /(\d+)\s*paradas/), dur: num(r1.det, /(\d+)\s*min/) };
-    await c.close(); p = null;
-  }
-  const F390 = resultadosFicha['390'], F1280 = resultadosFicha['1280'];
-  fila(`R1 IDA parada ${orden} a las 10:00: «Próximo camión» (ficha de parada, app) vs «Siguiente camión» (Calcula, arnés)`, '≈ ' + F390.min + ' min', A.sig.match(/≈\s*\d+\s*min/)[0]);
-  fila(`R1 IDA parada ${orden} a las 10:00: «rango» de la ficha de parada (app) vs «rango» de Calcula (arnés)`, F390.rango, (A.nota.match(/Rango por frecuencia: (\d+–\d+ min)/) || [])[1], 'misma hora, misma ruta, sentido y parada');
-  fila(`R1 IDA parada ${orden} a las 10:00: ficha 390 px vs 1280 px («próximo» y rango)`, `${F390.min} min · ${F390.rango}`, `${F1280.min} min · ${F1280.rango}`);
-  // 3) Calcula DENTRO de app.html con el catálogo inyectado (así se vería si el catálogo estuviera cargado): ¿usa el mismo reloj?
-  for (const [nom, op] of [['390', IPHONE], ['1280', ESCRITORIO]]) {
-    const B = await calculaR1(URL_APP, { catalogo: true, hora: '10:00', opciones: op });
-    const calc = leerFicha(B.sig + ' ' + B.nota), fic = leerFicha(B.fichaApp);
-    console.log(`app.html + catálogo inyectado (${nom}, ?hora=10:00, reloj de la app ${B.horaApp}): ficha de la app «${fic.min} min»; Calcula «${B.sig}»; parada ${JSON.stringify(B.ordenApp)}`);
-    fila(`En app.html (${nom} px, ?hora=10:00): ficha de parada vs Calcula, misma ruta/sentido/parada (${JSON.stringify(B.ordenApp)})`, `≈ ${fic.min} min (reloj de la app ${B.horaApp})`, B.sig.match(/≈\s*\d+\s*min/) ? B.sig.match(/≈\s*\d+\s*min/)[0] + ' (reloj real)' : B.sig, 'Calcula no recibe el reloj de la demostración');
-    C['appCalcula' + nom] = { B, calc, fic };
-  }
-  // 4) Otra hora (06:15, a los 45 min de abrir el servicio) y sin ?hora (los dos con hora real, mismo minuto)
-  for (const h of ['06:15', '']) {
-    const B = await calculaR1(URL_APP, { catalogo: true, hora: h, opciones: IPHONE }).catch((e) => ({ error: String(e.message).split('\n')[0] }));
-    if (B.error) { console.log('ERROR ' + (h || 'sin hora') + ': ' + B.error); continue; }
-    const fic = leerFicha(B.fichaApp), calc = (B.sig.match(/≈\s*(\d+)\s*min/) || [])[1];
-    fila(`En app.html (390 px, ${h ? '?hora=' + h : 'sin ?hora, hora real'}): ficha de parada vs Calcula`, `≈ ${fic.min} min (reloj de la app ${B.horaApp})`, `≈ ${calc} min`, h ? 'Calcula usa el reloj real' : 'los dos con hora real', fic.min === calc);
-  }
-  // 5) Conteo de paradas por sentido, todas las rutas: detalle y lista del menú vs datos/rutas-trazos.js; tarjeta y chip vs datos
-  const { c: cBarrido, pg: pgB } = await nuevaPagina(IPHONE, URL_APP); p = pgB;
-  await cerrarBienvenida();
-  const barrido = await p.evaluate(async (DATOS) => {
-    const salida = { dif: [], n: 0, tarjetas: { n: 0, dif: [] } };
-    for (const r of DATOS.rutas) {
-      const tarj = document.querySelector(`#tarjetas [data-ruta="${r.route_id}"]`);
-      salida.tarjetas.n++;
-      const esperado = `${r.insignia}: ${r.nombre}`;
-      if (!tarj || !(tarj.getAttribute('aria-label') || '').startsWith(esperado)) salida.tarjetas.dif.push(`${r.route_id}: tarjeta «${tarj && tarj.getAttribute('aria-label')}» vs datos «${esperado}»`);
-      for (const k of ['IDA', 'REGRESO']) {
-        window.SJDR_APP.elegirRuta(r.route_id, k);
-        await new Promise((ok) => setTimeout(ok, 20));
-        const det = document.querySelector('#detalle-datos').innerText.replace(/\s+/g, ' ');
-        const m = det.match(/(\d+)\s*paradas/);
-        const ui = m ? Number(m[1]) : 0;
-        const filas = document.querySelectorAll('#detalle-datos .parada-fila').length;
-        const lista = ((document.querySelector('#detalle-datos summary') || {}).textContent || '').match(/(\d+)/);
-        const dato = (r.sentidos[k].paradas || []).length;
-        const chip = document.querySelector('.chip-ruta').innerText.replace(/\s+/g, ' ');
-        const enc = document.querySelector('#encabezado-ruta').innerText.replace(/\s+/g, ' ');
-        salida.n++;
-        if (ui !== dato || filas !== dato || (lista && Number(lista[1]) !== dato)) salida.dif.push(`${r.insignia} ${k}: datos ${dato} | detalle ${ui} | filas ${filas} | resumen ${lista ? lista[1] : '-'}`);
-        if (!chip.includes(r.insignia) || !chip.includes(r.nombre) || !enc.includes(r.insignia) || !enc.includes(r.nombre)) salida.dif.push(`${r.insignia} ${k}: chip «${chip}» / encabezado «${enc}» ≠ datos «${r.insignia} ${r.nombre}»`);
+    // % de la barra del camión vs posición del camión en el mapa (reloj congelado)
+    await dedo(p.locator('#cerrar-ficha-est'), '✕ ficha'); await p.waitForTimeout(400);
+    if (await p.evaluate(() => !document.querySelector('#hoja').classList.contains('cerrada'))) { await dedo(p.getByRole('button', { name: 'Cerrar el menú' }), '✕ menú'); await p.waitForTimeout(1300); }
+    await p.waitForTimeout(800);
+    const nCam = await p.locator('.bus-mapa').count();
+    C.datos.camiones = nCam;
+    if (!nCam) throw new Error('no hay camión en el mapa para comparar');
+    await dedo(p.locator('.bus-mapa').first(), 'camión'); await p.waitForTimeout(900);
+    const pct = await p.locator('#ficha-est .prog').first().getAttribute('data-pct');
+    const pctTxt = await texto(p.locator('#ficha-est .prog-num'));
+    const nota = await texto(p.locator('#ficha-est .prog-nota'));
+    const medida = await p.evaluate((pct) => {
+      const A = window.SJDR_APP, f = Number(pct) / 100;
+      const infos = A.bus.infos();
+      const todos = A.bus.estado();
+      // Posición del marcador que tocó el usuario: el más cercano a la fracción de la barra
+      const esperado = A.bus.posicion(f); const pe = A.mapa.latLngToContainerPoint(esperado);
+      const marcadores = [...document.querySelectorAll('.bus-mapa')].map((e) => { const r = e.getBoundingClientRect(), m = document.querySelector('#mapa').getBoundingClientRect(); return { x: r.left + r.width / 2 - m.left, y: r.top + r.height / 2 - m.top }; });
+      const dist = marcadores.map((m) => Math.hypot(m.x - pe.x, m.y - pe.y));
+      return { fracciones: todos.map((t) => Math.round(t.fraccion * 1000) / 10), infoPct: infos.map((i) => Math.round(i.fraccion * 100)), siguiente: infos.map((i) => i.siguiente), distMinPx: Math.round(Math.min(...dist) * 10) / 10, n: infos.length };
+    }, pct);
+    C.datos.camion = { pct, pctTxt, nota, ...medida };
+    console.log('Camión:', JSON.stringify(C.datos.camion));
+    fila('% de la barra (data-pct) vs el % que se lee en pantalla', pct, pctTxt);
+    fila('% de la barra vs % del camión según bus.infos() (el mismo que mueve el marcador), tolerancia 1', pct, medida.infoPct.find((x) => Math.abs(x - Number(pct)) <= 1) ?? medida.infoPct[0], '', 1);
+    fila('Distancia en px entre el camión dibujado en el mapa y el punto del trazo al % de la barra', medida.distMinPx, 0, 'tolerancia 3 px', 3);
+    const sigNota = Number((nota.match(/parada (\d+)/) || [])[1]);
+    fila('«Rumbo a la parada N»: N de la nota vs N de bus.infos()', sigNota, medida.siguiente[medida.infoPct.indexOf(medida.infoPct.find((x) => Math.abs(x - Number(pct)) <= 1))] ?? medida.siguiente[0]);
+    r.vio = `${insignia} ${sentidoCalc} parada ${hallada.orden}: ficha ≈ ${fichaData} min vs Calcula ≈ ${calcSig} min; camión: barra ${pct} %, a ${medida.distMinPx} px del punto del trazo al ${pct} %; ${C.filas.filter((x) => x.igual).length} iguales, ${C.diferencias.length} diferencias`;
+    r.ok = C.diferencias.length === 0;
+  } finally { await c.close(); }
+});
+
+// Barrido de las 84 ruta-sentidos: conteo de paradas del detalle y de la lista vs datos; tarjeta, chip y encabezado vs datos
+await paso('g2', 'CONSISTENCIA (datos): conteo de paradas por sentido (detalle y lista del menú), tarjetas, chip y encabezado de las 42 rutas vs datos/rutas-trazos.js', async (r) => {
+  r.ok = true;
+  const { c, pg } = await nuevoContexto(IPHONE, 'g2'); p = pg;
+  try {
+    await p.goto(URL_APP); await p.waitForTimeout(2200); await cerrarBienvenida();
+    const barrido = await p.evaluate(async (DATOS) => {
+      const salida = { dif: [], n: 0, tarjetas: { n: 0, dif: [] } };
+      for (const r of DATOS.rutas) {
+        const tarj = document.querySelector(`#tarjetas [data-ruta="${r.route_id}"]`);
+        salida.tarjetas.n++;
+        if (!tarj || !(tarj.getAttribute('aria-label') || '').startsWith(`${r.insignia}: ${r.nombre}`)) salida.tarjetas.dif.push(`${r.route_id}: «${tarj && tarj.getAttribute('aria-label')}» vs «${r.insignia}: ${r.nombre}»`);
+        for (const k of ['IDA', 'REGRESO']) {
+          window.SJDR_APP.elegirRuta(r.route_id, k);
+          await new Promise((ok) => setTimeout(ok, 20));
+          const det = document.querySelector('#detalle-datos').innerText.replace(/\s+/g, ' ');
+          const m = det.match(/(\d+)\s*paradas/);
+          const ui = m ? Number(m[1]) : 0;
+          const filas = document.querySelectorAll('#detalle-datos .parada-fila').length;
+          const dato = (r.sentidos[k].paradas || []).length;
+          const chip = document.querySelector('.chip-ruta').innerText.replace(/\s+/g, ' ');
+          const enc = document.querySelector('#encabezado-ruta').innerText.replace(/\s+/g, ' ');
+          const codigoVisible = /P-\d{3,}/.test(document.querySelector('#detalle-datos').innerText);
+          salida.n++;
+          if (ui !== dato || filas !== dato) salida.dif.push(`${r.insignia} ${k}: datos ${dato} | detalle ${ui} | filas ${filas}`);
+          if (!chip.includes(r.insignia) || !chip.includes(r.nombre) || !enc.includes(r.insignia) || !enc.includes(r.nombre)) salida.dif.push(`${r.insignia} ${k}: chip/encabezado ≠ datos`);
+          if (codigoVisible) salida.dif.push(`${r.insignia} ${k}: código P-xxxx visible en el detalle`);
+        }
       }
-    }
-    return salida;
-  }, DATOS);
-  await cBarrido.close(); p = null;
-  console.log(`Barrido ${barrido.n} ruta-sentidos (42 rutas × 2): diferencias de conteo/chip/encabezado: ${barrido.dif.length}; tarjetas revisadas ${barrido.tarjetas.n}, diferencias ${barrido.tarjetas.dif.length}`);
-  barrido.dif.slice(0, 10).forEach((d) => console.log('   ≠ ' + d)); barrido.tarjetas.dif.slice(0, 10).forEach((d) => console.log('   ≠ ' + d));
-  C.barrido = barrido;
-  fila('Conteo de paradas por sentido (detalle, filas y resumen del menú) y chip/encabezado vs datos/rutas-trazos.js: diferencias', barrido.dif.length, 0, `de ${barrido.n} ruta-sentidos`);
-  fila('Insignia + nombre de la tarjeta del menú vs datos/rutas-trazos.js: diferencias', barrido.tarjetas.dif.length, 0, `de ${barrido.tarjetas.n} rutas`);
-  // 6) ficha.html: sus 42 nombres (escritos a mano en el archivo) vs datos
-  const { c: cF, pg: pgF } = await nuevaPagina(IPHONE, URL_FICHA); p = pgF;
-  const nombresFicha = await p.evaluate(() => [...document.querySelectorAll('#lista .fila')].map((f) => ({ id: f.dataset.ruta, ins: f.querySelector('.ins').textContent, nom: f.querySelector('.nom').textContent })));
-  await cF.close(); p = null;
-  const difF = DATOS.rutas.filter((r, i) => !nombresFicha[i] || nombresFicha[i].id !== r.route_id || nombresFicha[i].ins !== r.insignia || nombresFicha[i].nom !== r.nombre).map((r) => { const f = nombresFicha.find((x) => x.id === r.route_id); return `${r.route_id}: datos «${r.insignia} ${r.nombre}» | ficha.html «${f ? f.ins + ' ' + f.nom : 'falta'}»`; });
-  fila('Insignia + nombre + orden de las rutas en ficha.html vs datos/rutas-trazos.js: diferencias', difF.length, 0, `de ${DATOS.rutas.length} rutas; ficha.html trae ${nombresFicha.length}`);
-  difF.slice(0, 10).forEach((d) => console.log('   ≠ ' + d)); C.difFicha = difF;
-  // 7) R1 en cada lugar: tarjeta, chip, encabezado, ficha de parada, Calcula y ficha.html
-  const r1d = DATOS.rutas.find((x) => x.insignia === 'R1');
-  fila('R1: insignia y nombre en los datos vs chip y encabezado en app.html (390)', `${r1d.insignia} · ${r1d.nombre}`, `chip «${F390.chip}» / encabezado «${F390.enc}»`, '', F390.chip.includes(r1d.insignia) && F390.chip.includes(r1d.nombre) && F390.enc.includes(r1d.insignia) && F390.enc.includes(r1d.nombre));
-  fila('R1: conteo IDA en datos vs detalle de app.html (390 y 1280)', `${r1d.sentidos.IDA.paradas.length}`, `${F390.paradas} / ${F1280.paradas}`, '', String(r1d.sentidos.IDA.paradas.length) === F390.paradas && F390.paradas === F1280.paradas);
-  fila('R1: duración IDA en el detalle (app.html) 390 vs 1280', `${F390.dur} min`, `${F1280.dur} min`);
-  fila('R1 IDA: paradas del recorrido que dice Calcula («Paradas de este sentido») vs el detalle de app.html', num(A.fichaRuta, /Paradas de este sentido\s*(\d+)/), F390.paradas, 'Calcula en el arnés con ?datos=trazos');
-  fila('R1 IDA: duración que dice Calcula (arnés) vs el detalle de app.html', num(A.fichaRuta, /Duración del recorrido\s*(\d+) min/), F390.dur);
-} catch (e) { C.error = String(e.stack || e).slice(0, 600); console.log('ERROR en la consistencia: ' + C.error); }
-writeFileSync(join(dirCap, 'consistencia.json'), JSON.stringify(C, null, 1));
-console.log(`Consistencia: ${C.filas.filter((x) => x.igual).length} iguales, ${C.diferencias.length} diferencias${C.error ? ', con error' : ''}`);
+      return salida;
+    }, DATOS);
+    C.barrido = barrido;
+    const dif = barrido.dif.length + barrido.tarjetas.dif.length;
+    barrido.dif.slice(0, 8).forEach((d) => console.log('   ≠ ' + d)); barrido.tarjetas.dif.slice(0, 8).forEach((d) => console.log('   ≠ ' + d));
+    fila(`Conteo de paradas, chip, encabezado y sin códigos, ${barrido.n} ruta-sentidos y ${barrido.tarjetas.n} tarjetas: diferencias`, dif, 0);
+    r.vio = `${barrido.n} ruta-sentidos y ${barrido.tarjetas.n} tarjetas revisados: ${dif} diferencias`;
+    r.ok = dif === 0;
+  } finally { await c.close(); }
+});
+
+// ═════════ CORRIDA 2: 320 × 640 (h) ═════════
+{
+  const { c, pg } = await nuevoContexto(IPHONE_320, '320'); p = pg; ETQ = '@320';
+  nCap = 100;
+  await recorrido();
+  await c.close();
+}
+await paso('h', 'Ancho 320 px: sin desborde horizontal (scrollWidth ≤ 320) en las vistas de los pasos a, c, d, e y f', async (r) => {
+  r.ok = true;
+  for (const id of ['a', 'c', 'd', 'e', 'f']) {
+    const ms = anchos[`@320${id}`] || [];
+    if (!ms.length) { r.ok = false; r.notas.push(`${id}: sin medida (el paso no llegó a medirse a 320)`); continue; }
+    const mal = ms.filter((m) => m.scrollLado > 0 || m.bodySW > 320 || m.cuerpoSW > 0 || m.maxDer > 320.5);
+    r.notas.push(`${id}: ${ms.length} vistas (${ms.map((m) => `${m.vista}: sw ${m.W + m.scrollLado}, der ${m.maxDer}`).join('; ')})${mal.length ? ' → DESBORDE en ' + mal.map((m) => m.vista).join(', ') : ''}`);
+    if (mal.length) r.ok = false;
+  }
+  const w = resultados.filter((x) => /@320$/.test(x.paso)).map((x) => `${x.paso} ${x.ok ? 'PASA' : 'FALLA'}`);
+  r.vio = 'ancho de la ventana ' + (await Promise.resolve(320)) + ' px; los pasos repetidos a 320: ' + w.join(', ');
+});
 
 // ═════════ Cierre ═════════
+writeFileSync(join(dirCap, 'consistencia.json'), JSON.stringify(C, null, 1));
+console.log(`\nConsistencia: ${C.filas.filter((x) => x.igual).length} iguales, ${C.diferencias.length} diferencias`);
+console.log(`Pantallas con código P-xxxx visible: ${todosTextos.codigo.length ? todosTextos.codigo.join(', ') : 'ninguna'}; con «EN VIVO»: ${todosTextos.enVivo.length ? todosTextos.enVivo.join(', ') : 'ninguna'}`);
 const sinErr = errores.length === 0;
 console.log('\n════════ RESUMEN ════════');
 for (const r of resultados) console.log(`${r.ok ? 'PASA ' : 'FALLA'}  ${r.paso}) ${r.titulo}`);
-console.log(`Errores de página: ${errores.length}${errores.length ? ' → ' + errores.join(' / ') : ''}`);
-const fallas = resultados.filter((r) => !r.ok && r.paso !== 'f2').length + (sinErr ? 0 : 1);
-writeFileSync(join(dirCap, 'resultados.json'), JSON.stringify({ resultados, errores, ida }, null, 1));
-console.log(fallas ? `FALLAN ${fallas} (sin contar f2, que es del arnés)` : 'TODO PASÓ en WebKit con iPhone 13');
+console.log(`Errores de página/consola: ${errores.length}${errores.length ? ' → ' + errores.join(' / ') : ''}`);
+const fallas = resultados.filter((r) => !r.ok).length + (sinErr ? 0 : 1) + (todosTextos.codigo.length || todosTextos.enVivo.length ? 1 : 0);
+writeFileSync(join(dirCap, 'resultados.json'), JSON.stringify({ resultados, errores, anchos, todosTextos, estado }, null, 1));
+console.log(fallas ? `FALLAN ${fallas}` : 'TODO PASÓ en WebKit con iPhone 13');
 await b.close();
 process.exit(fallas ? 1 : 0);

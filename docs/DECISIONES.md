@@ -2619,3 +2619,25 @@ Miguel).
   **No se leyó nada de eso** (mapa de Google y consulta interna: regla 6, D-69, D-71); queda como
   pregunta para Miguel. Sin lectura nueva.
 - **Impacta:** R-03 fase 3, R-04, R-06 (`docs/COLA-NOCTURNA.md`), B4, B6 (D-72), `docs/PLAN.md`.
+- **Ajuste 1 (Miguel, 27 nov 2026, 5:22 pm), cambios a la maqueta antes de construir:**
+  1. **Autobús del mapa:** mismo estilo que el botón de paradas de arriba (camión en un mosaico
+     redondo), más premium. **Cambia Q-3** (camión de línea fino sin relleno) solo para el autobús del
+     mapa: el dibujo del camión sigue de línea y de un solo color, ahora dentro de su mosaico.
+  2. **Ficha de parada:** fuera el código de parada (P-3107); «parada 5 de 29» e «Ida» pasan a mini
+     iconos (5/29 y flecha de sentido); la insignia R1 se queda si hace falta (se valida). «Próximo
+     camión» se anuncia con una mini animación de un camión llegando y, junto, «≈ 20 min» grande.
+     «Sale un camión cada…, sin GPS» va dentro de «¿Cómo se calcula?». «¿Cómo se calcula?» y «¿Qué lo
+     mueve?» son textos de enlace chicos y discretos, no botones.
+  3. **Ficha del autobús:** «va al 69 % del recorrido» como barra de progreso con el camión encima;
+     «rumbo a la parada 21» como nota chica abajo; la explicación completa solo dentro de «¿Qué lo
+     mueve?»; el título «Autobús R1» se cambia por iconos.
+  4. **Calcula tu ruta:** indicaciones más compactas para que se vea la ruta recomendada; la ruta se
+     anuncia con más iconos; el siguiente camión con el mismo diseño de la ficha de parada.
+  5. **Lista de paradas de la ruta:** sin el encabezado repetido «Paradas en orden · 29» y sin códigos
+     de parada; línea vertical de paradas unidas (como el icono de «29 paradas») con el nombre de cada
+     una. «ESTIMADO · Nivel C» y su explicación pasan a enlaces («¿Cómo obtenemos el trazo?»).
+  6. **Versión web (computadora):** icono nuevo de la app; sin la barra verde de lado a lado: título en
+     una cápsula con su icono, la búsqueda «¿A dónde quieres ir?» y el botón de paradas en mostaza.
+  - **Lo que no se toca (lección 14):** primera pantalla en teléfono (D-53). El nombre visible sigue
+    siendo «SJDR Bus» (D-28). La palabra ESTIMADO se queda junto a cada tiempo y al autobús (regla 2) y
+    EJEMPLO junto a cada valor de muestra (regla 1), en chico; solo sus explicaciones pasan a enlaces.
