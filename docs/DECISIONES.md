@@ -2675,6 +2675,8 @@ Miguel).
     último mes. Entra como DATO en `docs/maquetas/integral/datos/config.js` (U-001, unidades = 5, fuente Miguel, nota «hay
     días con 4»). Las demás rutas siguen POR CAPTURAR o EJEMPLO hasta que Miguel consiga su dato; las otras casillas
     de la R1 (vueltas, horario, duración) siguen EJEMPLO, así que su tiempo sigue diciendo EJEMPLO.
+- **Ajuste 4 aprobado (Miguel, 27 nov 2026, 9:31 pm):** «Sí, apruebo». Maqueta final: artefacto versión
+  1795836250-d62e, commit b2b3d4e. Sigue construir en `web/` hacia v0.9.
   Dudas abiertas del ajuste 1 que no frenan: el «5» duplicado en la ficha, el nombre «SJDR Bus» en la cápsula y
   «Ida/Vuelta» contra «IDA/REGRESO» en Calcula.
 
