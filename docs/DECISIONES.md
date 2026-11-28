@@ -2696,3 +2696,21 @@ Miguel).
   camión 2 px bajo el borde). Arreglo: pasos de Calcula más juntos a ≤ 340 px.
 - **Impacta:** construcción en `web/` (v0.9): toda pantalla nueva se prueba en la matriz antes del PR. Para otros
   proyectos: propuesta para Second Brain (no se sube a `standards.md` sin el sí de Miguel).
+
+## D-79 · PROPUESTA: «Tu parada más cercana» en la primera pantalla, tipo tablero de aeropuerto (27 nov 2026)
+- **Idea de Miguel (9:51 pm):** al abrir la app, abajo del buscador, una cápsula con la parada más cercana a la
+  ubicación del usuario, los metros y minutos caminando, y las siguientes 2 rutas que pasan con su tiempo; que se
+  actualice sola, con aparición escalonada (filas que entran en tiempos distintos, como tablero de aeropuerto), premium,
+  sin tapar la ruta del mapa, en vertical y en horizontal. Referencia: captura de una app externa de un amigo (solo
+  como idea de información; no se copia su diseño). Claude decide dónde va (pestaña aparte solo si no cabe).
+- **Propuesta de Claude (sin construir):** cápsula plegada bajo «¿A dónde quieres ir?» con una línea («parada · 150 m ·
+  R14 ≈ 3 min ESTIMADO»); al tocarla se abre el tablero con 2 rutas que entran escalonadas y se reordenan cada 15 s.
+  En horizontal va como tarjeta en la esquina, sin tapar la ruta.
+- **Reglas que la limitan:**
+  - Nunca dice EN VIVO, solo ESTIMADO (regla 2). Se siente viva por el movimiento, no por la palabra.
+  - Solo aparece si el usuario ya dio su ubicación; si no, «Activa tu ubicación» y no se pregunta sola al abrir.
+  - Rutas sin datos: «dato por capturar», sin número. Hoy solo 001, 011 y 014 tienen valores.
+  - Toca la primera pantalla aprobada (D-53): necesita maqueta y el sí de Miguel (D-54).
+  - Animación sin salto (lección 5).
+- **Dónde se trabaja:** en el chat siguiente, como maqueta (Fase A), antes de construir; luego entra a v0.9 junto con lo
+  ya aprobado.
