@@ -229,3 +229,12 @@ contra la app de ahora (puerto 4318), 390 × 844, teselas bloqueadas, sin ubicac
 - bienvenida abierta (primera visita): fuera de la pastilla y de los 3 círculos de «Así funciona» (cambian a tres tonos por el ajuste 4.2 aprobado): **0**.
 - Con la medida puesta a prueba (lección 15): con un defecto a propósito (la letra chica de la búsqueda también a 390 px) dio **391 píxeles distintos fuera** (la medida no está vacía); se restauró y se volvió a medir en 0.
 Nota: la caja usada es la de la pastilla más 40 px de margen porque su sombra (`0 10px 30px`) se extiende hasta ahí; los 10 199 píxeles entre la caja y el margen son solo esa sombra.
+
+## Cierre del lote 2 (partes 0, 5, 6 y 7 y matriz de teléfonos)
+- `npm run verificar`: **PUERTA DE CALIDAD: TODO PASÓ** (código 0): reglas en orden; licencias en orden; pruebas de node 240 (239 pasan, 0 fallan,
+  1 omitida); compilación; pruebas de navegador a 390 px **188 de 188**; gitleaks.
+- WebKit con el perfil «iPhone 13» (`npx playwright test -c docs/evidencia/v09/playwright.webkit.config.mjs`, las pruebas v09 de las partes 0 a 7): **101 de 101**.
+- Matriz de 6 teléfonos de la app construida (`bash docs/evidencia/v09/probar-telefonos.sh`, salida en `probar-telefonos-salida.txt`): **6 de 6 sin fallas**,
+  20 pasos por teléfono (10 pasos a su ancho y los mismos 10 a 320 px). Con el defecto puesto (`DEFECTO=1`: un código de parada y «EN VIVO» a la vista) el
+  guion dio «pasan 0, fallan 20» en el Pixel 7.
+- Aviso de WebKit «ResizeObserver loop completed with undelivered notifications»: lo da también v0.8 (el observador del aviso de la ruta, D-58); no es del lote y la matriz lo deja fuera a propósito.
