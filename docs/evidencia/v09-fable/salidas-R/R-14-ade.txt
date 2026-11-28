@@ -1,0 +1,27 @@
+# R-14 · re-auditoría
+
+== a · H-03 lejos
+  CDMX (iPhone 13): se ve «Ninguna parada a menos de 1.5 km» · km en pantalla: SÍ · «min» en la cápsula: no · pastilla false
+     ENCIMADO #cercana .cn-caja ∩ #cercana .cn-lejos: 370×44 px
+  0,0 (Galaxy S24): se ve «Ninguna parada a menos de 1.5 km» · km en pantalla: SÍ · «min» en la cápsula: no · pastilla false
+     ENCIMADO #cercana .cn-caja ∩ #cercana .cn-lejos: 340×44 px
+  Tequisquiapan (Galaxy S9+): se ve «Ninguna parada a menos de 1.5 km» · km en pantalla: SÍ · «min» en la cápsula: no · pastilla false
+     ENCIMADO #cercana .cn-caja ∩ #cercana .cn-lejos: 300×44 px
+  Querétaro (Pixel 7): se ve «Ninguna parada a menos de 1.5 km» · km en pantalla: SÍ · «min» en la cápsula: no · pastilla false
+     ENCIMADO #cercana .cn-caja ∩ #cercana .cn-lejos: 392×44 px
+  Palmillas (iPhone 17 Pro Max): se ve «Ninguna parada a menos de 1.5 km» · km en pantalla: SÍ · «min» en la cápsula: no · pastilla false
+     ENCIMADO #cercana .cn-caja ∩ #cercana .cn-lejos: 420×44 px
+  ≈0,9 km al sur: se ve «LABRADORITA-PEDREGOSO · 180 m · · 2 min · ESTIMADO · dato por capturar»
+  ≈2,5 km al sur: se ve «EJE NORTE SUR-ORIENTE 4 · 230 m · · 3 min · ESTIMADO · dato por capturar»
+
+== d · O-01, H-16 y marcador de la parada bajo el tablero
+  iPhone 13: nombre «AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ COBARUBIAS» completo · caja 197 px (hasta y 267) · «+N rutas más» color rgb(86, 104, 112) decoración none cursor auto · marcadores tapados por el tablero: []
+  iPhone 17: nombre «AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ COBARUBIAS» completo · caja 197 px (hasta y 267) · «+N rutas más» color rgb(86, 104, 112) decoración none cursor auto · marcadores tapados por el tablero: []
+  iPhone 17 Pro Max: nombre «AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ COBARUBIAS» completo · caja 197 px (hasta y 267) · «+N rutas más» color rgb(86, 104, 112) decoración none cursor auto · marcadores tapados por el tablero: []
+  Pixel 7: nombre «AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ COBARUBIAS» completo · caja 197 px (hasta y 267) · «+N rutas más» color rgb(86, 104, 112) decoración none cursor auto · marcadores tapados por el tablero: []
+  Galaxy S24: nombre «AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ COBARUBIAS» completo · caja 197 px (hasta y 267) · «+N rutas más» color rgb(86, 104, 112) decoración none cursor auto · marcadores tapados por el tablero: []
+  Galaxy S9+: nombre «AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ COBARUBIAS» completo · caja 197 px (hasta y 267) · «+N rutas más» color rgb(86, 104, 112) decoración none cursor auto · marcadores tapados por el tablero: []
+
+== e · H-10 enlace del pie
+  iPhone 13: Leaflet: target=_blank rel=noopener | colaboradores de OpenStreetMap: target=_blank rel=noopener · tras el toque: app en http://localhost:4331/ · pestaña nueva: https://leafletjs.com/ · la ruta sigue elegida: R1 Pedregoso – Centro
+  Galaxy S9+: Leaflet: target=_blank rel=noopener | colaboradores de OpenStreetMap: target=_blank rel=noopener · tras el toque: app en http://localhost:4331/ · pestaña nueva: https://leafletjs.com/ · la ruta sigue elegida: R1 Pedregoso – Centro

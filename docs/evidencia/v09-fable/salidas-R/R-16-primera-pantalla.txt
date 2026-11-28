@@ -1,0 +1,5 @@
+x00-02-primera.png (321f54e4f83b) ↔ R00-02-primera.png (321f54e4f83b): 390×664, píxeles distintos 0
+x00-01-bienvenida.png (2981eb352728) ↔ R00-01-bienvenida.png (2981eb352728): 390×664, píxeles distintos 0
+x00-04-menu.png (d31da32380a2) ↔ R00-04-menu.png (d31da32380a2): 390×664, píxeles distintos 0
+x00-05-detalle-r1.png (342cdfe0c637) ↔ R00-05-detalle-r1.png (342cdfe0c637): 390×664, píxeles distintos 0
+x00-06-mapa-r1.png (71c607121d3f) ↔ R00-06-mapa-r1.png (71c607121d3f): 390×664, píxeles distintos 0

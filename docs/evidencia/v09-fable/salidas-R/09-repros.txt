@@ -1,0 +1,48 @@
+# 09 · repeticiones y capturas
+
+== a · 06:46 · R11 ida parada 15: tablero vs ficha vs Calcula (5 de 5 teléfonos distintos)
+  iPhone 13: cápsula «0 m · 2 min ESTIMADO R11 llegando ESTIMADO EJEMPLO» · fila «R11 Loma Alta – Central de Autobuses → Central de Autobuses llegando ESTIMADO EJEMPLO» · ficha «15 AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ COBARUBIAS 15/35 R11 llegando ESTIMADO EJEMPLO» → no sale
+   rutas en Calcula: RUTAS QUE PASAN POR ESTA PARADA R38 La Peña – Central de Autobuses IDA · hacia Hidalgo Te deja a 330 m de tu destino PASAN AQUÍ; SU FINAL AÚN NO ESTÁ EN EL MAPA R1 Pedregoso – Centro IDA · hacia 5 de Mayo-Prof. Mercedes Camacho Pasa aquí; su final aún no está en el mapa R2 Pedregoso – Universidad Tecnológica (UTSJR) IDA · hacia Mandarina-la Palma Pasa aquí; su final aún no está en el mapa R4 Col. Industrial Nuevo San Juan – Centro IDA · hacia 5 de Mayo-Prof. Mercedes Camacho Pasa aquí; su final aún no está en el mapa R5 Pedregoso 2ª Sección – Central de Autobuses IDA · hacia Hidalgo Pasa aquí; su final aún no está en el mapa R11 Loma Alta – Central de Autobuses IDA · hacia Hidalgo Pasa aquí; su final aún no está en el mapa R12 Hospital General – Centro IDA · hacia 5 de Mayo-Prof. Mercedes Camacho Pasa aquí; su final aún no está en el mapa R14 Granjas Banthí – Centro IDA · hacia 5 de Mayo-Prof. Mercedes Camacho Pasa aquí; su final aún no está en el mapa R19 Pedregoso – Valle Real IDA · hacia Benito Juárez-Vicente Suárez Pasa aquí; su final aún no está en el mapa R25 Las Águilas – Centro IDA · hacia 5 de Mayo-Prof. Mercedes Camacho Pasa aquí; su final aún no está en el mapa R28 Rancho de Enmedio – Central de Autobuses IDA · hacia Hidalgo Pasa aquí; su final aún no está en el mapa R31 Pedregoso – PITSA IDA · hacia 5 de Mayo-Prof. Mercedes Camacho Pasa aquí; su final aún no está en el mapa
+   Calcula R11: R11 Ida 35 paradas 150 m ESTIMADO llegando ESTIMADO EJEMPLO ¿Cómo se calcula? Ver en el mapa
+  iPhone 17 Pro Max: cápsula «2 min a pie ESTIMADO R11 llegando ESTIMADO EJEMPLO» · fila «R11 Loma Alta – Central de Autobuses → Central de Autobuses llegando ESTIMADO EJEMPLO» · ficha «15 AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ COBARUBIAS 15/35 R11 llegando ESTIMADO EJEMPLO» → no sale
+  Pixel 7: cápsula «0 m · 2 min ESTIMADO R11 llegando ESTIMADO EJEMPLO» · fila «R11 Loma Alta – Central de Autobuses → Central de Autobuses llegando ESTIMADO EJEMPLO» · ficha «15 AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ COBARUBIAS 15/35 R11 llegando ESTIMADO EJEMPLO» → no sale
+  Galaxy S24: cápsula «0 m · 2 min ESTIMADO R11 llegando ESTIMADO EJEMPLO» · fila «R11 Loma Alta – Central de Autobuses → Central de Autobuses llegando ESTIMADO EJEMPLO» · ficha «15 AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ COBARUBIAS 15/35 R11 llegando ESTIMADO EJEMPLO» → no sale
+  Galaxy S9+: cápsula «0 m · 2 min ESTIMADO R11 llegando ESTIMADO EJEMPLO» · fila «R11 Loma Alta – Central de Autobuses → Central de Autobuses llegando ESTIMADO EJEMPLO» · ficha «15 AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ COBARUBIAS 15/35 R11 llegando ESTIMADO EJEMPLO» → no sale
+
+== c · toque en el pie legal con el menú abierto
+  iPhone 13: z del pie 1250 · z del menú 1200 · pointer-events del pie none · pie y 638..664 · menú hasta y 664
+     en el punto del enlace «Leaflet» (111,656) el dedo toca: a «Leaflet» href=https://leafletjs.com
+     tras el toque: url http://localhost:4331/ (sigue en la app)
+  Galaxy S9+: z del pie 1250 · z del menú 1200 · pointer-events del pie none · pie y 632..658 · menú hasta y 658
+     en el punto del enlace «Leaflet» (103,650) el dedo toca: a «Leaflet» href=https://leafletjs.com
+     tras el toque: url http://localhost:4331/ (sigue en la app)
+
+== d · T62, T23 (sin trazo) y R2 (por capturar) en iPhone 13 y Galaxy S9+
+  iPhone 13 I-062 · «¿Cómo obtenemos el trazo?»:  ESTIMADO · NIVEL C Ninguna de sus 12 paradas tiene punto aún: no hay con qué trazar (sin punto no se inventa). JURICA OTOÑO RIO CONCA UNIVERSIDAD 1 ORIENTE 3 ORIENTE 4 ORIENTE 7 ORIENTE 8 ORIENTE CONDUMEX SAN NICOLAS BORDO BLANCO En el mapa Aproximado Sin punto ESTIMADO Datos en proceso de validación Paradas oficiales por sentido; el punto en el mapa es ESTIMADO (OpenStreetMap). Las de círculo hueco gris (sin punto)
+  iPhone 13 I-062 · mapa: chip «T62 San Juan del Río – Tequisquiapan Ida · zonas aproximadas (estimado) Ver detalle» · marcadores 0 · líneas 0 · textos del mapa: 
+  iPhone 13 I-023 · «¿Cómo obtenemos el trazo?»:  ESTIMADO · NIVEL C Ninguna de sus 23 paradas tiene punto aún: no hay con qué trazar (sin punto no se inventa). LAS CRUCITAS HACIENDA GRANDE COPPEL DALIA CLUB DE GOLF EL DORADO GAS NIETO OASIS REAL DEL CIERVO TERMAS DEL REY EL CARDONAL LA REDONDA LIENZO CHARRO DEL FAISAN DEL CASTOR MADERO/CARRANZA MADERO/OCAMPO M. ESCOBEDO NICOLAS BRAVO 16 DE SEPTIEMBRE DIF EL PROGRESO LOS PRESIDENTES En el mapa Aproximado Sin punto 
+  iPhone 13 I-023 · mapa: chip «T23 Tequisquiapan – Ezequiel Montes Ida · zonas aproximadas (estimado) Ver detalle» · marcadores 0 · líneas 0 · textos del mapa: 
+  iPhone 13 U-002 · «¿Cómo obtenemos el trazo?»:  ESTIMADO · NIVEL C CALLES OSM (OSRM) Trazo punteado ESTIMADO sobre calles de OpenStreetMap, calculado al construir el dato (no durante el uso). El trazo pasa por 33 de las 40 paradas de este sentido, las que tienen punto; las SIN PUNTO no entran al trazo. LABRADORITA-GALEANA CALLE CUARZO-PEDREGOSO AV. LOMAS DE SAN JUAN-UNIDAD DE MEDICINA NO. 7 AV. LOMAS DE SAN JUAN-CALLE SIERRA PARACAIMA AV. LOMAS DE SAN JUAN-RAÚL R
+  iPhone 13 U-002 · mapa: chip «R2 Pedregoso – Universidad Tecnológica (UTSJR) Ida · ESTIMADO Ver detalle» · marcadores 33 · líneas 2 · textos del mapa: 1 | 2 | 3 | 5 | 6 | 7 | 8 | 9
+  Galaxy S9+ I-062 · «¿Cómo obtenemos el trazo?»:  ESTIMADO · NIVEL C Ninguna de sus 12 paradas tiene punto aún: no hay con qué trazar (sin punto no se inventa). JURICA OTOÑO RIO CONCA UNIVERSIDAD 1 ORIENTE 3 ORIENTE 4 ORIENTE 7 ORIENTE 8 ORIENTE CONDUMEX SAN NICOLAS BORDO BLANCO En el mapa Aproximado Sin punto ESTIMADO Datos en proceso de validación Paradas oficiales por sentido; el punto en el mapa es ESTIMADO (OpenStreetMap). Las de círculo hueco gris (sin punto)
+  Galaxy S9+ I-062 · mapa: chip «T62 San Juan del Río – Tequisquiapan Ida · zonas aproximadas (estimado) Ver detalle» · marcadores 0 · líneas 0 · textos del mapa: 
+  Galaxy S9+ I-023 · «¿Cómo obtenemos el trazo?»:  ESTIMADO · NIVEL C Ninguna de sus 23 paradas tiene punto aún: no hay con qué trazar (sin punto no se inventa). LAS CRUCITAS HACIENDA GRANDE COPPEL DALIA CLUB DE GOLF EL DORADO GAS NIETO OASIS REAL DEL CIERVO TERMAS DEL REY EL CARDONAL LA REDONDA LIENZO CHARRO DEL FAISAN DEL CASTOR MADERO/CARRANZA MADERO/OCAMPO M. ESCOBEDO NICOLAS BRAVO 16 DE SEPTIEMBRE DIF EL PROGRESO LOS PRESIDENTES En el mapa Aproximado Sin punto 
+  Galaxy S9+ I-023 · mapa: chip «T23 Tequisquiapan – Ezequiel Montes Ida · zonas aproximadas (estimado) Ver detalle» · marcadores 0 · líneas 0 · textos del mapa: 
+  Galaxy S9+ U-002 · «¿Cómo obtenemos el trazo?»:  ESTIMADO · NIVEL C CALLES OSM (OSRM) Trazo punteado ESTIMADO sobre calles de OpenStreetMap, calculado al construir el dato (no durante el uso). El trazo pasa por 33 de las 40 paradas de este sentido, las que tienen punto; las SIN PUNTO no entran al trazo. LABRADORITA-GALEANA CALLE CUARZO-PEDREGOSO AV. LOMAS DE SAN JUAN-UNIDAD DE MEDICINA NO. 7 AV. LOMAS DE SAN JUAN-CALLE SIERRA PARACAIMA AV. LOMAS DE SAN JUAN-RAÚL R
+  Galaxy S9+ U-002 · mapa: chip «R2 Pedregoso – Universidad Tecnológica (UTSJR) Ida · ESTIMADO Ver detalle» · marcadores 33 · líneas 2 · textos del mapa: 1 | 2 | 3 | 5 | 6 | 7 | 8 | 9
+
+== e · 22:03 · R1 ida: camión en el mapa y parada de adelante «fuera del horario»
+  pie del detalle: apa es ESTIMADO (OpenStreetMap). Las de círculo hueco gris (sin punto) no se dibujan. 1 autobús ESTIMADO en este sentido a las 22:03 (con valores EJEMPLO). ¿Qué lo mueve?
+  ficha parada 10: 10 AV. RÍO MOCTEZUMA-PROFESOR MANUEL ANAYA 10/29 R1 ≈ 3 min ESTIMADO EJEMPLO ¿Cómo se calcula? ¿Qué lo mueve? | camiones en el mapa: 1
+
+== f · ubicación en Ciudad de México: tablero «Tu parada más cercana»
+  ERROR «cápsula» no tiene tamaño visible
+
+== g · 00:10: cápsula plegada vs tablero
+  cápsula: AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ COBARUBIAS 150 m · 2 min ESTIMADO Fuera del horario EJEMPLO
+  tablero: AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ COBARUBIAS 150 m · 2 min ESTIMADO R1 Pedregoso – Centro → Centro Fuera del horario (05:30–22:00) EJEMPLO R11 Loma Alta – Central de Autobuses → Central de Autobuses Fuera del horario (05:00–22:30) EJEMPLO +10 rutas más A pie ≈ 80 m/min · ESTIMADO
+  ficha: 9 AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ COBARUBIAS 9/29 R1 Fuera del horario de servicio (05:30–22:00) EJEMPLO ¿Cómo se calcula? ¿Qué lo mueve?
+  explicación: Así se calcula (todo ESTIMADO) A esta hora no hay servicio: el horario de esta ruta es 05:30–22:00. EJEMPLO Datos de esta ruta y sentido: Unidades: 5 DATO (mayormente 5 camiones al día; hay días con 4
+
+== h · «+10 rutas más»
+  es un span; tras tocarlo cambia; filas 2; menú abierto false

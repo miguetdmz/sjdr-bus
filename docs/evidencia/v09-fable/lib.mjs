@@ -9,7 +9,8 @@ import { mkdirSync } from 'node:fs';
 
 export const aqui = dirname(fileURLToPath(import.meta.url));
 export const APP = process.env.APP_URL ?? 'http://localhost:4331/';
-export const CAP = join(aqui, 'capturas');
+// CAP_DIR=capturas/R manda las capturas de una re-auditoría a otra carpeta (no pisa la evidencia de la primera corrida).
+export const CAP = process.env.CAP_DIR ? join(aqui, process.env.CAP_DIR) : join(aqui, 'capturas');
 mkdirSync(CAP, { recursive: true });
 export const CENTRO = { latitude: 20.38529, longitude: -99.96639 }; // la de la maqueta de D-79
 export const TELEFONOS = ['iPhone 13', 'iPhone 17', 'iPhone 17 Pro Max', 'Pixel 7', 'Galaxy S24', 'Galaxy S9+'];

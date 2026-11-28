@@ -1,0 +1,41 @@
+# 11 · animaciones, parpadeos y lector de pantalla · iPhone 13
+-- bienvenida: al cerrar
+   opacidad: de 1 a 1 en 23 cuadros · se pasa del destino: no · retrocesos: 0 · mayor salto entre cuadros: 0.0 · salto en los últimos cuadros: 0.0
+-- tablero: abrir y cerrar (alto de la caja, y posición del zoom que baja con ella)
+   abrir · caja: de 66.34 a 196.75 (reposo 196.75) en 46 cuadros · se pasa del destino: no · retrocesos: 0 · mayor salto entre cuadros: 53.6 · salto en los últimos cuadros: 0.0
+   abrir · zoom: de 126 a 279 (reposo 279) en 46 cuadros · se pasa del destino: no · retrocesos: 0 · mayor salto entre cuadros: 54.0 · salto en los últimos cuadros: 0.0
+   cerrar · caja: de 196.75 a 44 (reposo 44) en 47 cuadros · se pasa del destino: no · retrocesos: 0 · mayor salto entre cuadros: 60.5 · salto en los últimos cuadros: 0.0
+   cerrar · zoom: de 279 a 126 (reposo 126) en 47 cuadros · se pasa del destino: no · retrocesos: 0 · mayor salto entre cuadros: 60.0 · salto en los últimos cuadros: 0.0
+   abrir · caja: de 44 a 196.75 (reposo 196.75) en 47 cuadros · se pasa del destino: no · retrocesos: 0 · mayor salto entre cuadros: 51.2 · salto en los últimos cuadros: 0.0
+   abrir · zoom: de 126 a 279 (reposo 279) en 47 cuadros · se pasa del destino: no · retrocesos: 0 · mayor salto entre cuadros: 51.0 · salto en los últimos cuadros: 0.0
+   fila 1 (y): de 135.75 a 125.75 (reposo 125.75) en 46 cuadros · se pasa del destino: no · retrocesos: 0 · mayor salto entre cuadros: 3.6 · salto en los últimos cuadros: 0.0
+   fila 2 (y): de 195.75 a 185.75 (reposo 185.75) en 46 cuadros · se pasa del destino: no · retrocesos: 0 · mayor salto entre cuadros: 3.3 · salto en los últimos cuadros: 0.0
+   fila 2 (opacidad): de 0 a 1 (reposo 1) en 46 cuadros · se pasa del destino: no · retrocesos: 0 · mayor salto entre cuadros: 0.3 · salto en los últimos cuadros: 0.0
+-- menú: abrir y cerrar (posición de la hoja)
+   abrir: de -367.33 a 0 (reposo 0) en 28 cuadros · se pasa del destino: no · retrocesos: 0 · mayor salto entre cuadros: 200.9 · salto en los últimos cuadros: 0.0
+   cerrar: de 0 a -367.33 en 29 cuadros · se pasa del destino: no · retrocesos: 0 · mayor salto entre cuadros: 161.2 · salto en los últimos cuadros: 0.0
+-- ruta R1 + ficha: aparición de la ficha y camión del mapa (¿avanza a brincos?)
+   ficha al abrir (y): de 430 a 430 (reposo 430) en 25 cuadros · se pasa del destino: no · retrocesos: 0 · mayor salto entre cuadros: 0.0 · salto en los últimos cuadros: 0.0
+   camión en 12 s: 361 cuadros, se movió en 1; recorrido total 1.0 px en x; mayor paso 1.00 px; pasos > 3 px: 0
+-- parpadeos: ¿algo se rehace solo mientras nadie toca? (20 s con el reloj corriendo)
+   #ficha-est: nodos puestos o quitados 0, textos cambiados 0, atributos cambiados 0
+   #cercana: nodos puestos o quitados 26, textos cambiados 0, atributos cambiados 15
+   #chip-ruta: nodos puestos o quitados 0, textos cambiados 0, atributos cambiados 0
+   #detalle-datos: nodos puestos o quitados 0, textos cambiados 0, atributos cambiados 0
+   #encabezado-ruta: nodos puestos o quitados 0, textos cambiados 0, atributos cambiados 0
+   #tarjetas: nodos puestos o quitados 0, textos cambiados 0, atributos cambiados 0
+   #barra: nodos puestos o quitados 0, textos cambiados 0, atributos cambiados 0
+   #pie: nodos puestos o quitados 0, textos cambiados 0, atributos cambiados 0
+   .leaflet-marker-pane: nodos puestos o quitados 0, textos cambiados 0, atributos cambiados 19
+-- lector de pantalla: nombres, regiones vivas, diálogo
+   lang: "es"
+   viewport: "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+   sinNombre: ["button#pestana-rutas.activo","button#pestana-calcula.","button#boton-trazo.enlace","button#detalle-mueve.enlace"]
+   vivas: ["p#aviso-ubicacion.aviso-mapa(status)","section#ficha-est.ficha-est(polite)","section#detalle.detalle(polite)","section#.calc-resultado(polite)","p#cercana-lejos.cn-lejos(status)"]
+   dialogo: {"modal":"true","rol":"dialog"}
+   hoja: {"rol":null,"tag":"ASIDE","inertFondo":false}
+   marc: ["rol=button nombre=«Parada 2: PASEO LOMA ALTA-LOMA DEL RIO» title=«Parada 2: PASEO LOMA ALTA-LOMA DEL RIO»","rol=button nombre=«Parada 4: EZEQUIEL MONTES-C. PEÑAMILLER» title=«Parada 4: EZEQUIEL MONTES-C. PEÑAMILLER»","rol=button nombre=«Parada 5: EZEQUIEL MONTES-ARROYO SECO» title=«Parada 5: EZEQUIEL MONTES-ARROYO SECO»"]
+   bus: ["rol=button nombre=«Autobús ESTIMADO de la ruta R11»"]
+   h1: 1
+   titulos: ["H1:","H2:"]
+   mapa con menú abierto, ¿el foco puede irse detrás?: se revisó en el guion 07 (Tab pasa por la barra y el pie antes del menú)

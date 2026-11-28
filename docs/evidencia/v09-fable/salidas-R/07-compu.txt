@@ -1,0 +1,71 @@
+# 07 · computadora
+
+== 1280×800
+-- bienvenida y primera
+   primera: + − SJDR Bus ¿A dónde quieres ir? Iniciativa ciudadana independiente · no oficial · datos en proceso de validación · Leaflet | © colaboradores de OpenStreetMap Activa tu ubicación
+-- pastilla → tablero; menú con el tablero abierto
+   tras la fila: 15 AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ COBARUBIAS 15/35 R11 ≈ 12 min ESTIMA | menú abierto: false
+-- menú flotante: detalle, camión, Calcula
+   clic al camión cae en: el camión | Próxima parada PLAZA MORELOS ORIENTE-PANAMERICANA ≈ 1 min ESTIMADO EJEMPLO parada 28 de 35
+   Calcula: SALES DE Tu ubicación TU UBICACIÓN ¿A DÓNDE QUIERES IR? DESTINO Hospital General ESTIMADO TU PARADA Av. Río Moctezuma-Arquitecto Federico E. Mariscal a 200 m de ti, en línea recta · ESTIMADO INDICACIONES 1 Desde Tu ubicación camina 200 m a tu parada · ≈ 3 min ESTIMADO 2 Toma la R25 3 Bájate en Águila-Calle Avoceta · 9 paradas 4 Camina 200 m a Hospital General · ≈ 3 min ESTIMADO R25 Vuelta 28 paradas 410 m ESTIMADO Dato por capturar: unidades, vueltas al día, horario de servicio, duración de IDA,
+-- cambiar el tamaño de la ventana a mitad de uso
+   [ventana-760x700] ENCIMADO #barra ∩ #hoja: 370×52 px
+   [ventana-760x700] ENCIMADO #ficha-est ∩ #hoja: 368×155 px
+   [ventana-1024x480] ENCIMADO #barra ∩ #hoja: 370×52 px
+   [ventana-1024x480] ENCIMADO #ficha-est ∩ #hoja: 320×170 px
+   [ventana-500x400] ENCIMADO #barra ∩ #hoja: 370×52 px
+   [ventana-500x400] ENCIMADO #ficha-est ∩ #hoja: 320×170 px
+   ERRORES DE CONSOLA (1): warning: Service Worker registration blocked by Playwright
+
+== 1024×700
+-- bienvenida y primera
+   primera: + − SJDR Bus ¿A dónde quieres ir? Iniciativa ciudadana independiente · no oficial · datos en proceso de validación · Leaflet | © colaboradores de OpenStreetMap Activa tu ubicación
+-- pastilla → tablero; menú con el tablero abierto
+   tras la fila: 15 AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ COBARUBIAS 15/35 R11 ≈ 12 min ESTIMA | menú abierto: false
+-- menú flotante: detalle, camión, Calcula
+   clic al camión cae en: el camión | Próxima parada PLAZA MORELOS ORIENTE-PANAMERICANA ≈ 1 min ESTIMADO EJEMPLO parada 28 de 35
+   Calcula: SALES DE Tu ubicación TU UBICACIÓN ¿A DÓNDE QUIERES IR? DESTINO Hospital General ESTIMADO TU PARADA Av. Río Moctezuma-Arquitecto Federico E. Mariscal a 200 m de ti, en línea recta · ESTIMADO INDICACIONES 1 Desde Tu ubicación camina 200 m a tu parada · ≈ 3 min ESTIMADO 2 Toma la R25 3 Bájate en Águila-Calle Avoceta · 9 paradas 4 Camina 200 m a Hospital General · ≈ 3 min ESTIMADO R25 Vuelta 28 paradas 410 m ESTIMADO Dato por capturar: unidades, vueltas al día, horario de servicio, duración de IDA,
+-- cambiar el tamaño de la ventana a mitad de uso
+   [ventana-760x700] ENCIMADO #barra ∩ #hoja: 370×52 px
+   [ventana-760x700] ENCIMADO #ficha-est ∩ #hoja: 368×155 px
+   [ventana-1024x480] ENCIMADO #barra ∩ #hoja: 370×52 px
+   [ventana-1024x480] ENCIMADO #ficha-est ∩ #hoja: 320×170 px
+   [ventana-500x400] ENCIMADO #barra ∩ #hoja: 370×52 px
+   [ventana-500x400] ENCIMADO #ficha-est ∩ #hoja: 320×170 px
+   ERRORES DE CONSOLA (1): warning: Service Worker registration blocked by Playwright
+
+== solo teclado, 1280×800
+-- bienvenida abierta: ¿a dónde va el Tab? (el foco debería quedarse en el diálogo)
+   foco al cargar: bienvenida: section#bienvenida «Así funciona 1 Elige tu ruta e»  contorno:none/3px+sombra visible:true
+   Tab 1: bienvenida: button#bienvenida-cerrar «Cerrar»  contorno:solid/3px visible:true
+   Tab 2: bienvenida: button#bienvenida-rutas «Elegir ruta»  contorno:solid/3px visible:true
+   Tab 3: bienvenida: button#bienvenida-destino «¿A dónde quieres ir?»  contorno:solid/3px visible:true
+   Tab 4: bienvenida: button#bienvenida-cerrar «Cerrar»  contorno:solid/3px visible:true
+   Tab 5: bienvenida: button#bienvenida-rutas «Elegir ruta»  contorno:solid/3px visible:true
+   Tab 6: bienvenida: button#bienvenida-destino «¿A dónde quieres ir?»  contorno:solid/3px visible:true
+   Tab 7: bienvenida: button#bienvenida-cerrar «Cerrar»  contorno:solid/3px visible:true
+   Tab 8: bienvenida: button#bienvenida-rutas «Elegir ruta»  contorno:solid/3px visible:true
+   Tab 9: bienvenida: button#bienvenida-destino «¿A dónde quieres ir?»  contorno:solid/3px visible:true
+   Tab 10: bienvenida: button#bienvenida-cerrar «Cerrar»  contorno:solid/3px visible:true
+   Tab 11: bienvenida: button#bienvenida-rutas «Elegir ruta»  contorno:solid/3px visible:true
+   Tab 12: bienvenida: button#bienvenida-destino «¿A dónde quieres ir?»  contorno:solid/3px visible:true
+   Tab 13: bienvenida: button#bienvenida-cerrar «Cerrar»  contorno:solid/3px visible:true
+   Tab 14: bienvenida: button#bienvenida-rutas «Elegir ruta»  contorno:solid/3px visible:true
+   Escape cierra la bienvenida: true
+-- elegir la R1 solo con teclado, abrir una parada y cerrar
+   menú abierto con Enter: true | foco: barra: button#boton-menu «Menú de rutas»  contorno:solid/3px+sombra visible:true
+   Tab 1: menú: button#pestana-rutas «Rutas»  contorno:solid/3px+sombra visible:true
+   Tab 2: menú: button#pestana-calcula «Calcula tu ruta»  contorno:solid/3px visible:true
+   Tab 3: menú: button «R1: Pedregoso – Centro»  contorno:solid/3px+sombra visible:true
+   Tab 4: menú: button «R2: Pedregoso – Universidad Te»  contorno:solid/3px+sombra visible:true
+   Tab 5: menú: button «R4: Col. Industrial Nuevo San »  contorno:solid/3px+sombra visible:true
+   Tab 6: menú: button «R5: Pedregoso 2ª Sección – Cen»  contorno:solid/3px+sombra visible:true
+   Tab 7: menú: button «R7: Central de Autobuses – Par»  contorno:solid/3px+sombra visible:true
+   Tab 8: menú: button «R8: Central de Autobuses – San»  contorno:solid/3px+sombra visible:true
+   R1 con Enter: R1 Pedregoso – Centro | foco: menú: div#encabezado-ruta «R1: Pedregoso – Centro»  contorno:none/3px visible:true
+   sentido con teclado: ida | foco: menú: input «»  contorno:auto/1px visible:true
+   parada 3 con Enter → ficha: 3 PEDREGOSO-CIRÓN 3/29 R1 ≈ 12 min ESTIMADO EJEMPLO ¿Cómo se calcula?  | foco: menú: button «Parada 3: PEDREGOSO-CIRÓN, en »  contorno:solid/3px+sombra visible:true
+   Escape: ficha abierta true | menú abierto false
+   2.º Escape: ficha abierta false | menú abierto false
+   en el mapa, alcanzables con Tab: {"paradasTab":21,"paradas":21,"busTab":1,"buses":1}
+   ERRORES DE CONSOLA (1): warning: Service Worker registration blocked by Playwright

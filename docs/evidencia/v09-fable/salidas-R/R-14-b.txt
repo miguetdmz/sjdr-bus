@@ -1,0 +1,15 @@
+# R-14 · re-auditoría
+
+== b · H-12 camión y ficha, acostado
+  iPhone 13 · acostado y luego tocar: camiones 2, tocado 0, ficha del camión abierta · camión 0 (el tocado): libre · camión 1: libre
+  iPhone 13 · tocar parado y luego girar: camiones 2, tocado 0, ficha del camión abierta · camión 0 (el tocado): BAJO LA FICHA 44×10 · camión 1: libre
+  iPhone 17 · acostado y luego tocar: camiones 2, tocado 0, ficha del camión abierta · camión 0 (el tocado): libre · camión 1: libre
+  iPhone 17 · tocar parado y luego girar: camiones 2, tocado 0, ficha del camión abierta · camión 0 (el tocado): libre · camión 1: libre
+  iPhone 17 Pro Max · acostado y luego tocar: camiones 2, tocado 0, ficha del camión abierta · camión 0 (el tocado): libre · camión 1: libre
+  iPhone 17 Pro Max · tocar parado y luego girar: camiones 2, tocado 0, ficha del camión abierta · camión 0 (el tocado): libre · camión 1: libre
+  Pixel 7 · acostado y luego tocar: camiones 2, tocado 0, ficha del camión abierta · camión 0 (el tocado): libre · camión 1: libre
+  Pixel 7 · tocar parado y luego girar: camiones 2, tocado 0, ficha del camión abierta · camión 0 (el tocado): libre · camión 1: libre
+  Galaxy S24 · acostado y luego tocar: camiones 2, tocado 0, ficha del camión abierta · camión 0 (el tocado): libre · camión 1: libre
+  Galaxy S24 · tocar parado y luego girar: camiones 2, tocado 0, ficha del camión abierta · camión 0 (el tocado): BAJO LA FICHA 44×25 · camión 1: libre
+  Galaxy S9+ · acostado y luego tocar: camiones 2, tocado 0, ficha del camión abierta · camión 0 (el tocado): libre · camión 1: libre
+  Galaxy S9+ · tocar parado y luego girar: camiones 2, tocado 0, ficha del camión abierta · camión 0 (el tocado): BAJO LA FICHA 44×44 · camión 1: libre
