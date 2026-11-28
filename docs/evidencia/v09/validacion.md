@@ -98,3 +98,16 @@ lista de paradas de la maqueta aprobada miden **36 px** (D-77, ajuste 2.3: «par
 prueba ahora exige que la única excepción sea `.parada-fila` con exactamente 36 px (su inicio y fin siguen en 44 px) y
 sigue exigiendo 44 px a todo lo demás. Validada: otra fila a 30 px falla (N8) y la lista a 30 px falla (N9).
 **Pregunta para Miguel** (lección 14): ¿se acepta la excepción, o las filas suben a 44 px (menos paradas por pantalla)?
+
+## Resumen del lote 1 (partes 1 a 4)
+- `npm run verificar`: **código 0**, «PUERTA DE CALIDAD: TODO PASÓ»: reglas en orden; licencias en orden (5 directas, sin
+  dependencias nuevas); pruebas de código 236 (235 pasan, 0 fallan, 1 omitida); compilación y empaque en orden; navegador
+  (Chromium, 390 px) **163 de 163**; gitleaks sin hallazgos (historial y archivos).
+- Antes del lote el navegador tenía 111 pruebas; las 52 nuevas son: parte 1, 12; parte 2, 12; parte 3, 18; parte 4, 10.
+- Primera pantalla en teléfono a 390 × 844 contra v0.8 (main, 603a63c) construida aparte: **0 píxeles de diferencia**
+  (PNG idénticos byte a byte, sha256 `6a53d98b…` con la bienvenida cerrada y `e8c17869…` con la bienvenida abierta), medido
+  después de cada parte con `primera-pantalla.mjs`.
+- Lección 16 (se agregaron dos archivos al arranque: `trazos.json` y `estimador.json`, pedidos después de `rutas.json`):
+  d61 y d62 (las que vigilan la red) corridas con `--repeat-each=5`: 70 de 70.
+- Extra, fuera de la puerta: las 52 pruebas nuevas en WebKit con el perfil iPhone 13 de Playwright
+  (`playwright.webkit.config.mjs`): **52 de 52**. Es emulación (motor y tamaño, no el teléfono físico, D-78).
