@@ -7,6 +7,7 @@
 // compararlas una a una (lección 3).
 import { test, expect } from '@playwright/test';
 import { abrirMenu, elegirRuta, leerDatos, sentido, sinTapar, vigilarRed } from './ayuda.mjs';
+import { conZonas } from './v09-ayuda.mjs';
 
 const CAPTURAS = process.env.CAPTURAS === '1';
 const { rutas } = leerDatos('rutas.json');
@@ -102,6 +103,7 @@ test('a4: pestañas arriba del cuerpo del menú, de al menos 44 px', async ({ pa
 });
 
 test('a5: tarjeta → detalle; al cerrar, aviso de la ruta con insignia y «Ver detalle»; zonas sin línea', async ({ page }) => {
+  await conZonas(page); // v0.9 (D-77): las zonas son del camino «sin trazo»
   const r = rutas.find((x) => x.route_id === 'U-001');
   // Para la captura, las 3 recientes de la maqueta.
   await page.evaluate(() => localStorage.setItem('sjdrbus.recientes', JSON.stringify(['U-001', 'U-012', 'I-062'])));
@@ -182,6 +184,7 @@ test('c4 y c5: insignia del aviso más grande que la de la tarjeta; mismo color 
 
 // ── (d) ──────────────────────────────────────────────────────────────────────
 test('d1–d4: un solo pie legal, verde, chico y sin fondo; avisos discretos; «estimado» en minúscula', async ({ page }) => {
+  await conZonas(page); // v0.9 (D-77): con trazo el aviso de la ruta dice «Ida · ESTIMADO» (maqueta aprobada)
   const pie = page.locator('#pie');
   for (const t of ['Iniciativa ciudadana independiente', 'no oficial', 'datos en proceso de validación', 'Leaflet', 'colaboradores de OpenStreetMap']) {
     await expect(pie).toContainText(t);

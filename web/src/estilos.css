@@ -518,3 +518,47 @@ button { font: inherit; color: inherit; cursor: pointer; }
   }
 }
 /* (Bloque al final del archivo: así gana a las reglas base de .hoja y .chip-ruta.) */
+
+/* ════════════════════════════════════════════════════════════════════════════
+   D-77 · v0.9 parte 1 (maqueta aprobada: docs/maquetas/integral/app.css): rutas con trazo punteado
+   «Trazo ESTIMADO», paradas numeradas en el mapa y el detalle con los tipos de dato.
+   Solo se AGREGA: ninguna regla de arriba se tocó (lección 13; inventario en
+   docs/evidencia/v09/inventario-selectores.md).
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* Etiquetas de tipo de dato: ESTIMADO (la de siempre), EJEMPLO, POR CAPTURAR, DATO. */
+.etiqueta.ejemplo { background: #fff; border: 1px dashed #c98a1d; color: #8a5300; }
+.etiqueta.captura { background: var(--fondo); border-color: var(--borde); color: var(--suave); }
+.etiqueta.dato { background: var(--primario-suave); border-color: #a9d6cf; color: var(--primario); }
+.etiqueta.esq { background: #fff; border-color: #c98a1d; color: #8a5300; }
+.etiqueta.osrm { background: var(--primario-suave); border-color: #a9d6cf; color: var(--primario); }
+.etiqueta.pegada { margin-left: 6px; align-self: center; }
+
+#detalle-datos > *, .detalle > * { min-width: 0; }
+.detalle-filas .fila dd { font-size: 14px; }
+.en-verificacion { padding: 10px 12px; border-radius: 14px; background: var(--tarjeta); font-size: 13px; line-height: 1.4; }
+.en-verificacion p { margin: 4px 0 0; color: var(--suave); font-size: 12px; }
+.trazo-info { display: grid; gap: 4px; font-size: 12px; line-height: 1.4; }
+.trazo-fila { display: flex; align-items: center; flex-wrap: wrap; gap: 0 10px; }
+.trazo-pill { font-size: 9px; padding: 0 6px; }
+.trazo-explica { display: grid; gap: 6px; padding: 10px 12px; border-radius: 14px; background: var(--tarjeta); }
+.trazo-explica p { margin: 0; color: var(--suave); }
+.trazo-etiquetas { display: flex; flex-wrap: wrap; gap: 6px; }
+/* EJEMPLO / ESTIMADO en el detalle de la ruta: chips más chicos (ajuste 1). */
+.detalle-filas .etiqueta { font-size: 9px; padding: 0 6px; }
+/* Enlace discreto (ajuste 1): ≈13 px, subrayado y color primario; el área táctil mide 44 px de alto con su padding. */
+.enlace { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--primario); font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.enlace:focus-visible { outline: 3px solid var(--primario); outline-offset: 1px; border-radius: 6px; }
+
+/* Marcadores de paradas del recorrido (numeradas por orden). */
+.parada-num { background: none; border: 0; display: grid; place-items: center; }
+.parada-num span {
+  width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--primario);
+  border: 2.5px solid var(--primario); font-size: 9.5px; font-weight: 800; box-shadow: 0 2px 5px rgba(18, 38, 45, .3);
+}
+/* Con el mapa lejos (zoom menor a 15) las paradas son puntos sin número, para que se vea el trazo; inicio y fin siguen grandes. */
+.mapa.zoom-lejos .parada-num:not(.inicio):not(.fin):not(.elegida) span { width: 11px; height: 11px; border-width: 2px; font-size: 0; }
+.mapa.zoom-lejos .parada-num.inicio span, .mapa.zoom-lejos .parada-num.fin span { width: 22px; height: 22px; font-size: 10px; }
+.parada-num.inicio span { background: var(--primario); color: #fff; border-color: #fff; }
+.parada-num.fin span { background: #a8432a; color: #fff; border-color: #fff; }
+.parada-num.elegida span { background: var(--tinta); color: #fff; border-color: #fff; transform: scale(1.3); }

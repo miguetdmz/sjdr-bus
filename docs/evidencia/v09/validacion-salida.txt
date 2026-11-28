@@ -1,0 +1,24 @@
+A trazo continuo (sin dashArray): compilación OK (código 0); antes del arreglo fallaban 1 de 12 en pruebas-navegador/v09-parte1.spec.mjs
+    pruebas-navegador/v09-parte1.spec.mjs:22:1 › p1-a: la ruta se dibuja con su trazo PUNTEADO
+B datos de un solo sentido (siempre IDA): compilación OK (código 0); antes del arreglo fallaban 2 de 12 en pruebas-navegador/v09-parte1.spec.mjs
+    pruebas-navegador/v09-parte1.spec.mjs:35:1 › p1-b: cambiar de sentido cambia trazo, parada
+    pruebas-navegador/v09-parte1.spec.mjs:97:1 › p1-f: las 42 rutas, en el orden de routes.txt
+C «N de M paradas con punto» en el mapa: compilación OK (código 0); antes del arreglo fallaban 0 de 12 en pruebas-navegador/v09-parte1.spec.mjs
+    
+F falta la palabra ESTIMADO en la pastilla del trazo: compilación OK (código 0); antes del arreglo fallaban 1 de 12 en pruebas-navegador/v09-parte1.spec.mjs
+    pruebas-navegador/v09-parte1.spec.mjs:52:1 › p1-c: «Trazo ESTIMADO» a la vista; «¿Cómo obt
+C «N de M paradas con punto» en el mapa: compilación OK (código 0); antes del arreglo fallaban 1 de 12 en pruebas-navegador/v09-parte1.spec.mjs
+    pruebas-navegador/v09-parte1.spec.mjs:52:1 › p1-c: «Trazo ESTIMADO» a la vista; «¿Cómo obt
+H la app consulta OSRM en vivo: compilación OK (código 0); antes del arreglo fallaban 1 de 12 en pruebas-navegador/v09-parte1.spec.mjs
+    pruebas-navegador/v09-parte1.spec.mjs:114:1 › p1-g: la app no consulta OSRM, Nominatim ni 
+I el detalle desborda a 320 px: compilación OK (código 0); antes del arreglo fallaban 2 de 12 en pruebas-navegador/v09-parte1.spec.mjs
+    pruebas-navegador/v09-parte1.spec.mjs:123:3 › p1-h
+    pruebas-navegador/v09-parte1.spec.mjs:123:3 › p1-h
+J el mapa se encuadra en otro lugar: compilación OK (código 0); antes del arreglo fallaban 3 de 12 en pruebas-navegador/v09-parte1.spec.mjs
+    pruebas-navegador/v09-parte1.spec.mjs:139:5 › p1-i parado 390 × 844 › el trazo y sus extre
+    pruebas-navegador/v09-parte1.spec.mjs:139:5 › p1-i acostado 844 × 280 › el trazo y sus ext
+    pruebas-navegador/v09-parte1.spec.mjs:139:5 › p1-i computadora 1280 × 800 › el trazo y sus
+N1 trazos-app: rutas en otro orden que routes.txt → ℹ tests 5 ℹ fail 1 
+N2 trazos-app: la vuelta copia el trazo de la ida → ℹ tests 5 ℹ fail 1 
+N3 estimador-app: un DATO sin fuente se acepta → ℹ tests 5 ℹ fail 1 
+N4 config: la unidad de la R1 deja de ser DATO → ℹ tests 5 ℹ fail 3 

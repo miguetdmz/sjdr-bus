@@ -21,7 +21,10 @@ import 'leaflet/dist/leaflet.css';
 import './estilos.css';
 import L from 'leaflet';
 import { cargarDatos, type Ruta } from './datos';
-import { vistaDetalle, type NombreSentido } from './detalle';
+import type { NombreSentido } from './detalle';
+import { cargarEstimador, type Config } from './config';
+import { cargarTrazos, type DatosTrazos, type NombreSentidoDatos } from './trazos';
+import { montarRutas } from './rutas-mapa';
 import {
   ICONO_ACTUALIZAR,
   ICONO_BUS_CHICO,
@@ -30,8 +33,6 @@ import {
   ICONO_FLECHA,
   ICONO_LUPA,
   ICONO_MENU,
-  ICONO_PARADAS_DETALLE,
-  ICONO_RELOJ,
   ICONO_RUTAS,
   ICONO_UBICAR,
   ICONO_MI_UBICACION,
@@ -103,6 +104,11 @@ const controlZoom = L.control.zoom({ position: 'bottomright', zoomInTitle: 'Acer
 // https://www.openstreetmap.org/copyright (regla 6).
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(mapa);
 
+// D-77 v0.9: con el mapa lejos (zoom menor a 15) las paradas de la ruta son puntos sin número.
+const claseZoom = () => document.querySelector<HTMLElement>('#mapa')!.classList.toggle('zoom-lejos', mapa.getZoom() < 15);
+mapa.on('zoomend', claseZoom);
+claseZoom();
+
 const app = document.querySelector<HTMLElement>('.app')!;
 const barra = document.querySelector<HTMLElement>('#barra')!;
 const hoja = document.querySelector<HTMLElement>('#hoja')!;
@@ -147,6 +153,31 @@ function cajaFicha(titulo: string, lineas: string[], marcada: (i: number, linea:
   return caja;
 }
 
+// --- Estado de la app ---------------------------------------------------------
+
+interface Estado {
+  ruta: Ruta | null;
+  sentido: NombreSentido;
+  destino: LugarCatalogo | null;
+  yo: Punto | null;
+  // D-56 fase 2: el lugar de salida escrito (null = se usa tu ubicación).
+  salida: LugarCatalogo | null;
+}
+
+const estado: Estado = { ruta: null, sentido: 'ida', destino: null, yo: null, salida: null };
+let rutas: Ruta[] = [];
+let rutasPorId = new Map<string, Ruta>();
+let lugares: LugarCatalogo[] = [];
+const colores = new Map<string, ColorTarjeta>();
+
+// D-77 v0.9: trazos por ruta y sentido (ya construidos, sin OSRM en vivo) y configuración del estimador.
+let trazos: DatosTrazos | null = null;
+const config: Config = {};
+const claveSentido = (): NombreSentidoDatos => (estado.sentido === 'ida' ? 'IDA' : 'REGRESO');
+const rutasUI = montarRutas({ mapa, config, trazos: () => trazos });
+// ¿La ruta elegida tiene trazo en este sentido? Entonces se dibuja su trazo y sus paradas, no las zonas de D-50.
+const rutaConTrazo = (): boolean => !!estado.ruta && rutasUI.sentido(estado.ruta.route_id, claveSentido())?.estado === 'con trazo';
+
 // --- (b) Paradas de OpenStreetMap: ocultas hasta presionar el botón ----------
 
 const capaParadas = L.layerGroup();
@@ -178,15 +209,19 @@ function dibujarParadas(lista: Parada[]): void {
 const botonParadas = document.querySelector<HTMLButtonElement>('#boton-paradas')!;
 const avisoParadas = document.querySelector<HTMLElement>('#aviso-paradas')!;
 function pintarBotonParadas(): void {
-  const activo = mapa.hasLayer(capaParadas);
+  // D-77 v0.9: con una ruta con trazo elegida, el botón alterna SUS paradas numeradas (como la maqueta);
+  // sin ruta (primera pantalla de D-53) sigue igual que en v0.8: las paradas de OpenStreetMap.
+  const deRuta = rutaConTrazo();
+  const activo = deRuta ? rutasUI.paradasVisibles() : mapa.hasLayer(capaParadas);
   botonParadas.setAttribute('aria-pressed', String(activo));
   // La ventana del camión toma el color del fondo del botón.
   botonParadas.innerHTML = iconoBus(activo ? (escritorio() ? '#f0a032' : '#0d7a72') : '#fff');
-  avisoParadas.hidden = !activo;
-  avisoParadas.textContent = activo ? `${paradas.length} paradas de OpenStreetMap · por verificar en campo` : '';
+  avisoParadas.hidden = deRuta || !activo;
+  avisoParadas.textContent = !deRuta && activo ? `${paradas.length} paradas de OpenStreetMap · por verificar en campo` : '';
 }
 botonParadas.addEventListener('click', () => {
-  if (mapa.hasLayer(capaParadas)) capaParadas.remove();
+  if (rutaConTrazo()) rutasUI.alternarParadas();
+  else if (mapa.hasLayer(capaParadas)) capaParadas.remove();
   else capaParadas.addTo(mapa);
   pintarBotonParadas();
 });
@@ -267,23 +302,6 @@ function dibujarZonas(): void {
   }
   encuadrar(limites);
 }
-
-// --- Estado de la app ---------------------------------------------------------
-
-interface Estado {
-  ruta: Ruta | null;
-  sentido: NombreSentido;
-  destino: LugarCatalogo | null;
-  yo: Punto | null;
-  // D-56 fase 2: el lugar de salida escrito (null = se usa tu ubicación).
-  salida: LugarCatalogo | null;
-}
-
-const estado: Estado = { ruta: null, sentido: 'ida', destino: null, yo: null, salida: null };
-let rutas: Ruta[] = [];
-let rutasPorId = new Map<string, Ruta>();
-let lugares: LugarCatalogo[] = [];
-const colores = new Map<string, ColorTarjeta>();
 
 // --- (c) Tarjetas de rutas (D-50, D-53) ---------------------------------------
 const selectorVisual = document.querySelector<HTMLElement>('#selector-visual')!;
@@ -442,25 +460,6 @@ segmento.addEventListener('change', () => {
 
 document.querySelector<HTMLButtonElement>('#cambiar-ruta')!.addEventListener('click', () => elegirRuta(null));
 
-function filaDetalle(clase: string, dato: string, contenido: (Node | string)[]): HTMLElement {
-  const grupo = document.createElement('div');
-  grupo.className = `fila ${clase}`;
-  const dt = document.createElement('dt');
-  dt.className = 'solo-lector';
-  dt.textContent = dato;
-  const dd = document.createElement('dd');
-  dd.append(...contenido);
-  grupo.append(dt, dd);
-  return grupo;
-}
-
-function icono(svg: string, clase = 'icono'): HTMLElement {
-  const i = document.createElement('span');
-  i.className = clase;
-  i.innerHTML = svg;
-  return i;
-}
-
 function texto(t: string, clase: string): HTMLElement {
   const e = document.createElement('span');
   e.className = clase;
@@ -490,7 +489,8 @@ function ponerChip(ruta: Ruta | null): void {
   nombre.className = 'nombre-chip';
   nombre.textContent = ruta.nombre;
   const sub = document.createElement('small');
-  sub.textContent = `${estado.sentido === 'ida' ? 'Ida' : 'Vuelta'} · zonas aproximadas (estimado)`;
+  // Con trazo (D-77 v0.9) el aviso dice ESTIMADO; sin trazo se dibujan las zonas de D-50 y sigue el texto de v0.8.
+  sub.textContent = `${estado.sentido === 'ida' ? 'Ida' : 'Vuelta'} · ${rutaConTrazo() ? 'ESTIMADO' : 'zonas aproximadas (estimado)'}`;
   nombre.append(sub);
   const ver = document.createElement('button');
   ver.type = 'button';
@@ -506,13 +506,30 @@ function ponerChip(ruta: Ruta | null): void {
 }
 
 // Cambiar de ruta o de sentido reemplaza TODO el detalle: no quedan restos.
+// D-77 v0.9: con trazo se dibujan el trazo punteado y las paradas de ESE sentido; sin trazo (hoy las dos
+// intermunicipales, sin ningún punto) siguen las zonas aproximadas de D-50.
+let osmEstabaActiva = false;
 function mostrarRuta(): void {
   const ruta = estado.ruta;
+  rutasUI.limpiar();
   ponerChip(ruta);
   chip.hidden = !ruta || panelAbierto();
-  dibujarZonas();
   selectorVisual.hidden = !!ruta;
   rutaElegida.hidden = !ruta;
+  // Las paradas de OpenStreetMap se apartan mientras se ve una ruta con paradas propias; al salir vuelven.
+  if (rutaConTrazo() && mapa.hasLayer(capaParadas)) {
+    osmEstabaActiva = true;
+    capaParadas.remove();
+  } else if (!rutaConTrazo() && osmEstabaActiva) {
+    osmEstabaActiva = false;
+    capaParadas.addTo(mapa);
+  }
+  if (rutaConTrazo()) {
+    capaZonas.clearLayers();
+    const dib = rutasUI.dibujar(ruta!.route_id, claveSentido());
+    if (dib) encuadrar([L.latLngBounds(dib.limites)]);
+  } else dibujarZonas();
+  pintarBotonParadas();
   if (!ruta) {
     encabezado.replaceChildren();
     datosDetalle.replaceChildren();
@@ -525,41 +542,22 @@ function mostrarRuta(): void {
   subIda.textContent = `${origen.lugar} → ${destino.lugar}`;
   subVuelta.textContent = `${destino.lugar} → ${origen.lugar}`;
 
-  const v = vistaDetalle(ruta, estado.sentido);
-  const lista = document.createElement('dl');
-  lista.className = 'detalle-filas';
-  // D-52: tipo y paradas en un mismo renglón.
-  const renglon = document.createElement('div');
-  renglon.className = 'fila-doble';
-  renglon.append(filaDetalle('fila-tipo', 'Tipo', [texto(v.tipo, 'chip-tipo')]));
-  if (v.paradas != null) {
-    renglon.append(filaDetalle('fila-paradas', 'Paradas', [icono(ICONO_PARADAS_DETALLE), texto(String(v.paradas), 'valor'), ' paradas']));
+  // Tipo, paradas, duración y horario con su tipo de dato (POR CAPTURAR / EJEMPLO / DATO) y el trazo (D-77).
+  if (!trazos) {
+    datosDetalle.replaceChildren(); // los trazos todavía se leen; al llegar se vuelve a pintar
+    return;
   }
-  lista.append(renglon);
-  if (v.duracion) {
-    // Camión que inicia · puntos · camión que termina, y el número al lado.
-    const linea = document.createElement('span');
-    linea.className = 'linea-duracion';
-    linea.append(icono(ICONO_BUS_CHICO));
-    for (let i = 0; i < v.duracion.puntos; i++) linea.append(texto('', 'punto'));
-    linea.append(icono(ICONO_BUS_CHICO));
-    lista.append(filaDetalle('fila-duracion', 'Duración del recorrido', [linea, texto(`${v.duracion.minutos} min`, 'valor')]));
+  rutasUI.pintarDetalle(datosDetalle, { route_id: ruta.route_id, tipo: ruta.tipo, nombre: ruta.nombre, insignia: insignia(ruta) }, claveSentido());
+  // Abajo y en chico: lo que falta de las zonas (D-52), solo cuando se dibujan zonas.
+  if (!rutaConTrazo()) {
+    const pie = datosDetalle.querySelector<HTMLElement>('.detalle-pie');
+    for (const f of zonasRuta(ruta, estado.sentido).faltantes) {
+      const p = document.createElement('p');
+      p.className = 'detalle-aviso';
+      p.textContent = f.replace(' · FALTANTE', ': sin punto todavía (FALTANTE).');
+      pie?.append(p);
+    }
   }
-  if (v.horario) {
-    lista.append(filaDetalle('fila-horario', 'Horario', [icono(ICONO_RELOJ), texto(v.horario, 'valor')]));
-  }
-  // Abajo y en chico: el nivel del recorrido y lo que falta (D-52).
-  const pie = document.createElement('div');
-  pie.className = 'detalle-pie';
-  pie.append(texto(v.nivel, 'etiqueta'));
-  const faltan = zonasRuta(ruta, estado.sentido).faltantes;
-  for (const nota of [...v.notas, ...faltan.map((f) => f.replace(' · FALTANTE', ': sin punto todavía (FALTANTE).'))]) {
-    const p = document.createElement('p');
-    p.className = 'detalle-aviso';
-    p.textContent = nota;
-    pie.append(p);
-  }
-  datosDetalle.replaceChildren(lista, pie);
 }
 
 // --- Menú lateral izquierdo (D-48): el mismo en teléfono y en computadora ----
@@ -1187,6 +1185,16 @@ cargarDatos()
         leyendaOSM.hidden = false;
         if (campoDestino.value.trim()) pintarLugares();
         if (campoSalida.value.trim()) pintarSalida();
+      })
+      .catch((error: unknown) => console.error(error));
+    // D-77 v0.9: trazos y configuración del estimador (archivos ya construidos). Al llegar, si ya hay
+    // una ruta elegida se vuelve a pintar con ellos.
+    Promise.all([cargarTrazos(), cargarEstimador()])
+      .then(([t, c]) => {
+        trazos = t;
+        Object.assign(config, c);
+        if (estado.ruta) mostrarRuta();
+        pintarBotonParadas();
       })
       .catch((error: unknown) => console.error(error));
     rutas.forEach((r, i) => colores.set(r.route_id, colorTarjeta(rutas, i)));
