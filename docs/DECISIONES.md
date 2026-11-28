@@ -2662,6 +2662,15 @@ Miguel).
      320 px). **Toca la primera pantalla de D-53 solo en teléfonos angostos**; a 390 px sigue idéntica a v0.8.
   4. Se quita del mapa «21 de 29 paradas con punto · ESTIMADO»: pasa a «¿Cómo obtenemos el trazo?». En pantalla
      quedan la leyenda general y ESTIMADO junto al camión y al trazo del panel (D-52).
+- **Ajuste 4 (Miguel, 27 nov 2026, 8:39 pm), pendiente de construir en la maqueta (chat siguiente):**
+  1. Ficha del camión en tránsito: no le convence «20/29» con barra. Pide algo más premium y compacto, **del mismo
+     tamaño que la ficha de parada** (su referencia), para que luzca la ruta en el mapa. Idea suya: un camión que
+     parpadea o late para indicar que va en movimiento, y el texto («Próxima parada … en ≈ N min») al lado, no abajo.
+     Pidió que Claude lo use como usuario y proponga el visual que mejor quede con el look and feel.
+  2. «Así funciona» (bienvenida): los pasos 1, 2 y 3 con tonos distintos, en transición de progreso del 1 al 3.
+  3. Dato de unidades (R1): «hay días que son 4, pero mayormente son 5» camiones al día (promedio del último mes, dicho
+     como ejemplo de lo que vería un usuario). **Antes de usarlo como DATO, confirmar con Miguel** que es real y de la
+     R1 (fuente y fecha, regla 1); mientras, sigue EJEMPLO. El estimador ya usa «unidades» en la frecuencia.
   Dudas abiertas del ajuste 1 que no frenan: el «5» duplicado en la ficha, el nombre «SJDR Bus» en la cápsula y
   «Ida/Vuelta» contra «IDA/REGRESO» en Calcula.
 
