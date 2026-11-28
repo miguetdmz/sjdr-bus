@@ -4,7 +4,33 @@ Estado: v2 · 17 nov 2026
 Referencias: `docs/HANDOFF.md` (contrato de origen) y `docs/DECISIONES.md`
 (manda sobre el HANDOFF).
 
-## Estado actual (26 nov 2026, 6:06 pm)
+## Estado actual (27 nov 2026, 7:18 pm)
+
+**B3 · D-77 Maqueta integral · APROBADA por Miguel (7:08 pm) · publicada sigue v0.8 · siguiente v0.9.**
+- Rama del día `b3/d77-integral`, solo local, sin subir ni PR (D-73: es la única rama de trabajo viva).
+  Commits: `e954119` D-77, `ae382fc` R-03 f3 + R-04, `f730e87` maqueta, `c1ac6f4` PLAN, `d2895fa` ajuste 1, y el
+  del ajuste 2 con este relevo.
+- Maqueta: `docs/maquetas/integral/app.html` (navegable en la Mac) y su explicación publicada como artefacto
+  privado: https://claude.ai/artifact/Ph8Z1piNznMHZ9gWoAe2mo
+- Evidencia (27 nov): prueba de usuario WebKit iPhone 13 8 de 8 (`docs/evidencia/d77/probar-iphone.mjs`; a 320 px
+  6 de 7: en Calcula el siguiente camión queda 2 px bajo el borde); capturas b1 y b2 fail 0; primera pantalla en
+  teléfono idéntica a v0.8 (0 px); puerta de calidad TODO PASÓ (ajuste 1).
+- Fallas pendientes para el domingo 29 nov: F-01 a F-04 (`docs/FALLAS-PENDIENTES.md`).
+
+### Relevo para la siguiente sesión (27 nov 2026, 7:18 pm)
+0. Fase 0: comparar este relevo contra `docs/DECISIONES.md` (D-77, ajustes 1 y 2, «Aprobada»); si no cuadra, parar y avisar.
+1. Construir en `web/` lo aprobado de la maqueta, por partes, con un commit y su prueba por parte: rutas punteadas
+   (datos de `datos/investigacion/secuencias.json` y `datos/cache/osrm/`, sin consultas en vivo) → próximo camión
+   (`comun/estimador.js` y `comun/proximo.js` como referencia) → autobús → Calcula tu ruta → cabecera de
+   computadora e icono. La maqueta es la especificación; cualquier diferencia es pregunta (lección 14).
+2. Antes del push: `npm run verificar` y la prueba en WebKit iPhone 13; pedir el sí de Miguel para subir la rama y
+   abrir el PR (Miguel integra).
+3. Pendientes de Miguel: caminata con https://sjdrbus-sjr.vercel.app/campo.html antes del lunes 30; los 5 lugares
+   dudosos; decisiones de datos (319 «calle + negocio», 88 de una calle, Overpass para 062 y 023) y el hallazgo
+   de qrobus; limpieza de ramas, control de la lección 5 y D-72 D, cada uno con su sí.
+4. Domingo 29 nov: al primer mensaje de Miguel, un subagente presenta F-01 a F-04 una por una.
+
+### Estado anterior (26 nov 2026, 6:06 pm)
 
 **Dónde vamos (D-47: Bloque · Tarea · Versión)**
 
@@ -31,7 +57,7 @@ Referencias: `docs/HANDOFF.md` (contrato de origen) y `docs/DECISIONES.md`
 
 Nombre visible: **SJDR Bus** (D-28). Hosting: Vercel Hobby, $0 (D-26).
 
-### Relevo para la siguiente sesión (26 nov 2026, 6:06 pm)
+### Relevo anterior (26 nov 2026, 6:06 pm)
 
 0. **D-77 (modo acelerado, Miguel 3:03 pm):** maqueta integral lista en `docs/maquetas/integral/`
    (explicación `index.html`, app navegable `app.html`, `ficha.html`), publicada como artefacto

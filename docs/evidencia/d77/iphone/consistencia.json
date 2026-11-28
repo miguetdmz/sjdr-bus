@@ -33,9 +33,9 @@
    "nota": ""
   },
   {
-   "tema": "% de la barra (data-pct) vs el % que se lee en pantalla",
-   "a": "33",
-   "b": "33",
+   "tema": "Parada de la barra (data-parada) vs la que se lee en pantalla «N/M»",
+   "a": 10,
+   "b": 10,
    "tol": 0,
    "igual": true,
    "nota": ""
@@ -57,9 +57,9 @@
    "nota": "tolerancia 3 px"
   },
   {
-   "tema": "«Rumbo a la parada N»: N de la nota vs N de bus.infos()",
-   "a": 11,
-   "b": 11,
+   "tema": "«Va en la parada N»: N de la barra vs la última que pasó según bus.infos() (siguiente − 1)",
+   "a": 10,
+   "b": 10,
    "tol": 0,
    "igual": true,
    "nota": ""
@@ -94,8 +94,8 @@
   "camiones": 1,
   "camion": {
    "pct": "33",
-   "pctTxt": "33",
-   "nota": "Rumbo a la parada 11 de 29",
+   "pctTxt": "10/29",
+   "paradaBarra": "10",
    "fracciones": [
     33
    ],

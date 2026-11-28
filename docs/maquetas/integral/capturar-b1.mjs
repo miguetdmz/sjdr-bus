@@ -96,10 +96,12 @@ for (const [w, h] of TAMANOS) {
       // que se toca en la ficha y en la lista mide 44 px de alto o más.
       const visibleTxt = [...document.querySelectorAll('#ficha-est, #detalle-datos')].filter(visible).map((e) => e.innerText).join(' ');
       const codigos = (visibleTxt.match(/\bP-\d{3,}/g) || []).length;
-      const chicos = [...document.querySelectorAll('.ficha-est button, .ficha-est .enlace, #detalle-datos .parada-fila, #detalle-datos .enlace')].filter(visible)
+      const chicos = [...document.querySelectorAll('.ficha-est button, .ficha-est .enlace, #detalle-datos .enlace')].filter(visible)
         .filter((e) => e.getBoundingClientRect().height < 43.5).map((e) => (e.id || e.className) + ' ' + Math.round(e.getBoundingClientRect().height));
       // Cabecera de computadora: sin barra verde a todo lo ancho (la barra es transparente y no ocupa de lado a lado).
       const b = document.getElementById('barra'); const cb = getComputedStyle(b);
+      // Ajuste 2: las filas de la lista miden ≥ 36 px (no bajan de ahí).
+      chicos.push(...[...document.querySelectorAll('#detalle-datos .parada-fila')].filter(visible).filter((e) => e.getBoundingClientRect().height < 35.5).map((e) => 'fila ' + Math.round(e.getBoundingClientRect().height)));
       const barraVerde = innerWidth >= 768 && innerHeight > 500 && (cb.backgroundColor !== 'rgba(0, 0, 0, 0)' || b.getBoundingClientRect().width > innerWidth * 0.9);
       return { dePagina, deCuerpo, cortados, tarjetas, fuera, codigos, chicos, barraVerde };
     });
@@ -248,7 +250,7 @@ const fuenteDatos = async (p) => p.evaluate(() => window.SJDR_FUENTE_DATOS);
     };
   });
   dicen(f.visible && f.componenteIgual && f.proximo && /^\d+$/.test(f.proximo) && /ESTIMADO/.test(f.aria) && f.estimadoEnChips && /≈\s*\d+\s*min/.test(f.ruta), 'ficha: componente compartido «≈ N min» con ESTIMADO a la vista', `data-proximo=${f.proximo} · ${f.aria}`);
-  dicen(f.ejemploEnChips && /Puede variar de \d+ a \d+ min/.test(f.texto), 'EJEMPLO junto al número y rango «Puede variar de 0 a N min»', f.texto.replace(/\n+/g, ' | ').slice(0, 140));
+  dicen(f.ejemploEnChips && !/Puede variar/.test(f.texto), 'ajuste 2: junto al número solo ESTIMADO y EJEMPLO; «Puede variar de 0 a N min» ya no está a la vista', f.texto.replace(/\n+/g, ' | ').slice(0, 140));
   dicen(!f.codigoVisible && f.codigoData === 'P-3107', 'ficha sin código de parada a la vista (queda en data-codigo para pruebas)', 'data-codigo=' + f.codigoData);
   dicen(f.mini.orden === '5/29' && f.mini.sentido === 'Ida' && f.mini.flechaSVG && f.mini.insignia === 'R1' && !f.palabras.parada5de29 && !f.palabras.ida && !f.palabras.proximoRot, 'mini iconos: «5/29», flecha de sentido (aria «Ida») y mini insignia R1; sin «parada 5 de 29», «Ida» ni «PRÓXIMO CAMIÓN» escritos', JSON.stringify(f.mini));
   dicen(!f.palabras.cadaMin, '«Sale un camión cada…» no está a la vista (va dentro de «¿Cómo se calcula?»)');
@@ -258,6 +260,7 @@ const fuenteDatos = async (p) => p.evaluate(() => window.SJDR_FUENTE_DATOS);
   // «¿Cómo se calcula?» a un toque: la fórmula y, dentro, «Sale un camión cada…».
   await p.click('#boton-formula'); await p.waitForTimeout(200);
   const form = await p.evaluate(() => ({ li: [...document.querySelectorAll('#formula-texto ol li')].map((x) => x.textContent), frec: document.getElementById('formula-texto').textContent }));
+  dicen(/Puede variar de \d+ a \d+ min: sin GPS no se sabe en qué punto va el camión/.test(form.frec), 'ajuste 2: «Puede variar de 0 a N min…» está dentro de «¿Cómo se calcula?»', form.frec.slice(0, 160));
   dicen(form.li.length === 5 && /frecuencia = 990 min de servicio ÷ \(4 unidades × 8 vueltas\)/.test(form.li[0]) && /Sale un camión cada \d+ min; sin GPS/.test(form.frec), 'fórmula a un toque (5 renglones de SJDR_EST) con «Sale un camión cada…» dentro', form.li[0]);
 
   // El número y el camión cuadran: a la hora del «próximo» el camión dibujado está en esa parada.
@@ -414,14 +417,14 @@ const fuenteDatos = async (p) => p.evaluate(() => window.SJDR_FUENTE_DATOS);
       busLeft: parseFloat(bus.style.left), pctVisible: fe.querySelector('.prog-num').textContent,
       busDentro: rb.left >= rp.left - 20 && rb.right <= rp.right + 20 && rb.left >= rf.left && rb.right <= rf.right,
       marcas: fe.querySelectorAll('.prog-marca').length, sigMarca: fe.querySelector('.prog-marca.sig').style.left, ext, primera: d.paradas[0].nombre, ultima: d.paradas[d.paradas.length - 1].nombre,
-      nota: fe.querySelector('.prog-nota').textContent, anchoRel: fe.querySelector('.prog').getBoundingClientRect().width / (rf.width - 28),
+      anchoRel: fe.querySelector('.prog').getBoundingClientRect().width / (rf.width - 28),
       mueveEnDom: !!document.getElementById('mueve-texto'), enlace: (fe.querySelector('#boton-mueve') || {}).textContent, enlaceAlto: Math.round(fe.querySelector('#boton-mueve').getBoundingClientRect().height),
       aria: fe.querySelector('.prog').getAttribute('aria-label'),
     };
   });
   dicen(e.visible && e.cab.mosaico && e.cab.insignia === 'R1' && e.cab.sentido === 'Ida' && e.cab.chips.includes('ESTIMADO') && !/Autobús R1|Ida · ESTIMADO/.test(e.texto), 'ficha del camión: título en iconos (mosaico, insignia R1, flecha «Ida», chip ESTIMADO) y sin «Autobús R1» escrito', JSON.stringify(e.cab));
-  dicen(e.pct === Math.round(e.fraccion * 100) && Math.abs(e.busLeft - e.fraccion * 100) < 0.01 && e.pctVisible === String(e.pct) && e.nota === 'Rumbo a la parada ' + e.siguiente + ' de ' + e.n && e.busDentro, 'barra de progreso: porcentaje, posición del camión y «rumbo a» salen del MISMO dato del camión del mapa (bus.infos)', `barra ${e.pct} % · camión del mapa ${(e.fraccion * 100).toFixed(2)} % · ${e.nota}`);
-  dicen(e.marcas === 3 && e.ext[0] === e.primera && e.ext[1] === e.ultima && e.anchoRel > 0.9 && !/Va al/.test(e.texto), 'la barra lleva 3 marcas (primera, última y parada siguiente), nombres de primera y última en los extremos y ocupa casi todo el ancho de la ficha', `${e.marcas} marcas · ${JSON.stringify(e.ext)} · ancho ${(e.anchoRel * 100).toFixed(0)} %`);
+  dicen(e.pct === Math.round(e.fraccion * 100) && Math.abs(e.busLeft - e.fraccion * 100) < 0.01 && e.pctVisible === Math.max(1, e.siguiente - 1) + '/' + e.n && e.aria === 'Va en la parada ' + Math.max(1, e.siguiente - 1) + ' de ' + e.n + ', ESTIMADO' && e.busDentro, 'visual «va en la parada N de M» (N = siguiente − 1) y posición del camión salen del MISMO dato del camión del mapa (bus.infos)', `visual ${e.pctVisible} · aria «${e.aria}» · camión del mapa ${(e.fraccion * 100).toFixed(2)} % · siguiente ${e.siguiente}`);
+  dicen(e.marcas === 3 && e.ext[0] === 'Inicio' && e.ext[1] === 'Fin' && e.anchoRel > 0.9 && !/%|recorrido|Rumbo|Va al/.test(e.texto), 'la barra lleva 3 marcas, «Inicio» y «Fin» en los extremos, ocupa casi todo el ancho y no hay %, «del recorrido» ni «Rumbo a»', `${e.marcas} marcas · ${JSON.stringify(e.ext)} · ancho ${(e.anchoRel * 100).toFixed(0)} %`);
   dicen(!e.mueveEnDom && !/no hay GPS|GPS/.test(e.texto) && e.enlace === '¿Qué lo mueve?' && e.enlaceAlto >= 44, 'la explicación («no hay GPS…») solo aparece tras el enlace «¿Qué lo mueve?»');
   await p.click('#boton-mueve'); await p.waitForTimeout(200);
   const m1 = await p.evaluate(() => { const x = document.getElementById('mueve-texto'); return x && x.innerText; });
@@ -463,7 +466,7 @@ const fuenteDatos = async (p) => p.evaluate(() => window.SJDR_FUENTE_DATOS);
       };
     });
     dicen(r.n === r.esperadas && !r.resumen && !r.encabezado && r.paradasTit && !r.codigos && !r.estadoEnTexto, `${w}x${h} lista: sin «Paradas en orden · 29», sin códigos P-xxxx y sin el estado escrito (queda «29 paradas» arriba)`, JSON.stringify({ n: r.n, resumen: r.resumen, encabezado: r.encabezado, codigos: r.codigos, estadoEnTexto: r.estadoEnTexto }));
-    dicen(r.misma_x && r.extremos && r.linea && r.nombres && r.altos >= 44 && r.leyenda.length === 3, `${w}x${h} lista: círculos alineados y unidos por una línea, primera y última más marcadas, nombre a la derecha, filas de 44 px, leyenda de 3`, JSON.stringify({ misma_x: r.misma_x, extremos: r.extremos, linea: r.linea, altos: r.altos, leyenda: r.leyenda, aria: r.aria }));
+    dicen(r.misma_x && r.extremos && r.linea && r.nombres && r.altos >= 36 && r.leyenda.length === 3, `${w}x${h} lista: círculos alineados y unidos por una línea, primera y última más marcadas, nombre a la derecha, filas de ≥ 36 px, leyenda de 3`, JSON.stringify({ misma_x: r.misma_x, extremos: r.extremos, linea: r.linea, altos: r.altos, leyenda: r.leyenda, aria: r.aria }));
     await p.locator('.parada-fila[data-orden="5"]').click(); await p.waitForTimeout(500);
     dicen(await p.evaluate(() => !document.getElementById('ficha-est').hidden && document.getElementById('ficha-est').dataset.codigo === 'P-3107'), `${w}x${h} tocar una parada de la lista abre su ficha`);
     dicen(!errores.length, `${w}x${h} lista sin errores`, errores.join('|'));
@@ -500,7 +503,7 @@ const fuenteDatos = async (p) => p.evaluate(() => window.SJDR_FUENTE_DATOS);
     return {
       barraBg: cs('#barra').backgroundColor, barraAncho: Math.round(r('#barra').width), mapaTop: Math.round(r('#mapa').top), mapaAlto: Math.round(r('#mapa').height), mapaLeft: Math.round(r('#mapa').left),
       capsula: { bg: cs('.marca-barra').backgroundColor, texto: document.querySelector('.marca-barra').textContent.trim(), img: img.naturalWidth > 0, w: Math.round(img.getBoundingClientRect().width), radio: parseFloat(cs('.marca-barra').borderTopLeftRadius), sombra: cs('.marca-barra').boxShadow !== 'none' },
-      buscar: document.getElementById('boton-destino').textContent.trim(), paradas: cs('#boton-paradas').backgroundColor,
+      buscar: document.getElementById('boton-destino').textContent.trim(), buscarAncho: document.getElementById('boton-destino').getBoundingClientRect().width, paradas: cs('#boton-paradas').backgroundColor,
       hoja: { top: Math.round(r('#hoja').top), left: Math.round(r('#hoja').left), radio: parseFloat(cs('#hoja').borderTopLeftRadius), barraBottom: Math.round(r('#barra').bottom), sombra: cs('#hoja').boxShadow !== 'none' },
       logoOk: logo.naturalWidth > 0 && /icono-sjdr-bus/.test(logo.src), logoViejo: !!document.querySelector('.logo svg'),
       orden: ['#boton-menu', '.marca-barra', '#boton-destino', '#boton-paradas'].map((s) => Math.round(r(s).left)),
@@ -508,6 +511,7 @@ const fuenteDatos = async (p) => p.evaluate(() => window.SJDR_FUENTE_DATOS);
   });
   dicen(c.barraBg === 'rgba(0, 0, 0, 0)' && c.barraAncho < 900 && c.mapaTop === 0 && c.mapaAlto === 800 && c.mapaLeft === 0, 'computadora: ya no hay barra verde de lado a lado; el mapa llega hasta arriba y no se recorre con el panel abierto', JSON.stringify({ bg: c.barraBg, ancho: c.barraAncho, mapaTop: c.mapaTop, mapaAlto: c.mapaAlto, mapaLeft: c.mapaLeft }));
   dicen(c.capsula.bg === 'rgb(255, 255, 255)' && c.capsula.texto === 'SJDR Bus' && c.capsula.img && c.capsula.w === 32 && c.capsula.radio >= 20 && c.capsula.sombra && c.buscar === '¿A dónde quieres ir?' && c.paradas === 'rgb(240, 160, 50)' && c.orden.every((x, i, a) => !i || x > a[i - 1]), 'cápsula blanca con el icono nuevo (32 px) y «SJDR Bus», búsqueda y botón de paradas mostaza, en ese orden', JSON.stringify(c.capsula) + ' paradas ' + c.paradas);
+  dicen(Math.abs(c.buscarAncho - 208.14 * 1.25) <= 1.5, 'computadora: la barra «¿A dónde quieres ir?» mide 25 % más (208 → 260 px a 1280)', c.buscarAncho.toFixed(1) + ' px');
   dicen(c.hoja.left === 16 && c.hoja.top >= c.hoja.barraBottom && c.hoja.radio >= 20 && c.hoja.sombra && c.logoOk && !c.logoViejo, 'panel lateral: tarjeta flotante a la izquierda bajo la cápsula; el logo del menú es el icono nuevo', JSON.stringify(c.hoja));
   await ctx.close();
 }

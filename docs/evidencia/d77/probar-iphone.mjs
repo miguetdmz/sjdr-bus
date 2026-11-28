@@ -295,7 +295,7 @@ async function recorrido() {
   });
 
   // ───── e) Camión del mapa ─────
-  await paso('e', 'Cierra la ficha y toca el camión del mapa: barra con %, nota «Rumbo a la parada…»; explicación solo tras «¿Qué lo mueve?»; sin «EN VIVO»', async (r) => {
+  await paso('e', 'Cierra la ficha y toca el camión del mapa: barra con «parada N de M» e «Inicio / Fin» (ajuste 2); explicación solo tras «¿Qué lo mueve?»; sin «EN VIVO»', async (r) => {
     r.ok = true;
     await dedo(p.locator('#cerrar-ficha-est'), '✕ de la ficha'); await p.waitForTimeout(600);
     if (await visible(p.getByRole('region', { name: 'Estimado de la parada' }), 300)) throw new Error('la ficha no se cerró con su ✕');
@@ -318,7 +318,7 @@ async function recorrido() {
     await medirYCapturar(r, 'e', 'e-ficha-camion');
     const ch = await chequeoTextos(r, 'e'); acumular('e', ch);
     await quitarInyectado();
-    const f = await p.evaluate(() => { const c = document.querySelector('#ficha-est'); const pr = c.querySelector('.prog'); return { pct: pr ? pr.dataset.pct : null, numTxt: (c.querySelector('.prog-num') || {}).textContent, barra: !!c.querySelector('.prog-pista'), busEncima: !!c.querySelector('.prog-bus'), nota: (c.querySelector('.prog-nota') || {}).textContent, mueveVisible: !!c.querySelector('#mueve-texto'), chips: [...c.querySelectorAll('.etiqueta')].map((x) => x.textContent), titulo: /Autobús R1/.test(c.querySelector('.ficha-est-cab').innerText) }; });
+    const f = await p.evaluate(() => { const c = document.querySelector('#ficha-est'); const pr = c.querySelector('.prog'); return { pct: pr ? pr.dataset.pct : null, numTxt: (c.querySelector('.prog-num') || {}).textContent, barra: !!c.querySelector('.prog-pista'), busEncima: !!c.querySelector('.prog-bus'), nota: (c.querySelector('.prog-nota') || {}).textContent, parada: pr ? pr.dataset.parada : null, ext: [...c.querySelectorAll('.prog-extremos span')].map((x) => x.textContent.trim()), progTxt: pr ? pr.innerText : '', mueveVisible: !!c.querySelector('#mueve-texto'), chips: [...c.querySelectorAll('.etiqueta')].map((x) => x.textContent), titulo: /Autobús R1/.test(c.querySelector('.ficha-est-cab').innerText) }; });
     r.notas.push('Ficha del camión (antes de «¿Qué lo mueve?»): ' + JSON.stringify(f));
     estado.pctBus = f.pct;
     await dedo(p.getByRole('button', { name: '¿Qué lo mueve?' }), '¿Qué lo mueve?'); await p.waitForTimeout(500);
@@ -326,8 +326,8 @@ async function recorrido() {
     await medirYCapturar(r, 'e', 'e-que-lo-mueve');
     r.notas.push('Aspereza: texto de «¿Qué lo mueve?» sin deslizar la ficha por dentro: ' + JSON.stringify(await cabeEnFicha('#mueve-texto p:last-child')));
     const ch2 = await chequeoTextos(r, 'e-mueve'); acumular('e', ch2);
-    r.vio = `camión con «${vis.rotulo}», mosaico ${verde ? 'verde' : 'NO verde'}; ficha: barra ${f.barra ? 'sí' : 'NO'} con ${f.numTxt} %, nota «${f.nota}», título de texto «Autobús R1» ${f.titulo ? 'SÍ (debería ser iconos)' : 'no'}; explicación visible antes de tocar: ${f.mueveVisible ? 'SÍ' : 'no (bien)'}; tras «¿Qué lo mueve?»: «${mueve.slice(0, 140)}»; «EN VIVO»: ${ch.enVivo || ch2.enVivo ? 'APARECE' : 'no aparece'}`;
-    r.ok = r.ok && hay && /R1\s*·\s*ESTIMADO/.test(vis.rotulo || '') && verde && f.barra && f.busEncima && /^\d+$/.test(f.numTxt || '') && /Rumbo a la parada/.test(f.nota || '') && !f.mueveVisible && !f.titulo && f.chips.includes('ESTIMADO') && /posición calculada/.test(mueve) && !ch.enVivo && !ch2.enVivo;
+    r.vio = `camión con «${vis.rotulo}», mosaico ${verde ? 'verde' : 'NO verde'}; ficha: barra ${f.barra ? 'sí' : 'NO'} con «${f.numTxt}» (va en la parada N de M), extremos «${f.ext.join(' / ')}», nota de texto ${f.nota == null ? 'no (bien)' : 'SÍ'}, título de texto «Autobús R1» ${f.titulo ? 'SÍ (debería ser iconos)' : 'no'}; explicación visible antes de tocar: ${f.mueveVisible ? 'SÍ' : 'no (bien)'}; tras «¿Qué lo mueve?»: «${mueve.slice(0, 140)}»; «EN VIVO»: ${ch.enVivo || ch2.enVivo ? 'APARECE' : 'no aparece'}`;
+    r.ok = r.ok && hay && /R1\s*·\s*ESTIMADO/.test(vis.rotulo || '') && verde && f.barra && f.busEncima && /^\d+\/\d+$/.test(f.numTxt || '') && f.nota == null && f.ext.join('|') === 'Inicio|Fin' && !/%|Rumbo|recorrido/.test(f.progTxt) && !f.mueveVisible && !f.titulo && f.chips.includes('ESTIMADO') && /posición calculada/.test(mueve) && !ch.enVivo && !ch2.enVivo;
   });
 
   // ───── f) Calcula tu ruta ─────
@@ -444,7 +444,7 @@ await paso('g', 'CONSISTENCIA (lección 3): data-proximo de la ficha = el de Cal
     const calcSig = await p.locator('.calc-sig [data-proximo]').first().getAttribute('data-proximo').catch(() => null);
     const fichaTxt = await texto(p.locator('.calc-ficha'));
     const sentidoCalc = (fichaTxt.match(/Sentido\s*(IDA|REGRESO)/) || [])[1];
-    const calcRango = await texto(p.locator('.calc-sig .proximo-rango'));
+    const calcRango = await p.locator('.calc-sig .proximo').first().evaluate((e) => 'Puede variar de ' + e.dataset.rangoMin + ' a ' + e.dataset.rangoMax + ' min');
     await cap('g-calcula-ruta');
     C.datos.calcula = { insignia, sentido: sentidoCalc, parada: nombreParada, data_proximo: calcSig, rango: calcRango };
     console.log('Calcula dice:', JSON.stringify(C.datos.calcula));
@@ -464,7 +464,7 @@ await paso('g', 'CONSISTENCIA (lección 3): data-proximo de la ficha = el de Cal
     await dedo(p.locator(`#detalle-datos .parada-fila[data-orden="${hallada.orden}"]`), 'fila de la parada'); await p.waitForTimeout(800);
     const fichaData = await p.locator('#ficha-est [data-proximo]').first().getAttribute('data-proximo');
     const fichaCab = await texto(p.locator('#ficha-est .ficha-minis')); const fichaNom = await texto(p.locator('#ficha-est .ficha-est-titulo b'));
-    const fichaRango = await texto(p.locator('#ficha-est .proximo-rango'));
+    const fichaRango = await p.locator('#ficha-est .proximo').first().evaluate((e) => 'Puede variar de ' + e.dataset.rangoMin + ' a ' + e.dataset.rangoMax + ' min');
     const horaApp = await p.evaluate(() => window.SJDR_APP.RELOJ.hhmm());
     await cap('g-ficha-misma-parada');
     C.datos.ficha = { nombre: fichaNom, cab: fichaCab, data_proximo: fichaData, rango: fichaRango, hora_app: horaApp };
@@ -489,7 +489,7 @@ await paso('g', 'CONSISTENCIA (lección 3): data-proximo de la ficha = el de Cal
     await dedo(p.locator('.bus-mapa').first(), 'camión'); await p.waitForTimeout(900);
     const pct = await p.locator('#ficha-est .prog').first().getAttribute('data-pct');
     const pctTxt = await texto(p.locator('#ficha-est .prog-num'));
-    const nota = await texto(p.locator('#ficha-est .prog-nota'));
+    const paradaBarra = await p.locator('#ficha-est .prog').first().getAttribute('data-parada');
     const medida = await p.evaluate((pct) => {
       const A = window.SJDR_APP, f = Number(pct) / 100;
       const infos = A.bus.infos();
@@ -500,13 +500,13 @@ await paso('g', 'CONSISTENCIA (lección 3): data-proximo de la ficha = el de Cal
       const dist = marcadores.map((m) => Math.hypot(m.x - pe.x, m.y - pe.y));
       return { fracciones: todos.map((t) => Math.round(t.fraccion * 1000) / 10), infoPct: infos.map((i) => Math.round(i.fraccion * 100)), siguiente: infos.map((i) => i.siguiente), distMinPx: Math.round(Math.min(...dist) * 10) / 10, n: infos.length };
     }, pct);
-    C.datos.camion = { pct, pctTxt, nota, ...medida };
+    C.datos.camion = { pct, pctTxt, paradaBarra, ...medida };
     console.log('Camión:', JSON.stringify(C.datos.camion));
-    fila('% de la barra (data-pct) vs el % que se lee en pantalla', pct, pctTxt);
+    fila('Parada de la barra (data-parada) vs la que se lee en pantalla «N/M»', Number(paradaBarra), Number(String(pctTxt).split('/')[0]));
     fila('% de la barra vs % del camión según bus.infos() (el mismo que mueve el marcador), tolerancia 1', pct, medida.infoPct.find((x) => Math.abs(x - Number(pct)) <= 1) ?? medida.infoPct[0], '', 1);
     fila('Distancia en px entre el camión dibujado en el mapa y el punto del trazo al % de la barra', medida.distMinPx, 0, 'tolerancia 3 px', 3);
-    const sigNota = Number((nota.match(/parada (\d+)/) || [])[1]);
-    fila('«Rumbo a la parada N»: N de la nota vs N de bus.infos()', sigNota, medida.siguiente[medida.infoPct.indexOf(medida.infoPct.find((x) => Math.abs(x - Number(pct)) <= 1))] ?? medida.siguiente[0]);
+    const sigInfo = medida.siguiente[medida.infoPct.indexOf(medida.infoPct.find((x) => Math.abs(x - Number(pct)) <= 1))] ?? medida.siguiente[0];
+    fila('«Va en la parada N»: N de la barra vs la última que pasó según bus.infos() (siguiente − 1)', Number(paradaBarra), Math.max(1, sigInfo - 1));
     r.vio = `${insignia} ${sentidoCalc} parada ${hallada.orden}: ficha ≈ ${fichaData} min vs Calcula ≈ ${calcSig} min; camión: barra ${pct} %, a ${medida.distMinPx} px del punto del trazo al ${pct} %; ${C.filas.filter((x) => x.igual).length} iguales, ${C.diferencias.length} diferencias`;
     r.ok = C.diferencias.length === 0;
   } finally { await c.close(); }

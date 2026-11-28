@@ -133,6 +133,7 @@
 .calc-sig .proximo-num b { font-size: 36px; }
 
 /* Explicaciones largas: enlaces de texto chicos y discretos (ajuste 1, punto 5). Zona táctil ≥ 44 px sin verse grande. */
+.calc-rango { color: var(--calc-suave); }
 .calc-enlace summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; font-size: 11.5px; font-weight: 600; color: var(--calc-suave); text-decoration: underline; list-style: none; }
 .calc-enlace summary::-webkit-details-marker { display: none; }
 .calc-enlace ul { margin: 0 0 4px; padding-left: 18px; font-size: 11.5px; color: var(--calc-suave); }

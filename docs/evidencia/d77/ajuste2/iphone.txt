@@ -1,0 +1,158 @@
+
+── a) Al abrir: mapa completo con ☰, «¿A dónde quieres ir?» y botón de paradas, sin scroll
+PASA  a) vio: mapa sí (ocupa 100 %), ☰ sí, «¿A dónde quieres ir?» sí, botón de paradas sí, bienvenida cerrada sí; pantalla 390×664, scroll de lado 0, de alto 0
+     · Sale «Así funciona» la primera vez: sí
+     foto 01-a-al-abrir.jpg
+     foto 02-a-inicio-sin-bienvenida.jpg
+
+── b) Abre ☰: icono nuevo junto a «SJDR Bus»; elige la R1
+PASA  b) vio: icono cargado 36×36, a la izquierda de «SJDR Bus» en la misma fila: sí; tras tocar R1, encabezado «R1 Pedregoso – Centro»
+     · Icono en el menú: {"carga":true,"w":36,"h":36,"izq":true,"mismaFila":true,"titulo":"SJDR Bus","src":"comun/icono-sjdr-bus.svg"}
+     · Tarjeta: R1: Pedregoso – Centro
+     · [b-ruta-elegida] tocables < 40 px: button «Parada 2: LABRADORITA-PRIMARIA FEDERAL P» 283×36 | button «Parada 3: PEDREGOSO-CIRÓN, en el mapa» 283×36 | button «Parada 4: PEDREGOSO-CUARZO, en el mapa» 283×36 | button «Parada 5: AV. LOMAS DE SAN JUAN-UNIDAD D» 283×36 | button «Parada 6: AV. LOMAS DE SAN JUAN-CALLE SI» 283×36
+     foto 03-b-menu-abierto.jpg
+     foto 04-b-ruta-elegida.jpg
+
+── c) Panel de la ruta: paradas en línea vertical con nombre, SIN códigos P-xxxx; «¿Cómo obtenemos el trazo?» y ESTIMADO junto al trazo
+PASA  c) vio: 29 paradas en línea vertical (misma columna true, apiladas true, con nombre 29); encabezado «Paradas en orden» ya no sale; códigos P-xxxx visibles: no; pastilla del trazo «TRAZO ESTIMADO»; enlace sí; explicación: «ESTIMADO · NIVEL C CALLES OSM (OSRM) Trazo punteado ESTIMADO sobre calles de OpenStreetMap, calculado al construir el dato (no durante el uso). 21 de 29 paradas»
+     · Lista: {"n":29,"conNombre":29,"mismaColumna":true,"apilados":true,"primeros":["LABRADORITA-GALEANA","LABRADORITA-PRIMARIA FEDERAL PROCORO","PEDREGOSO-CIRÓN"],"encabezadoRepetido":false}
+     · [c-panel-ruta-arriba] tocables < 40 px: button «Parada 2: LABRADORITA-PRIMARIA FEDERAL P» 283×36 | button «Parada 3: PEDREGOSO-CIRÓN, en el mapa» 283×36 | button «Parada 4: PEDREGOSO-CUARZO, en el mapa» 283×36 | button «Parada 5: AV. LOMAS DE SAN JUAN-UNIDAD D» 283×36 | button «Parada 6: AV. LOMAS DE SAN JUAN-CALLE SI» 283×36
+     · [c-trazo-explicado] tocables < 40 px: button «Parada 2: LABRADORITA-PRIMARIA FEDERAL P» 283×36 | button «Parada 3: PEDREGOSO-CIRÓN, en el mapa» 283×36
+     · [c-lista-paradas] tocables < 40 px: button «Parada 8: RÍO MOCTEZUMA-PARQUE LAS GARZA» 283×36 | button «Parada 9: AV. RÍO MOCTEZUMA-GRAL. VÍCTOR» 283×36 | button «Parada 10: AV. RÍO MOCTEZUMA-PROFESOR MA» 283×36 | button «Parada 11: AV. RÍO MOCTEZUMA-LIC. MANUEL» 283×36 | button «Parada 12: AV. RÍO MOCTEZUMA-RÍO CARIBE,» 283×36 | button «Parada 13: AV. RÍO MOCTEZUMA-RÍO LERMA, » 283×36 | button «Parada 14: AV. RÍO MOCTEZUMA-RÍO NEGRO, » 283×36 | button «Parada 15: AV. RÍO MOCTEZUMA-CARR. SAN J» 283×36 | button «Parada 16: PASEO CENTRAL-OFFICE DEPOT, u» 283×36 | button «Parada 17: CARR. SAN JUAN DEL RÍO-OTOÑO,» 283×36 | button «Parada 18: CARR. SAN JUAN DEL RÍO-AV. BE» 283×36 | button «Parada 19: PLAZA MORELOS ORIENTE-AGUSTÍN» 283×36 | button «Parada 20: AV. BENITO JUÁREZ ORIENTE-PRI» 283×36 | button «Parada 21: PLAZA MORELOS ORIENTE-CASTILL» 283×36 | button «Parada 22: PLAZA MORELOS ORIENTE-ARTICUL» 283×36 | button «Parada 23: PLAZA MORELOS ORIENTE-PANAMER» 283×36
+     foto 05-c-panel-ruta-arriba.jpg
+     foto 06-c-trazo-explicado.jpg
+     foto 07-c-lista-paradas.jpg
+
+── d) Toca una parada: ficha con mini iconos (5/N, flecha, R1), «≈ N min» grande, ESTIMADO y EJEMPLO; «¿Cómo se calcula?» → «Sale un camión cada…»
+PASA  d) vio: ficha de «AV. LOMAS DE SAN JUAN-UNIDAD DE MEDICINA NO. 7»: 5/29, sentido IDA (con flecha), R1; «≈ 27 min» (44 px); chips ["ESTIMADO","EJEMPLO"]; «Sale un camión cada…» antes de tocar: no (bien); dentro de «¿Cómo se calcula?»: «Así se calcula (todo ESTIMADO) Sale un camión cada 31 min; sin GPS no se sabe en qué punto va. Es un rango, no un minuto exacto. Puede variar de 0 a 31 min: sin GPS no se sabe en qué punto va el camió»
+     · Parada tocada: Parada 5: AV. LOMAS DE SAN JUAN-UNIDAD DE MEDICINA NO. 7, ubicación aproximada
+     · Ficha: {"orden":"5/29","sentido":"IDA (con flecha)","insignia":"R1","numPx":44,"minTxt":"≈ 27 min","data":"27","chips":["ESTIMADO","EJEMPLO"],"anim":true,"nombre":"AV. LOMAS DE SAN JUAN-UNIDAD DE MEDICINA NO. 7"}
+     · Zona táctil «¿Cómo se calcula?»: {"w":125,"h":44}; «¿Qué lo mueve?»: {"w":107,"h":44}
+     · Aspereza: «Sale un camión cada…» sin deslizar la ficha por dentro: {"falta_px":0,"fichaDesliza":true}
+     foto 08-d-ficha-parada.jpg
+     foto 09-d-formula.jpg
+
+── e) Cierra la ficha y toca el camión del mapa: barra con «parada N de M» e «Inicio / Fin» (ajuste 2); explicación solo tras «¿Qué lo mueve?»; sin «EN VIVO»
+PASA  e) vio: camión con «R1 · ESTIMADO», mosaico verde; ficha: barra sí con «10/29» (va en la parada N de M), extremos «Inicio / Fin», nota de texto no (bien), título de texto «Autobús R1» no; explicación visible antes de tocar: no (bien); tras «¿Qué lo mueve?»: «¿Qué lo mueve? Es una posición calculada, no medida: no hay GPS en el camión. El camión del mapa se mueve con la configuración de esta ruta »; «EN VIVO»: no aparece
+     · Camión del mapa: pastilla «R1 · ESTIMADO», mosaico rgb(13, 122, 114) (verde)
+     · Ficha del camión (antes de «¿Qué lo mueve?»): {"pct":"34","numTxt":"10/29","barra":true,"busEncima":true,"parada":"10","ext":["Inicio","Fin"],"progTxt":"10/29\nInicio\nFin","mueveVisible":false,"chips":["ESTIMADO","EJEMPLO"],"titulo":false}
+     · Aspereza: texto de «¿Qué lo mueve?» sin deslizar la ficha por dentro: {"falta_px":0,"fichaDesliza":false}
+     foto 10-e-mapa-con-camion.jpg
+     foto 11-e-ficha-camion.jpg
+     foto 12-e-que-lo-mueve.jpg
+
+── f) «Calcula tu ruta»: «centro» → destino de la lista → tu parada → indicaciones compactas → ruta con iconos y siguiente camión, sin scroll
+PASA  f) vio: lugar «Centro Inicio o fin de ruta · zona aprox» → parada «TU PARADA Pedregoso-Cirón a 120 m de ti, en línea recta · ESTIMADO» → ruta «R1 Pedregoso – Centro IDA · hacia 5 de Mayo-Prof. Mercedes C»; indicaciones: 4 pasos (135 px de alto); iconos de la ruta 3; siguiente camión: ≈ 26 min (data-proximo); ruta recomendada visible sin scroll: true; siguiente camión sin scroll: true (faltan 0 px de scroll para verlo completo)
+     · Lugares ofrecidos para «centro»: 5
+     · Rutas que pasan por la parada: 4: ["R4 Col. Industrial Nuevo San Juan – Centro IDA · h","R1 Pedregoso – Centro IDA · hacia 5 de Mayo-Prof. ","R31 Pedregoso – PITSA IDA · hacia 5 de Mayo-Prof. ","R5 Pedregoso 2ª Sección – Central de Autobuses IDA"]
+     · Justo tras tocar la ruta: {"hojaAbierta":true,"ficha":false,"fichaProximo":null}
+     · Vista de la hoja con la ruta elegida (sin scroll del usuario): {"faltaScroll":0,"cuerpo":{"top":127,"bottom":628},"H":664,"ruta":{"top":394,"bottom":563,"completo":true},"sig":{"top":447,"bottom":553,"completo":true},"pasos":{"top":249,"bottom":384,"completo":true},"proximo":"26","iconos":3,"nPasos":4,"pasosAlto":134.71875}
+     foto 13-f-calcula-abierta.jpg
+     foto 14-f-escrito-centro.jpg
+     foto 15-f-lugar-elegido.jpg
+     foto 16-f-parada-tocada.jpg
+     foto 17-f-tras-tocar-ruta.jpg
+     foto 18-f-ruta-elegida.jpg
+
+── g) CONSISTENCIA (lección 3): data-proximo de la ficha = el de Calcula (misma ruta, sentido, parada, hora); % de la barra = posición del camión en el mapa
+Calcula dice: {"insignia":"R1","sentido":"IDA","parada":"Pedregoso-Cirón","data_proximo":"26","rango":"Puede variar de 0 a 31 min"}
+La ficha dice: {"nombre":"PEDREGOSO-CIRÓN","cab":"3/29 R1","data_proximo":"26","rango":"Puede variar de 0 a 31 min","hora_app":"10:15"}
+= R1 IDA parada 3 («PEDREGOSO-CIRÓN») a las 10:15: data-proximo de la ficha vs de Calcula: 26 | 26  — mismo componente SJDR_PROXIMO; reloj de la demo en los dos
+Elegir ruta ya no abre la ficha sola: comparación «ficha que se abre sola» no aplica.
+= Rango «Puede variar de A a B min»: mínimo ficha vs Calcula: 0 | 0
+= Rango «Puede variar de A a B min»: máximo ficha vs Calcula: 31 | 31
+= Nombre de la parada: Calcula vs ficha (comparado sin acentos ni mayúsculas, 1 = igual): 1 | 1
+Camión: {"pct":"33","pctTxt":"10/29","paradaBarra":"10","fracciones":[33],"infoPct":[33],"siguiente":[11],"distMinPx":0,"n":1}
+= Parada de la barra (data-parada) vs la que se lee en pantalla «N/M»: 10 | 10
+= % de la barra vs % del camión según bus.infos() (el mismo que mueve el marcador), tolerancia 1: 33 | 33 (tol 1)
+= Distancia en px entre el camión dibujado en el mapa y el punto del trazo al % de la barra: 0 | 0 (tol 3)  — tolerancia 3 px
+= «Va en la parada N»: N de la barra vs la última que pasó según bus.infos() (siguiente − 1): 10 | 10
+PASA  g) vio: R1 IDA parada 3: ficha ≈ 26 min vs Calcula ≈ 26 min; camión: barra 33 %, a 0 px del punto del trazo al 33 %; 8 iguales, 0 diferencias
+
+── g2) CONSISTENCIA (datos): conteo de paradas por sentido (detalle y lista del menú), tarjetas, chip y encabezado de las 42 rutas vs datos/rutas-trazos.js
+= Conteo de paradas, chip, encabezado y sin códigos, 84 ruta-sentidos y 42 tarjetas: diferencias: 0 | 0
+PASA  g2) vio: 84 ruta-sentidos y 42 tarjetas revisados: 0 diferencias
+
+── a@320) Al abrir: mapa completo con ☰, «¿A dónde quieres ir?» y botón de paradas, sin scroll
+PASA  a@320) vio: mapa sí (ocupa 100 %), ☰ sí, «¿A dónde quieres ir?» sí, botón de paradas sí, bienvenida cerrada sí; pantalla 320×640, scroll de lado 0, de alto 0
+     · Sale «Así funciona» la primera vez: sí
+     foto 101-w320-a-al-abrir.jpg
+     foto 102-w320-a-inicio-sin-bienvenida.jpg
+
+── b@320) Abre ☰: icono nuevo junto a «SJDR Bus»; elige la R1
+PASA  b@320) vio: icono cargado 36×36, a la izquierda de «SJDR Bus» en la misma fila: sí; tras tocar R1, encabezado «R1 Pedregoso – Centro»
+     · Icono en el menú: {"carga":true,"w":36,"h":36,"izq":true,"mismaFila":true,"titulo":"SJDR Bus","src":"comun/icono-sjdr-bus.svg"}
+     · Tarjeta: R1: Pedregoso – Centro
+     · [b-ruta-elegida] tocables < 40 px: button «Parada 2: LABRADORITA-PRIMARIA FEDERAL P» 222×36 | button «Parada 3: PEDREGOSO-CIRÓN, en el mapa» 222×36 | button «Parada 4: PEDREGOSO-CUARZO, en el mapa» 222×36 | button «Parada 5: AV. LOMAS DE SAN JUAN-UNIDAD D» 222×36
+     foto 103-w320-b-menu-abierto.jpg
+     foto 104-w320-b-ruta-elegida.jpg
+
+── c@320) Panel de la ruta: paradas en línea vertical con nombre, SIN códigos P-xxxx; «¿Cómo obtenemos el trazo?» y ESTIMADO junto al trazo
+PASA  c@320) vio: 29 paradas en línea vertical (misma columna true, apiladas true, con nombre 29); encabezado «Paradas en orden» ya no sale; códigos P-xxxx visibles: no; pastilla del trazo «TRAZO ESTIMADO»; enlace sí; explicación: «ESTIMADO · NIVEL C CALLES OSM (OSRM) Trazo punteado ESTIMADO sobre calles de OpenStreetMap, calculado al construir el dato (no durante el uso). 21 de 29 paradas»
+     · Lista: {"n":29,"conNombre":29,"mismaColumna":true,"apilados":true,"primeros":["LABRADORITA-GALEANA","LABRADORITA-PRIMARIA FEDERAL PROCORO","PEDREGOSO-CIRÓN"],"encabezadoRepetido":false}
+     · [c-panel-ruta-arriba] tocables < 40 px: button «Parada 2: LABRADORITA-PRIMARIA FEDERAL P» 222×36 | button «Parada 3: PEDREGOSO-CIRÓN, en el mapa» 222×36 | button «Parada 4: PEDREGOSO-CUARZO, en el mapa» 222×36 | button «Parada 5: AV. LOMAS DE SAN JUAN-UNIDAD D» 222×36
+     · [c-lista-paradas] tocables < 40 px: button «Parada 5: AV. LOMAS DE SAN JUAN-UNIDAD D» 222×36 | button «Parada 10: AV. RÍO MOCTEZUMA-PROFESOR MA» 222×36 | button «Parada 11: AV. RÍO MOCTEZUMA-LIC. MANUEL» 222×36 | button «Parada 12: AV. RÍO MOCTEZUMA-RÍO CARIBE,» 222×36 | button «Parada 13: AV. RÍO MOCTEZUMA-RÍO LERMA, » 222×36 | button «Parada 14: AV. RÍO MOCTEZUMA-RÍO NEGRO, » 222×36 | button «Parada 15: AV. RÍO MOCTEZUMA-CARR. SAN J» 222×36 | button «Parada 16: PASEO CENTRAL-OFFICE DEPOT, u» 222×36 | button «Parada 17: CARR. SAN JUAN DEL RÍO-OTOÑO,» 222×36 | button «Parada 18: CARR. SAN JUAN DEL RÍO-AV. BE» 222×36 | button «Parada 19: PLAZA MORELOS ORIENTE-AGUSTÍN» 222×36 | button «Parada 20: AV. BENITO JUÁREZ ORIENTE-PRI» 222×36 | button «Parada 21: PLAZA MORELOS ORIENTE-CASTILL» 222×36 | button «Parada 22: PLAZA MORELOS ORIENTE-ARTICUL» 222×36 | button «Parada 23: PLAZA MORELOS ORIENTE-PANAMER» 222×36
+     foto 105-w320-c-panel-ruta-arriba.jpg
+     foto 106-w320-c-trazo-explicado.jpg
+     foto 107-w320-c-lista-paradas.jpg
+
+── d@320) Toca una parada: ficha con mini iconos (5/N, flecha, R1), «≈ N min» grande, ESTIMADO y EJEMPLO; «¿Cómo se calcula?» → «Sale un camión cada…»
+PASA  d@320) vio: ficha de «AV. LOMAS DE SAN JUAN-UNIDAD DE MEDICINA NO. 7»: 5/29, sentido IDA (con flecha), R1; «≈ 27 min» (44 px); chips ["ESTIMADO","EJEMPLO"]; «Sale un camión cada…» antes de tocar: no (bien); dentro de «¿Cómo se calcula?»: «Así se calcula (todo ESTIMADO) Sale un camión cada 31 min; sin GPS no se sabe en qué punto va. Es un rango, no un minuto exacto. Puede variar de 0 a 31 min: sin GPS no se sabe en qué punto va el camió»
+     · Parada tocada: Parada 5: AV. LOMAS DE SAN JUAN-UNIDAD DE MEDICINA NO. 7, ubicación aproximada
+     · Ficha: {"orden":"5/29","sentido":"IDA (con flecha)","insignia":"R1","numPx":44,"minTxt":"≈ 27 min","data":"27","chips":["ESTIMADO","EJEMPLO"],"anim":true,"nombre":"AV. LOMAS DE SAN JUAN-UNIDAD DE MEDICINA NO. 7"}
+     · Zona táctil «¿Cómo se calcula?»: {"w":125,"h":44}; «¿Qué lo mueve?»: {"w":107,"h":44}
+     · Aspereza: «Sale un camión cada…» sin deslizar la ficha por dentro: {"falta_px":0,"fichaDesliza":true}
+     foto 108-w320-d-ficha-parada.jpg
+     foto 109-w320-d-formula.jpg
+
+── e@320) Cierra la ficha y toca el camión del mapa: barra con «parada N de M» e «Inicio / Fin» (ajuste 2); explicación solo tras «¿Qué lo mueve?»; sin «EN VIVO»
+PASA  e@320) vio: camión con «R1 · ESTIMADO», mosaico verde; ficha: barra sí con «10/29» (va en la parada N de M), extremos «Inicio / Fin», nota de texto no (bien), título de texto «Autobús R1» no; explicación visible antes de tocar: no (bien); tras «¿Qué lo mueve?»: «¿Qué lo mueve? Es una posición calculada, no medida: no hay GPS en el camión. El camión del mapa se mueve con la configuración de esta ruta »; «EN VIVO»: no aparece
+     · Camión del mapa: pastilla «R1 · ESTIMADO», mosaico rgb(13, 122, 114) (verde)
+     · Ficha del camión (antes de «¿Qué lo mueve?»): {"pct":"34","numTxt":"10/29","barra":true,"busEncima":true,"parada":"10","ext":["Inicio","Fin"],"progTxt":"10/29\nInicio\nFin","mueveVisible":false,"chips":["ESTIMADO","EJEMPLO"],"titulo":false}
+     · Aspereza: texto de «¿Qué lo mueve?» sin deslizar la ficha por dentro: {"falta_px":0,"fichaDesliza":false}
+     foto 110-w320-e-mapa-con-camion.jpg
+     foto 111-w320-e-ficha-camion.jpg
+     foto 112-w320-e-que-lo-mueve.jpg
+
+── f@320) «Calcula tu ruta»: «centro» → destino de la lista → tu parada → indicaciones compactas → ruta con iconos y siguiente camión, sin scroll
+FALLA f@320) vio: lugar «Centro Inicio o fin de ruta · zona aprox» → parada «TU PARADA Pedregoso-Cirón a 120 m de ti, en línea recta · ESTIMADO» → ruta «R1 Pedregoso – Centro IDA · hacia 5 de Mayo-Prof. Mercedes C»; indicaciones: 4 pasos (151 px de alto); iconos de la ruta 3; siguiente camión: ≈ 26 min (data-proximo); ruta recomendada visible sin scroll: false; siguiente camión sin scroll: false (faltan 2 px de scroll para verlo completo)
+     · Lugares ofrecidos para «centro»: 5
+     · Rutas que pasan por la parada: 4: ["R4 Col. Industrial Nuevo San Juan – Centro IDA · h","R1 Pedregoso – Centro IDA · hacia 5 de Mayo-Prof. ","R31 Pedregoso – PITSA IDA · hacia 5 de Mayo-Prof. ","R5 Pedregoso 2ª Sección – Central de Autobuses IDA"]
+     · Justo tras tocar la ruta: {"hojaAbierta":true,"ficha":false,"fichaProximo":null}
+     · Vista de la hoja con la ruta elegida (sin scroll del usuario): {"faltaScroll":2,"cuerpo":{"top":128,"bottom":604},"H":640,"ruta":{"top":363,"bottom":616,"completo":false},"sig":{"top":456,"bottom":606,"completo":false},"pasos":{"top":202,"bottom":353,"completo":true},"proximo":"26","iconos":3,"nPasos":4,"pasosAlto":150.96875}
+     foto 113-w320-f-calcula-abierta.jpg
+     foto 114-w320-f-escrito-centro.jpg
+     foto 115-w320-f-lugar-elegido.jpg
+     foto 116-w320-f-parada-tocada.jpg
+     foto 117-w320-f-tras-tocar-ruta.jpg
+     foto 118-w320-f-ruta-elegida.jpg
+
+── h@320) Ancho 320 px: sin desborde horizontal (scrollWidth ≤ 320) en las vistas de los pasos a, c, d, e y f
+PASA  h@320) vio: ancho de la ventana 320 px; los pasos repetidos a 320: a@320 PASA, b@320 PASA, c@320 PASA, d@320 PASA, e@320 PASA, f@320 FALLA
+     · a: 2 vistas (a-al-abrir: sw 320, der 320; a-inicio-sin-bienvenida: sw 320, der 320)
+     · c: 3 vistas (c-panel-ruta-arriba: sw 320, der 320; c-trazo-explicado: sw 320, der 320; c-lista-paradas: sw 320, der 320)
+     · d: 2 vistas (d-ficha-parada: sw 320, der 320; d-formula: sw 320, der 320)
+     · e: 3 vistas (e-mapa-con-camion: sw 320, der 320; e-ficha-camion: sw 320, der 320; e-que-lo-mueve: sw 320, der 320)
+     · f: 6 vistas (f-calcula-abierta: sw 320, der 320; f-escrito-centro: sw 320, der 320; f-lugar-elegido: sw 320, der 320; f-parada-tocada: sw 320, der 320; f-tras-tocar-ruta: sw 320, der 320; f-ruta-elegida: sw 320, der 320)
+
+Consistencia: 9 iguales, 0 diferencias
+Pantallas con código P-xxxx visible: ninguna; con «EN VIVO»: ninguna
+
+════════ RESUMEN ════════
+PASA   a) Al abrir: mapa completo con ☰, «¿A dónde quieres ir?» y botón de paradas, sin scroll
+PASA   b) Abre ☰: icono nuevo junto a «SJDR Bus»; elige la R1
+PASA   c) Panel de la ruta: paradas en línea vertical con nombre, SIN códigos P-xxxx; «¿Cómo obtenemos el trazo?» y ESTIMADO junto al trazo
+PASA   d) Toca una parada: ficha con mini iconos (5/N, flecha, R1), «≈ N min» grande, ESTIMADO y EJEMPLO; «¿Cómo se calcula?» → «Sale un camión cada…»
+PASA   e) Cierra la ficha y toca el camión del mapa: barra con «parada N de M» e «Inicio / Fin» (ajuste 2); explicación solo tras «¿Qué lo mueve?»; sin «EN VIVO»
+PASA   f) «Calcula tu ruta»: «centro» → destino de la lista → tu parada → indicaciones compactas → ruta con iconos y siguiente camión, sin scroll
+PASA   g) CONSISTENCIA (lección 3): data-proximo de la ficha = el de Calcula (misma ruta, sentido, parada, hora); % de la barra = posición del camión en el mapa
+PASA   g2) CONSISTENCIA (datos): conteo de paradas por sentido (detalle y lista del menú), tarjetas, chip y encabezado de las 42 rutas vs datos/rutas-trazos.js
+PASA   a@320) Al abrir: mapa completo con ☰, «¿A dónde quieres ir?» y botón de paradas, sin scroll
+PASA   b@320) Abre ☰: icono nuevo junto a «SJDR Bus»; elige la R1
+PASA   c@320) Panel de la ruta: paradas en línea vertical con nombre, SIN códigos P-xxxx; «¿Cómo obtenemos el trazo?» y ESTIMADO junto al trazo
+PASA   d@320) Toca una parada: ficha con mini iconos (5/N, flecha, R1), «≈ N min» grande, ESTIMADO y EJEMPLO; «¿Cómo se calcula?» → «Sale un camión cada…»
+PASA   e@320) Cierra la ficha y toca el camión del mapa: barra con «parada N de M» e «Inicio / Fin» (ajuste 2); explicación solo tras «¿Qué lo mueve?»; sin «EN VIVO»
+FALLA  f@320) «Calcula tu ruta»: «centro» → destino de la lista → tu parada → indicaciones compactas → ruta con iconos y siguiente camión, sin scroll
+PASA   h@320) Ancho 320 px: sin desborde horizontal (scrollWidth ≤ 320) en las vistas de los pasos a, c, d, e y f
+Errores de página/consola: 0
+FALLAN 1

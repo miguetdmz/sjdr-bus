@@ -92,11 +92,11 @@
       s.dataset.sentido = key;
       return s;
     }
-    function pastillaOrden(orden, n) {
-      const s = el('span', 'mini-orden');
-      s.setAttribute('role', 'img'); s.setAttribute('aria-label', 'Parada ' + orden + ' de ' + n); s.title = 'Parada ' + orden + ' de ' + n;
+    function pastillaOrden(orden, n, grande) {
+      const s = el('span', 'mini-orden' + (grande ? ' grande' : ''));
+      if (!grande) { s.setAttribute('role', 'img'); s.setAttribute('aria-label', 'Parada ' + orden + ' de ' + n); s.title = 'Parada ' + orden + ' de ' + n; }
       s.innerHTML = ICO_PARADA_MINI;
-      s.append(el('b', null, orden + '/' + n));
+      s.append(el('b', grande ? 'prog-num' : null, orden + '/' + n));
       return s;
     }
     function insigniaMini(entrada) {
@@ -190,6 +190,7 @@
       d.append(el('b', null, 'Así se calcula (todo ESTIMADO)'));
       if (r.mostrable) {
         d.append(el('p', 'formula-frec', 'Sale un camión cada ' + r.frecuencia_min.toFixed(0) + ' min; sin GPS no se sabe en qué punto va. Es un rango, no un minuto exacto.'));
+        d.append(el('p', 'formula-rango', 'Puede variar de ' + r.rango.min + ' a ' + r.rango.max + ' min: sin GPS no se sabe en qué punto va el camión.'));
         const ol = el('ol');
         r.formula.forEach((l) => ol.append(el('li', null, l)));
         d.append(ol);
@@ -204,22 +205,24 @@
     function pintarBarra(v, info, n) {
       const f = acotar(info.fraccion);
       const pct = Math.round(f * 100);
-      v.caja.setAttribute('aria-label', 'Autobús ESTIMADO al ' + pct + ' % del recorrido, rumbo a la parada ' + info.siguiente + ' de ' + n);
-      v.caja.dataset.pct = String(pct);
-      v.num.textContent = String(pct);
+      // «Va en la parada N de M»: N = la última que ya pasó (la siguiente − 1, mínimo 1), del MISMO bus.infos() que mueve el camión.
+      const pasada = Math.max(1, info.siguiente - 1);
+      v.caja.setAttribute('aria-label', 'Va en la parada ' + pasada + ' de ' + n + ', ESTIMADO');
+      v.caja.dataset.pct = String(pct); v.caja.dataset.parada = String(pasada);
+      v.num.textContent = pasada + '/' + n;
       v.bus.style.left = (f * 100) + '%';
       v.hecho.style.width = (f * 100) + '%';
       v.falta.style.left = (f * 100) + '%';
       v.primera.classList.add('pasada'); v.ultima.classList.toggle('pasada', f >= 1 - 1e-9);
       v.sig.style.left = (n > 1 ? ((info.siguiente - 1) / (n - 1)) * 100 : 100) + '%';
-      v.nota.textContent = 'Rumbo a la parada ' + info.siguiente + ' de ' + n;
     }
     function barraProgreso(info, datos) {
       const n = datos.paradas.length;
       const caja = el('div', 'prog'); caja.setAttribute('role', 'img');
       const cab = el('div', 'prog-cab');
-      const num = el('b', 'prog-num');
-      cab.append(num, el('span', 'prog-pct', '%'), el('span', 'prog-de', 'del recorrido'));
+      const pastilla = pastillaOrden(1, n, true);
+      const num = pastilla.querySelector('.prog-num');
+      cab.append(pastilla);
       const pista = el('div', 'prog-pista');
       const hecho = el('span', 'prog-hecho'), falta = el('span', 'prog-falta');
       pista.append(hecho, falta);
@@ -230,12 +233,9 @@
       pista.append(primera, ultima, sig);
       const bus = mosaico('prog-bus'); pista.append(bus);
       const ext = el('div', 'prog-extremos');
-      const a = el('span', null, datos.paradas[0].nombre), z = el('span', null, datos.paradas[n - 1].nombre);
-      a.title = datos.paradas[0].nombre; z.title = datos.paradas[n - 1].nombre;
-      ext.append(a, z);
-      const nota = el('p', 'prog-nota');
-      caja.append(cab, pista, ext, nota);
-      const v = { caja, num, bus, hecho, falta, primera, ultima, sig, nota };
+      ext.append(el('span', null, 'Inicio'), el('span', null, 'Fin'));
+      caja.append(cab, pista, ext);
+      const v = { caja, num, bus, hecho, falta, primera, ultima, sig };
       pintarBarra(v, info, n);
       return { caja, v };
     }

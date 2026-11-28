@@ -254,13 +254,17 @@ if (SOLO !== 'ficha') {
   await pagina.waitForFunction('window.__listo === true', null, { timeout: 8000 });
   await pagina.locator('[data-ej="1"]').click(); await pagina.locator('.calc-parada').click(); await pagina.locator('[data-ruta]').first().click();
   const num = async () => Number(await pagina.locator('.calc-sig .proximo').getAttribute('data-proximo'));
-  const rangoTxt = (await pagina.locator('.calc-sig .proximo-rango').innerText());
+  // Ajuste 2: el rango ya no se ve junto al número; está dentro de «¿Cómo se calcula?».
+  const aVista = await pagina.locator('.calc-sig .proximo').innerText();
+  await pagina.locator('.calc-sig .calc-enlace summary').click();
+  const rangoTxt = (await pagina.locator('.calc-sig .calc-rango').innerText());
+  const rangoAfuera = /Puede variar/.test(aVista) || (await pagina.locator('.proximo-rango').count()) > 0;
   const antes = await num();
   await pagina.evaluate(() => { window.__hora = '10:05'; });      // el reloj avanza 5 min
   const inmediato = await num();
   await pagina.waitForTimeout(16500);                               // pasa un ciclo de 15 s
   const despues = await num();
-  const ok = inmediato === antes && despues === antes - 5 && /0 a 31 min/.test(rangoTxt) && !errores.length;
+  const ok = inmediato === antes && despues === antes - 5 && /0 a 31 min: sin GPS no se sabe en qué punto va el camión/.test(rangoTxt) && !rangoAfuera && !errores.length;
   total++; if (!ok) fallas++;
   console.log(`${ok ? 'ok   ' : 'FALLA'} reloj: 10:00 → ≈ ${antes} min; reloj a 10:05 sin esperar → ≈ ${inmediato}; a los 16.5 s → ≈ ${despues} (esperado ${antes - 5}); rango «${rangoTxt.slice(0, 40)}»`, errores.length ? JSON.stringify(errores) : '');
   await pagina.close();

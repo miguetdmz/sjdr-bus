@@ -2,7 +2,7 @@
 // y «Calcula tu ruta» (B2), para que el mismo dato se vea igual (lección 3).
 //   SJDR_PROXIMO.crear(e)  ← e = salida de SJDR_EST.estimar(...)
 // Muestra: mini animación de un camión llegando a la parada + «≈ N min» grande + chip ESTIMADO (regla 2)
-// + chip EJEMPLO si el tipo es EJEMPLO (regla 1) + el rango en chico. Sin dato: «Dato por capturar», sin número.
+// + chip EJEMPLO si el tipo es EJEMPLO (regla 1). El rango va en «¿Cómo se calcula?» (ajuste 2), no aquí. Sin dato: «Dato por capturar», sin número.
 // Animación (lección 5): el ciclo empieza y termina con el camión invisible (opacidad 0), así que no hay
 // salto al reiniciar; no se pasa de la parada (sin resorte). Con «reducir movimiento»: camión quieto en la parada.
 (function (g) {
@@ -53,11 +53,12 @@
     fila.className = 'proximo-fila';
     fila.append(anim, num, chips);
 
-    const rango = document.createElement('p');
-    rango.className = 'proximo-rango';
-    rango.textContent = 'Puede variar de ' + e.rango.min + ' a ' + e.rango.max + ' min';
+    // Ajuste 2 (Miguel, 27 nov): el rango ya no va a la vista; vive dentro de «¿Cómo se calcula?».
+    // Se deja en atributos para las pruebas de consistencia.
+    caja.dataset.rangoMin = String(e.rango.min);
+    caja.dataset.rangoMax = String(e.rango.max);
 
-    caja.append(fila, rango);
+    caja.append(fila);
     return caja;
   }
 

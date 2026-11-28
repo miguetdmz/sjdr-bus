@@ -2641,3 +2641,18 @@ Miguel).
   - **Lo que no se toca (lección 14):** primera pantalla en teléfono (D-53). El nombre visible sigue
     siendo «SJDR Bus» (D-28). La palabra ESTIMADO se queda junto a cada tiempo y al autobús (regla 2) y
     EJEMPLO junto a cada valor de muestra (regla 1), en chico; solo sus explicaciones pasan a enlaces.
+- **Ajuste 2 (Miguel, 27 nov 2026, 6:57 pm), últimos ajustes a la maqueta:**
+  1. «Puede variar de 0 a N min» sale de todas las pantallas y va dentro de «¿Cómo se calcula?». **Cambia el
+     criterio 4** («la espera va como rango» a la vista): en pantalla queda «≈ N min» con ESTIMADO; el rango, en la
+     explicación.
+  2. Ficha del autobús: en vez del % del recorrido, un visual de «va en la parada N de M»; sin textos ni nombres de
+     parada; los extremos de la barra dicen «Inicio» y «Fin».
+  3. Lista de paradas: se quedan los iconos grandes de inicio y fin; letra de los nombres y círculos 25 % más chicos
+     para ver más paradas con menos scroll.
+  4. Computadora: la barra «¿A dónde quieres ir?» 25 % más larga.
+- **Aprobada (Miguel, 27 nov 2026, 7:08 pm):** «TODO LO DEMÁS APROBADO», con el ajuste 2 aplicado. Maqueta
+  publicada (artefacto privado, versión 1795828720-d0a0). Siguiente: construir en `web/` hacia v0.9 por partes
+  (rutas punteadas → próximo camión → autobús → Calcula tu ruta → cabecera de computadora e icono), cada una
+  con su prueba en WebKit iPhone 13 y la primera pantalla en teléfono idéntica a v0.8 (D-53).
+  Dudas abiertas del ajuste 1 que no frenan: el «5» duplicado en la ficha, el nombre «SJDR Bus» en la cápsula y
+  «Ida/Vuelta» contra «IDA/REGRESO» en Calcula.

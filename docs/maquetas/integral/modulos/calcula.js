@@ -314,6 +314,7 @@
         const d = document.createElement('details');
         d.className = 'calc-enlace';
         d.innerHTML = `<summary>¿Cómo se calcula?</summary><ul>${e.formula.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
+          <p class="calc-rango">Puede variar de ${e.rango.min} a ${e.rango.max} min: sin GPS no se sabe en qué punto va el camión.</p>
           <p>Sin GPS no se sabe dónde va el camión: es una estimación${e.tipo === 'EJEMPLO' ? ', con valores de EJEMPLO' : ''}, no su posición real.</p>`;
         caja.append(d);
       }
