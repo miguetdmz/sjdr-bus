@@ -45,7 +45,7 @@ footer{font-size:14px;color:var(--suave)}
 </head>
 <body>
 <header class="band">
-  <p class="sub">SJDR Bus · B3 Trazos → B4 Estimador → B6 Calcula tu ruta · desde v0.8 · D-77 · 26 nov 2026 · <b>ajustes 1, 2 y 3: 27 nov 2026 · aprobada</b></p>
+  <p class="sub">SJDR Bus · B3 Trazos → B4 Estimador → B6 Calcula tu ruta · desde v0.8 · D-77 · 26 nov 2026 · <b>ajustes 1 a 4: 27 nov 2026</b></p>
   <h1>Maqueta integral: la app con rutas en el mapa, próximo camión y autobús animado</h1>
   <p>Así se vería la app completa. La primera pantalla <b>no cambia</b>: mapa, ☰, «¿A dónde quieres ir?» y botón de paradas, igual que v0.8 (medido: 0 píxeles de diferencia). Lo nuevo aparece al elegir una ruta o una parada. Es una <b>maqueta</b>: nada de esto está publicado; con tu sí se construye en la app.</p>
   <p>Todos los tiempos dicen <span class="marca est">ESTIMADO</span>. Los de 001, 011 y 014 usan valores <span class="marca">EJEMPLO</span> inventados para enseñar la pantalla; las otras 39 rutas dicen «dato por capturar» y no muestran minutos. <b>Ningún número inventado se presenta como real.</b></p>
@@ -62,6 +62,11 @@ footer{font-size:14px;color:var(--suave)}
     <li>Lista de paradas: inicio y fin con su icono grande (según el sentido); nombres y círculos de las demás 25 % más chicos.</li>
     <li>Computadora: «¿A dónde quieres ir?» 25 % más larga (208 → 260 px).</li>
   </ol></div>
+  <div class="toca"><h3>Ajuste 4 (aplicado, espera tu sí)</h3><ol>
+    <li>Ficha del camión compacta (más baja que la de parada): camión que late a la izquierda; al lado «Próxima parada» y «≈ N min» ESTIMADO; abajo «parada 20 de 29 · R1 → Centro».</li>
+    <li>«Así funciona»: pasos 1, 2 y 3 en tres tonos de verde, de claro a fuerte.</li>
+    <li>R1: 5 camiones al día como DATO tuyo (hay días con 4). Las demás casillas de la R1 siguen EJEMPLO.</li>
+  </ol></div>
   <div class="toca"><h3>Ajuste 3 (aplicado)</h3><ol>
     <li>Ficha del camión: «Próxima parada: … · en ≈ N min» ESTIMADO, del mismo cálculo que mueve el camión (comprobado: al avanzar el reloj N min, el camión llega a esa parada).</li>
     <li>Ficha de parada: el nombre con letra más chica.</li>
@@ -76,7 +81,7 @@ footer{font-size:14px;color:var(--suave)}
   </div>
   <div class="fila">
     <figure><img src="capturas/antes/b1-autobus-390x844.jpg" alt="Autobús antes" loading="lazy"><figcaption>Antes: «Autobús R1», «va al 69 %» en texto y la explicación completa a la vista.</figcaption></figure>
-    <figure><img src="capturas/b1-autobus-390x844.jpg" alt="Autobús después" loading="lazy"><figcaption>Después: el camión en su mosaico verde (como el botón de paradas), «20/29»: va en la parada 20 de 29, barra de Inicio a Fin y «Próxima parada … en ≈ N min».</figcaption></figure>
+    <figure><img src="capturas/b1-autobus-390x844.jpg" alt="Autobús después" loading="lazy"><figcaption>Después: el camión en su mosaico verde (como el botón de paradas), Camión que late, «Próxima parada» y «≈ N min» al lado; abajo «parada 20 de 29 · R1 → Centro».</figcaption></figure>
     <figure><img src="capturas/b1-autobus-mueve-390x844.jpg" alt="Qué lo mueve" loading="lazy"><figcaption>La explicación «no hay GPS» solo al tocar «¿Qué lo mueve?».</figcaption></figure>
   </div>
   <div class="fila">
@@ -139,7 +144,7 @@ espera            = entre 0 y una frecuencia completa</pre>
   <p>El camión va en un mosaico verde, como el botón de paradas (ajuste del 27 nov, cambia lo del 15 nov solo para el mapa), con su pastilla «R1 · ESTIMADO». Se mueve con la configuración de la ruta (supone salidas parejas desde el inicio del servicio), <b>no con un GPS</b>: por eso nunca dice «en vivo». El número de «próximo camión» y el autobús del mapa salen del mismo cálculo, así que siempre cuadran (medido: el camión llega a la parada justo a los 20.00 min que dice la ficha).</p>
   <p><b>Qué necesita de ti para dejar de ser EJEMPLO:</b> unidades que trabajan la ruta, vueltas al día de cada unidad, hora de la primera y la última salida, y cuánto tarda la ida y cuánto la vuelta.</p>
   <div class="fila">
-    <figure><img src="capturas/b1-autobus-390x844.jpg" alt="Autobús" loading="lazy"><figcaption>Al tocar el camión: «20/29» y la barra de Inicio a Fin.</figcaption></figure>
+    <figure><img src="capturas/b1-autobus-390x844.jpg" alt="Autobús" loading="lazy"><figcaption>Al tocar el camión: próxima parada y en cuántos minutos llega.</figcaption></figure>
     <figure class="ancha"><img src="capturas/b1-parada-lista-1280x800.jpg" alt="Computadora" loading="lazy"><figcaption>En computadora: menú con la lista de paradas y la ficha a la vez.</figcaption></figure>
   </div>
 </section>
@@ -190,7 +195,7 @@ espera            = entre 0 y una frecuencia completa</pre>
 
 <footer class="band">
   <p>Iniciativa ciudadana independiente · no oficial · datos en proceso de validación. Paradas: texto público de qrobus.gob.mx (la AMEQ no opera ni respalda esta app). Mapa y calles: © colaboradores de OpenStreetMap (ODbL). Recorridos: OSRM, calculados una sola vez al construir el dato.</p>
-  <p>Prueba como usuario con el ajuste 3 (desde cero y solo con toques) en 6 teléfonos, cada uno con el motor de su sistema (D-78): iPhone 13, iPhone 17 y iPhone 17 Pro Max (Safari); Pixel 7, Galaxy S24 y Galaxy S9+ (Chrome). <b>Los 6 pasan 15 de 15 pasos</b>, incluida una pasada a 320 px, con 0 errores. Primera pantalla en teléfono a 390 px idéntica a v0.8 (0 píxeles).</p>
+  <p>Prueba como usuario con el ajuste 4 (desde cero y solo con toques) en 6 teléfonos, cada uno con el motor de su sistema (D-78): iPhone 13, iPhone 17 y iPhone 17 Pro Max (Safari); Pixel 7, Galaxy S24 y Galaxy S9+ (Chrome). <b>Los 6 pasan 15 de 15 pasos</b>, incluida una pasada a 320 px, con 0 errores. Primera pantalla en teléfono a 390 px idéntica a v0.8 (0 píxeles).</p>
   <p>En la Mac, la maqueta navegable está en <code>docs/maquetas/integral/app.html</code> y la ficha en <code>ficha.html</code>.</p>
 </footer>
 </body>

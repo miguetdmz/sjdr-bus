@@ -5,8 +5,11 @@
 window.SJDR_CONFIG = {
  "U-001": {
   "unidades": {
-   "valor": 4,
-   "tipo": "EJEMPLO"
+   "valor": 5,
+   "tipo": "DATO",
+   "fuente": "Miguel (promedio del último mes)",
+   "fecha": "2026-11-27",
+   "nota": "mayormente 5 camiones al día; hay días con 4"
   },
   "vueltas_dia": {
    "valor": 8,

@@ -18,7 +18,7 @@ Referencias: `docs/HANDOFF.md` (contrato de origen) y `docs/DECISIONES.md`
 - Fallas pendientes para el domingo 29 nov: F-01 a F-04 (`docs/FALLAS-PENDIENTES.md`).
 
 ### Relevo para la siguiente sesión (27 nov 2026, 7:18 pm; actualizado 8:39 pm)
-**Primero: ajuste 4 de la maqueta** (D-77, «Ajuste 4»): ficha del camión compacta y premium, «Así funciona» con tonos 1→3, y confirmar con Miguel el dato de 4–5 unidades de la R1. Maqueta y capturas, su sí, y luego la construcción de abajo. Último commit del día: el de este relevo (tras 62f4f37).
+**Ajuste 4 hecho en la maqueta (27 nov, noche)**: ficha del camión compacta con camión que late, «Así funciona» en tonos 1→3, R1 con 5 unidades como DATO (hay días con 4). Matriz D-78: 6 de 6 teléfonos. Si Miguel ya lo aprobó, sigue la construcción de abajo; si pidió cambios, se hacen primero en la maqueta. Último commit del día: el de este relevo (tras 62f4f37).
 0. Fase 0: comparar este relevo contra `docs/DECISIONES.md` (D-77, ajustes 1 y 2, «Aprobada»); si no cuadra, parar y avisar.
 1. Construir en `web/` lo aprobado de la maqueta, por partes, con un commit y su prueba por parte: rutas punteadas
    (datos de `datos/investigacion/secuencias.json` y `datos/cache/osrm/`, sin consultas en vivo) → próximo camión

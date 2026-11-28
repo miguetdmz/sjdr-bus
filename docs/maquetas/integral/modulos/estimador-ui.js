@@ -2,8 +2,8 @@
 // - Al tocar una parada: el componente compartido SJDR_PROXIMO.crear(e) (comun/proximo.js: camión llegando,
 //   «≈ N min», ESTIMADO, EJEMPLO y rango). Sin código de parada a la vista (ajuste 1). «¿Cómo se calcula?» y
 //   «¿Qué lo mueve?» son enlaces discretos al pie.
-// - Al tocar el camión: iconos (mosaico, insignia, sentido, ESTIMADO) y una barra de progreso cuyo porcentaje
-//   es el MISMO de bus.infos() que mueve el camión del mapa (no se recalcula aparte; lección 3).
+// - Al tocar el camión (ajuste 4): mosaico con halo que late, «Próxima parada», su nombre y «≈ N min» ESTIMADO al lado, y
+//   una línea «parada N de M · R1 → destino». Todo sale del MISMO bus.infos() que mueve el camión del mapa (lección 3).
 // - Si falta un dato (POR CAPTURAR) o es fuera de horario: no hay número y se dice el motivo.
 // - Casillas de configuración por ruta y sentido, editables (solo para la demo, en localStorage), cada una
 //   con la etiqueta de su tipo (POR CAPTURAR / EJEMPLO / DATO). Un valor escrito aquí es EJEMPLO: nunca DATO.
@@ -63,6 +63,7 @@
       const fila = (nombre, campo, txt) => {
         const li = el('li');
         li.append(el('span', null, nombre + ': ' + txt + ' '), etiqueta(campo ? campo.tipo : 'POR CAPTURAR'));
+        if (campo && campo.tipo === 'DATO' && campo.nota) li.append(el('small', 'insumo-nota', ' (' + campo.nota + ')'));
         ul.append(li);
       };
       const v = (x, suf) => (x && x.tipo !== 'POR CAPTURAR' && x.valor != null ? x.valor + (suf || '') : 'por capturar');
@@ -78,11 +79,14 @@
       const cab = el('div', 'ficha-est-cab');
       if (etiquetaAria) { cab.setAttribute('role', 'group'); cab.setAttribute('aria-label', etiquetaAria); }
       cab.append(...izq);
+      cab.append(botonCerrar());
+      return cab;
+    }
+    function botonCerrar() {
       const x = el('button', 'cerrar'); x.type = 'button'; x.id = 'cerrar-ficha-est'; x.setAttribute('aria-label', 'Cerrar');
       x.innerHTML = CERRAR;
       x.addEventListener('click', cerrar);
-      cab.append(x);
-      return cab;
+      return x;
     }
     // Mini iconos de la ficha (ajuste 1): sentido (flecha), «5/29» y la insignia de la ruta.
     function iconoSentido(key) {
@@ -92,11 +96,11 @@
       s.dataset.sentido = key;
       return s;
     }
-    function pastillaOrden(orden, n, grande) {
-      const s = el('span', 'mini-orden' + (grande ? ' grande' : ''));
-      if (!grande) { s.setAttribute('role', 'img'); s.setAttribute('aria-label', 'Parada ' + orden + ' de ' + n); s.title = 'Parada ' + orden + ' de ' + n; }
+    function pastillaOrden(orden, n) {
+      const s = el('span', 'mini-orden');
+      s.setAttribute('role', 'img'); s.setAttribute('aria-label', 'Parada ' + orden + ' de ' + n); s.title = 'Parada ' + orden + ' de ' + n;
       s.innerHTML = ICO_PARADA_MINI;
-      s.append(el('b', grande ? 'prog-num' : null, orden + '/' + n));
+      s.append(el('b', null, orden + '/' + n));
       return s;
     }
     function insigniaMini(entrada) {
@@ -200,7 +204,7 @@
       return d;
     }
 
-    // ── Ficha del autobús: iconos + barra de progreso ──────────────────────────
+    // ── Ficha del autobús: mosaico con halo + próxima parada ──────────────────────────
     const acotar = (x) => Math.min(1, Math.max(0, x));
     // Minutos que le faltan al camión para llegar a su parada siguiente, del MISMO cálculo que lo mueve:
     // tramos que faltan × tiempo por tramo (= duración del sentido ÷ tramos; el mismo porTramo_s de SJDR_EST.estimar).
@@ -216,78 +220,84 @@
       const faltan = Math.max(0, (info.siguiente - 1) - acotar(info.fraccion) * tramos);
       return { min: (faltan * (dur * 60 / tramos)) / 60, tipo: ins.tipo };
     }
-    function pintarProxima(v, info, datos) {
-      const n = datos.paradas.length;
-      const m = minutosAProxima(info, n);
-      const sig = datos.paradas.find((x) => x.orden === info.siguiente);
-      v.prox.replaceChildren();
-      if (!m || !sig) { v.prox.hidden = true; delete v.prox.dataset.min; return; }
-      v.prox.hidden = false;
-      const redondo = Math.round(m.min);
-      v.prox.dataset.min = String(redondo); v.prox.dataset.siguiente = String(info.siguiente);
-      const txt = redondo < 1 ? 'en menos de 1 min' : 'en ≈ ' + redondo + ' min';
-      const t = el('span', 'prox-txt');
-      t.append('Próxima parada: ', el('b', null, sig.nombre), ' · ' + txt);
-      v.prox.append(t, el('span', 'etiqueta', 'ESTIMADO'));
-      if (m.tipo === 'EJEMPLO') v.prox.append(el('span', 'etiqueta ejemplo', 'EJEMPLO'));
+    // Destino del sentido, corto: el nombre de la ruta es «Origen – Destino»; en la IDA el destino es lo último y en la
+    // VUELTA lo primero (así «Pedregoso – Centro» va a «Centro» en la ida y a «Pedregoso» en la vuelta). Sin guion: la última parada de ese sentido (cada sentido lleva su propia lista).
+    function destinoCorto(entrada, key, datos) {
+      const partes = String(entrada.nombre || '').split(/\s[–—-]\s/).map((x) => x.trim()).filter(Boolean);
+      if (partes.length > 1) return key === 'IDA' ? partes[partes.length - 1] : partes[0];
+      const ps = datos.paradas; return ps.length ? ps[ps.length - 1].nombre : '';
     }
-    function pintarBarra(v, info, n) {
+    // Se actualiza solo el texto: el mosaico y su halo no se vuelven a crear (el latido no se reinicia).
+    function pintarCamion(v, info, n) {
       const f = acotar(info.fraccion);
-      const pct = Math.round(f * 100);
       // «Va en la parada N de M»: N = la última que ya pasó (la siguiente − 1, mínimo 1), del MISMO bus.infos() que mueve el camión.
       const pasada = Math.max(1, info.siguiente - 1);
-      v.caja.setAttribute('aria-label', 'Va en la parada ' + pasada + ' de ' + n + ', ESTIMADO');
-      v.caja.dataset.pct = String(pct); v.caja.dataset.parada = String(pasada);
-      v.num.textContent = pasada + '/' + n;
-      v.bus.style.left = (f * 100) + '%';
-      v.hecho.style.width = (f * 100) + '%';
-      v.falta.style.left = (f * 100) + '%';
-      v.primera.classList.add('pasada'); v.ultima.classList.toggle('pasada', f >= 1 - 1e-9);
-      v.sig.style.left = (n > 1 ? ((info.siguiente - 1) / (n - 1)) * 100 : 100) + '%';
-      pintarProxima(v, info, sesion.datos);
+      const { entrada, key, datos } = sesion;
+      const m = minutosAProxima(info, n);
+      const sig = datos.paradas.find((x) => x.orden === info.siguiente);
+      const ej = est.insumos(config, entrada.route_id, key).tipo === 'EJEMPLO';
+      v.caja.setAttribute('aria-label', 'Autobús ' + entrada.insignia + ', ' + NOMBRE_SENTIDO[key] + ', va en la parada ' + pasada + ' de ' + n + ', ESTIMADO' + (ej ? ', con valores de EJEMPLO' : ''));
+      v.caja.dataset.pct = String(Math.round(f * 100)); v.caja.dataset.parada = String(pasada);
+      v.pasada.textContent = String(pasada); v.total.textContent = String(n);
+      v.nombre.textContent = sig ? sig.nombre : '';
+      v.rotulo.hidden = v.nombre.hidden = !sig;
+      v.min.replaceChildren();
+      if (!m || !sig) { delete v.prox.dataset.min; delete v.prox.dataset.siguiente; v.min.hidden = true; return; }
+      v.min.hidden = false;
+      const redondo = Math.round(m.min);
+      v.prox.dataset.min = String(redondo); v.prox.dataset.siguiente = String(info.siguiente);
+      if (redondo < 1) { v.min.className = 'cam-min corto'; v.min.textContent = 'menos de 1 min'; }
+      else { v.min.className = 'cam-min'; v.min.append(el('span', 'cam-aprox', '≈'), el('b', null, String(redondo)), el('span', 'cam-u', 'min')); }
     }
-    function barraProgreso(info, datos) {
+    function fichaCamion(info, datos, ej) {
       const n = datos.paradas.length;
-      const caja = el('div', 'prog'); caja.setAttribute('role', 'img');
-      const cab = el('div', 'prog-cab');
-      const pastilla = pastillaOrden(1, n, true);
-      const num = pastilla.querySelector('.prog-num');
-      cab.append(pastilla);
-      const pista = el('div', 'prog-pista');
-      const hecho = el('span', 'prog-hecho'), falta = el('span', 'prog-falta');
-      pista.append(hecho, falta);
-      // Solo tres marcas, para que la pista quede limpia: primera, última y la parada siguiente del camión.
-      const primera = el('span', 'prog-marca extremo'); primera.style.left = '0%';
-      const ultima = el('span', 'prog-marca extremo'); ultima.style.left = '100%';
-      const sig = el('span', 'prog-marca sig');
-      pista.append(primera, ultima, sig);
-      const bus = mosaico('prog-bus'); pista.append(bus);
-      const ext = el('div', 'prog-extremos');
-      ext.append(el('span', null, 'Inicio'), el('span', null, 'Fin'));
-      const prox = el('div', 'prog-prox'); prox.dataset.r = 'proxima-parada';
-      caja.append(cab, pista, ext, prox);
-      const v = { caja, num, bus, hecho, falta, primera, ultima, sig, prox };
-      pintarBarra(v, info, n);
-      return { caja, v };
+      const { entrada, key } = sesion;
+      const caja = el('div', 'cam'); caja.setAttribute('role', 'group');
+      const celda = el('div', 'cam-celda');
+      const halo = el('span', 'cam-halo'); halo.setAttribute('aria-hidden', 'true');
+      celda.append(halo, mosaico());
+      const cab = el('div', 'cam-cab');
+      const rotulo = el('span', 'cam-rotulo', 'Próxima parada'), nombre = el('span', 'cam-nombre');
+      cab.append(rotulo, nombre);
+      const prox = el('div', 'cam-prox'); prox.dataset.r = 'proxima-parada';
+      const min = el('div', 'cam-min');
+      const chips = el('div', 'cam-chips');
+      chips.append(el('span', 'etiqueta', 'ESTIMADO'));
+      if (ej) chips.append(el('span', 'etiqueta ejemplo', 'EJEMPLO'));
+      prox.append(min, chips);
+      caja.append(celda, cab, botonCerrar(), prox);
+      const pie = el('p', 'cam-pie'); pie.dataset.r = 'camion-pie';
+      const pasada = el('b'), total = el('b');
+      pie.append(el('span', null, 'parada '), pasada, el('span', null, ' de '), total);
+      const ins = insigniaMini(entrada); ins.className = 'cam-ins';
+      pie.append('·', ins, '→', el('span', 'cam-destino', destinoCorto(entrada, key, datos)));
+      const v = { caja, prox, min, nombre, rotulo, pasada, total };
+      pintarCamion(v, info, n);
+      return { v, caja, pie };
     }
 
     function renderBus(n) {
       const { entrada, key, info, datos } = sesion;
-      const izq = el('div', 'ficha-bus-id');
       const ej = config[entrada.route_id] && est.insumos(config, entrada.route_id, key).tipo === 'EJEMPLO';
-      izq.append(mosaico(), insigniaMini(entrada), iconoSentido(key), el('span', 'etiqueta', 'ESTIMADO'));
-      if (ej) izq.append(el('span', 'etiqueta ejemplo', 'EJEMPLO'));
-      cont.append(cabecera([izq], 'Autobús ' + entrada.insignia + ', ' + NOMBRE_SENTIDO[key] + ', ESTIMADO' + (ej ? ', con valores de EJEMPLO' : '')));
       if (info) {
-        const b = barraProgreso(info, datos);
+        const b = fichaCamion(info, datos, ej);
         sesion.vista = b.v;
         cont.append(b.caja);
+        const base = el('div', 'ficha-bus-pie');   // la línea chica y el enlace comparten renglón (ahorra alto)
+        base.append(b.pie, enlaces(false));
+        cont.append(base);
+      } else {
+        // Desde «¿Qué lo mueve?» del menú (sin camión tocado): solo el aviso y la explicación.
+        const izq = el('div', 'ficha-bus-id');
+        izq.append(mosaico(), insigniaMini(entrada), iconoSentido(key), el('span', 'etiqueta', 'ESTIMADO'));
+        if (ej) izq.append(el('span', 'etiqueta ejemplo', 'EJEMPLO'));
+        cont.append(cabecera([izq], 'Autobús ' + entrada.insignia + ', ' + NOMBRE_SENTIDO[key] + ', ESTIMADO' + (ej ? ', con valores de EJEMPLO' : '')));
+        cont.append(enlaces(false));
       }
-      cont.append(enlaces(false));
       if (verMueve) cont.append(bloqueMueve());
     }
 
-    // El camión del mapa se mueve: la barra toma de bus.infos() el MISMO camión (el más cercano a su última
+    // El camión del mapa se mueve: la ficha toma de bus.infos() el MISMO camión (el más cercano a su última
     // posición), sin calcular nada aparte.
     function actualizarBus(infos) {
       if (!sesion || sesion.modo !== 'bus' || !sesion.info || !sesion.vista) return;
@@ -295,7 +305,7 @@
       for (const i of infos || []) { const d = Math.abs(i.fraccion - sesion.info.fraccion); if (d <= md) { md = d; mejor = i; } }
       if (!mejor || mejor.fraccion === sesion.info.fraccion) return;
       sesion.info = mejor;
-      pintarBarra(sesion.vista, mejor, sesion.datos.paradas.length);
+      pintarCamion(sesion.vista, mejor, sesion.datos.paradas.length);
     }
 
     function abrirParada(entrada, key, datos, orden) {
@@ -327,7 +337,7 @@
       const c = config[id];
       contenedor.append(el('h3', 'titulo-seccion', 'Datos del estimador'));
       const nota = el('p', 'nota');
-      nota.textContent = 'Casillas de la maqueta para esta ruta. Hoy ninguna es dato real: sin valor dice POR CAPTURAR (y no hay número), y lo que escribas aquí es EJEMPLO. Se guarda solo en este navegador.';
+      nota.textContent = 'Casillas de la maqueta para esta ruta. Casi ninguna es dato real (la que lo es dice DATO): sin valor dice POR CAPTURAR (y no hay número), y lo que escribas aquí es EJEMPLO. Se guarda solo en este navegador.';
       contenedor.append(nota);
       if (!c) { contenedor.append(el('p', 'nota', 'Esta ruta no tiene configuración.')); return; }
 
@@ -368,7 +378,12 @@
 
       const iU = numero('cfg-unidades', v(c.unidades), 99);
       ligarNumero(iU, () => c.unidades, (x) => { c.unidades = x; });
-      contenedor.append(fila('cfg-unidades', 'Unidades', [iU], () => c.unidades.tipo));
+      const filaU = fila('cfg-unidades', 'Unidades', [iU], () => c.unidades.tipo);
+      // Nota del dato (D-77 ajuste 4: «hay días con 4»): solo mientras el valor siga siendo el DATO; si se edita pasa a EJEMPLO y se oculta.
+      const notaU = el('small', 'cfg-nota', c.unidades.nota || ''); notaU.dataset.r = 'nota-unidades';
+      const verNotaU = () => { notaU.hidden = !(c.unidades.tipo === 'DATO' && c.unidades.nota); };
+      verNotaU(); filaU.append(notaU); tags.push({ tag: { replaceChildren: verNotaU }, tipoDe: () => '' });
+      contenedor.append(filaU);
 
       const iV = numero('cfg-vueltas', v(c.vueltas_dia), 99);
       ligarNumero(iV, () => c.vueltas_dia, (x) => { c.vueltas_dia = x; });

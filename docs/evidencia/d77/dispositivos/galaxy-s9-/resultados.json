@@ -49,10 +49,10 @@
    "paso": "d",
    "titulo": "Toca una parada: ficha con mini iconos (5/N, flecha, R1), «≈ N min» grande, ESTIMADO y EJEMPLO; «¿Cómo se calcula?» → «Sale un camión cada…»",
    "ok": true,
-   "vio": "ficha de «AV. LOMAS DE SAN JUAN-UNIDAD DE MEDICINA NO. 7»: 5/29, sentido IDA (con flecha), R1; «≈ 27 min» (44 px); chips [\"ESTIMADO\",\"EJEMPLO\"]; «Sale un camión cada…» antes de tocar: no (bien); dentro de «¿Cómo se calcula?»: «Así se calcula (todo ESTIMADO) Sale un camión cada 31 min; sin GPS no se sabe en qué punto va. Es un rango, no un minuto exacto. Puede variar de 0 a 31 min: sin GPS no se sabe en qué punto va el camió»",
+   "vio": "ficha de «AV. LOMAS DE SAN JUAN-UNIDAD DE MEDICINA NO. 7»: 5/29, sentido IDA (con flecha), R1; «≈ 15 min» (44 px); chips [\"ESTIMADO\",\"EJEMPLO\"]; «Sale un camión cada…» antes de tocar: no (bien); dentro de «¿Cómo se calcula?»: «Así se calcula (todo ESTIMADO) Sale un camión cada 25 min; sin GPS no se sabe en qué punto va. Es un rango, no un minuto exacto. Puede variar de 0 a 25 min: sin GPS no se sabe en qué punto va el camió»",
    "notas": [
     "Parada tocada: Parada 5: AV. LOMAS DE SAN JUAN-UNIDAD DE MEDICINA NO. 7, ubicación aproximada",
-    "Ficha: {\"orden\":\"5/29\",\"sentido\":\"IDA (con flecha)\",\"insignia\":\"R1\",\"numPx\":44,\"minTxt\":\"≈ 27 min\",\"data\":\"27\",\"chips\":[\"ESTIMADO\",\"EJEMPLO\"],\"anim\":true,\"nombre\":\"AV. LOMAS DE SAN JUAN-UNIDAD DE MEDICINA NO. 7\"}",
+    "Ficha: {\"orden\":\"5/29\",\"sentido\":\"IDA (con flecha)\",\"insignia\":\"R1\",\"numPx\":44,\"minTxt\":\"≈ 15 min\",\"data\":\"15\",\"chips\":[\"ESTIMADO\",\"EJEMPLO\"],\"anim\":true,\"nombre\":\"AV. LOMAS DE SAN JUAN-UNIDAD DE MEDICINA NO. 7\"}",
     "Zona táctil «¿Cómo se calcula?»: {\"w\":125,\"h\":44}; «¿Qué lo mueve?»: {\"w\":107,\"h\":44}",
     "Aspereza: «Sale un camión cada…» sin deslizar la ficha por dentro: {\"falta_px\":0,\"fichaDesliza\":true}"
    ],
@@ -63,14 +63,14 @@
   },
   {
    "paso": "e",
-   "titulo": "Cierra la ficha y toca el camión del mapa: barra con «parada N de M» e «Inicio / Fin» (ajuste 2); explicación solo tras «¿Qué lo mueve?»; sin «EN VIVO»",
+   "titulo": "Cierra la ficha y toca el camión del mapa: ficha compacta (ajuste 4): mosaico con halo, «Próxima parada», «≈ N min» y «parada N de M · R1 → destino»; explicación solo tras «¿Qué lo mueve?»; sin «EN VIVO»",
    "ok": true,
-   "vio": "camión con «R1 · ESTIMADO», mosaico verde; ficha: barra sí con «10/29» (va en la parada N de M), extremos «Inicio / Fin», nota de texto no (bien), título de texto «Autobús R1» no; explicación visible antes de tocar: no (bien); tras «¿Qué lo mueve?»: «¿Qué lo mueve? Es una posición calculada, no medida: no hay GPS en el camión. El camión del mapa se mueve con la configuración de esta ruta »; «EN VIVO»: no aparece",
+   "vio": "camión con «R1 · ESTIMADO», mosaico verde; ficha de 170 px: mosaico con halo sí, «Próxima parada: AV. BENITO JUÁREZ ORIENTE-PRIM», ≈ 1 min ESTIMADO EJEMPLO, pie «parada 19 de 29 · R1 → Centro», barra no (bien), «N/M» grande no (bien), sin scroll interno true; explicación visible antes de tocar: no (bien); tras «¿Qué lo mueve?»: «¿Qué lo mueve? Es una posición calculada, no medida: no hay GPS en el camión. El camión del mapa se mueve con la configuración de esta ruta »; «EN VIVO»: no aparece",
    "notas": [
     "Camión del mapa: pastilla «R1 · ESTIMADO», mosaico rgb(13, 122, 114) (verde)",
-    "Ficha del camión (antes de «¿Qué lo mueve?»): {\"pct\":\"34\",\"numTxt\":\"10/29\",\"barra\":true,\"busEncima\":true,\"parada\":\"10\",\"ext\":[\"Inicio\",\"Fin\"],\"progTxt\":\"10/29\\nInicio\\nFin\\nPróxima parada: AV. RÍO MOCTEZUMA-LIC. MANUEL GÓMEZ MORÍN · en menos de 1 min\\nESTIMADO\\nEJEMPLO\",\"mueveVisible\":false,\"chips\":[\"ESTIMADO\",\"EJEMPLO\",\"ESTIMADO\",\"EJEMPLO\"],\"titulo\":false}",
-    "Línea «Próxima parada»: «Próxima parada: AV. RÍO MOCTEZUMA-LIC. MANUEL GÓMEZ MORÍN · en menos de 1 min ESTIMADO EJEMPLO»",
-    "Aspereza: texto de «¿Qué lo mueve?» sin deslizar la ficha por dentro: {\"falta_px\":16,\"fichaDesliza\":true}"
+    "Ficha del camión (antes de «¿Qué lo mueve?»): {\"pct\":\"64\",\"halo\":true,\"mosaico\":true,\"barra\":false,\"nMGrande\":false,\"pie\":\"parada\\n19\\nde\\n29\\n·\\nR1\\n→\\nCentro\",\"rotulo\":\"Próxima parada\",\"nombre\":\"AV. BENITO JUÁREZ ORIENTE-PRIMAVERA\",\"parada\":\"19\",\"mueveVisible\":false,\"chips\":[\"ESTIMADO\",\"EJEMPLO\"],\"alto\":170,\"sinScroll\":true}",
+    "«≈ N min»: «≈ 1 min ESTIMADO EJEMPLO»",
+    "Aspereza: texto de «¿Qué lo mueve?» sin deslizar la ficha por dentro: {\"falta_px\":0,\"fichaDesliza\":false}"
    ],
    "capturas": [
     "10-e-mapa-con-camion.jpg",
@@ -82,12 +82,12 @@
    "paso": "f",
    "titulo": "«Calcula tu ruta»: «centro» → destino de la lista → tu parada → indicaciones compactas → ruta con iconos y siguiente camión, sin scroll",
    "ok": true,
-   "vio": "lugar «Centro Inicio o fin de ruta · zona aprox» → parada «TU PARADA Pedregoso-Cirón a 120 m de ti, en línea recta · ESTIMADO» → ruta «R1 Pedregoso – Centro IDA · hacia 5 de Mayo-Prof. Mercedes C»; indicaciones: 4 pasos (142 px de alto); iconos de la ruta 3; siguiente camión: ≈ 26 min (data-proximo); ruta recomendada visible sin scroll: true; siguiente camión sin scroll: true (faltan 0 px de scroll para verlo completo)",
+   "vio": "lugar «Centro Inicio o fin de ruta · zona aprox» → parada «TU PARADA Pedregoso-Cirón a 120 m de ti, en línea recta · ESTIMADO» → ruta «R1 Pedregoso – Centro IDA · hacia 5 de Mayo-Prof. Mercedes C»; indicaciones: 4 pasos (142 px de alto); iconos de la ruta 3; siguiente camión: ≈ 13 min (data-proximo); ruta recomendada visible sin scroll: true; siguiente camión sin scroll: true (faltan 0 px de scroll para verlo completo)",
    "notas": [
     "Lugares ofrecidos para «centro»: 5",
     "Rutas que pasan por la parada: 4: [\"R4 Col. Industrial Nuevo San Juan – Centro IDA · h\",\"R1 Pedregoso – Centro IDA · hacia 5 de Mayo-Prof. \",\"R31 Pedregoso – PITSA IDA · hacia 5 de Mayo-Prof. \",\"R5 Pedregoso 2ª Sección – Central de Autobuses IDA\"]",
     "Justo tras tocar la ruta: {\"hojaAbierta\":true,\"ficha\":false,\"fichaProximo\":null}",
-    "Vista de la hoja con la ruta elegida (sin scroll del usuario): {\"faltaScroll\":0,\"cuerpo\":{\"top\":128,\"bottom\":622},\"H\":658,\"ruta\":{\"top\":363,\"bottom\":616,\"completo\":true},\"sig\":{\"top\":456,\"bottom\":606,\"completo\":true},\"pasos\":{\"top\":211,\"bottom\":353,\"completo\":true},\"proximo\":\"26\",\"iconos\":3,\"nPasos\":4,\"pasosAlto\":141.90625}"
+    "Vista de la hoja con la ruta elegida (sin scroll del usuario): {\"faltaScroll\":0,\"cuerpo\":{\"top\":128,\"bottom\":622},\"H\":658,\"ruta\":{\"top\":363,\"bottom\":616,\"completo\":true},\"sig\":{\"top\":456,\"bottom\":606,\"completo\":true},\"pasos\":{\"top\":211,\"bottom\":353,\"completo\":true},\"proximo\":\"13\",\"iconos\":3,\"nPasos\":4,\"pasosAlto\":141.90625}"
    ],
    "capturas": [
     "13-f-calcula-abierta.jpg",
@@ -102,7 +102,7 @@
    "paso": "g",
    "titulo": "CONSISTENCIA (lección 3): data-proximo de la ficha = el de Calcula (misma ruta, sentido, parada, hora); % de la barra = posición del camión en el mapa",
    "ok": true,
-   "vio": "R1 IDA parada 3: ficha ≈ 26 min vs Calcula ≈ 26 min; camión: barra 33 %, a 0 px del punto del trazo al 33 %; 8 iguales, 0 diferencias",
+   "vio": "R1 IDA parada 3: ficha ≈ 13 min vs Calcula ≈ 13 min; camión: barra 64 %, a 0 px del punto del trazo al 64 %; 8 iguales, 0 diferencias",
    "notas": [],
    "capturas": []
   },
@@ -163,10 +163,10 @@
    "paso": "d@320",
    "titulo": "Toca una parada: ficha con mini iconos (5/N, flecha, R1), «≈ N min» grande, ESTIMADO y EJEMPLO; «¿Cómo se calcula?» → «Sale un camión cada…»",
    "ok": true,
-   "vio": "ficha de «AV. LOMAS DE SAN JUAN-UNIDAD DE MEDICINA NO. 7»: 5/29, sentido IDA (con flecha), R1; «≈ 27 min» (44 px); chips [\"ESTIMADO\",\"EJEMPLO\"]; «Sale un camión cada…» antes de tocar: no (bien); dentro de «¿Cómo se calcula?»: «Así se calcula (todo ESTIMADO) Sale un camión cada 31 min; sin GPS no se sabe en qué punto va. Es un rango, no un minuto exacto. Puede variar de 0 a 31 min: sin GPS no se sabe en qué punto va el camió»",
+   "vio": "ficha de «AV. LOMAS DE SAN JUAN-UNIDAD DE MEDICINA NO. 7»: 5/29, sentido IDA (con flecha), R1; «≈ 15 min» (44 px); chips [\"ESTIMADO\",\"EJEMPLO\"]; «Sale un camión cada…» antes de tocar: no (bien); dentro de «¿Cómo se calcula?»: «Así se calcula (todo ESTIMADO) Sale un camión cada 25 min; sin GPS no se sabe en qué punto va. Es un rango, no un minuto exacto. Puede variar de 0 a 25 min: sin GPS no se sabe en qué punto va el camió»",
    "notas": [
     "Parada tocada: Parada 5: AV. LOMAS DE SAN JUAN-UNIDAD DE MEDICINA NO. 7, ubicación aproximada",
-    "Ficha: {\"orden\":\"5/29\",\"sentido\":\"IDA (con flecha)\",\"insignia\":\"R1\",\"numPx\":44,\"minTxt\":\"≈ 27 min\",\"data\":\"27\",\"chips\":[\"ESTIMADO\",\"EJEMPLO\"],\"anim\":true,\"nombre\":\"AV. LOMAS DE SAN JUAN-UNIDAD DE MEDICINA NO. 7\"}",
+    "Ficha: {\"orden\":\"5/29\",\"sentido\":\"IDA (con flecha)\",\"insignia\":\"R1\",\"numPx\":44,\"minTxt\":\"≈ 15 min\",\"data\":\"15\",\"chips\":[\"ESTIMADO\",\"EJEMPLO\"],\"anim\":true,\"nombre\":\"AV. LOMAS DE SAN JUAN-UNIDAD DE MEDICINA NO. 7\"}",
     "Zona táctil «¿Cómo se calcula?»: {\"w\":125,\"h\":44}; «¿Qué lo mueve?»: {\"w\":107,\"h\":44}",
     "Aspereza: «Sale un camión cada…» sin deslizar la ficha por dentro: {\"falta_px\":0,\"fichaDesliza\":true}"
    ],
@@ -177,14 +177,14 @@
   },
   {
    "paso": "e@320",
-   "titulo": "Cierra la ficha y toca el camión del mapa: barra con «parada N de M» e «Inicio / Fin» (ajuste 2); explicación solo tras «¿Qué lo mueve?»; sin «EN VIVO»",
+   "titulo": "Cierra la ficha y toca el camión del mapa: ficha compacta (ajuste 4): mosaico con halo, «Próxima parada», «≈ N min» y «parada N de M · R1 → destino»; explicación solo tras «¿Qué lo mueve?»; sin «EN VIVO»",
    "ok": true,
-   "vio": "camión con «R1 · ESTIMADO», mosaico verde; ficha: barra sí con «10/29» (va en la parada N de M), extremos «Inicio / Fin», nota de texto no (bien), título de texto «Autobús R1» no; explicación visible antes de tocar: no (bien); tras «¿Qué lo mueve?»: «¿Qué lo mueve? Es una posición calculada, no medida: no hay GPS en el camión. El camión del mapa se mueve con la configuración de esta ruta »; «EN VIVO»: no aparece",
+   "vio": "camión con «R1 · ESTIMADO», mosaico verde; ficha de 170 px: mosaico con halo sí, «Próxima parada: AV. BENITO JUÁREZ ORIENTE-PRIM», ≈ 1 min ESTIMADO EJEMPLO, pie «parada 19 de 29 · R1 → Centro», barra no (bien), «N/M» grande no (bien), sin scroll interno true; explicación visible antes de tocar: no (bien); tras «¿Qué lo mueve?»: «¿Qué lo mueve? Es una posición calculada, no medida: no hay GPS en el camión. El camión del mapa se mueve con la configuración de esta ruta »; «EN VIVO»: no aparece",
    "notas": [
     "Camión del mapa: pastilla «R1 · ESTIMADO», mosaico rgb(13, 122, 114) (verde)",
-    "Ficha del camión (antes de «¿Qué lo mueve?»): {\"pct\":\"34\",\"numTxt\":\"10/29\",\"barra\":true,\"busEncima\":true,\"parada\":\"10\",\"ext\":[\"Inicio\",\"Fin\"],\"progTxt\":\"10/29\\nInicio\\nFin\\nPróxima parada: AV. RÍO MOCTEZUMA-LIC. MANUEL GÓMEZ MORÍN · en menos de 1 min\\nESTIMADO\\nEJEMPLO\",\"mueveVisible\":false,\"chips\":[\"ESTIMADO\",\"EJEMPLO\",\"ESTIMADO\",\"EJEMPLO\"],\"titulo\":false}",
-    "Línea «Próxima parada»: «Próxima parada: AV. RÍO MOCTEZUMA-LIC. MANUEL GÓMEZ MORÍN · en menos de 1 min ESTIMADO EJEMPLO»",
-    "Aspereza: texto de «¿Qué lo mueve?» sin deslizar la ficha por dentro: {\"falta_px\":34,\"fichaDesliza\":true}"
+    "Ficha del camión (antes de «¿Qué lo mueve?»): {\"pct\":\"64\",\"halo\":true,\"mosaico\":true,\"barra\":false,\"nMGrande\":false,\"pie\":\"parada\\n19\\nde\\n29\\n·\\nR1\\n→\\nCentro\",\"rotulo\":\"Próxima parada\",\"nombre\":\"AV. BENITO JUÁREZ ORIENTE-PRIMAVERA\",\"parada\":\"19\",\"mueveVisible\":false,\"chips\":[\"ESTIMADO\",\"EJEMPLO\"],\"alto\":170,\"sinScroll\":true}",
+    "«≈ N min»: «≈ 1 min ESTIMADO EJEMPLO»",
+    "Aspereza: texto de «¿Qué lo mueve?» sin deslizar la ficha por dentro: {\"falta_px\":0,\"fichaDesliza\":false}"
    ],
    "capturas": [
     "110-w320-e-mapa-con-camion.jpg",
@@ -196,12 +196,12 @@
    "paso": "f@320",
    "titulo": "«Calcula tu ruta»: «centro» → destino de la lista → tu parada → indicaciones compactas → ruta con iconos y siguiente camión, sin scroll",
    "ok": true,
-   "vio": "lugar «Centro Inicio o fin de ruta · zona aprox» → parada «TU PARADA Pedregoso-Cirón a 120 m de ti, en línea recta · ESTIMADO» → ruta «R1 Pedregoso – Centro IDA · hacia 5 de Mayo-Prof. Mercedes C»; indicaciones: 4 pasos (142 px de alto); iconos de la ruta 3; siguiente camión: ≈ 26 min (data-proximo); ruta recomendada visible sin scroll: false; siguiente camión sin scroll: true (faltan 0 px de scroll para verlo completo)",
+   "vio": "lugar «Centro Inicio o fin de ruta · zona aprox» → parada «TU PARADA Pedregoso-Cirón a 120 m de ti, en línea recta · ESTIMADO» → ruta «R1 Pedregoso – Centro IDA · hacia 5 de Mayo-Prof. Mercedes C»; indicaciones: 4 pasos (142 px de alto); iconos de la ruta 3; siguiente camión: ≈ 13 min (data-proximo); ruta recomendada visible sin scroll: false; siguiente camión sin scroll: true (faltan 0 px de scroll para verlo completo)",
    "notas": [
     "Lugares ofrecidos para «centro»: 5",
     "Rutas que pasan por la parada: 4: [\"R4 Col. Industrial Nuevo San Juan – Centro IDA · h\",\"R1 Pedregoso – Centro IDA · hacia 5 de Mayo-Prof. \",\"R31 Pedregoso – PITSA IDA · hacia 5 de Mayo-Prof. \",\"R5 Pedregoso 2ª Sección – Central de Autobuses IDA\"]",
     "Justo tras tocar la ruta: {\"hojaAbierta\":true,\"ficha\":false,\"fichaProximo\":null}",
-    "Vista de la hoja con la ruta elegida (sin scroll del usuario): {\"faltaScroll\":0,\"cuerpo\":{\"top\":128,\"bottom\":604},\"H\":640,\"ruta\":{\"top\":354,\"bottom\":607,\"completo\":false},\"sig\":{\"top\":447,\"bottom\":597,\"completo\":true},\"pasos\":{\"top\":202,\"bottom\":344,\"completo\":true},\"proximo\":\"26\",\"iconos\":3,\"nPasos\":4,\"pasosAlto\":141.90625}"
+    "Vista de la hoja con la ruta elegida (sin scroll del usuario): {\"faltaScroll\":0,\"cuerpo\":{\"top\":128,\"bottom\":604},\"H\":640,\"ruta\":{\"top\":354,\"bottom\":607,\"completo\":false},\"sig\":{\"top\":447,\"bottom\":597,\"completo\":true},\"pasos\":{\"top\":202,\"bottom\":344,\"completo\":true},\"proximo\":\"13\",\"iconos\":3,\"nPasos\":4,\"pasosAlto\":141.90625}"
    ],
    "capturas": [
     "113-w320-f-calcula-abierta.jpg",
@@ -584,11 +584,11 @@
  },
  "estado": {
   "nParadas": 29,
-  "data5": "27",
-  "pctBus": "34",
+  "data5": "15",
+  "pctBus": "64",
   "f": {
    "ruta": "R1 Pedregoso – Centro IDA · hacia 5 de Mayo-Prof. Mercedes Camacho Te deja a 120 m de tu destino",
-   "proximo": "26"
+   "proximo": "13"
   }
  }
 }

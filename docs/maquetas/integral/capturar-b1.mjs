@@ -34,7 +34,7 @@ const esperarMapa = async (p, extra = 700) => {
 };
 // Capturas: la mini animación del próximo camión se congela al 70 % del ciclo (2800 ms), cuando el camión ya se ve.
 // Se fija con un estilo (no con pausa): si la ficha se vuelve a pintar, la pausa se pierde (pasó en «formula»).
-const congelar = (p) => p.addStyleTag({ content: '.px-bus{animation:none!important;transform:translateX(22px)!important;opacity:1!important}' });
+const congelar = (p) => p.addStyleTag({ content: '.px-bus{animation:none!important;transform:translateX(22px)!important;opacity:1!important}.cam-halo{animation:none!important;opacity:0!important}' });
 async function pagina(w, h, vista, extra = '') {
   const ctx = await navegador.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2 });
   const p = await ctx.newPage();
@@ -83,7 +83,7 @@ for (const [w, h] of TAMANOS) {
       const deCuerpo = cuerpo ? cuerpo.scrollWidth - cuerpo.clientWidth : 0;
       const visible = (e) => e.getClientRects().length > 0;
       // Texto cortado: la caja es más angosta que su contenido, o el contenido se sale del alto de una caja fija.
-      const sel = '.parada-fila, .pf-nombre, .enlace, .prog-extremos span, .mini-orden, .ficha-minis, .ficha-bus-id, .proximo, .cfg-fila, .cfg-campos, .detalle-filas .fila dd, .trazo-info, .trazo-etiquetas, .bus-estado, .chip-ruta, .chip-ruta .nombre-chip, .ficha-est, .ficha-est *, .enc-nombre, .enc-ruta, .segmento span, .en-verificacion, .config .nota, .etiqueta';
+      const sel = '.parada-fila, .pf-nombre, .enlace, .cam-nombre, .cam-pie, .mini-orden, .ficha-minis, .ficha-bus-id, .cam-prox, .proximo, .cfg-fila, .cfg-campos, .detalle-filas .fila dd, .trazo-info, .trazo-etiquetas, .bus-estado, .chip-ruta, .chip-ruta .nombre-chip, .ficha-est, .ficha-est *, .enc-nombre, .enc-ruta, .segmento span, .en-verificacion, .config .nota, .etiqueta';
       const cortados = [...document.querySelectorAll(sel)].filter(visible).filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflow !== 'visible' || (e.classList.contains('etiqueta') && e.scrollWidth > e.clientWidth + 1))
         .map((e) => e.className || e.tagName);
       cortados.push(...[...document.querySelectorAll('.cfg-campos input, .cfg-campos select')].filter(visible).filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => 'casilla ' + e.id));
@@ -261,7 +261,7 @@ const fuenteDatos = async (p) => p.evaluate(() => window.SJDR_FUENTE_DATOS);
   await p.click('#boton-formula'); await p.waitForTimeout(200);
   const form = await p.evaluate(() => ({ li: [...document.querySelectorAll('#formula-texto ol li')].map((x) => x.textContent), frec: document.getElementById('formula-texto').textContent }));
   dicen(/Puede variar de \d+ a \d+ min: sin GPS no se sabe en qué punto va el camión/.test(form.frec), 'ajuste 2: «Puede variar de 0 a N min…» está dentro de «¿Cómo se calcula?»', form.frec.slice(0, 160));
-  dicen(form.li.length === 5 && /frecuencia = 990 min de servicio ÷ \(4 unidades × 8 vueltas\)/.test(form.li[0]) && /Sale un camión cada \d+ min; sin GPS/.test(form.frec), 'fórmula a un toque (5 renglones de SJDR_EST) con «Sale un camión cada…» dentro', form.li[0]);
+  dicen(form.li.length === 5 && /frecuencia = 990 min de servicio ÷ \(5 unidades × 8 vueltas\)/.test(form.li[0]) && /Sale un camión cada \d+ min; sin GPS/.test(form.frec), 'fórmula a un toque (5 renglones de SJDR_EST) con «Sale un camión cada…» dentro', form.li[0]);
 
   // El número y el camión cuadran: a la hora del «próximo» el camión dibujado está en esa parada.
   const cuadra = await p.evaluate(() => {
@@ -303,7 +303,7 @@ const fuenteDatos = async (p) => p.evaluate(() => window.SJDR_FUENTE_DATOS);
   await p.fill('#cfg-unidades', '5');
   dicen(/"valor":5/.test((await p.evaluate(() => localStorage.getItem('sjdrbus.maqueta.config'))) || ''), 'la demo guarda en localStorage');
   await p.click('#cfg-restablecer'); await p.waitForTimeout(200);
-  dicen((await p.evaluate(() => localStorage.getItem('sjdrbus.maqueta.config'))) === null && (await p.inputValue('#cfg-unidades')) === '4', 'restablecer vuelve al valor EJEMPLO original (4) y limpia lo guardado');
+  dicen((await p.evaluate(() => localStorage.getItem('sjdrbus.maqueta.config'))) === null && (await p.inputValue('#cfg-unidades')) === '5', 'restablecer vuelve al valor original de la R1 (5, DATO de Miguel) y limpia lo guardado');
 
   // Una ruta con paradas y trazo pero sin configuración (todas menos las 3 piloto): trazo sí, número y camión no.
   await p.click('#cambiar-ruta'); await p.waitForTimeout(300);
@@ -400,47 +400,131 @@ const fuenteDatos = async (p) => p.evaluate(() => window.SJDR_FUENTE_DATOS);
   await ctx.close();
 }
 
-// 3.E · Ficha del camión (ajuste 1): iconos, barra de progreso con el MISMO porcentaje del camión del mapa, explicación tras el enlace.
+// 3.E · Ficha del camión (ajuste 4): mosaico con halo a la izquierda; «Próxima parada», su nombre y «≈ N min» AL LADO; una línea
+// «parada N de M · R1 → destino»; sin «N/M» grande ni barra. Todo sale del MISMO bus.infos() del camión del mapa (lección 3).
 {
   const { p, ctx, errores } = await pagina(390, 844, 'ruta-mapa', 'hora=11:55');
   await esperarMapa(p, 1200);
   await p.evaluate(() => document.querySelector('.bus-mapa').click()); await p.waitForTimeout(500);
   const e = await p.evaluate(() => {
     const A = window.SJDR_APP; const fe = document.getElementById('ficha-est'); const inf = A.bus.infos()[0];
-    const pr = fe.querySelector('.prog'); const pista = fe.querySelector('.prog-pista');
-    const d = A.rutasUI.sentido('U-001', 'IDA'); const ext = [...fe.querySelectorAll('.prog-extremos span')].map((x) => x.textContent);
-    const bus = fe.querySelector('.prog-bus'); const rp = pista.getBoundingClientRect(), rb = bus.getBoundingClientRect(), rf = fe.getBoundingClientRect();
+    const cam = fe.querySelector('.cam'); const r = (s) => fe.querySelector(s).getBoundingClientRect();
+    const d = A.rutasUI.sentido('U-001', 'IDA'); const sig = d.paradas.find((x) => x.orden === inf.siguiente);
+    const cel = r('.cam-celda'), mn = r('.cam-min'), nom = r('.cam-nombre'), mos = r('.cam-celda .bus-mosaico');
+    const nombreEl = fe.querySelector('.cam-nombre');
     return {
       visible: !fe.hidden, texto: fe.innerText,
-      cab: { mosaico: !!fe.querySelector('.ficha-bus-id .bus-mosaico svg'), insignia: (fe.querySelector('.ficha-bus-id .mini-insignia') || {}).textContent, sentido: (fe.querySelector('.ficha-bus-id .mini-sentido') || {}).ariaLabel, chips: [...fe.querySelectorAll('.ficha-bus-id .etiqueta')].map((x) => x.textContent) },
-      pct: Number(pr.dataset.pct), fraccion: inf.fraccion, siguiente: inf.siguiente, n: inf.nParadas,
-      busLeft: parseFloat(bus.style.left), pctVisible: fe.querySelector('.prog-num').textContent,
-      busDentro: rb.left >= rp.left - 20 && rb.right <= rp.right + 20 && rb.left >= rf.left && rb.right <= rf.right,
-      marcas: fe.querySelectorAll('.prog-marca').length, sigMarca: fe.querySelector('.prog-marca.sig').style.left, ext, primera: d.paradas[0].nombre, ultima: d.paradas[d.paradas.length - 1].nombre,
-      anchoRel: fe.querySelector('.prog').getBoundingClientRect().width / (rf.width - 28),
+      cab: { mosaico: !!fe.querySelector('.cam-celda .bus-mosaico svg'), halo: !!fe.querySelector('.cam-celda .cam-halo'), chips: [...fe.querySelectorAll('.cam-chips .etiqueta')].map((x) => x.textContent) },
+      pct: Number(cam.dataset.pct), fraccion: inf.fraccion, siguiente: inf.siguiente, n: inf.nParadas, parada: Number(cam.dataset.parada),
+      rotulo: fe.querySelector('.cam-rotulo').textContent, nombre: nombreEl.textContent, nombreEsperado: sig.nombre,
+      lineasNombre: Math.round(nom.height / parseFloat(getComputedStyle(nombreEl).lineHeight)),
+      pie: fe.querySelector('.cam-pie').innerText.replace(/\s+/g, ' ').trim(), destinoEsperado: 'Centro',
+      alLado: mn.left >= mos.right - 1 && nom.left >= mos.right - 1 && mn.top < cel.bottom && mn.bottom > cel.top,
+      numPx: parseFloat(getComputedStyle(fe.querySelector('.cam-min b')).fontSize), minTxt: fe.querySelector('.cam-min').innerText.replace(/\s+/g, ' ').trim(), dataMin: fe.querySelector('.cam-prox').dataset.min,
+      barra: !!fe.querySelector('.prog, .prog-pista, .prog-num, .prog-bus'), nMGrande: [...fe.querySelectorAll('*')].some((x) => x.children.length === 0 && /^\d+\/\d+$/.test(x.textContent.trim())),
+      dentro: [...fe.querySelectorAll('.cam *')].every((x) => { const q = x.getBoundingClientRect(); return !q.width || (q.left >= fe.getBoundingClientRect().left - 0.5 && q.right <= fe.getBoundingClientRect().right + 0.5); }),
+      sinScroll: fe.scrollHeight <= fe.clientHeight + 1 && fe.scrollWidth <= fe.clientWidth + 1,
       mueveEnDom: !!document.getElementById('mueve-texto'), enlace: (fe.querySelector('#boton-mueve') || {}).textContent, enlaceAlto: Math.round(fe.querySelector('#boton-mueve').getBoundingClientRect().height),
-      aria: fe.querySelector('.prog').getAttribute('aria-label'),
+      cerrarAlto: Math.round(fe.querySelector('#cerrar-ficha-est').getBoundingClientRect().height),
+      aria: cam.getAttribute('aria-label'), enVivo: /EN VIVO/i.test(fe.innerText),
     };
   });
-  dicen(e.visible && e.cab.mosaico && e.cab.insignia === 'R1' && e.cab.sentido === 'Ida' && e.cab.chips.includes('ESTIMADO') && !/Autobús R1|Ida · ESTIMADO/.test(e.texto), 'ficha del camión: título en iconos (mosaico, insignia R1, flecha «Ida», chip ESTIMADO) y sin «Autobús R1» escrito', JSON.stringify(e.cab));
-  dicen(e.pct === Math.round(e.fraccion * 100) && Math.abs(e.busLeft - e.fraccion * 100) < 0.01 && e.pctVisible === Math.max(1, e.siguiente - 1) + '/' + e.n && e.aria === 'Va en la parada ' + Math.max(1, e.siguiente - 1) + ' de ' + e.n + ', ESTIMADO' && e.busDentro, 'visual «va en la parada N de M» (N = siguiente − 1) y posición del camión salen del MISMO dato del camión del mapa (bus.infos)', `visual ${e.pctVisible} · aria «${e.aria}» · camión del mapa ${(e.fraccion * 100).toFixed(2)} % · siguiente ${e.siguiente}`);
-  dicen(e.marcas === 3 && e.ext[0] === 'Inicio' && e.ext[1] === 'Fin' && e.anchoRel > 0.9 && !/%|recorrido|Rumbo|Va al/.test(e.texto), 'la barra lleva 3 marcas, «Inicio» y «Fin» en los extremos, ocupa casi todo el ancho y no hay %, «del recorrido» ni «Rumbo a»', `${e.marcas} marcas · ${JSON.stringify(e.ext)} · ancho ${(e.anchoRel * 100).toFixed(0)} %`);
-  dicen(!e.mueveEnDom && !/no hay GPS|GPS/.test(e.texto) && e.enlace === '¿Qué lo mueve?' && e.enlaceAlto >= 44, 'la explicación («no hay GPS…») solo aparece tras el enlace «¿Qué lo mueve?»');
+  dicen(e.visible && e.cab.mosaico && e.cab.halo && e.cab.chips.includes('ESTIMADO') && e.cab.chips.includes('EJEMPLO') && !e.enVivo, 'ficha del camión: mosaico verde con halo a la izquierda y chips ESTIMADO y EJEMPLO (nunca EN VIVO)', JSON.stringify(e.cab));
+  dicen(!e.barra && !e.nMGrande, 'ficha del camión: sin barra de progreso y sin «N/M» grande', `barra ${e.barra} · N/M suelto ${e.nMGrande}`);
+  dicen(e.rotulo === 'Próxima parada' && e.nombre === e.nombreEsperado && e.lineasNombre <= 2 && e.alLado, '«Próxima parada» + nombre de la siguiente (máx. 2 renglones) y «≈ N min» AL LADO del mosaico, no abajo', `${e.rotulo} · «${e.nombre.slice(0, 40)}» · ${e.lineasNombre} renglón(es)`);
+  const pie = e.pie.match(/^parada (\d+) de (\d+) · R1 → (.+)$/);
+  dicen(!!pie && Number(pie[1]) === Math.max(1, e.siguiente - 1) && Number(pie[1]) === e.parada && Number(pie[2]) === e.n && pie[3] === e.destinoEsperado && e.pct === Math.round(e.fraccion * 100), 'línea chica «parada N de M · R1 → destino» (N = siguiente − 1, del MISMO bus.infos()) y data-pct = el del camión del mapa', `«${e.pie}» · camión del mapa ${(e.fraccion * 100).toFixed(2)} % · siguiente ${e.siguiente}`);
+  dicen(/^(≈ \d+ min|menos de 1 min)$/.test(e.minTxt) && (e.minTxt.startsWith('menos') || e.numPx >= 30) && (e.minTxt.startsWith('menos') ? e.dataMin === '0' : String(e.dataMin) === e.minTxt.replace(/\D/g, '')), '«≈ N min» grande (≥ 30 px) o «menos de 1 min» si es < 1; data-min igual a lo que se lee', `«${e.minTxt}» ${e.numPx} px · data-min ${e.dataMin}`);
+  dicen(e.dentro && e.sinScroll && e.cerrarAlto >= 44, 'todo dentro de la ficha, sin scroll interno; botón cerrar de 44 px', `cerrar ${e.cerrarAlto} px`);
+  dicen(!e.mueveEnDom && !/no hay GPS|GPS/.test(e.texto) && e.enlace === '¿Qué lo mueve?' && e.enlaceAlto >= 44, 'la explicación («no hay GPS…») solo aparece tras el enlace «¿Qué lo mueve?» (44 px de alto)');
+  dicen(/Autobús R1, Ida, va en la parada \d+ de \d+, ESTIMADO, con valores de EJEMPLO/.test(e.aria), 'etiqueta de accesibilidad de la ficha del camión', e.aria);
   await p.click('#boton-mueve'); await p.waitForTimeout(200);
   const m1 = await p.evaluate(() => { const x = document.getElementById('mueve-texto'); return x && x.innerText; });
   dicen(m1 && /Es una posición calculada, no medida: no hay GPS en el camión/.test(m1) && /ESTIMADA/.test(m1), 'al tocar el enlace se abre la explicación completa', (m1 || '').slice(0, 80));
-  // En vivo (reloj de la demostración a ×60): el porcentaje de la barra sigue al camión del mapa.
+  // En vivo (reloj de la demostración a ×60): el porcentaje sigue al camión del mapa y el halo no se reinicia (el nodo es el mismo).
   await p.click('#boton-mueve');
+  await p.evaluate(() => { document.querySelector('#ficha-est .cam-halo').dataset.mismo = '1'; });
   const vivo = await p.evaluate(async () => {
     const A = window.SJDR_APP; A.RELOJ.congelar(false); A.RELOJ.velocidad(60);
     const lec = []; const t0 = performance.now();
-    await new Promise((ok) => { const f = () => { const fe = document.querySelector('.prog'); const inf = A.bus.infos(); const prev = lec.length ? lec[lec.length - 1].f : 0; const cerca = inf.reduce((b, x) => (Math.abs(x.fraccion - prev) < Math.abs(b.fraccion - prev) ? x : b), inf[0]); lec.push({ pct: Number(fe.dataset.pct), f: cerca.fraccion }); if (performance.now() - t0 > 3200) ok(); else setTimeout(f, 100); }; f(); });
+    await new Promise((ok) => { const f = () => { const fe = document.querySelector('.cam'); const inf = A.bus.infos(); const prev = lec.length ? lec[lec.length - 1].f : 0; const cerca = inf.reduce((b, x) => (Math.abs(x.fraccion - prev) < Math.abs(b.fraccion - prev) ? x : b), inf[0]); lec.push({ pct: Number(fe.dataset.pct), f: cerca.fraccion }); if (performance.now() - t0 > 3200) ok(); else setTimeout(f, 100); }; f(); });
     A.RELOJ.velocidad(1); A.RELOJ.congelar(true);
-    return { n: lec.length, maxDif: Math.max(...lec.map((x) => Math.abs(x.pct - x.f * 100))), sube: lec[lec.length - 1].pct > lec[0].pct, retro: lec.some((x, i) => i && x.pct < lec[i - 1].pct) };
+    return { n: lec.length, maxDif: Math.max(...lec.map((x) => Math.abs(x.pct - x.f * 100))), sube: lec[lec.length - 1].pct > lec[0].pct, retro: lec.some((x, i) => i && x.pct < lec[i - 1].pct), haloMismo: !!document.querySelector('#ficha-est .cam-halo[data-mismo="1"]') };
   });
-  dicen(vivo.sube && !vivo.retro && vivo.maxDif <= 3.5, 'en vivo (×60): el porcentaje de la barra avanza con el camión del mapa, sin retroceder', JSON.stringify(vivo));
+  dicen(vivo.sube && !vivo.retro && vivo.maxDif <= 3.5 && vivo.haloMismo, 'en vivo (×60): el porcentaje avanza con el camión del mapa sin retroceder y el halo no se vuelve a crear (el latido no se reinicia)', JSON.stringify(vivo));
   dicen(!errores.length, 'sin errores en la ficha del camión', errores.join('|'));
   await ctx.close();
+}
+
+// 3.E4 · Ajuste 4: la ficha del camión mide igual o menos que la de parada (390×844 y 320×640) y el halo no tiene salto (lección 5).
+{
+  const alto = async (w, h, vista, extra) => { const { p, ctx } = await pagina(w, h, vista, extra); await esperarMapa(p, 1500); const r = await p.evaluate(() => { const f = document.getElementById('ficha-est'); const q = f.getBoundingClientRect(); return { alto: q.height, hidden: f.hidden, top: q.top }; }); await ctx.close(); return r; };
+  for (const [w, h] of [[390, 844], [320, 640], [1280, 800]]) {
+    const par = await alto(w, h, 'parada'), cam = await alto(w, h, 'autobus');
+    dicen(!par.hidden && !cam.hidden && cam.alto <= par.alto + 0.5, `a ${w}×${h} la ficha del camión (${cam.alto.toFixed(1)} px) mide igual o menos que la de parada (${par.alto.toFixed(1)} px)`);
+  }
+  // Latido (lección 5): pausa con document.getAnimations y currentTime, como medir-animacion.mjs. 0 % contra 100 % = 0 px distintos;
+  // contra el reposo (sin animación, como con prefers-reduced-motion) también 0. Con DEFECTO inyectado (último cuadro visible) la medida debe fallar.
+  const medirLatido = async (defecto) => {
+    const { p, ctx } = await pagina(390, 844, 'autobus'); await esperarMapa(p, 1200);
+    if (defecto) await p.addStyleTag({ content: '@keyframes cam-latido{0%{transform:scale(.9);opacity:.6}100%{transform:scale(1.38);opacity:.6}}' });
+    const celda = p.locator('#ficha-est .cam-celda');
+    const cuadro = async (ms) => { await p.evaluate((t) => { for (const a of document.getAnimations()) { a.pause(); a.currentTime = t; } }, ms); return celda.screenshot(); };
+    const medio = await cuadro(1200);
+    const inicio = await cuadro(0), fin = await cuadro(2399.9);
+    const info = await p.evaluate(() => { const a = document.getAnimations().find((x) => x.animationName === 'cam-latido'); const t = a && a.effect.getComputedTiming(); return { hay: !!a, dur: t && t.duration, infinito: !!t && t.iterations === Infinity, fn: a && a.effect.getKeyframes()[0].easing }; });
+    // El anillo se ve a medio ciclo (la medida no pasa porque nunca aparece) y el reposo es el cuadro sin animación.
+    await p.addStyleTag({ content: '.cam-halo{animation:none!important;opacity:0!important}' }); await p.waitForTimeout(100);
+    const reposo = await celda.screenshot();
+    const dif = (a, b) => p.evaluate(async ([x, y]) => {
+      const carga = (b64) => new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.src = 'data:image/png;base64,' + b64; });
+      const [ia, ib] = await Promise.all([carga(x), carga(y)]);
+      const px = (img) => { const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const q = c.getContext('2d'); q.drawImage(img, 0, 0); return q.getImageData(0, 0, c.width, c.height).data; };
+      const da = px(ia), db = px(ib); let n = 0;
+      for (let i = 0; i < da.length; i += 4) if (da[i] !== db[i] || da[i + 1] !== db[i + 1] || da[i + 2] !== db[i + 2]) n++;
+      return n;
+    }, [a.toString('base64'), b.toString('base64')]);
+    const r = { ini_fin: await dif(inicio, fin), ini_reposo: await dif(inicio, reposo), fin_reposo: await dif(fin, reposo), medio_reposo: await dif(medio, reposo), ...info };
+    await ctx.close(); return r;
+  };
+  const ok = await medirLatido(false), mal = await medirLatido(true);
+  dicen(ok.hay && ok.ini_fin === 0 && ok.ini_reposo === 0 && ok.fin_reposo === 0 && ok.medio_reposo > 0 && ok.infinito && /ease-out/.test(ok.fn), 'latido: píxeles distintos entre el cuadro 0 % y el 100 % = 0, y contra el reposo = 0; a medio ciclo el anillo sí se ve; ease-out (sin resorte)', JSON.stringify(ok));
+  dicen(mal.ini_fin > 0 || mal.fin_reposo > 0, 'latido con DEFECTO (último cuadro con el anillo visible): la medida lo detecta (debe dar > 0)', JSON.stringify(mal));
+  // Con prefers-reduced-motion no hay latido.
+  const ctxR = await navegador.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' }); const pr = await ctxR.newPage(); await pr.goto(url + '?vista=autobus'); await esperarMapa(pr, 1200);
+  const rm = await pr.evaluate(() => ({ anim: document.getAnimations().filter((a) => a.animationName === 'cam-latido').length, nombre: getComputedStyle(document.querySelector('.cam-halo')).animationName, op: getComputedStyle(document.querySelector('.cam-halo')).opacity }));
+  dicen(rm.anim === 0 && rm.nombre === 'none' && rm.op === '0', 'con prefers-reduced-motion no hay latido (sin animación, halo transparente)', JSON.stringify(rm));
+  await ctxR.close();
+}
+
+// 3.E5 · Ajuste 4, punto 2: «Así funciona» con tres tonos del verde de la app, de claro a fuerte, y número legible (≥ 4.5:1).
+{
+  const { p, ctx, errores } = await pagina(390, 844, 'bienvenida'); await esperarMapa(p, 800);
+  const n = await p.evaluate(() => [...document.querySelectorAll('.bienvenida .pasos li .num')].map((x) => { const c = getComputedStyle(x); return { t: x.textContent, bg: c.backgroundColor, fg: c.color }; }));
+  const rgb = (t) => t.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number);
+  const lum = (t) => { const [r, g, b] = rgb(t).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const cr = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, k) => k - m); return (x + 0.05) / (y + 0.05); };
+  const ratios = n.map((x) => cr(x.bg, x.fg)), lums = n.map((x) => lum(x.bg));
+  dicen(n.length === 3 && new Set(n.map((x) => x.bg)).size === 3 && lums[0] > lums[1] && lums[1] > lums[2] && ratios.every((r) => r >= 4.5), '«Así funciona»: 3 fondos distintos, de claro (1) a fuerte (3), con número ≥ 4.5:1', n.map((x, i) => `${x.t}: ${x.bg} / ${x.fg} = ${ratios[i].toFixed(2)}:1`).join(' · '));
+  dicen(!errores.length, 'sin errores en la bienvenida', errores.join('|'));
+  await ctx.close();
+}
+
+// 3.E6 · Ajuste 4, punto 3: «Unidades: 5» de la R1 es DATO (no EJEMPLO) con su nota «hay días con 4»; lo demás sigue EJEMPLO.
+{
+  const { p, ctx, errores } = await pagina(390, 844, 'formula'); await esperarMapa(p, 1200);
+  const f = await p.evaluate(() => { const li = [...document.querySelectorAll('#formula-texto .insumos li')].map((x) => x.innerText.replace(/\s+/g, ' ').trim()); const fe = document.getElementById('ficha-est'); return { li, tiempoEjemplo: !!fe.querySelector('.proximo-chips .px-ejemplo') }; });
+  const u = f.li.find((x) => /^Unidades/.test(x)) || '', v = f.li.find((x) => /^Vueltas/.test(x)) || '';
+  dicen(/^Unidades: 5 DATO/.test(u) && /hay días con 4/.test(u) && !/EJEMPLO/.test(u) && /EJEMPLO/.test(v) && f.tiempoEjemplo, '«¿Cómo se calcula?»: «Unidades: 5» con DATO y la nota «hay días con 4»; vueltas siguen EJEMPLO y el tiempo conserva EJEMPLO', JSON.stringify(f.li));
+  await ctx.close();
+  const c = await pagina(390, 844, 'config'); await esperarMapa(c.p, 1200);
+  const g = await c.p.evaluate(() => { const i = document.getElementById('cfg-unidades'); const fila = i.closest('.cfg-fila'); const nota = fila.querySelector('.cfg-nota'); return { valor: i.value, tag: fila.querySelector('.cfg-tag').innerText.trim(), nota: nota && !nota.hidden ? nota.textContent : null, vueltas: document.getElementById('cfg-vueltas').closest('.cfg-fila').querySelector('.cfg-tag').innerText.trim() }; });
+  dicen(g.valor === '5' && g.tag === 'DATO' && /hay días con 4/.test(g.nota || '') && g.vueltas === 'EJEMPLO', 'casillas: «Unidades» 5 con etiqueta DATO y su nota; «Vueltas al día» sigue EJEMPLO', JSON.stringify(g));
+  await c.p.fill('#cfg-unidades', '6'); await c.p.waitForTimeout(200);
+  const g2 = await c.p.evaluate(() => { const fila = document.getElementById('cfg-unidades').closest('.cfg-fila'); const nota = fila.querySelector('.cfg-nota'); return { tag: fila.querySelector('.cfg-tag').innerText.trim(), nota: nota && !nota.hidden }; });
+  dicen(g2.tag === 'EJEMPLO' && !g2.nota, 'si se edita la casilla pasa a EJEMPLO y la nota del dato se oculta (un valor escrito nunca es DATO)', JSON.stringify(g2));
+  dicen(!errores.length && !c.errores.length, 'sin errores en fórmula y casillas', [...errores, ...c.errores].join('|'));
+  await c.ctx.close();
 }
 
 // 3.E2 · Ajuste 3: «Próxima parada: <nombre> · en ≈ N min» + ESTIMADO en la ficha del camión (lección 3: el número y el camión cuadran).
@@ -455,11 +539,11 @@ const fuenteDatos = async (p) => p.evaluate(() => window.SJDR_FUENTE_DATOS);
   await p.waitForTimeout(1500);
   await p.evaluate(() => document.querySelector('.bus-mapa').click()); await p.waitForTimeout(500);
   const lee = () => p.evaluate(() => {
-    const A = window.SJDR_APP, fe = document.getElementById('ficha-est'), px = fe.querySelector('.prog-prox'), inf = A.bus.infos()[0];
-    return { txt: px.innerText.replace(/\s+/g, ' '), min: Number(px.dataset.min), sig: Number(px.dataset.siguiente), chips: [...px.querySelectorAll('.etiqueta')].map((x) => x.textContent), alto: px.getBoundingClientRect().height, dentro: px.getBoundingClientRect().right <= fe.getBoundingClientRect().right + 0.5, fraccion: inf.fraccion, infoSig: inf.siguiente, n: inf.nParadas, nombre: A.rutasUI.sentido('U-001', 'IDA').paradas.find((x) => x.orden === inf.siguiente).nombre };
+    const A = window.SJDR_APP, fe = document.getElementById('ficha-est'), px = fe.querySelector('.cam-prox'), inf = A.bus.infos()[0];
+    return { rotulo: fe.querySelector('.cam-rotulo').textContent, nom: fe.querySelector('.cam-nombre').textContent, txt: px.innerText.replace(/\s+/g, ' ').trim(), min: Number(px.dataset.min), sig: Number(px.dataset.siguiente), chips: [...px.querySelectorAll('.etiqueta')].map((x) => x.textContent), alto: px.getBoundingClientRect().height, dentro: px.getBoundingClientRect().right <= fe.getBoundingClientRect().right + 0.5, fraccion: inf.fraccion, infoSig: inf.siguiente, n: inf.nParadas, nombre: A.rutasUI.sentido('U-001', 'IDA').paradas.find((x) => x.orden === inf.siguiente).nombre };
   });
   const a = await lee();
-  dicen(/^Próxima parada: .+ · en (≈ \d+ min|menos de 1 min) ESTIMADO( EJEMPLO)?$/.test(a.txt) && a.chips.includes('ESTIMADO') && a.chips.includes('EJEMPLO') && a.txt.includes(a.nombre) && a.sig === a.infoSig && a.dentro, 'ficha del camión: «Próxima parada: <nombre de la siguiente> · en ≈ N min» con chips ESTIMADO y EJEMPLO (config EJEMPLO), dentro de la ficha', a.txt);
+  dicen(a.rotulo === 'Próxima parada' && a.nom === a.nombre && /^(≈ \d+ min|menos de 1 min) ESTIMADO( EJEMPLO)?$/.test(a.txt) && a.chips.includes('ESTIMADO') && a.chips.includes('EJEMPLO') && a.sig === a.infoSig && a.dentro, 'ficha del camión: «Próxima parada», <nombre de la siguiente> y «≈ N min» con chips ESTIMADO y EJEMPLO (config EJEMPLO), dentro de la ficha', a.rotulo + ' · ' + a.nom + ' · ' + a.txt);
   // Hora con N ≥ 2 (para que un defecto de ×2 o ÷2 se note): se busca avanzando de a 20 s el reloj congelado.
   let b = a;
   for (let i = 0; i < 8 && b.min < 2; i++) { await p.evaluate(() => { window.SJDR_APP.RELOJ._virtual += 60000; }); await p.waitForTimeout(1300); b = await lee(); }
@@ -475,7 +559,7 @@ const fuenteDatos = async (p) => p.evaluate(() => window.SJDR_FUENTE_DATOS);
     return { f1, objetivo, dur, difMin: (f1 - objetivo) * dur };
   }, { N: b.min, sig: b.sig, f0: b.fraccion, n: b.n });
   dicen(b.min >= 2 && Math.abs(prueba.difMin) <= 1, 'el número y el camión cuadran: tras avanzar el reloj N min el camión ya llegó a esa parada (±1 min)', `N = ${b.min} min → parada ${b.sig} «${b.nombre.slice(0, 40)}»; camión a ${prueba.difMin.toFixed(2)} min de esa parada (0 = justo en ella; > 0 ya pasó)`);
-  dicen(!errores.length, 'sin errores en la línea «Próxima parada»', errores.join('|'));
+  dicen(!errores.length, 'sin errores en «Próxima parada»', errores.join('|'));
   await ctx.close();
 }
 
@@ -574,8 +658,8 @@ const fuenteDatos = async (p) => p.evaluate(() => window.SJDR_FUENTE_DATOS);
     await p.goto(url + '?vista=' + (caso === 'formula' ? 'parada' : 'autobus'));
     await p.waitForFunction(() => document.body.dataset.listo === '1');
     await p.waitForTimeout(caso === 'formula' ? 900 : 1800);
-    // Defecto puesto: sin crecer (tope bajo, 230 px; era 260 hasta el ajuste 3, que achicó el título de la ficha de parada y dejó el párrafo justo a 0 px) y sin desplazar el contenido.
-    if (defecto) await p.addStyleTag({ content: '.ficha-est.expl{max-height:230px!important}' });
+    // Defecto puesto: sin crecer (tope bajo, 230 px en «formula» y 175 px en «mueve», porque la ficha del camión del ajuste 4 es más baja y con 230 el párrafo cabe; era 260 hasta el ajuste 3, que achicó el título de la ficha de parada y dejó el párrafo justo a 0 px) y sin desplazar el contenido.
+    if (defecto) await p.addStyleTag({ content: '.ficha-est.expl{max-height:' + (caso === 'formula' ? 230 : 175) + 'px!important}' });
     const antes = await p.evaluate(() => Math.round(document.getElementById('ficha-est').getBoundingClientRect().height));
     await p.click(caso === 'formula' ? '#boton-formula' : '#boton-mueve');
     await p.waitForTimeout(250);

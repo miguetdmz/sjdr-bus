@@ -2671,6 +2671,10 @@ Miguel).
   3. Dato de unidades (R1): «hay días que son 4, pero mayormente son 5» camiones al día (promedio del último mes, dicho
      como ejemplo de lo que vería un usuario). **Antes de usarlo como DATO, confirmar con Miguel** que es real y de la
      R1 (fuente y fecha, regla 1); mientras, sigue EJEMPLO. El estimador ya usa «unidades» en la frecuencia.
+  - **Dato real (Miguel, 27 nov 2026, 8:54 pm):** la R1 trabaja **5 camiones al día (hay días con 4)**, promedio del
+    último mes. Entra como DATO en `docs/maquetas/integral/datos/config.js` (U-001, unidades = 5, fuente Miguel, nota «hay
+    días con 4»). Las demás rutas siguen POR CAPTURAR o EJEMPLO hasta que Miguel consiga su dato; las otras casillas
+    de la R1 (vueltas, horario, duración) siguen EJEMPLO, así que su tiempo sigue diciendo EJEMPLO.
   Dudas abiertas del ajuste 1 que no frenan: el «5» duplicado en la ficha, el nombre «SJDR Bus» en la cápsula y
   «Ida/Vuelta» contra «IDA/REGRESO» en Calcula.
 

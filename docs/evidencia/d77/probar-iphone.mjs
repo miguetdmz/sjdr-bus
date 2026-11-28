@@ -302,7 +302,7 @@ async function recorrido() {
   });
 
   // ───── e) Camión del mapa ─────
-  await paso('e', 'Cierra la ficha y toca el camión del mapa: barra con «parada N de M» e «Inicio / Fin» (ajuste 2); explicación solo tras «¿Qué lo mueve?»; sin «EN VIVO»', async (r) => {
+  await paso('e', 'Cierra la ficha y toca el camión del mapa: ficha compacta (ajuste 4): mosaico con halo, «Próxima parada», «≈ N min» y «parada N de M · R1 → destino»; explicación solo tras «¿Qué lo mueve?»; sin «EN VIVO»', async (r) => {
     r.ok = true;
     await dedo(p.locator('#cerrar-ficha-est'), '✕ de la ficha'); await p.waitForTimeout(600);
     if (await visible(p.getByRole('region', { name: 'Estimado de la parada' }), 300)) throw new Error('la ficha no se cerró con su ✕');
@@ -325,20 +325,20 @@ async function recorrido() {
     await medirYCapturar(r, 'e', 'e-ficha-camion');
     const ch = await chequeoTextos(r, 'e'); acumular('e', ch);
     await quitarInyectado();
-    const f = await p.evaluate(() => { const c = document.querySelector('#ficha-est'); const pr = c.querySelector('.prog'); return { pct: pr ? pr.dataset.pct : null, numTxt: (c.querySelector('.prog-num') || {}).textContent, barra: !!c.querySelector('.prog-pista'), busEncima: !!c.querySelector('.prog-bus'), nota: (c.querySelector('.prog-nota') || {}).textContent, parada: pr ? pr.dataset.parada : null, ext: [...c.querySelectorAll('.prog-extremos span')].map((x) => x.textContent.trim()), progTxt: pr ? pr.innerText : '', mueveVisible: !!c.querySelector('#mueve-texto'), chips: [...c.querySelectorAll('.etiqueta')].map((x) => x.textContent), titulo: /Autobús R1/.test(c.querySelector('.ficha-est-cab').innerText) }; });
+    const f = await p.evaluate(() => { const c = document.querySelector('#ficha-est'); const pr = c.querySelector('.cam'); return { pct: pr ? pr.dataset.pct : null, halo: !!c.querySelector('.cam-celda .cam-halo'), mosaico: !!c.querySelector('.cam-celda .bus-mosaico svg'), barra: !!c.querySelector('.prog, .prog-pista, .prog-num, .prog-bus'), nMGrande: [...c.querySelectorAll('*')].some((x) => !x.children.length && /^\d+\/\d+$/.test(x.textContent.trim())), pie: (c.querySelector('.cam-pie') || {}).innerText, rotulo: (c.querySelector('.cam-rotulo') || {}).textContent, nombre: (c.querySelector('.cam-nombre') || {}).textContent, parada: pr ? pr.dataset.parada : null, mueveVisible: !!c.querySelector('#mueve-texto'), chips: [...c.querySelectorAll('.cam-chips .etiqueta')].map((x) => x.textContent), alto: Math.round(c.getBoundingClientRect().height), sinScroll: c.scrollHeight <= c.clientHeight + 1 }; });
     r.notas.push('Ficha del camión (antes de «¿Qué lo mueve?»): ' + JSON.stringify(f));
-    // Ajuste 3: «Próxima parada: <nombre> · en ≈ N min» con ESTIMADO, completa y dentro de la ficha.
-    const px = await p.evaluate(() => { const c = document.querySelector('#ficha-est'), x = c.querySelector('.prog-prox'); if (!x) return null; const rx = x.getBoundingClientRect(), rc = c.getBoundingClientRect(); return { txt: x.innerText.replace(/\s+/g, ' ').trim(), chips: [...x.querySelectorAll('.etiqueta')].map((e) => e.textContent), dentro: rx.left >= rc.left - 0.5 && rx.right <= rc.right + 0.5 && x.scrollWidth <= x.clientWidth + 1 }; });
-    const proxOk = !!px && /^Próxima parada: .+ · en (≈ \d+ min|menos de 1 min)/.test(px.txt) && px.chips.includes('ESTIMADO') && px.dentro && !/EN VIVO/i.test(px.txt);
-    r.notas.push('Línea «Próxima parada»: ' + (px ? '«' + px.txt + '»' : 'NO EXISTE') + (proxOk ? '' : ' (FALLA)'));
+    // Ajuste 4: «≈ N min» y «Próxima parada» + nombre, ESTIMADO a la vista, todo dentro de la ficha.
+    const px = await p.evaluate(() => { const c = document.querySelector('#ficha-est'), x = c.querySelector('.cam-prox'); if (!x) return null; const rx = x.getBoundingClientRect(), rc = c.getBoundingClientRect(); return { txt: x.innerText.replace(/\s+/g, ' ').trim(), chips: [...x.querySelectorAll('.etiqueta')].map((e) => e.textContent), dentro: rx.left >= rc.left - 0.5 && rx.right <= rc.right + 0.5 && x.scrollWidth <= x.clientWidth + 1 }; });
+    const proxOk = !!px && /^(≈ \d+ min|menos de 1 min)/.test(px.txt) && px.chips.includes('ESTIMADO') && px.dentro && !/EN VIVO/i.test(px.txt) && f.rotulo === 'Próxima parada' && !!f.nombre;
+    r.notas.push('«≈ N min»: ' + (px ? '«' + px.txt + '»' : 'NO EXISTE') + (proxOk ? '' : ' (FALLA)'));
     estado.pctBus = f.pct;
     await dedo(p.getByRole('button', { name: '¿Qué lo mueve?' }), '¿Qué lo mueve?'); await p.waitForTimeout(500);
     const mueve = await texto(p.locator('#mueve-texto'));
     await medirYCapturar(r, 'e', 'e-que-lo-mueve');
     r.notas.push('Aspereza: texto de «¿Qué lo mueve?» sin deslizar la ficha por dentro: ' + JSON.stringify(await cabeEnFicha('#mueve-texto p:last-child')));
     const ch2 = await chequeoTextos(r, 'e-mueve'); acumular('e', ch2);
-    r.vio = `camión con «${vis.rotulo}», mosaico ${verde ? 'verde' : 'NO verde'}; ficha: barra ${f.barra ? 'sí' : 'NO'} con «${f.numTxt}» (va en la parada N de M), extremos «${f.ext.join(' / ')}», nota de texto ${f.nota == null ? 'no (bien)' : 'SÍ'}, título de texto «Autobús R1» ${f.titulo ? 'SÍ (debería ser iconos)' : 'no'}; explicación visible antes de tocar: ${f.mueveVisible ? 'SÍ' : 'no (bien)'}; tras «¿Qué lo mueve?»: «${mueve.slice(0, 140)}»; «EN VIVO»: ${ch.enVivo || ch2.enVivo ? 'APARECE' : 'no aparece'}`;
-    r.ok = r.ok && hay && /R1\s*·\s*ESTIMADO/.test(vis.rotulo || '') && verde && f.barra && f.busEncima && /^\d+\/\d+$/.test(f.numTxt || '') && f.nota == null && f.ext.join('|') === 'Inicio|Fin' && !/%|Rumbo|recorrido/.test(f.progTxt) && !f.mueveVisible && !f.titulo && f.chips.includes('ESTIMADO') && /posición calculada/.test(mueve) && !ch.enVivo && !ch2.enVivo && proxOk;
+    r.vio = `camión con «${vis.rotulo}», mosaico ${verde ? 'verde' : 'NO verde'}; ficha de ${f.alto} px: mosaico con halo ${f.halo ? 'sí' : 'NO'}, «${f.rotulo}: ${(f.nombre || '').slice(0, 30)}», ${px ? px.txt : 'sin tiempo'}, pie «${(f.pie || '').replace(/\s+/g, ' ')}», barra ${f.barra ? 'SÍ (no debe)' : 'no (bien)'}, «N/M» grande ${f.nMGrande ? 'SÍ (no debe)' : 'no (bien)'}, sin scroll interno ${f.sinScroll}; explicación visible antes de tocar: ${f.mueveVisible ? 'SÍ' : 'no (bien)'}; tras «¿Qué lo mueve?»: «${mueve.slice(0, 140)}»; «EN VIVO»: ${ch.enVivo || ch2.enVivo ? 'APARECE' : 'no aparece'}`;
+    r.ok = r.ok && hay && /R1\s*·\s*ESTIMADO/.test(vis.rotulo || '') && verde && f.halo && f.mosaico && !f.barra && !f.nMGrande && f.sinScroll && /^parada \d+ de \d+ · R1 → .+/.test((f.pie || '').replace(/\s+/g, ' ').trim()) && !f.mueveVisible && f.chips.includes('ESTIMADO') && /posición calculada/.test(mueve) && !ch.enVivo && !ch2.enVivo && proxOk;
   });
 
   // ───── f) Calcula tu ruta ─────
@@ -498,9 +498,9 @@ await paso('g', 'CONSISTENCIA (lección 3): data-proximo de la ficha = el de Cal
     C.datos.camiones = nCam;
     if (!nCam) throw new Error('no hay camión en el mapa para comparar');
     await dedo(p.locator('.bus-mapa').first(), 'camión'); await p.waitForTimeout(900);
-    const pct = await p.locator('#ficha-est .prog').first().getAttribute('data-pct');
-    const pctTxt = await texto(p.locator('#ficha-est .prog-num'));
-    const paradaBarra = await p.locator('#ficha-est .prog').first().getAttribute('data-parada');
+    const pct = await p.locator('#ficha-est .cam').first().getAttribute('data-pct');
+    const pctTxt = (((await texto(p.locator('#ficha-est .cam-pie'))).match(/parada (\d+) de (\d+)/) || [])).slice(1, 3).join('/');
+    const paradaBarra = await p.locator('#ficha-est .cam').first().getAttribute('data-parada');
     const medida = await p.evaluate((pct) => {
       const A = window.SJDR_APP, f = Number(pct) / 100;
       const infos = A.bus.infos();
@@ -513,7 +513,7 @@ await paso('g', 'CONSISTENCIA (lección 3): data-proximo de la ficha = el de Cal
     }, pct);
     C.datos.camion = { pct, pctTxt, paradaBarra, ...medida };
     console.log('Camión:', JSON.stringify(C.datos.camion));
-    fila('Parada de la barra (data-parada) vs la que se lee en pantalla «N/M»', Number(paradaBarra), Number(String(pctTxt).split('/')[0]));
+    fila('Parada de la ficha (data-parada) vs la que se lee en la línea «parada N de M»', Number(paradaBarra), Number(String(pctTxt).split('/')[0]));
     fila('% de la barra vs % del camión según bus.infos() (el mismo que mueve el marcador), tolerancia 1', pct, medida.infoPct.find((x) => Math.abs(x - Number(pct)) <= 1) ?? medida.infoPct[0], '', 1);
     fila('Distancia en px entre el camión dibujado en el mapa y el punto del trazo al % de la barra', medida.distMinPx, 0, 'tolerancia 3 px', 3);
     const sigInfo = medida.siguiente[medida.infoPct.indexOf(medida.infoPct.find((x) => Math.abs(x - Number(pct)) <= 1))] ?? medida.siguiente[0];
