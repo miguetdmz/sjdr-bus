@@ -2714,6 +2714,14 @@ Miguel).
   - Animación sin salto (lección 5).
 - **Dónde se trabaja:** en el chat siguiente, como maqueta (Fase A), antes de construir; luego entra a v0.9 junto con lo
   ya aprobado.
+- **Maqueta (27 nov 2026, commit 2b57f7b):** `docs/maquetas/integral/modulos/cercana.js` y `cercana.css`; evidencia en
+  `docs/evidencia/d79/` (prueba de usuario 45 de 45 en iPhone 13 y Pixel 7; matriz D-78 6 de 6; con defecto puesto
+  fallan 3 y 4 de 45; animación sin salto, 0 bytes). Artefacto versión 1795841026-e21c.
+- **APROBADA (Miguel, 27 nov 2026, 10:45 pm):** «Sí, apruebo D-79», tal como está la propuesta: pastilla «Activa tu
+  ubicación» sin ubicación (no se pregunta sola); con ubicación, cápsula de lado a lado y el zoom y «mi ubicación» bajan lo
+  que mide; el nombre de la parada se corta en la cápsula plegada y va completo en el tablero; horizontal en esquina;
+  computadora bajo la cabecera. Alternativas A (sin pastilla), B (siempre abierto) y C (columna lateral): **no**.
+  **Cambia D-53 en teléfono**: la primera pantalla suma la pastilla; lo demás, idéntico a v0.8. Entra a v0.9 como parte 7.
 
 ## D-80 · Revisión final por un agente Fable antes del PR de v0.9 (27 nov 2026)
 - **Pedido de Miguel (9:59 pm):** que el último evaluador, el que use la app de punta a punta y valide, sea un agente
