@@ -986,6 +986,27 @@ cercana = montarCercana({
   pedir: ubicarmeEnMapa,
   ahora: () => new Date(),
 });
+// D-80 R-03: por el espacio real, no por un alto fijo. Si el aviso de la ruta («Ver detalle») se encimaría con el zoom, «mi ubicación» o el
+// tablero, el aviso se aparta; si los controles se encimarían con el tablero abierto, se apartan los controles (vuelven al plegar).
+const choca = (a: DOMRect, b: DOMRect): boolean => a.width > 0 && b.width > 0 && a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
+function acomodarEncimados(): void {
+  app.classList.remove('chip-aparta', 'controles-aparte');
+  const caja = document.querySelector<HTMLElement>('#cercana .cn-caja');
+  const zoom = document.querySelector<HTMLElement>('.leaflet-control-zoom');
+  const rc = caja && !caja.hidden && getComputedStyle(raizCercana()).visibility !== 'hidden' ? caja.getBoundingClientRect() : null;
+  const ctl = [zoom, botonUbicame].filter((e): e is HTMLElement => !!e).map((e) => e.getBoundingClientRect());
+  if (rc && ctl.some((r) => choca(r, rc))) app.classList.add('controles-aparte');
+  if (!chip.hidden && getComputedStyle(chip).display !== 'none') {
+    const rch = chip.getBoundingClientRect();
+    const otros = app.classList.contains('controles-aparte') ? [] : ctl;
+    if (rc) otros.push(rc);
+    if (otros.some((r) => choca(r, rch))) app.classList.add('chip-aparta');
+  }
+}
+const raizCercana = (): HTMLElement => document.querySelector<HTMLElement>('#cercana')!;
+window.setInterval(acomodarEncimados, 250);
+window.addEventListener('resize', acomodarEncimados);
+
 if ('permissions' in navigator) {
   navigator.permissions
     .query({ name: 'geolocation' })

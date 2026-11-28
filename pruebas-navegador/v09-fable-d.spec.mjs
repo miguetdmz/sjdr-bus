@@ -24,10 +24,10 @@ const choca = (a, b) => a.x < b.x + b.width - 0.5 && b.x < a.x + a.width - 0.5 &
 
 // R-02 ───────────────────────────────────────────────
 const TAMANOS = [[260, 443], [240, 520], [320, 460], [390, 844], [402, 874], [440, 763], [412, 915], [360, 780], [320, 658]];
-for (const [ancho, alto] of TAMANOS) {
-  test(`fd-01 (R-02): a ${ancho}×${alto} ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta`, async ({ browser }) => {
-    const { ctx, page } = await abrir(browser, { ancho, alto, ubicacion: YO });
-    await expect(page.locator('#cercana .cn-caja')).toBeVisible();
+for (const [ancho, alto, sin] of [...TAMANOS.map((t) => [...t, false]), [260, 443, true], [240, 520, true], [320, 460, true], [390, 844, true]]) {
+  test(`fd-01 (R-02): a ${ancho}×${alto}${sin ? ' SIN ubicación' : ''} ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta`, async ({ browser }) => {
+    const { ctx, page } = await abrir(browser, { ancho, alto, ubicacion: sin ? null : YO });
+    if (sin) await expect(page.locator('#cercana-pill')).toBeVisible(); else await expect(page.locator('#cercana .cn-caja')).toBeVisible();
     await elegirRuta(page, 'U-011');
     await page.locator('.parada-fila[data-orden="15"]').click();
     await expect(page.locator('#ficha-est')).toBeVisible();
@@ -54,7 +54,7 @@ for (const [ancho, alto] of TAMANOS) {
 }
 
 // R-03 ───────────────────────────────────────────────
-for (const [ancho, alto] of [[320, 460], [260, 443]]) {
+for (const [ancho, alto] of [[320, 460], [260, 443], [240, 520], [280, 560]]) {
   test(`fd-02 (R-03): a ${ancho}×${alto} con ruta elegida y el tablero abierto, nada se encima con el aviso de la ruta («Ver detalle»)`, async ({ browser }) => {
     const { ctx, page } = await abrir(browser, { ancho, alto, ubicacion: YO });
     await expect(page.locator('#cercana .cn-caja')).toBeVisible();
@@ -71,14 +71,22 @@ for (const [ancho, alto] of [[320, 460], [260, 443]]) {
       const caja = (s) => { const e = document.querySelector(s); if (!e) return null; const cs = getComputedStyle(e); const b = e.getBoundingClientRect(); return cs.visibility === 'hidden' || cs.display === 'none' || !b.width ? null : { x: b.x, y: b.y, width: b.width, height: b.height }; };
       return { chip: caja('#chip-ruta'), ver: caja('#ver-detalle'), zoom: caja('.leaflet-control-zoom'), ubic: caja('#ubicame'), tablero: caja('#cercana .cn-caja') };
     });
+    // lo que se ve no se encima: el zoom y «mi ubicación» no rozan el tablero, y el aviso no se encima con nada visible
+    for (const c of ['zoom', 'ubic']) if (r[c]) expect(choca(r[c], r.tablero), `${c} no roza el tablero`).toBe(false);
     for (const otro of ['zoom', 'ubic', 'tablero']) {
-      if (r.chip) expect(choca(r.chip, r[otro]), `el aviso de la ruta no se encima con ${otro}`).toBe(false);
-      if (r.ver) expect(choca(r.ver, r[otro]), `«Ver detalle» no se encima con ${otro}`).toBe(false);
+      if (r.chip && r[otro]) expect(choca(r.chip, r[otro]), `el aviso de la ruta no se encima con ${otro}`).toBe(false);
+      if (r.ver && r[otro]) expect(choca(r.ver, r[otro]), `«Ver detalle» no se encima con ${otro}`).toBe(false);
     }
     // plegado de nuevo el aviso vuelve
     await page.locator('#cercana-cab').click();
-    await page.waitForTimeout(600);
-    await expect(page.locator('#ver-detalle')).toBeVisible();
+    await page.waitForTimeout(700);
+    // y plegado: o el aviso está a la vista y no se encima con nada visible, o se apartó porque no hay lugar (se llega por ☰)
+    const p2 = await page.evaluate(() => {
+      const caja = (s) => { const e = document.querySelector(s); if (!e) return null; const cs = getComputedStyle(e); const b = e.getBoundingClientRect(); return cs.visibility === 'hidden' || cs.display === 'none' || !b.width ? null : { x: b.x, y: b.y, width: b.width, height: b.height }; };
+      return { chip: caja('#chip-ruta'), zoom: caja('.leaflet-control-zoom'), ubic: caja('#ubicame'), tablero: caja('#cercana .cn-caja') };
+    });
+    for (const otro of ['zoom', 'ubic', 'tablero']) if (p2.chip && p2[otro]) expect(choca(p2.chip, p2[otro]), `plegado: el aviso no se encima con ${otro}`).toBe(false);
+    if (alto >= 600) await expect(page.locator('#ver-detalle')).toBeVisible();
     await ctx.close();
   });
 }

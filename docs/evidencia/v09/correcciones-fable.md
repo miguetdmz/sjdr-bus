@@ -80,3 +80,12 @@ Mismas reglas: la prueba nueva falló con el código de antes (compilación en c
 | **H-12** (parcial) girar con la ficha del camión | solo se recorría el mapa al tocar el camión | al girar (cambio de «acostado») con la ficha del camión abierta se vuelve a recorrer el mapa | `fd-03` (R1 y R11, 6 teléfonos): **2 de 6** fallaban en esta corrida (en otras 4 el camión ya quedaba libre) |
 | **O-R2** «1.5 km» | punto decimal | «1,5 km» (coma, como «42,9 km») | `fa-04` ×3: **3 de 3** |
 No se tocó O-R1 ni el pie sobre el menú. Dudoso: a 260×443 con el tablero abierto el zoom aún roza 8 px el borde del tablero (no hay lugar para los dos controles sin encimarse).
+
+## Tercera ronda (`docs/evidencia/v09-fable/re-auditoria-2.md`)
+Pruebas: `v09-fable-d.spec.mjs` (24). Antes del arreglo (compilación en código 0) fallaban **4 de 18** de las pruebas de R-02 y R-03 corridas contra el código de la segunda ronda.
+| Punto | Causa | Arreglo | Prueba y «antes fallaban» |
+|---|---|---|---|
+| **R-02** sin ubicación | el alto que deja la pastilla solo se aplicaba con la cápsula (`.app.cercana-con`); sin ubicación valía el 236 fijo | la regla de parado y bajito vale con y sin ubicación | `fd-01` SIN ubicación en 260×443, 240×520, 320×460 y 390×844 (más las 9 con ubicación): **1 de 13** (260×443) |
+| **R-03** por espacio real | el aviso se apartaba con un umbral de alto (≤ 500) | `acomodarEncimados()` en `main.ts` mide las cajas cada 250 ms: si el aviso de la ruta se encima con el zoom, «mi ubicación» o el tablero, el aviso se aparta; si los controles se encimarían con el tablero abierto, los controles se apartan hasta plegarlo | `fd-02` en 320×460, 260×443, 240×520 y 280×560 (el zoom no roza el tablero y nada visible se encima): **3 de 4** (260×443, 240×520, 280×560) |
+Guion de Fable `R2-15-ficha-variantes.mjs` (copiado al scratchpad): 12 de 12 variantes con número, ESTIMADO, EJEMPLO y ✕ «A LA VISTA» (ficha 122..399 sin ubicación a 260×443).
+Compromiso declarado: a 260×443 (y 240×520) el aviso de la ruta mide ~160 px y choca con los controles incluso con el tablero plegado; ahí se aparta y se llega al detalle por ☰. Con el tablero abierto a 260×443 el zoom y «mi ubicación» se apartan (no hay lugar para los dos).

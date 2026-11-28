@@ -1100,8 +1100,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 @media (max-width: 767px) and (max-height: 500px) and (orientation: portrait) {
   /* R-02: parado y bajito la ficha usa el alto que deja la cápsula (más que antes), para que el número y su ESTIMADO quepan. */
-  .app.cercana-con .ficha-est { max-height: calc(100% - var(--abajo) - 44px - (var(--arriba) + 52px + 8px + var(--cercana-alto, 44px) + 8px)); }
-  /* R-03: con el tablero abierto el aviso de la ruta se aparta (el zoom y «mi ubicación» bajan hasta ahí y se encimaban). */
-  .app.cn-abierta .chip-ruta { visibility: hidden; }
+  /* (tercera ronda: también SIN ubicación, con la pastilla en lugar de la cápsula, que mide lo mismo) */
+  .ficha-est { max-height: calc(100% - var(--abajo) - 44px - (var(--arriba) + 52px + 8px + var(--cercana-alto, 44px) + 8px)); }
 }
+/* R-03 (tercera ronda): por el espacio real, no por un alto fijo: main.ts aparta el aviso de la ruta o los controles cuando se encimarían. */
+.app.chip-aparta .chip-ruta, .app.controles-aparte .leaflet-control-zoom, .app.controles-aparte #ubicame { visibility: hidden; }
 .ficha-est > .proximo { flex: none; }
