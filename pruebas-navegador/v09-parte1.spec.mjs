@@ -89,7 +89,8 @@ test('p1-e: una ruta sin trazo dice «Sin trazo», no dibuja línea y sigue con 
   await expect(page.locator('.leaflet-overlay-pane path.trazo-borde')).toHaveCount(0);
   await expect(page.locator('.trazo-pill')).toHaveText('Sin trazo');
   await page.locator('#boton-trazo').click();
-  await expect(page.locator('#trazo-texto')).toContainText('Sin trazo');
+  // D-80 O-07: con 0 paradas con punto el texto dice «Ninguna de sus N paradas tiene punto aún» (la pastilla de al lado ya dice «Sin trazo»).
+  await expect(page.locator('#trazo-texto')).toContainText('Ninguna de sus 12 paradas tiene punto aún');
   await expect(page.locator('.leaflet-zonas-pane path.zona')).toHaveCount(2);
   await expect(page.locator('.parada-num')).toHaveCount(0);
 });

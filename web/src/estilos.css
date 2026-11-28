@@ -490,7 +490,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
    bajo las pestañas y abajo (solo el renglón del pie). (3) Con ruta elegida, el chip va
    a la izquierda y en vertical (insignia, nombre, «Ver detalle»), 30 % más chico, para
    que se vea el mapa; «Ver detalle» se ve de 31 px y el botón mide 44 px. */
-@media (max-height: 500px) {
+@media (max-height: 500px) and (orientation: landscape) { /* D-80 H-05: acostado = 500 px de alto o menos Y más ancho que alto */
   .leaflet-control-zoom.leaflet-bar { margin-bottom: calc(var(--abajo) + 30px); }
   /* D-62 (maqueta aprobada por Miguel, 22 nov 2026, 3:47 pm): el círculo «mi
      ubicación» a la izquierda del zoom, alineado con su parte de abajo, 10 px de
@@ -641,7 +641,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   /* Con el menú abierto el mapa empieza a 400 px (v0.8): la ficha se centra en lo que queda de mapa. */
   .app.menu-abierto .ficha-est { left: calc(416px + (100% - 416px) / 2); }
 }
-@media (max-height: 500px) {
+@media (max-height: 500px) and (orientation: landscape) { /* D-80 H-05: acostado = 500 px de alto o menos Y más ancho que alto */
   .ficha-est { left: max(12px, env(safe-area-inset-left)); right: auto; width: 320px; bottom: calc(var(--abajo) + 26px); max-height: calc(100% - 80px); }
   .ficha-est.expl { max-height: calc(100% - 80px); }
 }
@@ -1004,7 +1004,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 
 /* ── Teléfono parado: el zoom y «mi ubicación» bajan lo que mide la cápsula (nada se encima) ── */
-@media (max-width: 767px) and (min-height: 501px) {
+@media (max-width: 767px) and (min-height: 501px), (max-width: 767px) and (orientation: portrait) { /* D-80 H-05: también el teléfono parado de 500 px de alto o menos */
   .app.cercana-con .leaflet-top.leaflet-right { margin-top: calc(var(--arriba) + 52px + 8px + var(--cercana-alto, 44px)); }
 }
 
@@ -1018,7 +1018,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ── Teléfono acostado (max-height: 500 px): tarjeta compacta arriba a la izquierda, bajo la barra; el zoom y
    «mi ubicación» ya están abajo a la derecha (D-60, D-62) y no se tocan ── */
-@media (max-height: 500px) {
+@media (max-height: 500px) and (orientation: landscape) { /* D-80 H-05: acostado = 500 px de alto o menos Y más ancho que alto */
   .cercana { left: max(12px, env(safe-area-inset-left)); right: auto; width: min(400px, calc(100% - 24px)); top: calc(var(--arriba) + 52px + 6px); }
   .cn-fila { min-height: 46px; }
   .cn-ins { width: 36px; height: 36px; border-radius: 12px; font-size: 12px; }
@@ -1059,3 +1059,30 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .cercana[data-abierto="true"] .cn-primera { display: none; }
 /* O-01: «+N rutas más» no hace nada: se lee como texto normal, no como enlace. */
 .cn-mas { color: var(--suave); }
+
+/* H-05 y H-09: la cabecera de la ficha (con su ✕) queda fija arriba y solo el cuerpo se desplaza; con la explicación abierta la
+   ficha crece pero no se mete bajo la barra ni bajo la cápsula/tablero de «Tu parada más cercana». */
+.ficha-est { display: flex; flex-direction: column; overflow: hidden; }
+.ficha-est > .ficha-est-cab, .ficha-est > .cam { flex: none; }
+.ficha-est > .ficha-cuerpo { flex: 0 1 auto; min-height: 0; overflow-y: auto; display: grid; gap: 8px; align-content: start; overscroll-behavior: contain; }
+.ficha-cuerpo > * { min-width: 0; }
+@media (max-width: 767px) and (min-height: 501px), (max-width: 767px) and (orientation: portrait) {
+  .app.cercana-con .ficha-est.expl { max-height: min(85%, calc(100% - var(--abajo) - 44px - (var(--arriba) + 52px + 8px + var(--cercana-alto, 44px) + 8px))); }
+}
+@media (min-width: 768px) and (min-height: 501px) {
+  .app.cercana-con .ficha-est, .app.cercana-con .ficha-est.expl { max-height: calc(100% - 32px - (78px + var(--cercana-alto, 44px) + 8px)); }
+}
+
+/* H-10: el pie legal queda debajo del menú y del velo (antes se dibujaba encima de las tarjetas y de Calcula). */
+.app.menu-abierto .pie { z-index: 1140; }
+/* H-15: el foco de la bienvenida y del encabezado del detalle no dibuja un recuadro de más al enfocarlos por programa. */
+.bienvenida:focus, .enc-ruta:focus { outline: none; }
+
+/* H-06: las rutas que pasan por tu parada con paradas sin punto después: no se afirma que «no te acercan». */
+.calc-ruta small.incierta { color: var(--suave); }
+
+/* H-05: con un teléfono parado de poco alto (zoom de página, iPhone SE) y el tablero abierto, el zoom y «mi ubicación» no se bajan
+   de la pantalla: se quedan como máximo a 170 px del borde de abajo (alto de los dos controles + 8 px de aire). */
+@media (max-width: 767px) and (max-height: 500px) and (orientation: portrait) {
+  .app.cercana-con .leaflet-top.leaflet-right { margin-top: min(calc(var(--arriba) + 52px + 8px + var(--cercana-alto, 44px)), calc(100vh - 170px)); }
+}

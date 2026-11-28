@@ -33,11 +33,11 @@
       <section class="ficha-est" id="ficha-est" aria-live="polite" aria-label="Estimado de la parada" hidden></section>
       <!-- D-53, ajustes 1 y 2: todo lo legal junto, abajo, chico, en verde y sin
            fondo, con la atribución de Leaflet y OpenStreetMap (regla 6). -->
-      <p class="pie" id="pie">Iniciativa ciudadana independiente · no oficial · datos en proceso de validación · <a href="https://leafletjs.com">Leaflet</a> | © <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a></p>
+      <p class="pie" id="pie">Iniciativa ciudadana independiente · no oficial · datos en proceso de validación · <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a> | © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a></p>
       <!-- D-55, 1 (maqueta aprobada por Miguel, 20 nov 2026: docs/maquetas/d55/):
            bienvenida «Así funciona», solo la primera vez (localStorage, sin cookies).
            La X y los dos botones la cierran. Sale oculta; main.ts la muestra. -->
-      <section class="bienvenida" id="bienvenida" role="dialog" aria-labelledby="bienvenida-titulo" hidden>
+      <section class="bienvenida" id="bienvenida" role="dialog" aria-modal="true" aria-labelledby="bienvenida-titulo" tabindex="-1" hidden>
         <div class="bienvenida-cabeza">
           <h2 id="bienvenida-titulo">Así funciona</h2>
           <button type="button" class="cerrar" id="bienvenida-cerrar" aria-label="Cerrar">

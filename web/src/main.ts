@@ -64,6 +64,9 @@ import { montarCercana, type Cercana } from './cercana';
 const VISTA_CIUDAD: L.LatLngTuple = [20.389, -99.975];
 // D-59, 2: computadora = ancho de 768 px o más Y alto de más de 500 px (igual que
 // estilos.css): el teléfono acostado se queda con la vista de teléfono.
+// D-80 H-05: «acostado» = 500 px de alto o menos Y más ancho que alto (orientación horizontal). Un teléfono parado con poco alto
+// visible (zoom de página, iPhone SE) NO está acostado: usa la vista de teléfono parado.
+const ACOSTADO = '(max-height: 500px) and (orientation: landscape)';
 const escritorio = () => window.matchMedia('(min-width: 768px) and (min-height: 501px)').matches;
 
 // D-59, 1: Safari de iPhone ignora user-scalable=no; se frena el pellizco de la
@@ -108,7 +111,7 @@ function margenesFicha(): { arriba: L.Point; abajo: L.Point } {
   let arriba = b.bottom > m.top ? b.bottom - m.top : 0;
   // D-79: la ruta no queda bajo la cápsula o el tablero de «tu parada más cercana» (teléfono parado y computadora).
   const oc = cercana?.ocupa();
-  if (oc && !window.matchMedia('(max-height: 500px)').matches) arriba = Math.max(arriba, oc.abajo + 8);
+  if (oc && !window.matchMedia(ACOSTADO).matches) arriba = Math.max(arriba, oc.abajo + 8);
   const izquierda = panelAbierto() ? Math.max(0, hoja.getBoundingClientRect().right - m.left) : 0;
   // Con la ficha de una parada abierta, lo de abajo es la ficha (D-77 v0.9); si no, el aviso de la ruta.
   const abajo = !fichaEl.hidden ? m.bottom - fichaEl.getBoundingClientRect().top : chip.hidden ? 40 : m.bottom - chip.getBoundingClientRect().top;
@@ -170,6 +173,9 @@ const bus = montarAutobus({
     quitarPanelEnTelefono();
     chip.hidden = true;
     estUI.abrirBus(entradaFicha(ruta), claveSentido(), d, info);
+    // D-80 H-12: acostado, la ficha del camión queda al lado del camión que se tocó, no encima de él.
+    const punto = L.latLng(info.ll[0], info.ll[1]);
+    window.requestAnimationFrame(() => asegurarVisible(punto, true));
   },
 });
 const estUI = montarFicha({
@@ -289,7 +295,7 @@ function encuadrar(limites: L.LatLngBounds[]): void {
     // menos) las márgenes normales se comían todo el alto y el mapa se alejaba hasta la
     // región. Acostado se reserva solo lo que tapa: la barra arriba, el pie abajo, el
     // chip vertical a la izquierda (su ancho máximo) y el zoom a la derecha.
-    if (window.matchMedia('(max-height: 500px)').matches) {
+    if (window.matchMedia(ACOSTADO).matches) {
       // D-79: acostado, la tarjeta de «tu parada más cercana» queda en la esquina: abierta ocupa su ancho; plegada, su alto.
       const oc = cercana?.ocupa();
       const izquierda = Math.max((parseFloat(getComputedStyle(chip).maxWidth) || 190) + 24, oc && oc.abierto ? oc.derecha + 12 : 0);
@@ -464,6 +470,9 @@ function elegirRuta(id: string | null, sentido?: NombreSentido): void {
     ponerModo('rutas');
     ponerPanel(true, false);
     hoja.querySelector<HTMLElement>('.hoja-cuerpo')!.scrollTop = 0;
+    // D-80 H-15: al elegir una ruta el foco va a su detalle (si no, se perdía al desaparecer la tarjeta tocada).
+    encabezado.tabIndex = -1;
+    encabezado.focus({ preventScroll: true });
   }
 }
 
@@ -638,9 +647,9 @@ function quitarPanelEnTelefono(): void {
 
 // La parada elegida nunca queda bajo la barra, el menú o la ficha. Si un acercamiento animado sigue en
 // curso se espera a que termine (como encuadrar e irAParada, lección de D-56 fase 2).
-function asegurarVisible(punto: L.LatLng): void {
+function asegurarVisible(punto: L.LatLng, camion = false): void {
   if ((mapa as unknown as { _animatingZoom?: boolean })._animatingZoom) {
-    mapa.once('zoomend', () => asegurarVisible(punto));
+    mapa.once('zoomend', () => asegurarVisible(punto, camion));
     return;
   }
   mapa.invalidateSize();
@@ -649,6 +658,15 @@ function asegurarVisible(punto: L.LatLng): void {
   const arriba = barra.getBoundingClientRect().bottom - m.top + 24;
   const abajo = (fichaEl.hidden ? m.bottom : fichaEl.getBoundingClientRect().top) - m.top - 28;
   const izquierda = panelAbierto() ? hoja.getBoundingClientRect().right - m.left + 20 : 24;
+  // D-80 H-12: acostado la ficha va a la izquierda y el camión (icono de 44 px) debe quedar a su lado, a la vista.
+  if (camion && acostado.matches && !fichaEl.hidden) {
+    const f = fichaEl.getBoundingClientRect();
+    const libre = f.right - m.left + 16 + 22;
+    const dxc = p.x < libre ? p.x - libre : p.x > m.width - 90 ? p.x - (m.width - 90) : 0;
+    const dyc = p.y < arriba ? p.y - arriba : p.y > m.height - 70 ? p.y - (m.height - 70) : 0;
+    if (dxc || dyc) mapa.panBy([dxc, dyc]);
+    return;
+  }
   const dx = p.x < izquierda ? p.x - izquierda : p.x > m.width - 70 ? p.x - (m.width - 70) : 0;
   const dy = p.y < arriba ? p.y - arriba : p.y > abajo ? p.y - abajo : 0;
   if (dx || dy) mapa.panBy([dx, dy]);
@@ -684,7 +702,11 @@ function panelAbierto(): boolean {
   return !hoja.classList.contains('cerrada');
 }
 
+// D-80 O-05: un segundo toque muy rápido (≤ 60 ms) sobre lo que acaba de abrir el menú cae en el velo y lo cerraba. El velo no
+// cierra el menú durante los primeros 120 ms (el segundo toque llega a los ≤ 60 ms): el resultado es el mismo que con un solo toque.
+let panelAbiertoEn = 0;
 function ponerPanel(abierto: boolean, enfocar = true): void {
+  if (abierto && !panelAbierto()) panelAbiertoEn = performance.now();
   hoja.classList.toggle('cerrada', !abierto);
   app.classList.toggle('menu-abierto', abierto);
   // En computadora el mapa se recorre para quedar completo junto al menú.
@@ -704,15 +726,45 @@ cerrarMenu.addEventListener('click', () => {
   ponerPanel(false);
   botonMenu.focus();
 });
-velo.addEventListener('click', () => ponerPanel(false));
+velo.addEventListener('click', () => {
+  if (performance.now() - panelAbiertoEn < 120) return;
+  ponerPanel(false);
+});
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && panelAbierto()) {
     ponerPanel(false);
     botonMenu.focus();
   } else if (e.key === 'Escape' && !bienvenida.hidden) {
     cerrarBienvenida(); // D-55: Esc también cierra la bienvenida
+    botonMenu.focus({ preventScroll: true });
+  } else if (e.key === 'Escape' && estUI.abierta()) {
+    estUI.cerrar(); // D-80 H-15: Escape también cierra la ficha abierta
+  }
+  // D-80 H-15: con el menú o la bienvenida abiertos el foco se queda dentro (Tab y Mayús+Tab dan la vuelta).
+  if (e.key === 'Tab') {
+    const caja = !bienvenida.hidden ? bienvenida : panelAbierto() ? hoja : null;
+    if (caja) atraparFoco(e, caja);
   }
 });
+
+const FOCALIZABLES = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
+function atraparFoco(e: KeyboardEvent, caja: HTMLElement): void {
+  const lista = [...caja.querySelectorAll<HTMLElement>(FOCALIZABLES)].filter((x) => x.getClientRects().length > 0 && getComputedStyle(x).visibility !== 'hidden');
+  if (!lista.length) return;
+  const primero = lista[0];
+  const ultimo = lista[lista.length - 1];
+  const activo = document.activeElement as HTMLElement | null;
+  if (!activo || !caja.contains(activo) || activo === caja) {
+    e.preventDefault();
+    (e.shiftKey ? ultimo : primero).focus({ preventScroll: true });
+  } else if (e.shiftKey && activo === primero) {
+    e.preventDefault();
+    ultimo.focus({ preventScroll: true });
+  } else if (!e.shiftKey && activo === ultimo) {
+    e.preventDefault();
+    primero.focus({ preventScroll: true });
+  }
+}
 
 // --- Pestañas «Rutas» / «Calcula tu ruta», arriba del menú (D-53, 8) ---------
 const modoRutas = document.querySelector<HTMLElement>('#modo-rutas')!;
@@ -759,6 +811,8 @@ function cerrarBienvenida(): void {
 }
 
 bienvenida.hidden = bienvenidaVista();
+// D-80 H-15: la bienvenida es modal: al abrir recibe el foco (el primer botón de adentro) y Tab no se sale de ella.
+if (!bienvenida.hidden) document.querySelector<HTMLButtonElement>('#bienvenida-cerrar')!.focus({ preventScroll: true });
 document.querySelector<HTMLButtonElement>('#bienvenida-cerrar')!.addEventListener('click', () => {
   cerrarBienvenida();
   botonMenu.focus({ preventScroll: true });
@@ -826,7 +880,7 @@ function irARuta(route_id: string, sentido: string, orden: number): void {
 // paradas, y debajo va este círculo (D-62 lo lleva también a acostado y a
 // computadora). Usa la ubicación como «Buscar mi parada más cercana» (D-57):
 // se queda en el teléfono, sin ninguna petición de red (regla 7).
-const acostado = window.matchMedia('(max-height: 500px)');
+const acostado = window.matchMedia(ACOSTADO);
 const botonUbicame = document.createElement('button');
 botonUbicame.type = 'button';
 botonUbicame.id = 'ubicame';

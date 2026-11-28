@@ -192,7 +192,8 @@ export function montarRutas({ mapa, config, trazos, alParada }: Montaje) {
     expl.append(e1);
     const con = d.paradas.filter((p) => p.lat != null).length;
     let txt: string;
-    if (!conTrazo) txt = `Sin trazo: ${d.motivo || 'falta el dato'}.`;
+    // D-80 O-07: con 0 paradas con punto no se dice «solo 0 …»; y no se repite «Sin trazo» (ya lo dice la pastilla de al lado).
+    if (!conTrazo) txt = con === 0 ? `Ninguna de sus ${d.paradas.length} paradas tiene punto aún: no hay con qué trazar (sin punto no se inventa).` : `Sin trazo: ${d.motivo || 'falta el dato'}.`;
     else if (esq) txt = `Trazo punteado ESQUEMÁTICO: ${d.motivo}. No sigue las calles ni es el recorrido real.`;
     else txt = `Trazo punteado ESTIMADO sobre calles de OpenStreetMap, calculado al construir el dato (no durante el uso). El trazo pasa por ${con} de las ${d.paradas.length} paradas de este sentido, las que tienen punto; las SIN PUNTO no entran al trazo.`;
     expl.append(el('p', undefined, txt));

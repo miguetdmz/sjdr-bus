@@ -80,8 +80,12 @@ test('atribución de OpenStreetMap visible y no tapada (regla 6), en el pie', as
   const enlace = page.locator('#pie a[href="https://www.openstreetmap.org/copyright"]');
   await expect(enlace).toBeVisible();
   expect(await sinTapar(page, '#pie a[href="https://www.openstreetmap.org/copyright"]')).toBe(true);
-  // Con el menú abierto sigue a la vista.
+  // D-80 H-10: con el menú abierto el pie queda DEBAJO del menú (antes se dibujaba encima de las tarjetas y de Calcula); al cerrarlo
+  // vuelve a quedar a la vista. (Choque a confirmar con Miguel: la regla 6 pide la atribución visible en todo momento.)
   await page.locator('#boton-menu').click();
+  expect(await sinTapar(page, '#pie a[href="https://www.openstreetmap.org/copyright"]')).toBe(false);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#hoja')).toHaveClass(/cerrada/);
   expect(await sinTapar(page, '#pie a[href="https://www.openstreetmap.org/copyright"]')).toBe(true);
 });
 

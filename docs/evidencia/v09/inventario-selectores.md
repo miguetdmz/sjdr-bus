@@ -92,3 +92,20 @@ Copia de `docs/maquetas/integral/modulos/cercana.css`: `.cercana` (`> *`, `[hidd
 `@media (prefers-reduced-motion: reduce)` (`.cercana *, .cercana`). **No se copiaron** (a propósito): `.alt-abierto .cn-chev`, `.alt-abierto .cn-cab`,
 `.alt-hoja` y sus hijos (alternativas A, B y C del chat de D-79, que Miguel descartó) ni `.cn-yo`, `.cn-yo-punto`, `.cn-yo-leyenda` (el punto de «ubicación de EJEMPLO»:
 la app real usa el punto «Tú» de la ubicación del teléfono). Borradas: 0.
+
+## D-80 · correcciones de la auditoría de tercera parte (lección 13)
+Todo se **agregó al final** de `web/src/estilos.css`; ninguna regla se borró (`git diff --numstat web/src/estilos.css`: borradas 0 por regla; las
+4 líneas cambiadas son las condiciones de `@media`, listadas abajo).
+- **Condiciones de `@media` cambiadas (mismos selectores adentro, ninguno se movió ni se borró), H-05:** los tres
+  `@media (max-height: 500px)` (teléfono acostado: zoom/«mi ubicación» abajo, chip vertical, ficha de 320 px, tarjeta de «tu parada más cercana»)
+  pasan a `@media (max-height: 500px) and (orientation: landscape)`; el `@media (max-width: 767px) and (min-height: 501px)` (el zoom baja lo que mide
+  la cápsula) pasa a `(max-width: 767px) and (min-height: 501px), (max-width: 767px) and (orientation: portrait)`. En `main.ts` los tres
+  `matchMedia('(max-height: 500px)')` usan la constante `ACOSTADO` con la misma condición.
+- **Agregados:** `.proximo-llegando b`, `.proximo > .proximo-chips`, `.formula-fuera`, `.formula-fuera .px-chip`, `.cn-pie` (`display: inline-grid`),
+  `.cn-pie-fila`, `.cn-pie-txt`, `.cn-nombre { min-width: 0 }`, `.cn-cab.cn-sin-dist .cn-dist`, `.cn-cab.cn-sin-ico .cn-ico`, `.cn-lejos` (`[hidden]`),
+  `.cercana[data-abierto="true"]` (`.cn-cab`, `.cn-ico`, `.cn-nombre`, `.cn-chev`, `.cn-pie`, `.cn-primera`), `.cn-mas { color }` (de primario a suave),
+  `.ficha-est { display: flex }`, `.ficha-est > .ficha-est-cab, .ficha-est > .cam`, `.ficha-est > .ficha-cuerpo`, `.ficha-cuerpo > *`,
+  `.app.cercana-con .ficha-est.expl` (teléfono) y `.app.cercana-con .ficha-est, … .expl` (computadora), `.app.menu-abierto .pie { z-index: 1140 }`,
+  `.bienvenida:focus, .enc-ruta:focus`, `.calc-ruta small.incierta`.
+- **Se quedan igual (siguen en uso):** `.ficha-est`, `.ficha-est > *`, `.ficha-est.expl`, `.ficha-est-cab`, `.ficha-enlaces`, `.cam`, `.cam-pie`, `.ficha-bus-pie`, `.pie`,
+  `.cn-pie svg`, `.cn-apie`, `.cn-sin`, `.cn-chips`. La comprobación de que ninguno se perdió es la suite completa de navegador (ver `correcciones-fable.md`).

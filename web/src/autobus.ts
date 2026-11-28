@@ -89,6 +89,7 @@ export interface InfoBus {
   fraccion: number;
   siguiente: number;
   nParadas: number;
+  ll: [number, number]; // D-80 H-12: dónde está el camión en el mapa (para que la ficha no lo tape)
 }
 
 interface Bus {
@@ -133,7 +134,8 @@ export function montarAutobus({ mapa, config, ahora, alToque }: Montaje) {
     const n = ctx!.nParadas;
     const f = Math.min(1, Math.max(0, b.target));
     const sig = Math.min(n, Math.max(1, Math.ceil(f * (n - 1)) + 1));
-    return { route_id: ctx!.route_id, sentido: ctx!.sentido, insignia: ctx!.insignia, fraccion: f, siguiente: sig, nParadas: n };
+    const p = b.m.getLatLng();
+    return { route_id: ctx!.route_id, sentido: ctx!.sentido, insignia: ctx!.insignia, fraccion: f, siguiente: sig, nParadas: n, ll: [p.lat, p.lng] };
   }
   function nuevo(f: number): Bus {
     const m = L.marker(posicion(ctx!.camino, f), {

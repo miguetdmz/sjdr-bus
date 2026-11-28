@@ -66,6 +66,13 @@ export function montarFicha({ cont, config, ahora, colorRuta, alCerrar }: Montaj
   let verMueve = false;
   let ultimoAbierto: 'formula' | 'mueve' | null = null;
   let ultimo = '';
+  // D-80 H-09: arriba queda fija la cabecera (con la ✕ de cerrar); solo el cuerpo se desplaza, así la ✕ nunca sale de la vista.
+  let cuerpo: HTMLElement = cont;
+  const nuevoCuerpo = (): HTMLElement => {
+    cuerpo = el('div', 'ficha-cuerpo');
+    cont.append(cuerpo);
+    return cuerpo;
+  };
   const firmaDe = (r: Estimado): string => JSON.stringify([r.mostrable, r.motivo, r.proximo_min, r.rango]);
 
   const estimarAhora = (): Estimado => {
@@ -173,19 +180,20 @@ export function montarFicha({ cont, config, ahora, colorRuta, alCerrar }: Montaj
     const abierto = f || m;
     cont.classList.toggle('expl', abierto);
     if (!abierto) {
-      cont.scrollTop = 0;
+      cuerpo.scrollTop = 0;
       return;
     }
-    const p = cont.querySelector(m && (!f || ultimoAbierto !== 'formula') ? '.mueve' : '.formula')?.querySelector('p');
+    const p = cuerpo.querySelector(m && (!f || ultimoAbierto !== 'formula') ? '.mueve' : '.formula')?.querySelector('p');
     if (!p) return;
-    const rc = cont.getBoundingClientRect();
+    const rc = cuerpo.getBoundingClientRect();
     const rp = p.getBoundingClientRect();
     const exceso = rp.bottom - (rc.bottom - 12);
-    if (exceso > 0) cont.scrollTop += exceso;
+    if (exceso > 0) cuerpo.scrollTop += exceso;
   }
 
   function pintar(): void {
     cont.replaceChildren();
+    cuerpo = cont;
     if (!sesion) {
       cont.hidden = true;
       return;
@@ -207,14 +215,15 @@ export function montarFicha({ cont, config, ahora, colorRuta, alCerrar }: Montaj
     cab.setAttribute('aria-label', `Parada ${p.orden} de ${n}: ${p.nombre}, ${NOMBRE_SENTIDO[key]}, ruta ${entrada.insignia}`);
     cab.append(el('span', 'ficha-orden', String(p.orden)), t, botonCerrar());
     cont.append(cab);
+    const cu = nuevoCuerpo();
     const r = estimarAhora();
     ultimo = firmaDe(r); // el aviso de cada segundo no rehace lo que ya se ve (reiniciaría la animación)
-    cont.append(crearProximo(r));
+    cu.append(crearProximo(r));
     // D-80 H-13: fuera de horario no falta ningún dato: no hay servicio a esa hora (el horario se dice con su EJEMPLO).
-    if (!r.mostrable && !esFueraDeHorario(r)) cont.append(el('p', 'nota', 'No hay número hasta tener el dato: no se inventa.'));
-    cont.append(enlaces(true));
-    if (verFormula) cont.append(bloqueFormula(r, entrada, key));
-    if (verMueve) cont.append(bloqueMueve());
+    if (!r.mostrable && !esFueraDeHorario(r)) cu.append(el('p', 'nota', 'No hay número hasta tener el dato: no se inventa.'));
+    cu.append(enlaces(true));
+    if (verFormula) cu.append(bloqueFormula(r, entrada, key));
+    if (verMueve) cu.append(bloqueMueve());
   }
 
   function bloqueFormula(r: Estimado, entrada: EntradaFicha, key: Sentido): HTMLElement {
@@ -336,9 +345,10 @@ export function montarFicha({ cont, config, ahora, colorRuta, alCerrar }: Montaj
       const b = fichaCamion(info, datos, ej);
       sesion!.vista = b.v;
       cont.append(b.caja);
+      const cu = nuevoCuerpo();
       const base = el('div', 'ficha-bus-pie'); // la línea chica y el enlace comparten renglón (ahorra alto)
       base.append(b.pie, enlaces(false));
-      cont.append(base);
+      cu.append(base);
     } else {
       // Desde «¿Qué lo mueve?» del detalle (sin camión tocado): solo el aviso y la explicación.
       const izq = el('div', 'ficha-bus-id');
@@ -349,9 +359,9 @@ export function montarFicha({ cont, config, ahora, colorRuta, alCerrar }: Montaj
       cab.setAttribute('aria-label', `Autobús ${entrada.insignia}, ${NOMBRE_SENTIDO[key]}, ESTIMADO${ej ? ', con valores de EJEMPLO' : ''}`);
       cab.append(izq, botonCerrar());
       cont.append(cab);
-      cont.append(enlaces(false));
+      nuevoCuerpo().append(enlaces(false));
     }
-    if (verMueve) cont.append(bloqueMueve());
+    if (verMueve) cuerpo.append(bloqueMueve());
   }
 
   // El camión del mapa se mueve: la ficha toma el MISMO camión (el más cercano a su última posición), sin calcular nada aparte.
