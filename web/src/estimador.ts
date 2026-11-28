@@ -83,7 +83,8 @@ export function estimar({ config, route_id, sentido, paradasTotal, ordenMiParada
   const inicio = d.inicio!, fin = d.fin!, unidades = d.unidades!, vueltas = d.vueltas_dia!;
   const servicio = minutos(fin) - minutos(inicio);
   const t = ahora ? ahora.getHours() * 60 + ahora.getMinutes() : null;
-  if (t != null && (t < minutos(inicio) || t > minutos(fin))) return { mostrable: false, motivo: `Fuera del horario de servicio (${inicio}–${fin})`, tipo: r.tipo };
+  const fuera: Estimado = { mostrable: false, motivo: `Fuera del horario de servicio (${inicio}–${fin})`, tipo: r.tipo };
+  if (t != null && t < minutos(inicio)) return fuera;
   const salidas = unidades * vueltas;
   const frecuencia = servicio / salidas;
   const tramos = Math.max(1, paradasTotal - 1);
@@ -103,6 +104,9 @@ export function estimar({ config, route_id, sentido, paradasTotal, ordenMiParada
     const k = Math.max(0, Math.ceil((desde - enRuta) / frecuencia));
     if (k * frecuencia <= servicio) proximo_min = Math.round(k * frecuencia + enRuta - desde);
   }
+  // D-80 H-07: después del cierre siguen los camiones que salieron antes del cierre (como los dibuja posicionesBuses): la
+  // parada a la que aún le falta uno da su «≈ N min»; si ya la pasaron todos, sigue «Fuera del horario».
+  if (t != null && t > minutos(fin) && proximo_min == null) return fuera;
   return {
     mostrable: true,
     tipo: r.tipo,
@@ -141,3 +145,13 @@ export function posicionesBuses({ config, route_id, sentido, ahora }: { config: 
   }
   return out;
 }
+
+// ── Cómo se dice el próximo camión (D-80 H-01, lección 3): UNA sola función para todas las pantallas ─────────────────────
+// Con menos de 1 minuto (el número ya viene redondeado) nunca sale «≈ 0 min»: sale «llegando».
+export const TEXTO_LLEGANDO = 'llegando';
+export const esLlegando = (min: number): boolean => Math.round(min) < 1;
+export const textoMinutos = (min: number): string => (esLlegando(min) ? TEXTO_LLEGANDO : `≈ ${Math.round(min)} min`);
+
+// D-80 H-02 y H-13: «Fuera del horario de servicio (05:30–22:00)». El horario de muestra se dice con EJEMPLO junto (regla 1).
+export const esFueraDeHorario = (e: Estimado | null | undefined): boolean => !!e && !e.mostrable && /^Fuera del horario/.test(e.motivo ?? '');
+export const horarioDeMotivo = (e: Estimado | null | undefined): string | null => /\(([^)]+)\)/.exec(e?.motivo ?? '')?.[1] ?? null;

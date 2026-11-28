@@ -3,7 +3,7 @@
 // data-codigo para las pruebas). «¿Cómo se calcula?» es un texto de enlace chico y discreto, no un botón.
 // Si falta un dato (POR CAPTURAR) o es fuera de horario no hay número y se dice el motivo (nunca «≈ 0 min»).
 import type { Config } from './config';
-import { estimar, insumos, type Estimado, type Sentido } from './estimador';
+import { esFueraDeHorario, esLlegando, estimar, horarioDeMotivo, insumos, TEXTO_LLEGANDO, type Estimado, type Sentido } from './estimador';
 import type { InfoBus } from './autobus';
 import { crearProximo, ICONO_BUS_PROXIMO } from './proximo';
 import { etiquetaTipo } from './rutas-mapa';
@@ -210,7 +210,8 @@ export function montarFicha({ cont, config, ahora, colorRuta, alCerrar }: Montaj
     const r = estimarAhora();
     ultimo = firmaDe(r); // el aviso de cada segundo no rehace lo que ya se ve (reiniciaría la animación)
     cont.append(crearProximo(r));
-    if (!r.mostrable) cont.append(el('p', 'nota', 'No hay número hasta tener el dato: no se inventa.'));
+    // D-80 H-13: fuera de horario no falta ningún dato: no hay servicio a esa hora (el horario se dice con su EJEMPLO).
+    if (!r.mostrable && !esFueraDeHorario(r)) cont.append(el('p', 'nota', 'No hay número hasta tener el dato: no se inventa.'));
     cont.append(enlaces(true));
     if (verFormula) cont.append(bloqueFormula(r, entrada, key));
     if (verMueve) cont.append(bloqueMueve());
@@ -226,6 +227,11 @@ export function montarFicha({ cont, config, ahora, colorRuta, alCerrar }: Montaj
       const ol = el('ol');
       r.formula!.forEach((l) => ol.append(el('li', undefined, l)));
       d.append(ol);
+    } else if (esFueraDeHorario(r)) {
+      // D-80 H-13: no falta ningún dato; a esta hora no hay servicio. El horario de muestra lleva su EJEMPLO.
+      const p = el('p', 'formula-fuera', `A esta hora no hay servicio: el horario de esta ruta es ${horarioDeMotivo(r)}. `);
+      if (r.tipo === 'EJEMPLO') p.append(el('span', 'px-chip px-ejemplo', 'EJEMPLO'));
+      d.append(p);
     } else d.append(el('p', undefined, `Faltan datos para calcular: ${r.motivo!.replace(/^Dato por capturar: /, '')}.`));
     d.append(el('small', undefined, 'Datos de esta ruta y sentido:'));
     d.append(lineaInsumos(entrada, key));
@@ -281,9 +287,9 @@ export function montarFicha({ cont, config, ahora, colorRuta, alCerrar }: Montaj
     const redondo = Math.round(m.min);
     v.prox.dataset.min = String(redondo);
     v.prox.dataset.siguiente = String(info.siguiente);
-    if (redondo < 1) {
+    if (esLlegando(redondo)) {
       v.min.className = 'cam-min corto';
-      v.min.textContent = 'menos de 1 min';
+      v.min.textContent = TEXTO_LLEGANDO; // D-80 H-01: el mismo «llegando» que la ficha de parada, Calcula, el tablero y la cápsula
     } else {
       v.min.className = 'cam-min';
       v.min.append(el('span', 'cam-aprox', '≈'), el('b', undefined, String(redondo)), el('span', 'cam-u', 'min'));

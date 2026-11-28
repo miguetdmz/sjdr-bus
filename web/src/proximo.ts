@@ -4,7 +4,7 @@
 // número, y nunca «≈ 0 min» (sin próxima salida hoy tampoco hay número).
 // Animación (lección 5): el ciclo empieza y termina con el camión invisible (opacidad 0), así que no hay salto al
 // reiniciar; no se pasa de la parada (sin resorte). Con «reducir movimiento»: camión quieto en la parada.
-import type { Estimado } from './estimador';
+import { esFueraDeHorario, esLlegando, horarioDeMotivo, TEXTO_LLEGANDO, type Estimado } from './estimador';
 
 export const ICONO_BUS_PROXIMO =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 21v-3M16 21v-3"/><circle cx="8" cy="14.5" r=".6" fill="currentColor"/><circle cx="16" cy="14.5" r=".6" fill="currentColor"/></svg>';
@@ -29,12 +29,21 @@ export function crearProximo(entrada: Estimado | null): HTMLElement {
     p.className = 'proximo-motivo';
     p.textContent = e?.motivo || 'Dato por capturar';
     caja.append(p);
+    // D-80 H-02: el horario de muestra se dice con EJEMPLO junto (regla 1).
+    if (esFueraDeHorario(e) && e?.tipo === 'EJEMPLO') {
+      const c = document.createElement('div');
+      c.className = 'proximo-chips';
+      c.append(chip('EJEMPLO', 'px-ejemplo'));
+      caja.append(c);
+    }
     return caja;
   }
   const n = Math.round(e.proximo_min as number);
   caja.setAttribute('data-proximo', String(n));
   caja.setAttribute('role', 'group');
-  caja.setAttribute('aria-label', `Próximo camión, ESTIMADO, en unos ${n} minutos${e.tipo === 'EJEMPLO' ? ', con valores de EJEMPLO' : ''}`);
+  // D-80 H-01: con menos de 1 minuto es «llegando» y nunca un cero (la misma función en todas las pantallas).
+  const llega = esLlegando(n);
+  caja.setAttribute('aria-label', `Próximo camión, ESTIMADO, ${llega ? TEXTO_LLEGANDO : `en unos ${n} minutos`}${e.tipo === 'EJEMPLO' ? ', con valores de EJEMPLO' : ''}`);
 
   const anim = document.createElement('div');
   anim.className = 'proximo-anim';
@@ -43,7 +52,8 @@ export function crearProximo(entrada: Estimado | null): HTMLElement {
 
   const num = document.createElement('div');
   num.className = 'proximo-num';
-  num.innerHTML = `<span class="px-aprox">≈</span><b>${n}</b><span class="px-min">min</span>`;
+  if (llega) num.classList.add('proximo-llegando');
+  num.innerHTML = llega ? `<b>${TEXTO_LLEGANDO}</b>` : `<span class="px-aprox">≈</span><b>${n}</b><span class="px-min">min</span>`;
 
   const chips = document.createElement('div');
   chips.className = 'proximo-chips';

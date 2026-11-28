@@ -33,8 +33,8 @@
     const dur = sentido === 'IDA' ? d.dur_ida : d.dur_reg;
     const servicio = minutos(d.fin) - minutos(d.inicio);
     const t = ahora ? ahora.getHours() * 60 + ahora.getMinutes() : null;
-    if (t != null && (t < minutos(d.inicio) || t > minutos(d.fin)))
-      return { mostrable: false, motivo: 'Fuera del horario de servicio (' + d.inicio + '–' + d.fin + ')', tipo: r.tipo };
+    const fuera = { mostrable: false, motivo: 'Fuera del horario de servicio (' + d.inicio + '–' + d.fin + ')', tipo: r.tipo };
+    if (t != null && t < minutos(d.inicio)) return fuera;
     const salidas = d.unidades * d.vueltas_dia;
     const frecuencia = servicio / salidas;
     const tramos = Math.max(1, paradasTotal - 1);
@@ -54,6 +54,9 @@
       const k = Math.max(0, Math.ceil((desde - enRuta) / frecuencia));
       if (k * frecuencia <= servicio) proximo_min = Math.round(k * frecuencia + enRuta - desde);
     }
+    // D-80 H-07 (mismo arreglo que web/src/estimador.ts): después del cierre siguen los camiones que salieron antes del
+    // cierre; si ya no le falta ninguno a esta parada, sigue «Fuera del horario».
+    if (t != null && t > minutos(d.fin) && proximo_min == null) return fuera;
     return {
       mostrable: true, tipo: r.tipo, porTramo_s: Math.round(porTramo_s), enRuta_min: +enRuta.toFixed(1),
       frecuencia_min: +frecuencia.toFixed(1), espera, total, rango, proximo_min,
