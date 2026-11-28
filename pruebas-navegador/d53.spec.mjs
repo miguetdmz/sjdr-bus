@@ -176,13 +176,11 @@ test('d1–d4: un solo pie legal, verde, chico y sin fondo; avisos discretos; «
   expect(estilo.c).toBe(PRIMARIO);
   expect(estilo.f).toBe('rgba(0, 0, 0, 0)');
   expect(estilo.t).toBeLessThanOrEqual(10);
-  // d2: el pie no lo tapa nada con el menú cerrado; D-80 H-10: con el menú abierto queda debajo del menú (no encima de sus tarjetas).
+  // d2: el pie no lo tapa nada, con el menú cerrado y abierto.
   expect(await sinTapar(page, OSM_COPYRIGHT)).toBe(true);
   await abrirMenu(page);
-  expect(await sinTapar(page, OSM_COPYRIGHT)).toBe(false);
-  await page.keyboard.press('Escape');
-  await expect(page.locator('#hoja')).toHaveClass(/cerrada/);
   expect(await sinTapar(page, OSM_COPYRIGHT)).toBe(true);
+  await page.keyboard.press('Escape');
   // d3: aviso de paradas sin recuadro, verde y chico.
   await page.locator('#boton-paradas').click();
   const aviso = await page.locator('#aviso-paradas').evaluate((p) => ({ c: getComputedStyle(p).color, f: getComputedStyle(p).backgroundColor, t: parseFloat(getComputedStyle(p).fontSize) }));

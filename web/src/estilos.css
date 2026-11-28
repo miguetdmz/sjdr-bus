@@ -1073,8 +1073,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .app.cercana-con .ficha-est, .app.cercana-con .ficha-est.expl { max-height: calc(100% - 32px - (78px + var(--cercana-alto, 44px) + 8px)); }
 }
 
-/* H-10: el pie legal queda debajo del menú y del velo (antes se dibujaba encima de las tarjetas y de Calcula). */
-.app.menu-abierto .pie { z-index: 1140; }
 /* H-15: el foco de la bienvenida y del encabezado del detalle no dibuja un recuadro de más al enfocarlos por programa. */
 .bienvenida:focus, .enc-ruta:focus { outline: none; }
 

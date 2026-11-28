@@ -143,29 +143,17 @@ for (const [ancho, alto, ruta] of [[844, 390, 'U-001'], [932, 430, 'U-001'], [74
   });
 }
 
-// ───────────────────────────── H-10 ─────────────────────────────
-test('fb-04 (H-10): con el menú abierto el pie legal queda debajo del menú; sus enlaces abren en otra pestaña', async ({ browser }) => {
-  for (const [ancho, alto, movil] of [[390, 844, true], [320, 658, true], [1280, 800, false]]) {
-    const { ctx, page } = await abrir(browser, { ancho, alto, movil });
-    await page.locator('#boton-menu').click();
-    await page.waitForTimeout(450);
-    const r = await page.evaluate(() => {
-      const pie = document.querySelector('#pie').getBoundingClientRect();
-      const x = Math.min(pie.x + 60, 200), y = pie.y + pie.height / 2;
-      const arriba = document.elementsFromPoint(x, y)[0];
-      return { y, quien: arriba?.id || arriba?.className || arriba?.tagName, esPie: !!arriba?.closest('#pie'), zPie: getComputedStyle(document.querySelector('#pie')).zIndex, zHoja: getComputedStyle(document.querySelector('#hoja')).zIndex };
-    });
-    expect(r.esPie, `${ancho}: sobre el pie (${r.quien}) está el pie mismo: z pie ${r.zPie}, z hoja ${r.zHoja}`).toBe(false);
-    await page.keyboard.press('Escape');
-    await page.waitForTimeout(400);
-    const enlaces = await page.locator('#pie a').evaluateAll((as) => as.map((a) => ({ t: a.textContent, target: a.target, rel: a.rel })));
-    expect(enlaces.length).toBeGreaterThanOrEqual(2);
-    for (const e of enlaces) {
-      expect(e.target, e.t).toBe('_blank');
-      expect(e.rel, e.t).toContain('noopener');
-    }
-    await ctx.close();
+// ───────────────────────────── H-10 (solo el enlace) ─────────────────────────────
+// El encimado del pie sobre el menú queda como pregunta para Miguel (regla 6: la atribución de OSM visible en todo momento).
+test('fb-04 (H-10): los enlaces del pie abren en otra pestaña (no sacan de la app)', async ({ browser }) => {
+  const { ctx, page } = await abrir(browser);
+  const enlaces = await page.locator('#pie a').evaluateAll((as) => as.map((a) => ({ t: a.textContent, target: a.target, rel: a.rel })));
+  expect(enlaces.length).toBeGreaterThanOrEqual(2);
+  for (const e of enlaces) {
+    expect(e.target, e.t).toBe('_blank');
+    expect(e.rel, e.t).toContain('noopener');
   }
+  await ctx.close();
 });
 
 // ───────────────────────────── H-15 ─────────────────────────────

@@ -105,7 +105,7 @@ Todo se **agregó al final** de `web/src/estilos.css`; ninguna regla se borró (
   `.cn-pie-fila`, `.cn-pie-txt`, `.cn-nombre { min-width: 0 }`, `.cn-cab.cn-sin-dist .cn-dist`, `.cn-cab.cn-sin-ico .cn-ico`, `.cn-lejos` (`[hidden]`),
   `.cercana[data-abierto="true"]` (`.cn-cab`, `.cn-ico`, `.cn-nombre`, `.cn-chev`, `.cn-pie`, `.cn-primera`), `.cn-mas { color }` (de primario a suave),
   `.ficha-est { display: flex }`, `.ficha-est > .ficha-est-cab, .ficha-est > .cam`, `.ficha-est > .ficha-cuerpo`, `.ficha-cuerpo > *`,
-  `.app.cercana-con .ficha-est.expl` (teléfono) y `.app.cercana-con .ficha-est, … .expl` (computadora), `.app.menu-abierto .pie { z-index: 1140 }`,
+  `.app.cercana-con .ficha-est.expl` (teléfono) y `.app.cercana-con .ficha-est, … .expl` (computadora),
   `.bienvenida:focus, .enc-ruta:focus`, `.calc-ruta small.incierta`.
 - **Se quedan igual (siguen en uso):** `.ficha-est`, `.ficha-est > *`, `.ficha-est.expl`, `.ficha-est-cab`, `.ficha-enlaces`, `.cam`, `.cam-pie`, `.ficha-bus-pie`, `.pie`,
   `.cn-pie svg`, `.cn-apie`, `.cn-sin`, `.cn-chips`. La comprobación de que ninguno se perdió es la suite completa de navegador (ver `correcciones-fable.md`).
