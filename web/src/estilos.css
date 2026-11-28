@@ -562,3 +562,77 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .parada-num.inicio span { background: var(--primario); color: #fff; border-color: #fff; }
 .parada-num.fin span { background: #a8432a; color: #fff; border-color: #fff; }
 .parada-num.elegida span { background: var(--tinta); color: #fff; border-color: #fff; transform: scale(1.3); }
+
+/* ════════════════════════════════════════════════════════════════════════════
+   D-77 · v0.9 parte 2 (maqueta aprobada: docs/maquetas/integral/app.css y comun/proximo.css): ficha de
+   parada con el «próximo camión». Solo se AGREGA (lección 13).
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* «Próximo camión» (componente compartido). */
+.proximo { display: grid; gap: 2px; }
+.proximo-fila { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.proximo-anim { position: relative; width: 64px; height: 36px; flex: none; }
+.px-via { position: absolute; left: 2px; right: 8px; top: 50%; border-top: 2px dashed color-mix(in srgb, var(--primario, #0d7a72) 45%, transparent); }
+.px-parada { position: absolute; right: 0; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%;
+  background: #fff; border: 3px solid var(--primario, #0d7a72); box-sizing: border-box; }
+.px-bus { position: absolute; left: 0; top: 50%; width: 28px; height: 28px; margin-top: -14px; border-radius: 9px;
+  background: var(--primario, #0d7a72); color: #fff; display: grid; place-items: center;
+  box-shadow: 0 3px 8px rgba(13, 122, 114, .35); animation: px-llega 2.8s ease-in-out infinite; }
+.px-bus svg { width: 18px; height: 18px; }
+/* 0 % y 100 %: invisible → el reinicio no se ve (lección 5). 22 px = llega junto a la parada, sin pasarse. */
+@keyframes px-llega {
+  0%   { transform: translateX(0);    opacity: 0; }
+  15%  { transform: translateX(4px);  opacity: 1; }
+  70%  { transform: translateX(22px); opacity: 1; }
+  88%  { transform: translateX(22px); opacity: 1; }
+  100% { transform: translateX(22px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .px-bus { animation: none; transform: translateX(22px); opacity: 1; } }
+.proximo-num { display: flex; align-items: baseline; gap: 4px; color: var(--tinta, #12262d); line-height: 1; }
+.proximo-num b { font-size: 44px; font-weight: 800; letter-spacing: -1px; }
+.px-aprox { font-size: 26px; font-weight: 700; }
+.px-min { font-size: 18px; font-weight: 700; }
+.proximo-chips { display: flex; gap: 6px; align-items: center; }
+.px-chip { font-size: 10.5px; font-weight: 800; letter-spacing: .6px; padding: 2px 7px; border-radius: 999px; }
+.px-estimado { background: #fdf1dc; color: #8a5a00; border: 1px solid #f0d49a; }
+.px-ejemplo { color: #8a5a00; border: 1px dashed #c9962c; }
+.proximo-motivo { margin: 0; font-size: 15px; font-weight: 700; color: var(--tinta, #12262d); }
+
+/* Ficha de parada: abajo, sobre el mapa, en el lugar del aviso de la ruta. */
+.ficha-est {
+  position: absolute; z-index: 1100; left: 12px; right: 12px; bottom: calc(var(--abajo) + 44px);
+  max-height: calc(100% - var(--abajo) - 44px - 236px); overflow-y: auto; padding: 10px 14px 12px; border-radius: 22px;
+  background: var(--tarjeta); box-shadow: var(--sombra); display: grid; gap: 8px; overscroll-behavior: contain;
+}
+.ficha-est > * { min-width: 0; }
+.ficha-est-cab { display: flex; align-items: center; gap: 10px; }
+.ficha-orden { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--primario); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 13px; }
+.ficha-est-titulo { flex: 1; min-width: 0; }
+.ficha-est-titulo b { display: block; font-size: 10.2px; line-height: 1.25; overflow-wrap: anywhere; }
+.ficha-est .cerrar { background: var(--fondo); }
+.formula { padding: 10px 12px; border-radius: 14px; background: var(--primario-suave); font-size: 12.5px; line-height: 1.4; }
+.formula ol { margin: 6px 0; padding-left: 18px; display: grid; gap: 4px; }
+.formula small { display: block; margin-top: 6px; color: var(--suave); font-size: 11px; }
+.formula-frec, .formula-rango { margin: 6px 0 0; }
+/* Explicación abierta: la ficha crece hasta ~85 % del alto, sin pasar bajo la barra de arriba (sin transición). */
+.ficha-est.expl { max-height: min(85%, calc(100% - var(--abajo) - 44px - 80px)); }
+.ficha-enlaces { display: flex; flex-wrap: wrap; gap: 0 14px; margin: -4px 0 -6px; }
+/* Mini iconos de la ficha (ajuste 1): «5/29», sentido (flecha) e insignia. */
+.ficha-minis { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; margin-top: 4px; }
+.mini-orden { display: inline-flex; align-items: center; gap: 3px; padding: 1px 7px 1px 5px; border-radius: 999px; background: var(--primario-suave); color: var(--primario); font-size: 11.5px; line-height: 1.3; }
+.mini-orden b { font-weight: 800; }
+.mini-sentido { display: inline-grid; place-items: center; width: 24px; height: 20px; border-radius: 999px; background: var(--primario-suave); color: var(--primario); }
+.mini-insignia { padding: 1px 8px; border-radius: 999px; background: var(--primario); color: #fff; font-size: 11.5px; font-weight: 800; line-height: 1.3; letter-spacing: -0.02em; }
+.insumos { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 4px; font-size: 12px; }
+.insumo-nota { color: var(--suave); font-size: 11.5px; line-height: 1.3; }
+
+@media (min-width: 768px) and (min-height: 501px) {
+  .ficha-est { left: 50%; right: auto; width: 440px; transform: translateX(-50%); bottom: 32px; max-height: calc(100% - 120px); }
+  .ficha-est.expl { max-height: calc(100% - 120px); }
+  /* Con el menú abierto el mapa empieza a 400 px (v0.8): la ficha se centra en lo que queda de mapa. */
+  .app.menu-abierto .ficha-est { left: calc(400px + (100% - 400px) / 2); }
+}
+@media (max-height: 500px) {
+  .ficha-est { left: max(12px, env(safe-area-inset-left)); right: auto; width: 320px; bottom: calc(var(--abajo) + 26px); max-height: calc(100% - 80px); }
+  .ficha-est.expl { max-height: calc(100% - 80px); }
+}

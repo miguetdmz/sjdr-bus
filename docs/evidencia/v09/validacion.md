@@ -31,3 +31,24 @@ Nueve pruebas de v0.8 revisaban cosas que la maqueta aprobada cambia o que solo 
   cuando el sentido no tiene trazo; esas pruebas usan `conZonas()` (`pruebas-navegador/v09-ayuda.mjs`), que sirve los
   mismos datos reales con todos los sentidos «sin trazo». Así el camino de las zonas sigue vigilado.
 - `scripts/pruebas/detalle.test.mjs`: revisa el nuevo lugar del código (`rutas-mapa.ts`) y que toda línea sea punteada.
+
+## Parte 2 · ficha de parada (`pruebas-navegador/v09-parte2.spec.mjs`, 12 pruebas; `scripts/pruebas/estimador.test.mjs`, 5 pruebas)
+| Defecto puesto | Compilación | Antes del arreglo fallaban |
+|---|---|---|
+| P2-A · el próximo se trunca en vez de redondear (`floor`) | OK (código 0) | 3 de 12 (p2-a, p2-b, p2-f) |
+| P2-B · el rango «Puede variar de 0 a N min» sale a la vista | OK | 2 de 12 (p2-c, p2-i a 320 px) |
+| P2-C · sin dato sale «≈ 0 min» | OK | 2 de 12 (p2-d, p2-e) |
+| P2-D · se ve el código de parada (P-xxxx) | OK | 2 de 12 (p2-a, p2-i a 320 px) |
+| P2-E · la vuelta usa la duración de la ida | OK | 1 de 12 (p2-b) |
+| N5 · el rango se redondea hacia arriba | (script) | 2 de 5 (`estimador.test.mjs`) |
+| N6 · a las 22:00 en punto ya no hay servicio | (script) | 1 de 5 |
+| N7 · las posiciones usan una unidad de más | (script) | 1 de 5 |
+
+Dos defectos mal puestos que la validación destapó (lección 15), ya corregidos:
+- P2-C, primera versión: no compilaba (código 2): **la corrida no contó**; se reescribió para que compile y entonces falló 2 de 12.
+- P2-E, primera versión: pasaba 0 de 12 con el defecto puesto porque la parada elegida (la 3) daba el mismo minuto con 18
+  que con 20 min de duración (12.8 y 13.0 redondean a 13). La prueba p2-b ahora elige una parada donde los 18 min de la
+  vuelta se noten contra los 20 de la ida y exige que exista; con el defecto falla 1 de 12.
+
+Oráculo de los números: calculados a mano con la fórmula de HANDOFF §5.2 (en el encabezado de la prueba), no con el
+código de la app; además `estimador.test.mjs` compara la app contra la maqueta aprobada en 6 552 combinaciones.

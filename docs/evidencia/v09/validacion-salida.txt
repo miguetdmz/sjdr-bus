@@ -22,3 +22,26 @@ N1 trazos-app: rutas en otro orden que routes.txt → ℹ tests 5 ℹ fail 1
 N2 trazos-app: la vuelta copia el trazo de la ida → ℹ tests 5 ℹ fail 1 
 N3 estimador-app: un DATO sin fuente se acepta → ℹ tests 5 ℹ fail 1 
 N4 config: la unidad de la R1 deja de ser DATO → ℹ tests 5 ℹ fail 3 
+P2-A el número es el de la maqueta menos 1 (round → floor): compilación OK (código 0); antes del arreglo fallaban 3 de 12 en pruebas-navegador/v09-parte2.spec.mjs
+    pruebas-navegador/v09-parte2.spec.mjs:53:1 › p2-a: al tocar la parada 5 de la R1 sale «≈ 1
+    pruebas-navegador/v09-parte2.spec.mjs:72:1 › p2-b: cada sentido con su cálculo: la vuelta
+    pruebas-navegador/v09-parte2.spec.mjs:137:1 › p2-f: el número cambia con la hora
+P2-B el rango sale a la vista en la ficha: compilación OK (código 0); antes del arreglo fallaban 2 de 12 en pruebas-navegador/v09-parte2.spec.mjs
+    pruebas-navegador/v09-parte2.spec.mjs:86:1 › p2-c: el rango solo va dentro de «¿Cómo se ca
+    pruebas-navegador/v09-parte2.spec.mjs:172:5 › p2-i 320 × 658 › la ficha cabe en la pantall
+P2-C sin dato sale «≈ 0 min»: compilación OK (código 0); antes del arreglo fallaban 0 de 12 en pruebas-navegador/v09-parte2.spec.mjs
+    
+P2-D se ve el código de parada: compilación OK (código 0); antes del arreglo fallaban 2 de 12 en pruebas-navegador/v09-parte2.spec.mjs
+    pruebas-navegador/v09-parte2.spec.mjs:53:1 › p2-a: al tocar la parada 5 de la R1 sale «≈ 1
+    pruebas-navegador/v09-parte2.spec.mjs:172:5 › p2-i 320 × 658 › la ficha cabe en la pantall
+P2-E el sentido de la vuelta usa la duración de la ida: compilación OK (código 0); antes del arreglo fallaban 0 de 12 en pruebas-navegador/v09-parte2.spec.mjs
+    
+P2-C sin dato sale «≈ 0 min»: la compilación NO salió con código 0 (2); la corrida no cuenta
+P2-C sin dato sale «≈ 0 min»: compilación OK (código 0); antes del arreglo fallaban 2 de 12 en pruebas-navegador/v09-parte2.spec.mjs
+    pruebas-navegador/v09-parte2.spec.mjs:117:1 › p2-d: sin dato
+    pruebas-navegador/v09-parte2.spec.mjs:132:1 › p2-e: fuera del horario de servicio
+P2-E (rehecho) la vuelta usa la duración de la ida: compilación OK (código 0); antes del arreglo fallaban 1 de 12 en pruebas-navegador/v09-parte2.spec.mjs
+    pruebas-navegador/v09-parte2.spec.mjs:72:1 › p2-b: cada sentido con su cálculo: la vuelta
+N5 estimador.ts: el rango se redondea hacia arriba → ℹ tests 5 ℹ fail 2 
+N6 estimador.ts: a las 22:00 en punto ya no hay servicio → ℹ tests 5 ℹ fail 1 
+N7 estimador.ts: las posiciones usan la frecuencia con una unidad de más → ℹ tests 5 ℹ fail 1 

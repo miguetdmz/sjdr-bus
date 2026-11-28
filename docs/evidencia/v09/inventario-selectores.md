@@ -13,3 +13,15 @@ borradas 0). Cada parte agrega su bloque, con la maqueta aprobada (`docs/maqueta
 
 Cambia el aspecto de lo que ya existía (como en la maqueta aprobada): `.detalle-filas .fila dd` (14 px) y
 `.detalle-filas .etiqueta` (9 px) afectan al detalle de la ruta; no tocan la primera pantalla.
+
+## Parte 2 · ficha de parada con «próximo camión» (agregados al final)
+`.proximo`, `.proximo-fila`, `.proximo-anim`, `.px-via`, `.px-parada`, `.px-bus`, `.px-bus svg`, `@keyframes px-llega`,
+`.px-bus` (reducir movimiento), `.proximo-num`, `.proximo-num b`, `.px-aprox`, `.px-min`, `.proximo-chips`, `.px-chip`,
+`.px-estimado`, `.px-ejemplo`, `.proximo-motivo`, `.ficha-est`, `.ficha-est > *`, `.ficha-est-cab`, `.ficha-orden`,
+`.ficha-est-titulo`, `.ficha-est-titulo b`, `.ficha-est .cerrar`, `.formula`, `.formula ol`, `.formula small`,
+`.formula-frec, .formula-rango`, `.ficha-est.expl`, `.ficha-enlaces`, `.ficha-minis`, `.mini-orden`, `.mini-orden b`,
+`.mini-sentido`, `.mini-insignia`, `.insumos`, `.insumo-nota`, y dos `@media` (computadora y teléfono acostado) para
+`.ficha-est`, `.ficha-est.expl` y `.app.menu-abierto .ficha-est`.
+Diferencia con la maqueta (a propósito): con el menú abierto en computadora la ficha se centra en lo que queda de mapa
+a partir de 400 px (el menú de v0.8), no de 416 px (el panel flotante de la maqueta, que es la parte 6).
+Borradas: 0 (`git diff --numstat web/src/estilos.css`).

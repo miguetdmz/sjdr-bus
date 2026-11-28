@@ -1,11 +1,12 @@
 // Ayudas de las capturas y comparaciones de v0.9 (D-77): la app compilada contra la maqueta aprobada.
 import { chromium } from '@playwright/test';
 import { fileURLToPath } from 'node:url';
+import { fijarHora, mapaQuieto } from '../../../pruebas-navegador/v09-ayuda.mjs';
 
 export const RAIZ = fileURLToPath(new URL('../../../', import.meta.url));
 export const APP = process.env.APP_URL ?? 'http://localhost:4318/';
 export const MAQUETA = `file://${RAIZ}docs/maquetas/integral/app.html`;
-export const HORA = new Date('2026-11-27T11:55:00-06:00'); // la hora fija de las vistas de la maqueta (11:55)
+export const HORA = '11:55'; // la hora fija de las vistas de la maqueta (11:55 del 27 nov 2026, México)
 
 export async function abrir({ ancho = 390, alto = 844, bienvenida = true } = {}) {
   const navegador = await chromium.launch();
@@ -16,12 +17,13 @@ export async function abrir({ ancho = 390, alto = 844, bienvenida = true } = {})
   });
   await ctx.route(/tile\.openstreetmap\.org/, (r) => r.abort());
   const page = await ctx.newPage();
-  await page.clock.setFixedTime(HORA);
+  await fijarHora(page, HORA, { corre: false });
   return { navegador, ctx, page };
 }
 
-export async function abrirApp(opts) {
+export async function abrirApp(opts = {}) {
   const x = await abrir(opts);
+  if (opts.preparar) await opts.preparar(x.page); // p. ej. servir otra configuración del estimador
   await x.page.goto(APP);
   await x.page.waitForLoadState('networkidle');
   return x;
@@ -43,4 +45,5 @@ export async function elegirRutaApp(page, id, { menu = true } = {}) {
   await page.locator(`#tarjetas .tarjeta-ruta[data-ruta="${id}"]`).click();
   await page.waitForTimeout(700);
   if (!menu) { await page.keyboard.press('Escape'); await page.waitForTimeout(700); }
+  await mapaQuieto(page);
 }

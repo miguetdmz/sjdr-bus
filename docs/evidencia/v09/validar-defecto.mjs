@@ -2,21 +2,21 @@
 // Validación con el defecto puesto (lecciones 15 y 17): cambia UN texto de un archivo, compila (si la
 // compilación no sale con código 0 la corrida NO cuenta), corre la prueba indicada, cuenta fallas y
 // SIEMPRE restaura el archivo y vuelve a compilar.
-// Uso: node docs/evidencia/v09/validar-defecto.mjs '<json>'   con {nombre, archivo, de, a, spec, filtro?}
+// Uso: node docs/evidencia/v09/validar-defecto.mjs '<json>'   con {nombre, archivo, de, a | cambios:[[de, a], …], spec, filtro?}
 import { readFileSync, writeFileSync, appendFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const raiz = fileURLToPath(new URL('../../../', import.meta.url));
-const { nombre, archivo, de, a, spec, filtro } = JSON.parse(process.argv[2]);
+const { nombre, archivo, de, a, cambios, spec, filtro } = JSON.parse(process.argv[2]);
+const lista = cambios ?? [[de, a]]; // uno o varios cambios [texto, reemplazo]
 const ruta = raiz + archivo;
 const original = readFileSync(ruta, 'utf8');
-const veces = original.split(de).length - 1;
-if (veces < 1) { console.error(`El texto del defecto no está en ${archivo}`); process.exit(2); }
+for (const [x] of lista) if (!original.includes(x)) { console.error(`El texto del defecto no está en ${archivo}: ${x.slice(0, 60)}`); process.exit(2); }
 const correr = (cmd, args) => spawnSync(cmd, args, { cwd: raiz, encoding: 'utf8', maxBuffer: 1e8 });
 let resultado;
 try {
-  writeFileSync(ruta, original.split(de).join(a));
+  writeFileSync(ruta, lista.reduce((txt, [x, y]) => txt.split(x).join(y), original));
   const c = correr('npm', ['run', 'build']);
   if (c.status !== 0) {
     resultado = `${nombre}: la compilación NO salió con código 0 (${c.status}); la corrida no cuenta`;

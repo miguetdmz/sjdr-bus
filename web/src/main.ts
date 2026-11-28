@@ -25,6 +25,7 @@ import type { NombreSentido } from './detalle';
 import { cargarEstimador, type Config } from './config';
 import { cargarTrazos, type DatosTrazos, type NombreSentidoDatos } from './trazos';
 import { montarRutas } from './rutas-mapa';
+import { montarFicha } from './ficha-est';
 import {
   ICONO_ACTUALIZAR,
   ICONO_BUS_CHICO,
@@ -127,7 +128,8 @@ function margenesFicha(): { arriba: L.Point; abajo: L.Point } {
   const b = barra.getBoundingClientRect();
   const arriba = b.bottom > m.top ? b.bottom - m.top : 0;
   const izquierda = panelAbierto() ? Math.max(0, hoja.getBoundingClientRect().right - m.left) : 0;
-  const abajo = chip.hidden ? 40 : m.bottom - chip.getBoundingClientRect().top;
+  // Con la ficha de una parada abierta, lo de abajo es la ficha (D-77 v0.9); si no, el aviso de la ruta.
+  const abajo = !fichaEl.hidden ? m.bottom - fichaEl.getBoundingClientRect().top : chip.hidden ? 40 : m.bottom - chip.getBoundingClientRect().top;
   return { arriba: L.point(izquierda + 16, arriba + 16), abajo: L.point(16, abajo + 16) };
 }
 
@@ -174,7 +176,19 @@ const colores = new Map<string, ColorTarjeta>();
 let trazos: DatosTrazos | null = null;
 const config: Config = {};
 const claveSentido = (): NombreSentidoDatos => (estado.sentido === 'ida' ? 'IDA' : 'REGRESO');
-const rutasUI = montarRutas({ mapa, config, trazos: () => trazos });
+const rutasUI = montarRutas({ mapa, config, trazos: () => trazos, alParada: (orden) => abrirParada(orden) });
+// D-77 v0.9 parte 2: la ficha de la parada con el «próximo camión» (reloj real; nada en vivo, todo ESTIMADO).
+const fichaEl = document.querySelector<HTMLElement>('#ficha-est')!;
+const estUI = montarFicha({
+  cont: fichaEl,
+  config,
+  ahora: () => new Date(),
+  colorRuta: (id) => colores.get(id),
+  alCerrar: () => {
+    rutasUI.resaltar(null);
+    chip.hidden = !estado.ruta || panelAbierto();
+  },
+});
 // ¿La ruta elegida tiene trazo en este sentido? Entonces se dibuja su trazo y sus paradas, no las zonas de D-50.
 const rutaConTrazo = (): boolean => !!estado.ruta && rutasUI.sentido(estado.ruta.route_id, claveSentido())?.estado === 'con trazo';
 
@@ -511,6 +525,7 @@ function ponerChip(ruta: Ruta | null): void {
 let osmEstabaActiva = false;
 function mostrarRuta(): void {
   const ruta = estado.ruta;
+  estUI.cerrarSinAviso();
   rutasUI.limpiar();
   ponerChip(ruta);
   chip.hidden = !ruta || panelAbierto();
@@ -560,6 +575,46 @@ function mostrarRuta(): void {
   }
 }
 
+// --- D-77 v0.9 parte 2: tocar una parada (en el mapa o en la lista) abre su ficha con el «próximo camión» ---
+function quitarPanelEnTelefono(): void {
+  if (panelAbierto() && !escritorio()) ponerPanel(false, false);
+}
+
+// La parada elegida nunca queda bajo la barra, el menú o la ficha. Si un acercamiento animado sigue en
+// curso se espera a que termine (como encuadrar e irAParada, lección de D-56 fase 2).
+function asegurarVisible(punto: L.LatLng): void {
+  if ((mapa as unknown as { _animatingZoom?: boolean })._animatingZoom) {
+    mapa.once('zoomend', () => asegurarVisible(punto));
+    return;
+  }
+  mapa.invalidateSize();
+  const m = document.querySelector<HTMLElement>('#mapa')!.getBoundingClientRect();
+  const p = mapa.latLngToContainerPoint(punto);
+  const arriba = barra.getBoundingClientRect().bottom - m.top + 24;
+  const abajo = (fichaEl.hidden ? m.bottom : fichaEl.getBoundingClientRect().top) - m.top - 28;
+  const izquierda = panelAbierto() ? hoja.getBoundingClientRect().right - m.left + 20 : 24;
+  const dx = p.x < izquierda ? p.x - izquierda : p.x > m.width - 70 ? p.x - (m.width - 70) : 0;
+  const dy = p.y < arriba ? p.y - arriba : p.y > abajo ? p.y - abajo : 0;
+  if (dx || dy) mapa.panBy([dx, dy]);
+}
+
+function abrirParada(orden: number): void {
+  const ruta = estado.ruta;
+  if (!ruta) return;
+  const d = rutasUI.sentido(ruta.route_id, claveSentido());
+  if (!d) return;
+  quitarPanelEnTelefono();
+  chip.hidden = true;
+  // Un encuadre pendiente de la ruta (330 ms) alejaría el mapa y dejaría la parada fuera de la vista.
+  window.clearTimeout(encuadrePendiente);
+  estUI.abrirParada({ route_id: ruta.route_id, insignia: insignia(ruta) }, claveSentido(), d, orden);
+  rutasUI.resaltar(orden);
+  const punto = rutasUI.puntoParada(orden);
+  window.requestAnimationFrame(() => {
+    if (punto) asegurarVisible(punto);
+  });
+}
+
 // --- Menú lateral izquierdo (D-48): el mismo en teléfono y en computadora ----
 // Cerrado al cargar: el mapa ocupa toda la pantalla (D-53, 5). Lo abren ☰,
 // «¿A dónde quieres ir?» y «Ver detalle»; lo cierran su botón, Esc o el velo.
@@ -580,7 +635,7 @@ function ponerPanel(abierto: boolean, enfocar = true): void {
   window.setTimeout(() => mapa.invalidateSize(), 320);
   hoja.toggleAttribute('inert', !abierto);
   velo.hidden = !abierto;
-  chip.hidden = abierto || !estado.ruta;
+  chip.hidden = abierto || !estado.ruta || estUI.abierta();
   botonMenu.setAttribute('aria-expanded', String(abierto));
   if (abierto && enfocar) cerrarMenu.focus({ preventScroll: true });
 }
