@@ -218,7 +218,7 @@ for (const [nombre, ubicacion] of LEJOS) {
     const { ctx, page } = await abrir(browser, { ubicacion });
     await expect(capsula(page)).toBeVisible();
     const t = (await page.locator('#cercana').innerText()).replace(/\s+/g, ' ');
-    expect(t).toMatch(/Ninguna parada a menos de 1\.5 km/);
+    expect(t).toMatch(/Ninguna parada a menos de 1,5 km/);
     expect(t).not.toMatch(/\d+\s*min|\d\s*km ·|dato por capturar|llegando/i);
     await expect(page.locator('#cercana-cab')).toBeHidden();
     await expect(page.locator('#cercana')).toHaveAttribute('data-estado', 'lejos');

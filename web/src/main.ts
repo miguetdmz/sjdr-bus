@@ -946,6 +946,15 @@ function acomodarControles(): void {
 }
 acomodarControles();
 acostado.addEventListener('change', acomodarControles);
+// D-80 H-12: al girar el teléfono con la ficha del camión abierta, el mapa se recorre para que el camión quede libre (no bajo la ficha).
+acostado.addEventListener('change', () => {
+  window.setTimeout(() => {
+    const s = estUI.sesion();
+    if (!s || s.modo !== 'bus' || !s.info) return;
+    mapa.invalidateSize();
+    asegurarVisible(L.latLng(s.info.ll[0], s.info.ll[1]), true);
+  }, 350);
+});
 
 // --- D-79 (aprobada por Miguel, 27 nov 2026): «Tu parada más cercana» ----------------------------------------------------
 // Sin ubicación: la pastilla «Activa tu ubicación» bajo el buscador (hace lo mismo que el círculo). Con ella: la cápsula y su

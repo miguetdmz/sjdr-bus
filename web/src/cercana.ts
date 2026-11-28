@@ -220,7 +220,7 @@ export function montarCercana(o: MontajeCercana) {
   chev.innerHTML = SVG_CHEV;
   cab.append(ico, nombreP, pie, primera, chev);
   // D-80 H-03: fuera de las paradas con punto (más de 1500 m, el mismo tope que «Calcula tu ruta») no se inventa una parada «cercana».
-  const lejos = el('p', 'cn-lejos', `Ninguna parada a menos de ${(RADIO_SALIDA_M / 1000).toFixed(1)} km`);
+  const lejos = el('p', 'cn-lejos', `Ninguna parada a menos de ${(RADIO_SALIDA_M / 1000).toFixed(1).replace('.', ',')} km`);
   lejos.id = 'cercana-lejos';
   lejos.setAttribute('role', 'status');
   lejos.hidden = true;
@@ -459,6 +459,7 @@ export function montarCercana(o: MontajeCercana) {
     if (v === abierto) return;
     abierto = v;
     raiz.dataset.abierto = String(v);
+    app.classList.toggle('cn-abierta', v); // D-80 R-03: con poco alto el tablero abierto aparta el aviso de la ruta
     cab.setAttribute('aria-expanded', String(v));
     pintar({ animarEntrada: v });
     if (v) filas.forEach((f, k) => entrarFila(f, items.findIndex((i) => i.k === k), 120));

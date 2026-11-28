@@ -202,7 +202,7 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
     const hacia = bonito(ult[ult.length - 1].nombre);
     const sel = !!elegida && elegida.ruta.route_id === o.ruta.route_id && elegida.sentido === o.sentido;
     // D-80 H-06: si después de tu parada hay paradas SIN PUNTO no se sabe si te acerca: no se afirma que «no te acerca».
-    const incierta = !o.directa && (o.sinPuntoDespues ?? 0) > 0;
+    const incierta = !o.directa && o.finalSinPunto === true;
     return `<button type="button" class="calc-ruta${sel ? ' sel' : ''}${o.directa ? '' : incierta ? ' no incierta' : ' no'}" data-ruta="${i}">
         <span class="calc-camion" style="--c:${col.fondo};--ct:${col.texto}">${BUS}<strong>${esc(o.ruta.insignia)}</strong></span>
         <span class="calc-ruta-txt"><b>${esc(o.ruta.nombre)}</b>
@@ -321,8 +321,8 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
       const usados = elegida ? [elegida] : opciones.filter((o) => o.directa);
       const nivel = nivelDe(usados);
       // D-80 H-06: las que pasan por tu parada y todavía tienen paradas sin punto después de ella van aparte (no se sabe si te acercan).
-      const inciertas = opciones.map((o, i) => ({ o, i })).filter((x) => !x.o.directa && (x.o.sinPuntoDespues ?? 0) > 0);
-      const otras = opciones.map((o, i) => ({ o, i })).filter((x) => !x.o.directa && !((x.o.sinPuntoDespues ?? 0) > 0));
+      const inciertas = opciones.map((o, i) => ({ o, i })).filter((x) => !x.o.directa && x.o.finalSinPunto === true);
+      const otras = opciones.map((o, i) => ({ o, i })).filter((x) => !x.o.directa && !(x.o.finalSinPunto === true));
       h = `<div class="calc-destino-ok"><span class="calc-mini">Destino</span> <b>${esc(plan.destino.nombre)}</b>
             <span class="calc-etq" title="Nivel ${nivel} (ver «¿Cómo se calcula?»)">ESTIMADO</span></div>
           <button type="button" class="calc-parada${S.abierta ? ' abierta' : ''}" data-acc="parada" aria-expanded="${S.abierta}"${elegida ? ' aria-label="Tu parada: toca para cambiar de ruta"' : ''}>

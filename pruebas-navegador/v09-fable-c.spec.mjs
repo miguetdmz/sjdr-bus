@@ -30,27 +30,27 @@ async function aCentral(page) {
   await page.locator('.calc-lugar', { hasText: 'Central de Autobuses' }).first().click();
   await expect(page.locator('.calc-parada')).toBeVisible();
 }
-test('fb-11 (H-06): Calcula no dice «no te acerca» de una ruta cuya parte final aún no tiene punto: la pone aparte («su final aún no está en el mapa»)', async ({ browser }) => {
+test('fb-11 (H-06, R-01): «su final aún no está en el mapa» solo en las rutas cuya ÚLTIMA parada no tiene punto (R5, R11 y R28); el resto se evalúa como antes', async ({ browser }) => {
   const { ctx, page } = await abrir(browser, { ubicacion: YO });
   await aCentral(page);
   await page.locator('.calc-parada').click();
-  const t = await page.locator('.calc-rutas').innerText();
-  // R11, R5 y R28 tienen paradas SIN PUNTO después de la tuya: no se afirma que no acercan
+  // Solo R5, R11 y R28 tienen el final («HIDALGO») sin punto
+  const inciertas = await page.locator('.calc-ruta.incierta strong').allInnerTexts();
+  expect([...new Set(inciertas)].sort(), 'solo estas llevan la frase').toEqual(['R11', 'R28', 'R5']);
   for (const ins of ['R11', 'R5', 'R28']) {
-    const tarjeta = page.locator('.calc-ruta', { has: page.locator('strong', { hasText: new RegExp(`^${ins}$`) }) }).first();
-    await expect(tarjeta, `${ins} sale en la lista`).toBeVisible();
+    const tarjeta = page.locator('.calc-ruta.incierta', { has: page.locator('strong', { hasText: new RegExp(`^${ins}$`) }) }).first();
     const txt = await tarjeta.innerText();
     expect(txt, ins).not.toMatch(/no te acerca/i);
     expect(txt, ins).toContain('Pasa aquí; su final aún no está en el mapa');
-    await expect(tarjeta).toHaveClass(/incierta/);
   }
-  expect(t).toContain('su final aún no está en el mapa');
-  // el botón de «sin acercarte» solo cuenta las que de verdad no acercan
-  const otras = await page.locator('[data-acc="otras"]').allInnerTexts();
-  if (otras.length) {
-    await page.locator('[data-acc="otras"]').click();
-    for (const c of await page.locator('.calc-ruta.no:not(.incierta)').all()) expect(await c.innerText()).toMatch(/no te acerca/);
-  }
+  // las demás (R1, R2, R4, …) vuelven al grupo «sin acercarte» y dicen «no te acerca»
+  const boton = page.locator('[data-acc="otras"]');
+  await expect(boton).toBeVisible();
+  await boton.click();
+  const otras = await page.locator('.calc-ruta.no:not(.incierta)').allInnerTexts();
+  expect(otras.length, 'el grupo «sin acercarte» se vuelve a llenar').toBeGreaterThanOrEqual(5);
+  for (const t of otras) expect(t).toMatch(/no te acerca/);
+  expect((await page.locator('.calc-ruta.incierta').allInnerTexts()).join()).not.toMatch(/no te acerca/);
   await ctx.close();
 });
 test('fb-11b (H-06): el tablero y Calcula no se contradicen: lo que el tablero da como «→ Central de Autobuses» no sale en Calcula como «no te acerca»', async ({ browser }) => {

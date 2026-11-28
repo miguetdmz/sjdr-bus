@@ -1089,3 +1089,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (max-height: 500px) and (orientation: landscape) {
   .ficha-est, .ficha-est.expl { max-height: calc(100% - var(--abajo) - 26px - (var(--arriba) + 52px + 8px)); }
 }
+
+/* R-02: el cuerpo desplazable avisa que hay más abajo (sombra que aparece solo cuando se puede deslizar). */
+.ficha-est > .ficha-cuerpo {
+  background:
+    linear-gradient(var(--tarjeta) 30%, rgba(255, 255, 255, 0)) 0 0 / 100% 22px no-repeat local,
+    linear-gradient(rgba(255, 255, 255, 0), var(--tarjeta) 70%) 0 100% / 100% 22px no-repeat local,
+    radial-gradient(farthest-side at 50% 0, rgba(18, 38, 45, .22), rgba(18, 38, 45, 0)) 0 0 / 100% 7px no-repeat scroll,
+    radial-gradient(farthest-side at 50% 100%, rgba(18, 38, 45, .22), rgba(18, 38, 45, 0)) 0 100% / 100% 7px no-repeat scroll;
+}
+@media (max-width: 767px) and (max-height: 500px) and (orientation: portrait) {
+  /* R-02: parado y bajito la ficha usa el alto que deja la cápsula (más que antes), para que el número y su ESTIMADO quepan. */
+  .app.cercana-con .ficha-est { max-height: calc(100% - var(--abajo) - 44px - (var(--arriba) + 52px + 8px + var(--cercana-alto, 44px) + 8px)); }
+  /* R-03: con el tablero abierto el aviso de la ruta se aparta (el zoom y «mi ubicación» bajan hasta ahí y se encimaban). */
+  .app.cn-abierta .chip-ruta { visibility: hidden; }
+}
+.ficha-est > .proximo { flex: none; }

@@ -67,3 +67,16 @@ H-11, el titular «Dato por capturar…» de H-13, el seguimiento continuo de H-
    distancia a su propio renglón.
 4. H-05 dejó con el tablero abierto a 260×443 el círculo «mi ubicación» 10 px bajo la pantalla (lo midió el guion de matriz); se limitó el margen.
 5. Con `p7-b` el nombre de la distancia salía en dos renglones en `innerText`; se dejó `.cn-pie-txt` en línea.
+
+## Segunda ronda (re-auditoría de Fable, `docs/evidencia/v09-fable/re-auditoria.md`)
+Mismas reglas: la prueba nueva falló con el código de antes (compilación en código 0) y pasa con el arreglo. Pruebas: `pruebas-navegador/v09-fable-d.spec.mjs` (17),
+`v09-fable-c.spec.mjs` (fb-11 reescrita), `v09-fable-a.spec.mjs` (fa-04) y `scripts/pruebas/fable-calcula.test.mjs`.
+
+| Punto | Causa | Arreglo | Prueba y «antes fallaban» |
+|---|---|---|---|
+| **R-01** frase falsa en 8 de 11 rutas | la condición era «le faltan paradas con punto después de la mía» | `Opcion.finalSinPunto`: «Pasa aquí; su final aún no está en el mapa» solo si la ÚLTIMA parada del sentido no tiene punto; si faltan solo intermedias la ruta se evalúa como antes (el grupo «sin acercarte» se vuelve a llenar) | `fb-11` con la Central de Autobuses (solo R5, R11 y R28 llevan la frase; ≥ 5 en «sin acercarte»): **1 de 1**; node (exactitud de `finalSinPunto` en 1 600+ pares): **1 de 1** |
+| **R-02** ESTIMADO bajo el scroll a 260×443 | el «próximo camión» iba dentro del cuerpo desplazable | el número con ESTIMADO/EJEMPLO va fijo (fuera del scroll); el cuerpo muestra una sombra cuando se puede deslizar; parado y bajito la ficha usa el alto que deja la cápsula | `fd-01` en 260×443, 240×520, 320×460 y 6 teléfonos (390×844, 402×874, 440×763, 412×915, 360×780, 320×658), cerrada y con la explicación abierta: **1 de 9** (solo 260×443 fallaba, como dice el hallazgo) |
+| **R-03** controles sobre «Ver detalle» | el tablero abierto baja el zoom y «mi ubicación» hasta el aviso | parado y bajito (≤ 500 px de alto, vertical) con el tablero abierto el aviso de la ruta se aparta (`visibility: hidden`) y vuelve al plegar; los teléfonos altos no cambian | `fd-02` en 320×460 y 260×443: **2 de 2** (guarda `fd-02b`: 390×844 igual) |
+| **H-12** (parcial) girar con la ficha del camión | solo se recorría el mapa al tocar el camión | al girar (cambio de «acostado») con la ficha del camión abierta se vuelve a recorrer el mapa | `fd-03` (R1 y R11, 6 teléfonos): **2 de 6** fallaban en esta corrida (en otras 4 el camión ya quedaba libre) |
+| **O-R2** «1.5 km» | punto decimal | «1,5 km» (coma, como «42,9 km») | `fa-04` ×3: **3 de 3** |
+No se tocó O-R1 ni el pie sobre el menú. Dudoso: a 260×443 con el tablero abierto el zoom aún roza 8 px el borde del tablero (no hay lugar para los dos controles sin encimarse).

@@ -47,6 +47,9 @@ export interface Opcion {
   // D-80 H-06: cuántas paradas SIN PUNTO le quedan a esta ruta después de la tuya: ahí podría estar la bajada, así que no se
   // puede afirmar que «no te acerca».
   sinPuntoDespues?: number;
+  // D-80 R-01: la ÚLTIMA parada de este sentido no tiene punto (solo entonces no se sabe dónde termina); si solo faltan intermedias
+  // la ruta se evalúa con las paradas que sí tienen punto.
+  finalSinPunto?: boolean;
 }
 export interface Plan {
   tipo: 'directa' | 'sin-directa' | 'caminar' | 'sin-parada';
@@ -133,7 +136,7 @@ export function planear({ rutas, origen, destino, grupos }: { rutas: RutaTrazos[
         if (m > RADIO_DESTINO_M) continue;
         if (!op || m < op.caminaD - 1e-6 || (Math.abs(m - op.caminaD) < 1e-6 && p.orden < op.bajada.orden)) op = { bajada: p, caminaD: m, nParadas: p.orden - mi.parada.orden };
       }
-      opciones.push({ ruta: mi.ruta, sentido: mi.sentido, subida: mi.parada, total: paradas.length, ...(op || {}), directa: !!op, sinPuntoDespues: paradas.filter((p) => p.orden > mi.parada.orden && !conPunto(p)).length });
+      opciones.push({ ruta: mi.ruta, sentido: mi.sentido, subida: mi.parada, total: paradas.length, ...(op || {}), directa: !!op, sinPuntoDespues: paradas.filter((p) => p.orden > mi.parada.orden && !conPunto(p)).length, finalSinPunto: paradas.length > 0 && !conPunto(paradas[paradas.length - 1]) });
     }
     // una misma ruta puede entrar dos veces (otra esquina del mismo grupo): se queda la mejor
     const porRuta = new Map<string, Opcion>();

@@ -24,7 +24,9 @@ test('calcula (H-06): cada opción sin directa dice cuántas paradas sin punto l
         const paradas = op.ruta.sentidos[op.sentido].paradas;
         const esperado = paradas.filter((p) => p.orden > op.subida.orden && p.lat == null).length;
         assert.equal(op.sinPuntoDespues, esperado, `${op.ruta.insignia} ${op.sentido}`);
-        if (esperado > 0) inciertas++; else seguras++;
+        // R-01: «su final aún no está en el mapa» solo si la ÚLTIMA parada del sentido no tiene punto
+        assert.equal(op.finalSinPunto, paradas[paradas.length - 1].lat == null, `${op.ruta.insignia} ${op.sentido}: final sin punto`);
+        if (op.finalSinPunto) inciertas++; else seguras++;
       }
     }
   }

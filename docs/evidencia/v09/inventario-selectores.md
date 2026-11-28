@@ -109,3 +109,5 @@ Todo se **agregó al final** de `web/src/estilos.css`; ninguna regla se borró (
   `.bienvenida:focus, .enc-ruta:focus`, `.calc-ruta small.incierta`.
 - **Se quedan igual (siguen en uso):** `.ficha-est`, `.ficha-est > *`, `.ficha-est.expl`, `.ficha-est-cab`, `.ficha-enlaces`, `.cam`, `.cam-pie`, `.ficha-bus-pie`, `.pie`,
   `.cn-pie svg`, `.cn-apie`, `.cn-sin`, `.cn-chips`. La comprobación de que ninguno se perdió es la suite completa de navegador (ver `correcciones-fable.md`).
+- **Segunda ronda (D-80), agregados al final:** `.ficha-est > .ficha-cuerpo` (fondo con sombras de desplazamiento), `.ficha-est > .proximo { flex: none }`, y dentro de
+  `@media (max-width: 767px) and (max-height: 500px) and (orientation: portrait)`: `.app.cercana-con .ficha-est` y `.app.cn-abierta .chip-ruta`. Ninguna regla se borró.

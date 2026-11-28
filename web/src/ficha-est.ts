@@ -215,10 +215,11 @@ export function montarFicha({ cont, config, ahora, colorRuta, alCerrar }: Montaj
     cab.setAttribute('aria-label', `Parada ${p.orden} de ${n}: ${p.nombre}, ${NOMBRE_SENTIDO[key]}, ruta ${entrada.insignia}`);
     cab.append(el('span', 'ficha-orden', String(p.orden)), t, botonCerrar());
     cont.append(cab);
-    const cu = nuevoCuerpo();
     const r = estimarAhora();
     ultimo = firmaDe(r); // el aviso de cada segundo no rehace lo que ya se ve (reiniciaría la animación)
-    cu.append(crearProximo(r));
+    // D-80 R-02: el número con su ESTIMADO/EJEMPLO va FIJO (fuera del scroll), a cualquier alto: la regla 2 no se oculta bajo el desplazamiento.
+    cont.append(crearProximo(r));
+    const cu = nuevoCuerpo();
     // D-80 H-13: fuera de horario no falta ningún dato: no hay servicio a esa hora (el horario se dice con su EJEMPLO).
     if (!r.mostrable && !esFueraDeHorario(r)) cu.append(el('p', 'nota', 'No hay número hasta tener el dato: no se inventa.'));
     cu.append(enlaces(true));
