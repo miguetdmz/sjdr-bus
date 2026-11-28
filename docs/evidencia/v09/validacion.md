@@ -111,3 +111,14 @@ sigue exigiendo 44 px a todo lo demás. Validada: otra fila a 30 px falla (N8) y
   d61 y d62 (las que vigilan la red) corridas con `--repeat-each=5`: 70 de 70.
 - Extra, fuera de la puerta: las 52 pruebas nuevas en WebKit con el perfil iPhone 13 de Playwright
   (`playwright.webkit.config.mjs`): **52 de 52**. Es emulación (motor y tamaño, no el teléfono físico, D-78).
+
+## Parte 0 · consistencia del lote 1 (`pruebas-navegador/v09-parte0.spec.mjs`, 2 pruebas)
+Hallazgo: las dos diferencias que se veían (falta «¿Qué lo mueve?» y falta el camión con la ficha abierta) **ya no existían en
+la app compilada**: la captura `parte-2-parada-390x844.jpg` es de la parte 2 (antes de que la parte 3 agregara el enlace y
+el camión); la parte 3 los trajo. Con la misma hora fija (11:55) la app y la maqueta se ven igual en ese renglón
+(`parte-0-parada-*` contra `maqueta-parte0-parada-*`). No había defecto que corregir; se agregaron las pruebas para que no
+vuelva a pasar. Cada defecto se puso a propósito con la compilación en código 0:
+| Defecto puesto | Compilación | Antes del arreglo fallaban |
+|---|---|---|
+| P0-A · la ficha de parada sin «¿Qué lo mueve?» | OK (código 0) | 1 de 2 (p0-a) |
+| P0-B · abrir una parada quita el camión del mapa | OK (código 0) | 1 de 2 (p0-b) |

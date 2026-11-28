@@ -93,3 +93,7 @@ P4-H tocar una fila consulta la red: compilación OK (código 0); antes del arre
     pruebas-navegador/v09-parte4.spec.mjs:113:1 › p4-f: tocar una parada de la lista no hace n
 N8 selector.test: otra fila baja de 44 px (min-height 30 en .enlace) → ℹ tests 5 ℹ fail 1 
 N9 selector.test: la fila de la lista pasa a 30 px (la excepción es de 36 y no otra) → ℹ tests 5 ℹ fail 1 
+P0-B · abrir una parada quita el camión del mapa: compilación OK (código 0); antes del arreglo fallaban 1 de 2 en pruebas-navegador/v09-parte0.spec.mjs
+    pruebas-navegador/v09-parte0.spec.mjs:33:1 › p0-b: con la ficha de parada abierta el camió
+P0-A · la ficha de parada sin «¿Qué lo mueve?»: compilación OK (código 0); antes del arreglo fallaban 1 de 2 en pruebas-navegador/v09-parte0.spec.mjs
+    pruebas-navegador/v09-parte0.spec.mjs:22:1 › p0-a: la ficha de parada trae «¿Cómo se calcu
