@@ -202,6 +202,35 @@
 
     // ── Ficha del autobús: iconos + barra de progreso ──────────────────────────
     const acotar = (x) => Math.min(1, Math.max(0, x));
+    // Minutos que le faltan al camión para llegar a su parada siguiente, del MISMO cálculo que lo mueve:
+    // tramos que faltan × tiempo por tramo (= duración del sentido ÷ tramos; el mismo porTramo_s de SJDR_EST.estimar).
+    // «Tramos que faltan» = (siguiente − 1) − fracción × (n − 1), con fracción y siguiente de bus.infos().
+    // Se prefiere esto a «fracción × duración» porque el estimador reparte el tiempo en tramos iguales: así el
+    // número es exactamente lo que el camión del mapa recorre en ese tiempo (lección 3).
+    function minutosAProxima(info, n) {
+      const { entrada, key } = sesion;
+      const ins = est.insumos(config, entrada.route_id, key);
+      if (!ins.dato || (ins.falta && ins.falta.length)) return null;
+      const dur = key === 'IDA' ? ins.dato.dur_ida : ins.dato.dur_reg;
+      const tramos = Math.max(1, n - 1);
+      const faltan = Math.max(0, (info.siguiente - 1) - acotar(info.fraccion) * tramos);
+      return { min: (faltan * (dur * 60 / tramos)) / 60, tipo: ins.tipo };
+    }
+    function pintarProxima(v, info, datos) {
+      const n = datos.paradas.length;
+      const m = minutosAProxima(info, n);
+      const sig = datos.paradas.find((x) => x.orden === info.siguiente);
+      v.prox.replaceChildren();
+      if (!m || !sig) { v.prox.hidden = true; delete v.prox.dataset.min; return; }
+      v.prox.hidden = false;
+      const redondo = Math.round(m.min);
+      v.prox.dataset.min = String(redondo); v.prox.dataset.siguiente = String(info.siguiente);
+      const txt = redondo < 1 ? 'en menos de 1 min' : 'en ≈ ' + redondo + ' min';
+      const t = el('span', 'prox-txt');
+      t.append('Próxima parada: ', el('b', null, sig.nombre), ' · ' + txt);
+      v.prox.append(t, el('span', 'etiqueta', 'ESTIMADO'));
+      if (m.tipo === 'EJEMPLO') v.prox.append(el('span', 'etiqueta ejemplo', 'EJEMPLO'));
+    }
     function pintarBarra(v, info, n) {
       const f = acotar(info.fraccion);
       const pct = Math.round(f * 100);
@@ -215,6 +244,7 @@
       v.falta.style.left = (f * 100) + '%';
       v.primera.classList.add('pasada'); v.ultima.classList.toggle('pasada', f >= 1 - 1e-9);
       v.sig.style.left = (n > 1 ? ((info.siguiente - 1) / (n - 1)) * 100 : 100) + '%';
+      pintarProxima(v, info, sesion.datos);
     }
     function barraProgreso(info, datos) {
       const n = datos.paradas.length;
@@ -234,8 +264,9 @@
       const bus = mosaico('prog-bus'); pista.append(bus);
       const ext = el('div', 'prog-extremos');
       ext.append(el('span', null, 'Inicio'), el('span', null, 'Fin'));
-      caja.append(cab, pista, ext);
-      const v = { caja, num, bus, hecho, falta, primera, ultima, sig };
+      const prox = el('div', 'prog-prox'); prox.dataset.r = 'proxima-parada';
+      caja.append(cab, pista, ext, prox);
+      const v = { caja, num, bus, hecho, falta, primera, ultima, sig, prox };
       pintarBarra(v, info, n);
       return { caja, v };
     }

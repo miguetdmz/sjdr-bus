@@ -74,6 +74,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .buscar svg { flex: none; }
 
+/* Ajuste 3: en teléfonos angostos (< 375 px) la letra de «¿A dónde quieres ir?» baja para leerse completa. A 390 px no cambia. */
+@media (max-width: 374px) {
+  .buscar { font-size: 12.5px; gap: 8px; padding: 0 10px; }
+}
+
 /* ── Pie legal único (D-53, ajustes 1 y 2): chico, verde, sin fondo, abajo.
    Lleva la atribución de Leaflet y OpenStreetMap (regla 6). ── */
 .pie {
@@ -612,7 +617,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ficha-est-cab { display: flex; align-items: center; gap: 10px; }
 .ficha-orden { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--primario); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 13px; }
 .ficha-est-titulo { flex: 1; min-width: 0; }
-.ficha-est-titulo b { display: block; font-size: 13.5px; line-height: 1.25; overflow-wrap: anywhere; }
+.ficha-est-titulo b { display: block; font-size: 10.2px; line-height: 1.25; overflow-wrap: anywhere; }
 .ficha-est .cerrar { background: var(--fondo); }
 .est-sin { padding: 10px 12px; border-radius: 14px; background: var(--acento-suave); font-size: 13px; line-height: 1.4; }
 .est-sin p { margin: 4px 0 0; }
@@ -654,6 +659,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .prog-extremos { display: flex; justify-content: space-between; gap: 14px; font-size: 10.5px; line-height: 1.25; color: var(--suave); }
 .prog-extremos span { flex: 1 1 0; min-width: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
 .prog-extremos span:last-child { text-align: right; }
+/* Ajuste 3: «Próxima parada: … · en ≈ N min» + ESTIMADO (+ EJEMPLO) bajo la barra; el nombre se parte, nada se corta. */
+.prog-prox { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; padding-top: 2px; font-size: 12.5px; line-height: 1.35; color: var(--tinta); }
+.prog-prox[hidden] { display: none; }
+.prog-prox .prox-txt { min-width: 0; overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: reduce) { .prog-hecho, .prog-falta, .prog-bus, .prog-marca { transition: none; } }
 .insumos { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 4px; font-size: 12px; }
 

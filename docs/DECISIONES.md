@@ -2654,6 +2654,14 @@ Miguel).
   publicada (artefacto privado, versión 1795828720-d0a0). Siguiente: construir en `web/` hacia v0.9 por partes
   (rutas punteadas → próximo camión → autobús → Calcula tu ruta → cabecera de computadora e icono), cada una
   con su prueba en WebKit iPhone 13 y la primera pantalla en teléfono idéntica a v0.8 (D-53).
+- **Ajuste 3 (Miguel, 27 nov 2026, 8:00 pm), después de aprobar:**
+  1. Ficha del camión: además de «N/M», «Próxima parada: <nombre> · en ≈ N min ESTIMADO» (lo que tarda el camión
+     en llegar a su siguiente parada, del mismo cálculo que lo mueve).
+  2. Ficha de parada: el nombre de la parada con letra más chica.
+  3. Barra «¿A dónde quieres ir?»: letra un poco más chica donde no cabe (teléfonos angostos, como el Galaxy S9+ de
+     320 px). **Toca la primera pantalla de D-53 solo en teléfonos angostos**; a 390 px sigue idéntica a v0.8.
+  4. Se quita del mapa «21 de 29 paradas con punto · ESTIMADO»: pasa a «¿Cómo obtenemos el trazo?». En pantalla
+     quedan la leyenda general y ESTIMADO junto al camión y al trazo del panel (D-52).
   Dudas abiertas del ajuste 1 que no frenan: el «5» duplicado en la ficha, el nombre «SJDR Bus» en la cápsula y
   «Ida/Vuelta» contra «IDA/REGRESO» en Calcula.
 

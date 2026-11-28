@@ -337,11 +337,8 @@
           const activo = !!d && rutasUI.paradasVisibles();
           botonParadas.setAttribute('aria-pressed', String(activo));
           botonParadas.innerHTML = iconoBus(escritorio() ? '#f0a032' : activo ? '#0d7a72' : '#fff');
-          if (activo) {
-            const con = d.paradas.filter((p) => p.lat != null).length;
-            avisoParadas.textContent = `${con} de ${d.paradas.length} paradas con punto · ESTIMADO`;
-            avisoParadas.hidden = false;
-          } else if (!finAvisoParadas) avisoParadas.hidden = true;
+          // Ajuste 3: ya no se escribe «N de M paradas con punto» en el mapa (pasó a «¿Cómo obtenemos el trazo?»).
+          if (!finAvisoParadas) avisoParadas.hidden = true;
         }
         botonParadas.addEventListener('click', () => {
           const d = estado.entrada && rutasUI.sentido(estado.entrada.route_id, KEY());

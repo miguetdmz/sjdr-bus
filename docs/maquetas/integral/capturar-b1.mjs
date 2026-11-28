@@ -443,6 +443,56 @@ const fuenteDatos = async (p) => p.evaluate(() => window.SJDR_FUENTE_DATOS);
   await ctx.close();
 }
 
+// 3.E2 · Ajuste 3: «Próxima parada: <nombre> · en ≈ N min» + ESTIMADO en la ficha del camión (lección 3: el número y el camión cuadran).
+// Se fija el reloj, se lee N, se avanza el reloj N min y el MISMO camión debe estar ya en (o pasando) esa parada, ±1 min.
+// Validada con el defecto puesto (lección 15): con N × 2 en estimador-ui.js esta prueba falla (ver el reporte del ajuste 3).
+{
+  const { p, ctx, errores } = await pagina(390, 844, 'ruta-mapa', 'hora=07:59');   // a las 7:59 un camión va a ~40 % del recorrido (con 140 min de duración): lejos del final, que se va al llegar
+  await esperarMapa(p, 1200);
+  // Con la duración EJEMPLO de la R1 (20 min en 28 tramos) cada tramo dura 0.7 min y N nunca llega a 2: para que un defecto
+  // de ×2 se note, esta prueba pone en la casilla EJEMPLO una duración de 140 min (5 min por tramo), como lo haría Miguel.
+  await p.evaluate(() => { const A = window.SJDR_APP; window.SJDR_CONFIG['U-001'].IDA.duracion_min = { valor: 140, tipo: 'EJEMPLO' }; A.cambioConfig && A.cambioConfig(); });
+  await p.waitForTimeout(1500);
+  await p.evaluate(() => document.querySelector('.bus-mapa').click()); await p.waitForTimeout(500);
+  const lee = () => p.evaluate(() => {
+    const A = window.SJDR_APP, fe = document.getElementById('ficha-est'), px = fe.querySelector('.prog-prox'), inf = A.bus.infos()[0];
+    return { txt: px.innerText.replace(/\s+/g, ' '), min: Number(px.dataset.min), sig: Number(px.dataset.siguiente), chips: [...px.querySelectorAll('.etiqueta')].map((x) => x.textContent), alto: px.getBoundingClientRect().height, dentro: px.getBoundingClientRect().right <= fe.getBoundingClientRect().right + 0.5, fraccion: inf.fraccion, infoSig: inf.siguiente, n: inf.nParadas, nombre: A.rutasUI.sentido('U-001', 'IDA').paradas.find((x) => x.orden === inf.siguiente).nombre };
+  });
+  const a = await lee();
+  dicen(/^Próxima parada: .+ · en (≈ \d+ min|menos de 1 min) ESTIMADO( EJEMPLO)?$/.test(a.txt) && a.chips.includes('ESTIMADO') && a.chips.includes('EJEMPLO') && a.txt.includes(a.nombre) && a.sig === a.infoSig && a.dentro, 'ficha del camión: «Próxima parada: <nombre de la siguiente> · en ≈ N min» con chips ESTIMADO y EJEMPLO (config EJEMPLO), dentro de la ficha', a.txt);
+  // Hora con N ≥ 2 (para que un defecto de ×2 o ÷2 se note): se busca avanzando de a 20 s el reloj congelado.
+  let b = a;
+  for (let i = 0; i < 8 && b.min < 2; i++) { await p.evaluate(() => { window.SJDR_APP.RELOJ._virtual += 60000; }); await p.waitForTimeout(1300); b = await lee(); }
+  const prueba = await p.evaluate(async ({ N, sig, f0, n }) => {
+    const A = window.SJDR_APP, EST = window.SJDR_EST, CFG = window.SJDR_CONFIG, R = A.RELOJ;
+    const dur = EST.insumos(CFG, 'U-001', 'IDA').dato.dur_ida;
+    const objetivo = (sig - 1) / (n - 1);
+    R._virtual += N * 60000;                       // el reloj congelado avanza N min
+    const fs = EST.posicionesBuses({ config: CFG, route_id: 'U-001', sentido: 'IDA', ahora: R.ahora() });
+    // El MISMO camión: el que estaba en f0 y avanzó N min de recorrido.
+    const esperado = f0 + N / dur;
+    const f1 = fs.reduce((m, x) => (Math.abs(x - esperado) < Math.abs(m - esperado) ? x : m), fs[0]);
+    return { f1, objetivo, dur, difMin: (f1 - objetivo) * dur };
+  }, { N: b.min, sig: b.sig, f0: b.fraccion, n: b.n });
+  dicen(b.min >= 2 && Math.abs(prueba.difMin) <= 1, 'el número y el camión cuadran: tras avanzar el reloj N min el camión ya llegó a esa parada (±1 min)', `N = ${b.min} min → parada ${b.sig} «${b.nombre.slice(0, 40)}»; camión a ${prueba.difMin.toFixed(2)} min de esa parada (0 = justo en ella; > 0 ya pasó)`);
+  dicen(!errores.length, 'sin errores en la línea «Próxima parada»', errores.join('|'));
+  await ctx.close();
+}
+
+// 3.E3 · Ajuste 3: «¿A dónde quieres ir?» se lee completa a 320, 360 y 390 px, y la primera pantalla a 390 no cambia (la mide el «diff»).
+{
+  const anchosTxt = {};
+  for (const w of [320, 360, 390]) {
+    const { p, ctx } = await pagina(w, 844, 'inicio');
+    await esperarMapa(p, 400);
+    const m = await p.evaluate(() => { const b = document.getElementById('boton-destino'), s = b.querySelector('span'); const rb = b.getBoundingClientRect(), rs = s.getBoundingClientRect(); return { texto: s.textContent, ancho: rs.width, cajaUtil: rb.width, corta: b.scrollWidth > b.clientWidth + 0.5 || rs.right > rb.right - 8, fuente: getComputedStyle(b).fontSize }; });
+    anchosTxt[w] = m;
+    dicen(m.texto === '¿A dónde quieres ir?' && !m.corta, `«¿A dónde quieres ir?» se lee completa a ${w} px`, `texto ${m.ancho.toFixed(1)} px de ${m.cajaUtil.toFixed(1)} px de la barra, letra ${m.fuente}`);
+    await ctx.close();
+  }
+  dicen(anchosTxt[390].fuente === '16px', 'a 390 px la letra de la barra no cambia (16 px)', anchosTxt[390].fuente);
+}
+
 // 3.F · Lista de paradas (ajuste 1): línea de tiempo, estado en el círculo, sin códigos ni encabezado repetido.
 {
   for (const [w, h] of [[390, 844], [1280, 800]]) {
@@ -524,8 +574,8 @@ const fuenteDatos = async (p) => p.evaluate(() => window.SJDR_FUENTE_DATOS);
     await p.goto(url + '?vista=' + (caso === 'formula' ? 'parada' : 'autobus'));
     await p.waitForFunction(() => document.body.dataset.listo === '1');
     await p.waitForTimeout(caso === 'formula' ? 900 : 1800);
-    // Defecto puesto: sin crecer (tope bajo, 260 px) y sin desplazar el contenido.
-    if (defecto) await p.addStyleTag({ content: '.ficha-est.expl{max-height:260px!important}' });
+    // Defecto puesto: sin crecer (tope bajo, 230 px; era 260 hasta el ajuste 3, que achicó el título de la ficha de parada y dejó el párrafo justo a 0 px) y sin desplazar el contenido.
+    if (defecto) await p.addStyleTag({ content: '.ficha-est.expl{max-height:230px!important}' });
     const antes = await p.evaluate(() => Math.round(document.getElementById('ficha-est').getBoundingClientRect().height));
     await p.click(caso === 'formula' ? '#boton-formula' : '#boton-mueve');
     await p.waitForTimeout(250);

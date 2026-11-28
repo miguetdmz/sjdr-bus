@@ -327,6 +327,10 @@ async function recorrido() {
     await quitarInyectado();
     const f = await p.evaluate(() => { const c = document.querySelector('#ficha-est'); const pr = c.querySelector('.prog'); return { pct: pr ? pr.dataset.pct : null, numTxt: (c.querySelector('.prog-num') || {}).textContent, barra: !!c.querySelector('.prog-pista'), busEncima: !!c.querySelector('.prog-bus'), nota: (c.querySelector('.prog-nota') || {}).textContent, parada: pr ? pr.dataset.parada : null, ext: [...c.querySelectorAll('.prog-extremos span')].map((x) => x.textContent.trim()), progTxt: pr ? pr.innerText : '', mueveVisible: !!c.querySelector('#mueve-texto'), chips: [...c.querySelectorAll('.etiqueta')].map((x) => x.textContent), titulo: /Autobús R1/.test(c.querySelector('.ficha-est-cab').innerText) }; });
     r.notas.push('Ficha del camión (antes de «¿Qué lo mueve?»): ' + JSON.stringify(f));
+    // Ajuste 3: «Próxima parada: <nombre> · en ≈ N min» con ESTIMADO, completa y dentro de la ficha.
+    const px = await p.evaluate(() => { const c = document.querySelector('#ficha-est'), x = c.querySelector('.prog-prox'); if (!x) return null; const rx = x.getBoundingClientRect(), rc = c.getBoundingClientRect(); return { txt: x.innerText.replace(/\s+/g, ' ').trim(), chips: [...x.querySelectorAll('.etiqueta')].map((e) => e.textContent), dentro: rx.left >= rc.left - 0.5 && rx.right <= rc.right + 0.5 && x.scrollWidth <= x.clientWidth + 1 }; });
+    const proxOk = !!px && /^Próxima parada: .+ · en (≈ \d+ min|menos de 1 min)/.test(px.txt) && px.chips.includes('ESTIMADO') && px.dentro && !/EN VIVO/i.test(px.txt);
+    r.notas.push('Línea «Próxima parada»: ' + (px ? '«' + px.txt + '»' : 'NO EXISTE') + (proxOk ? '' : ' (FALLA)'));
     estado.pctBus = f.pct;
     await dedo(p.getByRole('button', { name: '¿Qué lo mueve?' }), '¿Qué lo mueve?'); await p.waitForTimeout(500);
     const mueve = await texto(p.locator('#mueve-texto'));
@@ -334,7 +338,7 @@ async function recorrido() {
     r.notas.push('Aspereza: texto de «¿Qué lo mueve?» sin deslizar la ficha por dentro: ' + JSON.stringify(await cabeEnFicha('#mueve-texto p:last-child')));
     const ch2 = await chequeoTextos(r, 'e-mueve'); acumular('e', ch2);
     r.vio = `camión con «${vis.rotulo}», mosaico ${verde ? 'verde' : 'NO verde'}; ficha: barra ${f.barra ? 'sí' : 'NO'} con «${f.numTxt}» (va en la parada N de M), extremos «${f.ext.join(' / ')}», nota de texto ${f.nota == null ? 'no (bien)' : 'SÍ'}, título de texto «Autobús R1» ${f.titulo ? 'SÍ (debería ser iconos)' : 'no'}; explicación visible antes de tocar: ${f.mueveVisible ? 'SÍ' : 'no (bien)'}; tras «¿Qué lo mueve?»: «${mueve.slice(0, 140)}»; «EN VIVO»: ${ch.enVivo || ch2.enVivo ? 'APARECE' : 'no aparece'}`;
-    r.ok = r.ok && hay && /R1\s*·\s*ESTIMADO/.test(vis.rotulo || '') && verde && f.barra && f.busEncima && /^\d+\/\d+$/.test(f.numTxt || '') && f.nota == null && f.ext.join('|') === 'Inicio|Fin' && !/%|Rumbo|recorrido/.test(f.progTxt) && !f.mueveVisible && !f.titulo && f.chips.includes('ESTIMADO') && /posición calculada/.test(mueve) && !ch.enVivo && !ch2.enVivo;
+    r.ok = r.ok && hay && /R1\s*·\s*ESTIMADO/.test(vis.rotulo || '') && verde && f.barra && f.busEncima && /^\d+\/\d+$/.test(f.numTxt || '') && f.nota == null && f.ext.join('|') === 'Inicio|Fin' && !/%|Rumbo|recorrido/.test(f.progTxt) && !f.mueveVisible && !f.titulo && f.chips.includes('ESTIMADO') && /posición calculada/.test(mueve) && !ch.enVivo && !ch2.enVivo && proxOk;
   });
 
   // ───── f) Calcula tu ruta ─────

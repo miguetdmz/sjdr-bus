@@ -168,7 +168,7 @@
       let txt;
       if (!conTrazo) txt = 'Sin trazo: ' + (d.motivo || 'falta el dato') + '.';
       else if (esq) txt = 'Trazo punteado ESQUEMÁTICO: ' + d.motivo + '. No sigue las calles ni es el recorrido real.';
-      else txt = 'Trazo punteado ESTIMADO sobre calles de OpenStreetMap, calculado al construir el dato (no durante el uso). ' + con + ' de ' + d.paradas.length + ' paradas con punto; las SIN PUNTO no entran al trazo.';
+      else txt = 'Trazo punteado ESTIMADO sobre calles de OpenStreetMap, calculado al construir el dato (no durante el uso). El trazo pasa por ' + con + ' de las ' + d.paradas.length + ' paradas de este sentido, las que tienen punto; las SIN PUNTO no entran al trazo.';
       expl.append(el('p', null, txt));
       bt.addEventListener('click', () => { trazoAbierto = !trazoAbierto; expl.hidden = !trazoAbierto; bt.setAttribute('aria-expanded', String(trazoAbierto)); });
       traz.append(fila, expl);
