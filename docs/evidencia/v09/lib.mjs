@@ -8,11 +8,14 @@ export const APP = process.env.APP_URL ?? 'http://localhost:4318/';
 export const MAQUETA = `file://${RAIZ}docs/maquetas/integral/app.html`;
 export const HORA = '11:55'; // la hora fija de las vistas de la maqueta (11:55 del 27 nov 2026, México)
 
-export async function abrir({ ancho = 390, alto = 844, bienvenida = true, hora = HORA } = {}) {
+export const UBICACION = { latitude: 20.38529, longitude: -99.96639 }; // la de la maqueta de D-79 (a 150 m de una parada de R1, R11 y R14)
+
+export async function abrir({ ancho = 390, alto = 844, bienvenida = true, hora = HORA, ubicacion = false } = {}) {
   const navegador = await chromium.launch();
   const ctx = await navegador.newContext({
     viewport: { width: ancho, height: alto }, deviceScaleFactor: 1, hasTouch: true, isMobile: ancho < 768, locale: 'es-MX', serviceWorkers: 'block',
     timezoneId: 'America/Mexico_City',
+    ...(ubicacion ? { geolocation: UBICACION, permissions: ['geolocation'] } : {}),
     storageState: bienvenida ? { cookies: [], origins: [{ origin: new URL(APP).origin, localStorage: [{ name: 'sjdrbus.bienvenida', value: '1' }] }] } : undefined,
   });
   await ctx.route(/tile\.openstreetmap\.org/, (r) => r.abort());

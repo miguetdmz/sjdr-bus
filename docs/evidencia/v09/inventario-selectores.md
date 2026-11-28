@@ -79,3 +79,16 @@ Aquí SÍ se editó texto que ya existía (la maqueta aprobada los reemplaza en 
   (acento mostaza) por las tres reglas `.pasos li:nth-child(1|2|3) .num` (tres tonos del verde).
 - **Parte 2:** `.app.menu-abierto .ficha-est { left }` de computadora: `400px` → `416px` (el panel flotante; la parte 2 había dejado dicho que era a propósito).
 Prueba de que no se perdió ningún selector en uso: la suite completa de navegador (ver `validacion.md`, parte 6).
+
+## Parte 7 · D-79 «Tu parada más cercana» (agregados al final; `git diff --numstat web/src/estilos.css` de la parte: solo líneas agregadas)
+Copia de `docs/maquetas/integral/modulos/cercana.css`: `.cercana` (`> *`, `[hidden]`, `.cn-tapada`, `.cn-tapada > *`), `.app.menu-abierto .cercana`,
+`.cn-pill` (`::before`, `[hidden]`), `.cn-pill:focus-visible, .cn-cab:focus-visible, .cn-fila:focus-visible`, `.cn-caja` (`[hidden]`), `.cn-cab`,
+`.cn-ico` (`svg`), `.cn-nombre`, `.cn-pie` (`svg`), `.cn-primera`, `.cn-mini-ins`, `.cn-mini-t`, `.cn-mini-sin`, `.cn-chev`, `.cercana[data-abierto="true"] .cn-primera`,
+`.cercana[data-abierto="true"] .cn-chev`, `.cn-chips` (`i`, `.est`, `.eje`), `.cn-cuerpo`, `.cercana[data-abierto="true"] .cn-cuerpo`, `.cn-cuerpo-in`, `.cn-lista`,
+`.cn-fila`, `.cn-ins`, `.cn-ruta`, `.cn-nom`, `.cn-sen`, `.cn-tiempo`, `.cn-valor`, `.cn-aprox`, `.cn-num` (`b`), `.cn-min`, `.cn-llegando` (`.cn-aprox`, `.cn-min`, `.cn-num`),
+`.cn-sin`, `.cn-pie-panel`, `.cn-mas` (`[hidden]`), `.cn-nota`, `@container (max-width: 399px) .cn-apie`, `@container (max-width: 330px)` (`.cn-cab`, `.cn-pie svg`, `.cn-nombre`,
+`.cn-mini-t`, `.cn-ico`, `.cn-mini-ins`, `.cn-fila`, `.cn-sin`), `.app.cercana-con .leaflet-top.leaflet-right` (teléfono parado), `@media (min-width: 768px) and (min-height: 501px)`
+(`.cercana`, `.cn-ico`, `.cn-mas`, `.cn-cab`), `@media (max-height: 500px)` (`.cercana`, `.cn-fila`, `.cn-ins`, `.cn-num`, `.cn-lista`, `.cn-pie-panel`) y
+`@media (prefers-reduced-motion: reduce)` (`.cercana *, .cercana`). **No se copiaron** (a propósito): `.alt-abierto .cn-chev`, `.alt-abierto .cn-cab`,
+`.alt-hoja` y sus hijos (alternativas A, B y C del chat de D-79, que Miguel descartó) ni `.cn-yo`, `.cn-yo-punto`, `.cn-yo-leyenda` (el punto de «ubicación de EJEMPLO»:
+la app real usa el punto «Tú» de la ubicación del teléfono). Borradas: 0.

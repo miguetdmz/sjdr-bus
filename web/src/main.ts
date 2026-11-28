@@ -56,6 +56,7 @@ import { zonasRuta } from './zonas';
 import { cargarParadas, fichaParada, type Parada } from './paradas';
 import { catalogo, cargarLugares, type Punto } from './destino';
 import { montarCalcula, type Calcula } from './calcula';
+import { montarCercana, type Cercana } from './cercana';
 
 // D-53: la vista inicial es la de la maqueta aprobada (la ciudad completa). Plaza
 // Independencia (HANDOFF §11.3, coordenada verificada: 20.38883, -99.99639)
@@ -98,10 +99,16 @@ new ResizeObserver(() => {
 // La ficha de una parada o zona nunca queda debajo de la barra, del menú abierto
 // o del aviso de la ruta: el mapa se mueve lo necesario. Se mide contra la caja
 // del mapa (en computadora empieza debajo de la barra y se recorre con el menú).
+// D-79 (v0.9 parte 7): «Tu parada más cercana»; se monta con el círculo «mi ubicación» (más abajo).
+let cercana: Cercana | null = null;
+
 function margenesFicha(): { arriba: L.Point; abajo: L.Point } {
   const m = document.querySelector<HTMLElement>('#mapa')!.getBoundingClientRect();
   const b = barra.getBoundingClientRect();
-  const arriba = b.bottom > m.top ? b.bottom - m.top : 0;
+  let arriba = b.bottom > m.top ? b.bottom - m.top : 0;
+  // D-79: la ruta no queda bajo la cápsula o el tablero de «tu parada más cercana» (teléfono parado y computadora).
+  const oc = cercana?.ocupa();
+  if (oc && !window.matchMedia('(max-height: 500px)').matches) arriba = Math.max(arriba, oc.abajo + 8);
   const izquierda = panelAbierto() ? Math.max(0, hoja.getBoundingClientRect().right - m.left) : 0;
   // Con la ficha de una parada abierta, lo de abajo es la ficha (D-77 v0.9); si no, el aviso de la ruta.
   const abajo = !fichaEl.hidden ? m.bottom - fichaEl.getBoundingClientRect().top : chip.hidden ? 40 : m.bottom - chip.getBoundingClientRect().top;
@@ -283,8 +290,11 @@ function encuadrar(limites: L.LatLngBounds[]): void {
     // región. Acostado se reserva solo lo que tapa: la barra arriba, el pie abajo, el
     // chip vertical a la izquierda (su ancho máximo) y el zoom a la derecha.
     if (window.matchMedia('(max-height: 500px)').matches) {
-      const izquierda = (parseFloat(getComputedStyle(chip).maxWidth) || 190) + 24;
-      mapa.fitBounds(todo, { paddingTopLeft: L.point(izquierda, m.arriba.y + 4), paddingBottomRight: L.point(70, 34), maxZoom: 16 });
+      // D-79: acostado, la tarjeta de «tu parada más cercana» queda en la esquina: abierta ocupa su ancho; plegada, su alto.
+      const oc = cercana?.ocupa();
+      const izquierda = Math.max((parseFloat(getComputedStyle(chip).maxWidth) || 190) + 24, oc && oc.abierto ? oc.derecha + 12 : 0);
+      const arriba = Math.max(m.arriba.y + 4, oc && !oc.abierto ? oc.abajo + 8 : 0);
+      mapa.fitBounds(todo, { paddingTopLeft: L.point(izquierda, arriba), paddingBottomRight: L.point(70, 34), maxZoom: 16 });
       return;
     }
     mapa.fitBounds(todo, { paddingTopLeft: L.point(44 + (escritorio() && panelAbierto() ? PANEL_ANCHO : 0), m.arriba.y + 30), paddingBottomRight: L.point(44, Math.max(m.abajo.y, 100) + 20), maxZoom: 16 });
@@ -778,7 +788,7 @@ botonDestino.addEventListener('click', () => {
 // El punto «Tú» en el mapa: uno solo, lo pone el círculo «mi ubicación» (D-61) y «Calcula tu ruta». La ubicación se usa
 // aquí y no se envía a ningún lado: no hay ninguna petición de red con ella (regla 7).
 let marcadorYo: L.Marker | null = null;
-function ponerYo(yo: Punto): void {
+function ponerYo(yo: Punto, opciones?: { centrar?: boolean }): void {
   estado.yo = yo;
   if (marcadorYo && capaUbicacion.hasLayer(marcadorYo)) {
     marcadorYo.setLatLng([yo.lat, yo.lon]);
@@ -786,6 +796,7 @@ function ponerYo(yo: Punto): void {
     marcadorYo = L.marker([yo.lat, yo.lon], { icon: L.divIcon({ className: 'punto-yo', html: '<div class="yo"></div>', iconSize: [16, 16], iconAnchor: [8, 8] }), title: 'Tú', alt: 'Tu ubicación', keyboard: false }).addTo(capaUbicacion);
   }
   calcula?.usarYo();
+  cercana?.ponerYo(yo, opciones);
 }
 
 // Una lectura del GPS del teléfono (solo cuando la persona la pide).
@@ -838,7 +849,8 @@ function avisarEnMapa(textoAviso: string): void {
   }, 6000);
 }
 
-botonUbicame.addEventListener('click', () => {
+// Lo que hace el círculo «mi ubicación» y también la pastilla «Activa tu ubicación» de D-79 (la misma acción, no otra).
+function ubicarmeEnMapa(): void {
   if (!('geolocation' in navigator)) {
     avisarEnMapa('Este navegador no da tu ubicación; la app sigue igual');
     return;
@@ -863,7 +875,8 @@ botonUbicame.addEventListener('click', () => {
     },
     { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 },
   );
-});
+}
+botonUbicame.addEventListener('click', ubicarmeEnMapa);
 
 // D-62 (maqueta aprobada por Miguel, 22 nov 2026, 3:47 pm): el círculo va en los
 // tres. Parado y computadora: arriba a la derecha, primero «+ / −» y abajo el círculo.
@@ -877,6 +890,46 @@ function acomodarControles(): void {
 }
 acomodarControles();
 acostado.addEventListener('change', acomodarControles);
+
+// --- D-79 (aprobada por Miguel, 27 nov 2026): «Tu parada más cercana» ----------------------------------------------------
+// Sin ubicación: la pastilla «Activa tu ubicación» bajo el buscador (hace lo mismo que el círculo). Con ella: la cápsula y su
+// tablero. NUNCA se pide el permiso al abrir: solo si ya está concedido (la API de permisos lo dice sin diálogo) se lee la
+// posición al arrancar; en cualquier otro caso se espera a que la persona toque la pastilla o el círculo.
+cercana = montarCercana({
+  mapa,
+  app,
+  config,
+  trazos: () => trazos,
+  menu: (id) => {
+    const r = rutasPorId.get(id);
+    return r ? { insignia: insignia(r), nombre: r.nombre } : undefined;
+  },
+  colorRuta: (id) => {
+    const c = colores.get(id);
+    return c ? { fondo: c.fondo, texto: c.texto } : undefined;
+  },
+  irARuta,
+  escritorio,
+  acostado,
+  ficha: fichaEl,
+  hayRuta: () => !!estado.ruta,
+  // Al abrir o plegar el tablero, la ruta elegida se vuelve a encuadrar fuera de él.
+  alCambiar: () => {
+    if (ultimaCaja && estado.ruta) encuadrar(ultimaCaja);
+  },
+  cerrarPanel: () => ponerPanel(false, false),
+  pedir: ubicarmeEnMapa,
+  ahora: () => new Date(),
+});
+if ('permissions' in navigator) {
+  navigator.permissions
+    .query({ name: 'geolocation' })
+    .then((permiso) => {
+      if (permiso.state !== 'granted') return;
+      return leerUbicacion().then((yo) => ponerYo(yo, { centrar: true }));
+    })
+    .catch(() => undefined);
+}
 
 // --- Arranque ------------------------------------------------------------------
 cargarDatos()
@@ -898,6 +951,7 @@ cargarDatos()
         Object.assign(config, c);
         if (estado.ruta) mostrarRuta();
         pintarBotonParadas();
+        cercana?.refrescar();
         calcula = montarCalcula(document.querySelector<HTMLElement>('#calcula-contenedor')!, {
           mapa,
           rutas: t.rutas,

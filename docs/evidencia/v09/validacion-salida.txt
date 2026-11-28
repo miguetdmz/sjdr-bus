@@ -155,3 +155,42 @@ P6-I · el menú del teléfono sin el icono nuevo: compilación OK (código 0); 
     pruebas-navegador/v09-parte6.spec.mjs:121:1 › p6-f: el icono nuevo de la app sale en el me
 P6-J · el icono de la cápsula apunta a un archivo que no existe: compilación OK (código 0); antes del arreglo fallaban 1 de 10 en pruebas-navegador/v09-parte6.spec.mjs
     pruebas-navegador/v09-parte6.spec.mjs:28:3 › computadora 1280 × 800 › p6-a: sin barra verd
+P7-A · la app lee la posición al abrir aunque el permiso no esté concedido: compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte7.spec.mjs
+    pruebas-navegador/v09-parte7.spec.mjs:89:1 › p7-a: sin ubicación solo hay la pastilla «Act
+P7-B · la cápsula rotula el tiempo como «EN VIVO» en vez de ESTIMADO: compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte7.spec.mjs
+    pruebas-navegador/v09-parte7.spec.mjs:148:1 › p7-e: el tablero tiene 2 filas ordenadas por
+P7-C · menos de 1 minuto sale «≈ 0 min» en vez de «llegando»: compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte7.spec.mjs
+    pruebas-navegador/v09-parte7.spec.mjs:214:1 › p7-h: con menos de 1 minuto dice «llegando» 
+P7-D · las filas se ordenan de la más lejana a la más próxima: compilación OK (código 0); antes del arreglo fallaban 4 de 18 en pruebas-navegador/v09-parte7.spec.mjs
+    pruebas-navegador/v09-parte7.spec.mjs:148:1 › p7-e: el tablero tiene 2 filas ordenadas por
+    pruebas-navegador/v09-parte7.spec.mjs:214:1 › p7-h: con menos de 1 minuto dice «llegando» 
+    pruebas-navegador/v09-parte7.spec.mjs:234:1 › p7-i: se recalcula cada 15 s
+    pruebas-navegador/v09-parte7.spec.mjs:375:1 › p7-o: otra ubicación
+P7-E · tocar una fila abre siempre la IDA de la ruta: compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte7.spec.mjs
+    pruebas-navegador/v09-parte7.spec.mjs:375:1 › p7-o: otra ubicación
+P7-F · una curva con resorte en el CSS del tablero (se pasa de 1): compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte7.spec.mjs
+    pruebas-navegador/v09-parte7.spec.mjs:251:1 › p7-j: animación sin resorte y sin salto: eas
+P7-G · una curva con resorte en la animación de las filas (JS): compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte7.spec.mjs
+    pruebas-navegador/v09-parte7.spec.mjs:251:1 › p7-j: animación sin resorte y sin salto: eas
+P7-H · el último cuadro de la entrada de una fila no es el reposo (queda en opacidad .9): compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte7.spec.mjs
+    pruebas-navegador/v09-parte7.spec.mjs:251:1 › p7-j: animación sin resorte y sin salto: eas
+P7-I · el zoom y «mi ubicación» no bajan con la cápsula: compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte7.spec.mjs
+    pruebas-navegador/v09-parte7.spec.mjs:291:1 › p7-k: el zoom y «mi ubicación» bajan lo que 
+P7-J · la pastilla no hace nada: compilación OK (código 0); antes del arreglo fallaban 2 de 18 en pruebas-navegador/v09-parte7.spec.mjs
+    pruebas-navegador/v09-parte7.spec.mjs:104:1 › p7-b: tocar la pastilla pide la ubicación
+    pruebas-navegador/v09-parte7.spec.mjs:137:1 › p7-d: sin permiso, tocar la pastilla lo dice
+P7-K · en computadora la cápsula sigue visible con el menú abierto: compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte7.spec.mjs
+    pruebas-navegador/v09-parte7.spec.mjs:333:1 › p7-m: computadora
+P7-L · acostado, la tarjeta no se aparta con la ficha de una parada abierta: compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte7.spec.mjs
+    pruebas-navegador/v09-parte7.spec.mjs:306:1 › p7-l: teléfono acostado
+P7-M · el encuadre de la ruta ignora el tablero (teléfono parado): compilación OK (código 0); antes del arreglo fallaban 0 de 18 en pruebas-navegador/v09-parte7.spec.mjs
+    
+P7-N · el código de parada (P-xxxx) sale a la vista en la cápsula: compilación OK (código 0); antes del arreglo fallaban 2 de 18 en pruebas-navegador/v09-parte7.spec.mjs
+    pruebas-navegador/v09-parte7.spec.mjs:104:1 › p7-b: tocar la pastilla pide la ubicación
+    pruebas-navegador/v09-parte7.spec.mjs:148:1 › p7-e: el tablero tiene 2 filas ordenadas por
+P7-O · las filas usan el total de paradas de la IDA aunque sea la vuelta: compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte7.spec.mjs
+    pruebas-navegador/v09-parte7.spec.mjs:375:1 › p7-o: otra ubicación
+P7-M · el encuadre de la ruta ignora el tablero (teléfono parado): compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte7.spec.mjs
+    pruebas-navegador/v09-parte7.spec.mjs:398:1 › p7-p: con una ruta ALTA elegida
+P7-M · el encuadre de la ruta ignora el tablero (teléfono parado): compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte7.spec.mjs
+    pruebas-navegador/v09-parte7.spec.mjs:398:1 › p7-p: con una ruta ALTA elegida

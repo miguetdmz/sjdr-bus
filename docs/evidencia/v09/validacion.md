@@ -188,3 +188,44 @@ algo no aprobado, lección 14). Queda como pregunta.
 La maqueta aprobada manda sobre v0.8 en computadora (el menú ahora flota sobre el mapa y no lo recorre; el mapa llega hasta arriba;
 la cabecera ya no es una barra verde): se actualizaron `b2a` («menú integrado»), `d50` (criterio 2), `d53` (a4 de computadora),
 `d58` (k1: el logo es el icono nuevo), `d59` (c1: cabecera) y `d62` (c1–c3: el zoom a 16 px del borde de arriba).
+
+## Parte 7 · D-79 «Tu parada más cercana» (`pruebas-navegador/v09-parte7.spec.mjs`, 18 pruebas)
+Todas con la compilación en código 0 antes de correr. Cada defecto hizo fallar lo indicado (de 18):
+| Defecto puesto | Compilación | Antes del arreglo fallaban |
+|---|---|---|
+| P7-A · la app lee la posición al abrir aunque el permiso no esté concedido | OK (código 0) | 1 (p7-a) |
+| P7-B · la cápsula rotula el tiempo como «EN VIVO» en vez de ESTIMADO | OK | 1 (p7-e) |
+| P7-C · menos de 1 minuto sale «≈ 0 min» en vez de «llegando» | OK | 1 (p7-h) |
+| P7-D · las filas se ordenan de la más lejana a la más próxima | OK | 4 (p7-e, p7-h, p7-i, p7-o) |
+| P7-E · tocar una fila abre siempre la IDA | OK | 1 (p7-o) |
+| P7-F · curva con resorte en el CSS del tablero | OK | 1 (p7-j) |
+| P7-G · curva con resorte en la animación de las filas (JS) | OK | 1 (p7-j) |
+| P7-H · el último cuadro de la entrada de una fila no es el reposo | OK | 1 (p7-j) |
+| P7-I · el zoom y «mi ubicación» no bajan con la cápsula | OK | 1 (p7-k) |
+| P7-J · la pastilla no hace nada | OK | 2 (p7-b, p7-d) |
+| P7-K · en computadora la cápsula sigue visible con el menú abierto | OK | 1 (p7-m) |
+| P7-L · acostado, la tarjeta no se aparta con la ficha de una parada abierta | OK | 1 (p7-l) |
+| P7-M · el encuadre de la ruta ignora el tablero (teléfono parado) | OK | 1 (p7-p, con la ruta ALTA R8) |
+| P7-N · el código de parada (P-xxxx) sale a la vista en la cápsula | OK | 2 (p7-b, p7-e) |
+| P7-O · las filas usan los datos de la IDA aunque sea la vuelta | OK | 1 (p7-o) |
+
+Hallazgos de la propia validación (lección 15):
+- La primera versión de p7-p (ruta elegida y tablero abierto) usaba la R1 y **pasaba con el defecto P7-M puesto (0 de 18)**: la R1 es
+  ancha y baja y queda bajo el tablero aunque el encuadre lo ignore. Se reescribió con la R8 (la ruta más alta contra ancha, 3.28) y entonces falla.
+- p7-p con la R8 falló la primera vez **con el código bueno**: no era del app sino de la prueba. Con la hora congelada (`fijarHora` con
+  `corre: false`) el desplazamiento suave de Leaflet no termina nunca (mide el tiempo con `Date`) y el mapa no se movía al abrir el tablero.
+  Las pruebas de re-encuadre (p7-l y p7-p) corren con el reloj andando (`corre: true`).
+- p7-o usa otra ubicación (el Centro) porque en la coordenada de la maqueta las dos filas son IDA; con el Centro una es la VUELTA de la R11
+  (el oráculo lo calcula con las paradas y la fórmula, no con el código de la app).
+
+Oráculo de los números: la parada más cercana y los ruta-sentidos que pasan (`trazos.json` con el mismo criterio de la maqueta: mismo número de parada o misma
+coordenada) y los minutos (HANDOFF §5.2) se calculan dentro de la prueba, no con el código de la app. A las 11:55 en [20.38529, -99.96639]:
+«AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ COBARUBIAS», ~150 m, 2 min a pie, R11 ida «≈ 12 min» y R14 ida «≈ 13 min», «+10 rutas más» (la maqueta dice lo mismo).
+
+### Primera pantalla a 390 px contra v0.8 (D-79: v0.8 + la pastilla, nada más)
+`docs/evidencia/v09/primera-pantalla.mjs`, v0.8 = `main` en 603a63c construida aparte (`git worktree`, `npm run build`, `vite preview` en el puerto 4319)
+contra la app de ahora (puerto 4318), 390 × 844, teselas bloqueadas, sin ubicación. Salida real en `primera-pantalla-salida.txt`:
+- bienvenida cerrada: píxeles distintos **fuera de la caja de la pastilla (+ 40 px por su sombra): 0**; dentro: 17 210.
+- bienvenida abierta (primera visita): fuera de la pastilla y de los 3 círculos de «Así funciona» (cambian a tres tonos por el ajuste 4.2 aprobado): **0**.
+- Con la medida puesta a prueba (lección 15): con un defecto a propósito (la letra chica de la búsqueda también a 390 px) dio **391 píxeles distintos fuera** (la medida no está vacía); se restauró y se volvió a medir en 0.
+Nota: la caja usada es la de la pastilla más 40 px de margen porque su sombra (`0 10px 30px`) se extiende hasta ahí; los 10 199 píxeles entre la caja y el margen son solo esa sombra.
