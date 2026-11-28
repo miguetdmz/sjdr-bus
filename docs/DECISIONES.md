@@ -2732,3 +2732,5 @@ Miguel).
   repetirlo. El orquestador los corrige; Fable vuelve a probar solo lo corregido. Lo que no se corrija se le presenta
   a Miguel antes del PR.
 - **Costo:** $0. Usa el límite semanal de Fable del plan Pro (iba en 3 % el 27 nov), no dinero.
+- **Analogía de Miguel (10:03 pm):** es un auditor de tercera parte, como el de una casa certificadora que audita
+  ISO 9001 o IATF 16949 en una planta automotriz: no construyó la app, la audita con evidencia y emite hallazgos.
