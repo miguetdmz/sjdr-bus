@@ -1086,3 +1086,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (max-width: 767px) and (max-height: 500px) and (orientation: portrait) {
   .app.cercana-con .leaflet-top.leaflet-right { margin-top: min(calc(var(--arriba) + 52px + 8px + var(--cercana-alto, 44px)), calc(100vh - 170px)); }
 }
+
+/* H-09: acostado, la ficha con la explicación abierta tampoco pasa bajo la barra de arriba (antes se metía 8 px). */
+@media (max-height: 500px) and (orientation: landscape) {
+  .ficha-est, .ficha-est.expl { max-height: calc(100% - var(--abajo) - 26px - (var(--arriba) + 52px + 8px)); }
+}

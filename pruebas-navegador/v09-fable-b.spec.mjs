@@ -95,7 +95,7 @@ for (const [ancho, alto, movil] of TAMANOS) {
     const horiz = f.x < caps.x + caps.width && caps.x < f.x + f.width;
     if (movil && ancho < alto) expect(f.y, 'no se mete bajo la cápsula').toBeGreaterThanOrEqual(caps.y + caps.height - 0.5);
     if (!movil && horiz) expect(f.y, 'no se mete bajo la cápsula (computadora)').toBeGreaterThanOrEqual(caps.y + caps.height - 0.5);
-    if (movil && ancho < alto) expect(f.y, 'no se mete bajo la barra').toBeGreaterThanOrEqual(barra.y + barra.height - 0.5);
+    if (movil) expect(f.y, 'no se mete bajo la barra').toBeGreaterThanOrEqual(barra.y + barra.height - 0.5);
     await page.locator('#cerrar-ficha-est').click();
     await expect(page.locator('#ficha-est')).toBeHidden();
     await ctx.close();

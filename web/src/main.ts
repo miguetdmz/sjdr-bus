@@ -811,8 +811,8 @@ function cerrarBienvenida(): void {
 }
 
 bienvenida.hidden = bienvenidaVista();
-// D-80 H-15: la bienvenida es modal: al abrir recibe el foco (el primer botón de adentro) y Tab no se sale de ella.
-if (!bienvenida.hidden) document.querySelector<HTMLButtonElement>('#bienvenida-cerrar')!.focus({ preventScroll: true });
+// D-80 H-15: la bienvenida es modal: al abrir recibe el foco (ella misma, sin recuadro: la primera pantalla no cambia) y Tab no se sale de ella.
+if (!bienvenida.hidden) bienvenida.focus({ preventScroll: true });
 document.querySelector<HTMLButtonElement>('#bienvenida-cerrar')!.addEventListener('click', () => {
   cerrarBienvenida();
   botonMenu.focus({ preventScroll: true });
