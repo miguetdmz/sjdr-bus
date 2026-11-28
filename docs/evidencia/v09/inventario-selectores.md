@@ -25,3 +25,13 @@ Cambia el aspecto de lo que ya existía (como en la maqueta aprobada): `.detalle
 Diferencia con la maqueta (a propósito): con el menú abierto en computadora la ficha se centra en lo que queda de mapa
 a partir de 400 px (el menú de v0.8), no de 416 px (el panel flotante de la maqueta, que es la parte 6).
 Borradas: 0 (`git diff --numstat web/src/estilos.css`).
+
+## Parte 3 · autobús y su ficha compacta (agregados al final)
+`.mueve`, `.mueve p`, `.bus-estado`, `.bus-estado > span`, `.bus-mosaico`, `.bus-mosaico svg`, `.ficha-bus-id`,
+`.ficha-bus-id .etiqueta`, `.cam`, `.cam > *`, `.cam-celda`, `.cam-celda .bus-mosaico`, `.cam-celda .bus-mosaico svg`,
+`.cam-halo`, `@keyframes cam-latido`, `.cam-halo` (reducir movimiento), `.cam-cab`, `.cam .cerrar`, `.cam-rotulo`,
+`.cam-nombre`, `.cam-prox`, `.cam-prox[hidden]`, `.cam-min`, `.cam-min .cam-aprox`, `.cam-min b`, `.cam-min .cam-u`,
+`.cam-min.corto`, `.cam-chips`, `.cam-chips .etiqueta`, `.cam-pie`, `.cam-pie b`, `.cam-pie .cam-ins`,
+`.cam-pie .cam-destino`, `.ficha-bus-pie`, `.ficha-bus-pie .ficha-enlaces`, `@media (max-width: 340px)` para `.cam-min`,
+`.bus-mapa`, `.bus-mosaico-mapa`, `.bus-mosaico-mapa svg`, `.bus-rotulo`, `.bus-mapa` (reducir movimiento).
+Borradas: 0.

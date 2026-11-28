@@ -52,3 +52,29 @@ Dos defectos mal puestos que la validación destapó (lección 15), ya corregido
 
 Oráculo de los números: calculados a mano con la fórmula de HANDOFF §5.2 (en el encabezado de la prueba), no con el
 código de la app; además `estimador.test.mjs` compara la app contra la maqueta aprobada en 6 552 combinaciones.
+
+## Parte 3 · autobús (`pruebas-navegador/v09-parte3.spec.mjs`, 18 pruebas)
+Todas con la compilación en código 0 antes de correr las pruebas. Cada defecto hizo fallar **1 de 18**:
+| Defecto puesto | Prueba que lo atrapó |
+|---|---|
+| P3-A · el camión del mapa sin la palabra ESTIMADO | p3-a |
+| P3-B · la ficha del camión dice EN VIVO en vez de ESTIMADO | p3-b |
+| P3-C · el latido salta al reiniciar (el último cuadro no es el primero) | p3-d (diferencia de píxeles primer vs último cuadro) |
+| P3-D · el latido con resorte (`cubic-bezier` que se pasa) | p3-d |
+| P3-F · el camión ignora «reducir movimiento» | p3-f |
+| P3-G · la ficha del camión es más alta que la de parada | p3-c |
+| P3-H · los minutos de la próxima parada con el cálculo equivocado | p3-b |
+| P3-I · la vuelta usa el sentido de la ida | p3-l |
+| P3-K · tocar el camión consulta la red | p3-m |
+| P3-L · el detalle calla cuando falta el dato | p3-i |
+| P3-M · el camión que terminó no se desvanece | p3-h |
+| P3-N · el camión que termina salta al inicio del trazo | p3-h |
+
+Lección 5 medida: con la animación pausada, el primer cuadro del latido y el último (2399.9 ms de 2400) dan **0 bytes de
+diferencia** en la captura de la celda del camión; a mitad del ciclo (1200 ms) sí difieren (la prueba no está vacía).
+Con «reducir movimiento»: latido, camión llegando y desvanecer sin animación, y el camión del mapa quieto.
+Oráculo de los números: calculados a mano (encabezado de la prueba): a las 11:55 el camión de la R1 ida va al 68.75 %
+(parada 20 pasada, 21 siguiente, «≈ 1 min»); a las 11:58, al 84 % (parada 24).
+
+Límite dicho: con la explicación abierta la ficha crece hasta ~85 % del alto (como la maqueta) y en 320 × 658 cubre el
+zoom y «mi ubicación» mientras se lee; cerrada no tapa nada (p3-n lo revisa solo cerrada).

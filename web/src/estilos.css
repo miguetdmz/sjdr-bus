@@ -636,3 +636,59 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .ficha-est { left: max(12px, env(safe-area-inset-left)); right: auto; width: 320px; bottom: calc(var(--abajo) + 26px); max-height: calc(100% - 80px); }
   .ficha-est.expl { max-height: calc(100% - 80px); }
 }
+
+/* ════════════════════════════════════════════════════════════════════════════
+   D-77 · v0.9 parte 3 (maqueta aprobada: docs/maquetas/integral/app.css): el autobús ESTIMADO en el mapa (mosaico
+   verde con «R1 · ESTIMADO») y su ficha compacta. Solo se AGREGA (lección 13).
+   ════════════════════════════════════════════════════════════════════════════ */
+.mueve { padding: 10px 12px; border-radius: 14px; background: var(--primario-suave); font-size: 12.5px; line-height: 1.4; }
+.mueve p { margin: 4px 0 0; }
+.bus-estado { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; line-height: 1.35; color: var(--primario); }
+.bus-estado > span { flex: 1 1 150px; min-width: 0; }
+.bus-mosaico { flex: none; display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 12px; background: var(--primario); color: #fff; box-shadow: 0 3px 8px rgba(13, 122, 114, .35); }
+.bus-mosaico svg { width: 21px; height: 21px; }
+.ficha-bus-id { flex: 1; min-width: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; }
+.ficha-bus-id .etiqueta { font-size: 10px; }
+/* Ficha del camión en tránsito (ajuste 4): mosaico con halo a la izquierda; «Próxima parada», nombre y «≈ N min» al lado;
+   una línea chica abajo. Mide lo mismo o menos que la ficha de parada. */
+.cam { display: grid; grid-template-columns: 64px minmax(0, 1fr) 44px; column-gap: 6px; align-items: center; }
+.cam > * { min-width: 0; }
+.cam-celda { grid-column: 1; grid-row: 1 / 3; position: relative; width: 64px; height: 64px; display: grid; place-items: center; }
+.cam-celda .bus-mosaico { position: relative; z-index: 1; width: 46px; height: 46px; border-radius: 16px; }
+.cam-celda .bus-mosaico svg { width: 27px; height: 27px; }
+/* Halo que late: crece de detrás del mosaico y se desvanece. Primer y último cuadro son el mismo dibujo (anillo oculto
+   tras el mosaico / transparente) y no se pasa de su destino (ease-out, sin resorte). Lección 5. */
+.cam-halo { position: absolute; left: 9px; top: 9px; width: 46px; height: 46px; box-sizing: border-box; border-radius: 16px; border: 3px solid var(--primario); background: rgba(13, 122, 114, .18); opacity: 0; transform: scale(.9); animation: cam-latido 2.4s ease-out infinite; pointer-events: none; }
+@keyframes cam-latido { 0% { transform: scale(.9); opacity: .6; } 100% { transform: scale(1.38); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cam-halo { animation: none; opacity: 0; transform: scale(.9); } }
+.cam-cab { grid-column: 2; grid-row: 1; display: grid; gap: 1px; align-self: end; }
+.cam .cerrar { grid-column: 3; grid-row: 1; align-self: start; }
+.cam-rotulo { font-size: 11px; line-height: 1.2; color: var(--suave); font-weight: 600; }
+.cam-nombre { font-size: 12.5px; line-height: 1.2; font-weight: 800; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.cam-prox { grid-column: 2 / 4; grid-row: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+.cam-prox[hidden] { display: none; }
+.cam-min { display: flex; align-items: baseline; gap: 4px; line-height: 1; color: var(--tinta); }
+.cam-min .cam-aprox { font-size: 22px; font-weight: 800; }
+.cam-min b { font-size: 34px; font-weight: 800; letter-spacing: -1px; }
+.cam-min .cam-u { font-size: 15px; font-weight: 700; }
+.cam-min.corto { font-size: 17px; font-weight: 800; }
+.cam-chips { display: grid; gap: 3px; justify-items: start; }
+.cam-chips .etiqueta { font-size: 9.5px; line-height: 1.35; }
+.cam-pie { margin: 0; font-size: 11.5px; line-height: 1.3; color: var(--suave); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 5px; }
+.cam-pie b { color: var(--tinta); }
+.cam-pie .cam-ins { padding: 0 6px; border-radius: 999px; background: var(--primario); color: #fff; font-weight: 800; }
+.cam-pie .cam-destino { min-width: 0; overflow-wrap: anywhere; }
+.ficha-bus-pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 10px; }
+.ficha-bus-pie .ficha-enlaces { margin: 0; }
+@media (max-width: 340px) { .cam-min b { font-size: 30px; } .cam-min .cam-aprox { font-size: 19px; } }
+
+/* El camión estimado del mapa (mosaico con borde blanco y la pastilla «R1 · ESTIMADO»). */
+.bus-mapa { background: none; border: 0; transition: opacity 450ms ease; display: grid; place-items: center; }
+.bus-mosaico-mapa { width: 40px; height: 40px; border-radius: 14px; border: 2px solid #fff; box-sizing: border-box; box-shadow: 0 6px 16px rgba(18, 38, 45, .28), 0 2px 5px rgba(13, 122, 114, .4); }
+.bus-mosaico-mapa svg { width: 23px; height: 23px; }
+.bus-rotulo {
+  position: absolute; left: 50%; top: 37px; transform: translateX(-50%); white-space: nowrap; padding: 1px 6px; border-radius: 999px;
+  background: var(--acento-suave); border: 1px solid #f3cf95; color: #8a5300; font-size: 8.5px; font-weight: 800; line-height: 1.3; letter-spacing: .03em;
+  box-shadow: 0 2px 6px rgba(18, 38, 45, .18);
+}
+@media (prefers-reduced-motion: reduce) { .bus-mapa { transition: none; } }

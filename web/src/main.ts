@@ -26,6 +26,8 @@ import { cargarEstimador, type Config } from './config';
 import { cargarTrazos, type DatosTrazos, type NombreSentidoDatos } from './trazos';
 import { montarRutas } from './rutas-mapa';
 import { montarFicha } from './ficha-est';
+import { montarAutobus } from './autobus';
+import { insumos, posicionesBuses } from './estimador';
 import {
   ICONO_ACTUALIZAR,
   ICONO_BUS_CHICO,
@@ -179,6 +181,21 @@ const claveSentido = (): NombreSentidoDatos => (estado.sentido === 'ida' ? 'IDA'
 const rutasUI = montarRutas({ mapa, config, trazos: () => trazos, alParada: (orden) => abrirParada(orden) });
 // D-77 v0.9 parte 2: la ficha de la parada con el «próximo camión» (reloj real; nada en vivo, todo ESTIMADO).
 const fichaEl = document.querySelector<HTMLElement>('#ficha-est')!;
+const entradaFicha = (r: Ruta) => ({ route_id: r.route_id, insignia: insignia(r), nombre: r.nombre });
+// D-77 v0.9 parte 3: el autobús ESTIMADO sobre el trazo (nunca EN VIVO: sale de la configuración, no de un GPS).
+const bus = montarAutobus({
+  mapa,
+  config,
+  ahora: () => new Date(),
+  alToque: (info) => {
+    const ruta = estado.ruta;
+    const d = ruta && rutasUI.sentido(info.route_id, info.sentido);
+    if (!ruta || !d) return;
+    quitarPanelEnTelefono();
+    chip.hidden = true;
+    estUI.abrirBus(entradaFicha(ruta), claveSentido(), d, info);
+  },
+});
 const estUI = montarFicha({
   cont: fichaEl,
   config,
@@ -519,6 +536,54 @@ function ponerChip(ruta: Ruta | null): void {
   chip.append(placa, nombre, ver);
 }
 
+// D-77 v0.9 parte 3: bajo el detalle, cuántos autobuses ESTIMADOS hay ahora en este sentido y «¿Qué lo mueve?».
+let estadoBus: HTMLElement | null = null;
+function textoEstadoBus(): string {
+  const ruta = estado.ruta;
+  if (!ruta) return '';
+  const d = rutasUI.sentido(ruta.route_id, claveSentido());
+  if (!d || d.estado !== 'con trazo') return '';
+  const ahora = new Date();
+  const n = posicionesBuses({ config, route_id: ruta.route_id, sentido: claveSentido(), ahora }).length;
+  const ins = insumos(config, ruta.route_id, claveSentido());
+  if (ins.falta && ins.falta.length) return `Sin autobús ESTIMADO: dato por capturar (${ins.falta.join(', ')}).`;
+  if (n === 0) return 'Ningún autobús ESTIMADO en este momento (fuera del horario o entre salidas).';
+  const hhmm = `${String(ahora.getHours()).padStart(2, '0')}:${String(ahora.getMinutes()).padStart(2, '0')}`;
+  return `${n === 1 ? '1 autobús ESTIMADO' : `${n} autobuses ESTIMADOS`} en este sentido a las ${hhmm}${ins.tipo === 'EJEMPLO' ? ' (con valores EJEMPLO)' : ''}.`;
+}
+function pintarEstadoBus(): void {
+  if (!estadoBus) return;
+  const texto = textoEstadoBus();
+  estadoBus.hidden = !texto;
+  const span = estadoBus.querySelector('span')!;
+  if (span.textContent !== texto) span.textContent = texto;
+}
+function bloqueBus(): HTMLElement {
+  const d = estado.ruta && rutasUI.sentido(estado.ruta.route_id, claveSentido());
+  estadoBus = document.createElement('div');
+  estadoBus.className = 'bus-estado';
+  estadoBus.id = 'bus-estado';
+  estadoBus.append(document.createElement('span'));
+  if (d && d.estado === 'con trazo') {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'enlace';
+    b.id = 'detalle-mueve';
+    b.textContent = '¿Qué lo mueve?';
+    b.addEventListener('click', () => {
+      quitarPanelEnTelefono();
+      chip.hidden = true;
+      estUI.abrirBus(entradaFicha(estado.ruta!), claveSentido(), d, null);
+    });
+    estadoBus.append(b);
+  }
+  estadoBus.hidden = true;
+  return estadoBus;
+}
+window.setInterval(pintarEstadoBus, 1000);
+// La ficha del camión toma lo suyo del mismo camión del mapa (lección 3).
+window.setInterval(() => estUI.actualizarBus(bus.infos()), 500);
+
 // Cambiar de ruta o de sentido reemplaza TODO el detalle: no quedan restos.
 // D-77 v0.9: con trazo se dibujan el trazo punteado y las paradas de ESE sentido; sin trazo (hoy las dos
 // intermunicipales, sin ningún punto) siguen las zonas aproximadas de D-50.
@@ -527,6 +592,7 @@ function mostrarRuta(): void {
   const ruta = estado.ruta;
   estUI.cerrarSinAviso();
   rutasUI.limpiar();
+  bus.detener();
   ponerChip(ruta);
   chip.hidden = !ruta || panelAbierto();
   selectorVisual.hidden = !!ruta;
@@ -542,7 +608,10 @@ function mostrarRuta(): void {
   if (rutaConTrazo()) {
     capaZonas.clearLayers();
     const dib = rutasUI.dibujar(ruta!.route_id, claveSentido());
-    if (dib) encuadrar([L.latLngBounds(dib.limites)]);
+    if (dib) {
+      encuadrar([L.latLngBounds(dib.limites)]);
+      bus.mostrar({ route_id: ruta!.route_id, sentido: claveSentido(), insignia: insignia(ruta!), trazo: dib.trazo, paradas: dib.paradas });
+    }
   } else dibujarZonas();
   pintarBotonParadas();
   if (!ruta) {
@@ -563,6 +632,8 @@ function mostrarRuta(): void {
     return;
   }
   rutasUI.pintarDetalle(datosDetalle, { route_id: ruta.route_id, tipo: ruta.tipo, nombre: ruta.nombre, insignia: insignia(ruta) }, claveSentido());
+  datosDetalle.append(bloqueBus());
+  pintarEstadoBus();
   // Abajo y en chico: lo que falta de las zonas (D-52), solo cuando se dibujan zonas.
   if (!rutaConTrazo()) {
     const pie = datosDetalle.querySelector<HTMLElement>('.detalle-pie');
@@ -607,7 +678,7 @@ function abrirParada(orden: number): void {
   chip.hidden = true;
   // Un encuadre pendiente de la ruta (330 ms) alejaría el mapa y dejaría la parada fuera de la vista.
   window.clearTimeout(encuadrePendiente);
-  estUI.abrirParada({ route_id: ruta.route_id, insignia: insignia(ruta) }, claveSentido(), d, orden);
+  estUI.abrirParada(entradaFicha(ruta), claveSentido(), d, orden);
   rutasUI.resaltar(orden);
   const punto = rutasUI.puntoParada(orden);
   window.requestAnimationFrame(() => {

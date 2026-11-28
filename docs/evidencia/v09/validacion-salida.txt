@@ -45,3 +45,27 @@ P2-E (rehecho) la vuelta usa la duración de la ida: compilación OK (código 0)
 N5 estimador.ts: el rango se redondea hacia arriba → ℹ tests 5 ℹ fail 2 
 N6 estimador.ts: a las 22:00 en punto ya no hay servicio → ℹ tests 5 ℹ fail 1 
 N7 estimador.ts: las posiciones usan la frecuencia con una unidad de más → ℹ tests 5 ℹ fail 1 
+P3-A el camión del mapa sin la palabra ESTIMADO: compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte3.spec.mjs
+    pruebas-navegador/v09-parte3.spec.mjs:49:1 › p3-a: el camión sale con su mosaico y «R1 · E
+P3-B la ficha del camión dice EN VIVO en vez de ESTIMADO: compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte3.spec.mjs
+    pruebas-navegador/v09-parte3.spec.mjs:65:1 › p3-b: al tocarlo sale la ficha compacta: cami
+P3-C el latido salta al reiniciar (el último cuadro no es el primero): compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte3.spec.mjs
+    pruebas-navegador/v09-parte3.spec.mjs:104:1 › p3-d: el latido no salta
+P3-D el latido con resorte (se pasa de su destino): compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte3.spec.mjs
+    pruebas-navegador/v09-parte3.spec.mjs:104:1 › p3-d: el latido no salta
+P3-F el camión ignora «reducir movimiento» (se mueve solo): compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte3.spec.mjs
+    pruebas-navegador/v09-parte3.spec.mjs:138:3 › con «reducir movimiento» › p3-f: el camión n
+P3-G la ficha del camión es más alta que la de parada: compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte3.spec.mjs
+    pruebas-navegador/v09-parte3.spec.mjs:90:1 › p3-c: la ficha del camión mide lo mismo o men
+P3-H los minutos de la próxima parada con el cálculo equivocado (×3): compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte3.spec.mjs
+    pruebas-navegador/v09-parte3.spec.mjs:65:1 › p3-b: al tocarlo sale la ficha compacta: cami
+P3-I el camión de la vuelta usa el sentido de la ida: compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte3.spec.mjs
+    pruebas-navegador/v09-parte3.spec.mjs:241:1 › p3-l: cambiar de sentido cambia el camión
+P3-K tocar el camión consulta la red: compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte3.spec.mjs
+    pruebas-navegador/v09-parte3.spec.mjs:257:1 › p3-m: tocar el camión no hace ninguna petici
+P3-L el detalle calla cuando falta el dato: compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte3.spec.mjs
+    pruebas-navegador/v09-parte3.spec.mjs:208:1 › p3-i: sin dato
+P3-M el camión que terminó no se desvanece (se queda en el mapa): compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte3.spec.mjs
+    pruebas-navegador/v09-parte3.spec.mjs:183:1 › p3-h: al llegar al final se queda en la últi
+P3-N el camión que termina salta al inicio del trazo: compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte3.spec.mjs
+    pruebas-navegador/v09-parte3.spec.mjs:183:1 › p3-h: al llegar al final se queda en la últi
