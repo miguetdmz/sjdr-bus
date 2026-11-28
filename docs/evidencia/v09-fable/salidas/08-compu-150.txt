@@ -1,0 +1,28 @@
+# 08 · letra grande · computadora con zoom (ventana 853×533)
+   letra del título de la bienvenida: 21px
+-- bienvenida
+   cajas: {"#bienvenida":{"x":16,"y":196,"w":400,"h":309,"r":416,"b":505},"#bienvenida-rutas":{"x":36,"y":405,"w":176,"h":46,"r":212,"b":451},"#bienvenida-destino":{"x":220,"y":405,"w":176,"h":46,"r":396,"b":451},"#bienvenida-cerrar":{"x":360,"y":208,"w":44,"h":44,"r":404,"b":252}} alto de pantalla 533
+-- primera, pastilla, tablero
+   [03-capsula] CORTADO ancho(…) span.cn-nombre «AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ» 401/38
+   [04-tablero] CORTADO ancho(…) span.cn-nombre «AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ» 401/168
+   [04-tablero] CORTADO ancho(…) b.cn-nom «Loma Alta – Central de Autobuses» 218/166
+   [05-ficha-parada] CORTADO ancho(…) span.cn-nombre «AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ» 401/38
+   [06-ficha-formula] ENCIMADO #cercana .cn-caja ∩ #ficha-est: 209×34 px
+   [06-ficha-formula] CORTADO ancho(…) span.cn-nombre «AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ» 401/38
+-- camión
+   [07-ruta] CORTADO ancho(…) span.cn-nombre «AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ» 401/38
+   toque al camión: ok
+   [08-ficha-camion] CORTADO ancho(…) span.cn-nombre «AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ» 401/38
+-- menú: detalle y tarjetas
+   [09-menu-detalle] CORTADO ancho legend. «Sentido» 51/1
+   [09-menu-detalle] CORTADO ancho dt.solo-lector «Tipo» 31/1
+   [09-menu-detalle] CORTADO ancho dt.solo-lector «Paradas» 56/1
+   [09-menu-detalle] CORTADO ancho dt.solo-lector «Duración del recorrido en este sentido» 254/1
+   [09-menu-detalle] CORTADO ancho dt.solo-lector «Horario de servicio» 125/1
+   [10-menu-detalle-lista] CORTADO ancho legend. «Sentido» 51/1
+   [10-menu-detalle-lista] CORTADO ancho dt.solo-lector «Tipo» 31/1
+   [10-menu-detalle-lista] CORTADO ancho dt.solo-lector «Paradas» 56/1
+   [10-menu-detalle-lista] CORTADO ancho dt.solo-lector «Duración del recorrido en este sentido» 254/1
+   [10-menu-detalle-lista] CORTADO ancho dt.solo-lector «Horario de servicio» 125/1
+-- Calcula
+   ERRORES DE CONSOLA (1): warning: Service Worker registration blocked by Playwright

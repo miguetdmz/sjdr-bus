@@ -1,0 +1,26 @@
+# 08 · letra grande · computadora con zoom (ventana 640×400)
+   letra del título de la bienvenida: 19px
+-- bienvenida
+   cajas: {"#bienvenida":{"x":10,"y":109,"w":620,"h":261,"r":630,"b":370},"#bienvenida-rutas":{"x":26,"y":287,"w":290,"h":46,"r":316,"b":333},"#bienvenida-destino":{"x":324,"y":287,"w":290,"h":46,"r":614,"b":333},"#bienvenida-cerrar":{"x":578,"y":117,"w":44,"h":44,"r":622,"b":161}} alto de pantalla 400
+-- primera, pastilla, tablero
+   [03-capsula] CORTADO ancho(…) span.cn-nombre «AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ» 372/46
+   [04-tablero] CORTADO ancho(…) span.cn-nombre «AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ» 372/175
+   [04-tablero] CORTADO ancho(…) b.cn-nom «Loma Alta – Central de Autobuses» 218/178
+   [06-ficha-formula] ENCIMADO #barra ∩ #ficha-est: 320×8 px
+-- camión
+   [07-ruta] CORTADO ancho(…) span.cn-nombre «AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ» 372/46
+   toque al camión: cae en nada
+   [08-ficha-camion] CORTADO ancho(…) span.cn-nombre «AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ» 372/46
+-- menú: detalle y tarjetas
+   [09-menu-detalle] CORTADO ancho legend. «Sentido» 51/1
+   [09-menu-detalle] CORTADO ancho dt.solo-lector «Tipo» 31/1
+   [09-menu-detalle] CORTADO ancho dt.solo-lector «Paradas» 56/1
+   [09-menu-detalle] CORTADO ancho dt.solo-lector «Duración del recorrido en este sentido» 254/1
+   [09-menu-detalle] CORTADO ancho dt.solo-lector «Horario de servicio» 125/1
+   [10-menu-detalle-lista] CORTADO ancho legend. «Sentido» 51/1
+   [10-menu-detalle-lista] CORTADO ancho dt.solo-lector «Tipo» 31/1
+   [10-menu-detalle-lista] CORTADO ancho dt.solo-lector «Paradas» 56/1
+   [10-menu-detalle-lista] CORTADO ancho dt.solo-lector «Duración del recorrido en este sentido» 254/1
+   [10-menu-detalle-lista] CORTADO ancho dt.solo-lector «Horario de servicio» 125/1
+-- Calcula
+   ERRORES DE CONSOLA (1): warning: Service Worker registration blocked by Playwright

@@ -1,0 +1,46 @@
+# 02 · prisa, atrás, recargar, sin red · iPhone 13
+-- doble toque en «Elegir ruta» de la bienvenida
+    {"menu":false,"ariaMenu":"false","velo":false,"bienvenida":false,"chip":"","ficha":"","sentido":"ida","rutaElegida":false,"enc":"","lineas":1,"paradas":0,"buses":0,"capsula":true,"pastilla":false,"abierto":"false","filas":2,"paradasOSM":"false","animando":0,"url":"http://localhost:4331/"}
+-- doble toque en la tarjeta R1
+    {"menu":true,"ariaMenu":"true","velo":true,"bienvenida":false,"chip":"","ficha":"","sentido":"ida","rutaElegida":true,"enc":"R1 Pedregoso – Centro","lineas":3,"paradas":21,"buses":1,"capsula":false,"pastilla":false,"abierto":"false","filas":2,"paradasOSM":"true","animando":0,"url":"http://localhost:4331/"}
+-- ida/vuelta 11 toques seguidos (termina en vuelta)
+    {"menu":true,"ariaMenu":"true","velo":true,"bienvenida":false,"chip":"","ficha":"","sentido":"vuelta","rutaElegida":true,"enc":"R1 Pedregoso – Centro","lineas":3,"paradas":19,"buses":1,"capsula":false,"pastilla":false,"abierto":"false","filas":2,"paradasOSM":"true","animando":0,"url":"http://localhost:4331/"}
+   detalle: Tipo Urbana Paradas 21 paradas Duración del recorrido en este sentido 18 min EJEMPLO Horario de servicio 05:30 a 22:00 E
+   mapa: {"chip":"R1 Pedregoso – Centro Vuelta · ESTIMADO Ver detalle","sentido":"vuelta","lineas":3,"paradas":19,"buses":1}
+-- abrir/cerrar el menú 12 veces seguidas
+    {"menu":false,"aria":"false","velo":false,"chip":"R1 Pedregoso – Centro Vuelta · ESTIMADO Ver detalle"}
+-- cápsula: 7 toques seguidos mientras se reacomoda
+   antes: {"capsula":true,"pastilla":false}
+   después: {"abierto":"true","filas":2,"animando":0} | AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ COBARUBIAS 150 m · 2 min R11 Loma Alta – Central de Autobuses → Central de Autobuses ≈ 12 min ESTIMADO EJEMPLO R14 Granjas Banthí – Centro → Centro ≈ 13 min ESTIMADO EJEMPLO +10 rutas más A pie ≈ 80 m/min · ESTIMADO
+   cajas: {"#cercana .cn-caja":{"x":10,"y":70,"w":370,"h":187,"r":380,"b":257},".leaflet-control-zoom":{"x":332,"y":269,"w":46,"h":92,"r":378,"b":361},"#ubicame":{"x":332,"y":371,"w":46,"h":46,"r":378,"b":417}}
+   toque a la fila durante la entrada: {"chip":"","ficha":"15 AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ COBARUBIAS 15/35 R11 ≈ 12 ","abierto":"false"}
+-- parada y camión, uno tras otro sin esperar
+   camión en {"x":125,"y":345} parada en {"x":506,"y":399}
+    {"menu":false,"ariaMenu":"false","velo":false,"bienvenida":false,"chip":"","ficha":"Próxima parada PLAZA MORELOS ORIENTE-PANAMERICANA ≈ 1 min ESTIMADO EJE","sentido":"ida","rutaElegida":false,"enc":"","lineas":3,"paradas":23,"buses":2,"capsula":true,"pastilla":false,"abierto":"false","filas":2,"paradasOSM":"true","animando":0,"url":"http://localhost:4331/"}
+-- botón de paradas: 5 toques seguidos (termina encendido)
+    {"paradasOSM":"false","chip":"R11 Loma Alta – Central de Autobuses Ida · ESTIMADO Ver detalle","aviso":"","marcadoresOSM":0}
+-- doble toque sobre el mapa (¿se acerca?) y sobre «mi ubicación» ×4
+   doble toque en el mapa cambia el zoom: false | ficha: 
+    {"menu":false,"ariaMenu":"false","velo":false,"bienvenida":false,"chip":"R11 Loma Alta – Central de Autobuses Ida · ESTIMADO Ver detalle","ficha":"","sentido":"ida","rutaElegida":false,"enc":"","lineas":3,"paradas":0,"buses":2,"capsula":true,"pastilla":false,"abierto":"false","filas":2,"paradasOSM":"false","animando":0,"url":"http://localhost:4331/"} | aviso: 
+-- Calcula con prisa: escribir y tocar de inmediato; parada ×5; ruta ×2
+   tras doble toque al lugar: SALES DE Tu ubicación TU UBICACIÓN ¿A DÓNDE QUIERES IR? DESTINO Central de Autobuses ESTIMADO TU PARADA Av. Río Moctezuma-Gral. Víctor Hernández Cobarubias a 150 m de ti, en línea recta · ESTIMADO Toca la parada para ver qué rutas pasan. INDICACIONES 1 Desde Tu ubicación camina 150 m a tu parada · ~
+   parada ×5 → rutas a la vista: 1 | clase: calc-parada abierta
+   ruta ×2: SALES DE Tu ubicación TU UBICACIÓN ¿A DÓNDE QUIERES IR? DESTINO Central de Autobuses ESTIMADO TU PARADA Av. Río Moctezuma-Gral. Víctor Hernández Cobarubias a 150 m de ti, en línea recta · ESTIMADO INDICACIONES 1 Desde Tu ubicación camina 150 m a tu parada · ~2 min ESTIMADO 2 Toma la R38 3 Bájate en Ing. Luis Romero Soto-Miguel Hidalgo · 10 paradas 4 Camina 330 m a Central de Autobuses · ~4 min ESTIMADO R38 Ida 27 paradas 480 m ESTIMADO Dato por capturar: unidades, vueltas al día, horario de serv
+   ERRORES DE CONSOLA (1): warning: Service Worker registration blocked by Playwright
+-- elegir R1 vuelta, abrir una parada y RECARGAR
+   antes de recargar: {"menu":false,"ariaMenu":"false","velo":false,"bienvenida":false,"chip":"","ficha":"5 CASTILLO DE CHAPULTEPEC-FRANCISCO VILLA 5/21 R1 ≈ 15 min ESTIMADO EJ","sentido":"vuelta","rutaElegida":false,"enc":"","lineas":3,"paradas":19,"buses":1,"capsula":true,"pastilla":false,"abierto":"false","filas":2,"paradasOSM":"true","animando":0,"url":"http://localhost:4331/"}
+   después de recargar: {"menu":false,"ariaMenu":"false","velo":false,"bienvenida":false,"chip":"","ficha":"","sentido":"ida","rutaElegida":false,"enc":"","lineas":1,"paradas":0,"buses":0,"capsula":true,"pastilla":false,"abierto":"false","filas":2,"paradasOSM":"false","animando":0,"url":"http://localhost:4331/"}
+   menú tras recargar: TUS RUTAS RECIENTES Borrar R1 Pedregoso – Centro ELIGE TU RUTA Los colores solo ayudan a distinguir las tarjetas; no indican nada de la ruta. R1 Pedregoso – Cen
+-- Calcula con resultado y RECARGAR
+   con ubicación concedida, resultado: SALES DE Tu ubicación TU UBICACIÓN ¿A DÓNDE QUIERES IR? DESTINO Centro ESTIMADO TU PARADA Av. Río Moctezuma-Gral. Víctor Hernández Cobarubias a 150 m de ti, en línea recta · ESTIMADO Toca la parada para ver qué rutas pasan. INDICACIONES 1 Desde Tu ubicación camina 150 m a tu parada · ~2 min ESTIMADO 2 Ahí puedes tomar: R4 · R25 · R1 · R14 · R31 · R11 · R5 · R28 · R2 · R12 3 Elige una ruta para ver
+   Calcula tras recargar: SALES DE Tu ubicación TU UBICACIÓN ¿A DÓNDE QUIERES IR? UN RESULTADO YA CALCULADO, PARA VERLO Granjas Banthí → Centro Calculado con las paradas de hoy · ESTIMADO · EJEMPLO Pedregoso → Centro Calculado
+-- botón «atrás» del navegador con una ruta y una ficha abiertas
+   ERROR DEL GUION: «R1» no tiene tamaño visible
+   ERRORES DE CONSOLA (1): warning: Service Worker registration blocked by Playwright
+-- cargar, esperar al service worker, cortar la red y seguir usando
+   service worker: registrado (activo)
+   sin red, R14: Tipo Urbana Paradas 30 paradas Duración del recorrido en este sentido 25 min EJEMPLO Horario de servicio 06:00 a 21:00 EJEMPLO TRAZO ESTIMADO ¿Cómo obtenemos el
+   sin red, ficha: 3 LA TORTUGA-CTO. QUERÉTARO 3/30 R14 ≈ 7 min ESTIMADO EJEMPLO ¿Cómo se calcula? ¿Qué lo mueve?
+   sin red, Calcula: SALES DE Tu ubicación TU UBICACIÓN ¿A DÓNDE QUIERES IR? DESTINO Central de Autobuses ESTIMADO TU PARADA Av. Río Moctezuma-Gral. Víctor Hernández Cobarubias a 150 m de ti, en línea recta · ESTIMADO Toca la parada para ver qué rutas pasan. INDICACIONES 1 Desde Tu ubicación camina 150 m a tu parada · ~
+   sin red, paradas OSM:  | marcadores 0
+   recargar SIN red: NO recarga: page.reload: WebKit encountered an internal error | DestinoTu parada + − ¿A dónde quieres ir? R14 Granjas Banthí – Centro Ida · ESTIMADO Ver detalle Iniciativa ciudadana independiente · no oficial · datos en proceso de validación · Leaflet | © colabora

@@ -1,0 +1,21 @@
+# 09 · repeticiones y capturas
+
+== b · doble toque en «Elegir ruta» y en «¿A dónde quieres ir?» de la bienvenida
+  «Elegir ruta» · iPhone 13 · 60 ms entre toques: el menú quedó CERRADO 0 de 3
+  «Elegir ruta» · iPhone 13 · 150 ms entre toques: el menú quedó CERRADO 0 de 3
+  «Elegir ruta» · iPhone 13 · 300 ms entre toques: el menú quedó CERRADO 0 de 3
+  «Elegir ruta» · Pixel 7 · 60 ms entre toques: el menú quedó CERRADO 0 de 3
+  «Elegir ruta» · Pixel 7 · 150 ms entre toques: el menú quedó CERRADO 0 de 3
+  «Elegir ruta» · Pixel 7 · 300 ms entre toques: el menú quedó CERRADO 0 de 3
+  «Elegir ruta» · Galaxy S9+ · 60 ms entre toques: el menú quedó CERRADO 0 de 3
+  «Elegir ruta» · Galaxy S9+ · 150 ms entre toques: el menú quedó CERRADO 0 de 3
+  «Elegir ruta» · Galaxy S9+ · 300 ms entre toques: el menú quedó CERRADO 0 de 3
+  «¿A dónde quieres ir?» · iPhone 13 · 60 ms entre toques: el menú quedó CERRADO 3 de 3
+  «¿A dónde quieres ir?» · iPhone 13 · 150 ms entre toques: el menú quedó CERRADO 0 de 3
+  «¿A dónde quieres ir?» · iPhone 13 · 300 ms entre toques: el menú quedó CERRADO 0 de 3
+  «¿A dónde quieres ir?» · Pixel 7 · 60 ms entre toques: el menú quedó CERRADO 3 de 3
+  «¿A dónde quieres ir?» · Pixel 7 · 150 ms entre toques: el menú quedó CERRADO 0 de 3
+  «¿A dónde quieres ir?» · Pixel 7 · 300 ms entre toques: el menú quedó CERRADO 0 de 3
+  «¿A dónde quieres ir?» · Galaxy S9+ · 60 ms entre toques: el menú quedó CERRADO 3 de 3
+  «¿A dónde quieres ir?» · Galaxy S9+ · 150 ms entre toques: el menú quedó CERRADO 0 de 3
+  «¿A dónde quieres ir?» · Galaxy S9+ · 300 ms entre toques: el menú quedó CERRADO 0 de 3

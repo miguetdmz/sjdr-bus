@@ -1,0 +1,7 @@
+# 13 · atrás
+Pixel 7 · antes: ficha «4 PEDREGOSO-CUARZO 4/29 R1 ≈ 13 min ESTIMADO EJEMP» · entradas de historial 2
+Pixel 7 · después de «atrás»: SALIÓ de la app (volvió a la página anterior); no cerró la ficha ni el menú · url about:blank
+Pixel 7 · «adelante»: chip «» · ficha «» · bienvenida false
+iPhone 13 · antes: ficha «4 PEDREGOSO-CUARZO 4/29 R1 ≈ 13 min ESTIMADO EJEMP» · entradas de historial 2
+iPhone 13 · después de «atrás»: SALIÓ de la app (volvió a la página anterior); no cerró la ficha ni el menú · url about:blank
+iPhone 13 · «adelante»: chip «» · ficha «» · bienvenida false

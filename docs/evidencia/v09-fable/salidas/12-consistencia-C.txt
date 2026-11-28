@@ -1,0 +1,9 @@
+# 12 · consistencia
+C · 05:45: fila 1 «R11 Lo ≈ 3 min» ↔ ficha «≈ 3 min» igual · fila 2 «R1 Ped ≈ 15 min» ↔ ficha «≈ 15 min» igual
+C · 06:46: fila 1 «R11 Lo llegando» ↔ ficha «≈ 0 min» DISTINTO · fila 2 «R1 Ped ≈ 4 min» ↔ ficha «≈ 4 min» igual
+C · 08:10: fila 1 «R11 Lo ≈ 4 min» ↔ ficha «≈ 4 min» igual · fila 2 «R1 Ped ≈ 19 min» ↔ ficha «≈ 19 min» igual
+C · 10:02: fila 1 «R1 Ped ≈ 6 min» ↔ ficha «≈ 6 min» igual · fila 2 «R14 Gr ≈ 6 min» ↔ ficha «≈ 6 min» igual
+C · 13:20: fila 1 «R1 Ped ≈ 6 min» ↔ ficha «≈ 6 min» igual · fila 2 «R11 Lo ≈ 14 min» ↔ ficha «≈ 14 min» igual
+C · 17:33: fila 1 «R1 Ped llegando» ↔ ficha «≈ 0 min» DISTINTO · fila 2 «R14 Gr ≈ 5 min» ↔ ficha «≈ 5 min» igual
+C · 20:58: fila 1 «R14 Gr ≈ 10 min» ↔ ficha «≈ 10 min» igual · fila 2 «R1 Ped ≈ 18 min» ↔ ficha «≈ 18 min» igual
+C · 21:40: fila 1 «R1 Ped ≈ 1 min» ↔ ficha «≈ 1 min» igual · fila 2 «R11 Lo ≈ 10 min» ↔ ficha «≈ 10 min» igual
