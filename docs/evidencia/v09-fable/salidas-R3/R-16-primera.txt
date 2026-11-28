@@ -1,0 +1,4 @@
+x00-02-primera.png (321f54e4f83b) ↔ R300-02-primera.png (321f54e4f83b): 390×664, píxeles distintos 0
+x00-01-bienvenida.png (2981eb352728) ↔ R300-01-bienvenida.png (2981eb352728): 390×664, píxeles distintos 0
+x00-04-menu.png (d31da32380a2) ↔ R300-04-menu.png (d31da32380a2): 390×664, píxeles distintos 0
+x00-06-mapa-r1.png (71c607121d3f) ↔ R300-06-mapa-r1.png (f15844349770): 390×664, píxeles distintos 4495 en la caja x 217..306, y 285..352

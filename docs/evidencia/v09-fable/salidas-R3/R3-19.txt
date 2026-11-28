@@ -1,0 +1,61 @@
+# R3-19 · aviso «Ver detalle» y parpadeo
+iPhone 13
+  primera pantalla con cápsula: aviso ESCONDIDO · zoom sí, «mi ubicación» sí · encimados: ninguno · 3 s: 91 cuadros, 1 disposición(es) distinta(s) · 12 capturas seguidas: 1 distinta(s)
+  ruta R2 + tablero plegado: aviso A LA VISTA y «Ver detalle» tocable · zoom sí, «mi ubicación» sí · encimados: ninguno · 3 s: 91 cuadros, 1 disposición(es) distinta(s) · 12 capturas seguidas: 1 distinta(s)
+  ruta R2 + tablero abierto: aviso A LA VISTA y «Ver detalle» tocable · zoom sí, «mi ubicación» sí · encimados: ninguno · 3 s: 91 cuadros, 1 disposición(es) distinta(s) · 12 capturas seguidas: 1 distinta(s)
+  plegado otra vez: aviso A LA VISTA y «Ver detalle» tocable · zoom sí, «mi ubicación» sí · encimados: ninguno · 3 s: 91 cuadros, 1 disposición(es) distinta(s) · 12 capturas seguidas: 1 distinta(s)
+  «Ver detalle» abre el detalle: true · R2 Pedregoso – Universidad Tec
+iPhone 17
+  primera pantalla con cápsula: aviso ESCONDIDO · zoom sí, «mi ubicación» sí · encimados: ninguno · 3 s: 91 cuadros, 1 disposición(es) distinta(s) · 12 capturas seguidas: 1 distinta(s)
+  ruta R2 + tablero plegado: aviso A LA VISTA y «Ver detalle» tocable · zoom sí, «mi ubicación» sí · encimados: ninguno · 3 s: 91 cuadros, 1 disposición(es) distinta(s) · 12 capturas seguidas: 1 distinta(s)
+  ruta R2 + tablero abierto: aviso A LA VISTA y «Ver detalle» tocable · zoom sí, «mi ubicación» sí · encimados: ninguno · 3 s: 91 cuadros, 1 disposición(es) distinta(s) · 12 capturas seguidas: 1 distinta(s)
+  plegado otra vez: aviso A LA VISTA y «Ver detalle» tocable · zoom sí, «mi ubicación» sí · encimados: ninguno · 3 s: 91 cuadros, 1 disposición(es) distinta(s) · 12 capturas seguidas: 1 distinta(s)
+  «Ver detalle» abre el detalle: true · R2 Pedregoso – Universidad Tec
+iPhone 17 Pro Max
+  primera pantalla con cápsula: aviso ESCONDIDO · zoom sí, «mi ubicación» sí · encimados: ninguno · 3 s: 91 cuadros, 1 disposición(es) distinta(s) · 12 capturas seguidas: 1 distinta(s)
+  ruta R2 + tablero plegado: aviso A LA VISTA y «Ver detalle» tocable · zoom sí, «mi ubicación» sí · encimados: ninguno · 3 s: 91 cuadros, 1 disposición(es) distinta(s) · 12 capturas seguidas: 1 distinta(s)
+  ruta R2 + tablero abierto: aviso A LA VISTA y «Ver detalle» tocable · zoom sí, «mi ubicación» sí · encimados: ninguno · 3 s: 91 cuadros, 1 disposición(es) distinta(s) · 12 capturas seguidas: 1 distinta(s)
+  plegado otra vez: aviso A LA VISTA y «Ver detalle» tocable · zoom sí, «mi ubicación» sí · encimados: ninguno · 3 s: 91 cuadros, 1 disposición(es) distinta(s) · 12 capturas seguidas: 1 distinta(s)
+  «Ver detalle» abre el detalle: true · R2 Pedregoso – Universidad Tec
+Pixel 7
+  primera pantalla con cápsula: aviso ESCONDIDO · zoom sí, «mi ubicación» sí · encimados: ninguno · 3 s: 181 cuadros, 1 disposición(es) distinta(s) · 12 capturas seguidas: 1 distinta(s)
+  ruta R2 + tablero plegado: aviso A LA VISTA y «Ver detalle» tocable · zoom sí, «mi ubicación» sí · encimados: ninguno · 3 s: 181 cuadros, 1 disposición(es) distinta(s) · 12 capturas seguidas: 1 distinta(s)
+  ruta R2 + tablero abierto: aviso A LA VISTA y «Ver detalle» tocable · zoom sí, «mi ubicación» sí · encimados: ninguno · 3 s: 181 cuadros, 1 disposición(es) distinta(s) · 12 capturas seguidas: 1 distinta(s)
+  plegado otra vez: aviso A LA VISTA y «Ver detalle» tocable · zoom sí, «mi ubicación» sí · encimados: ninguno · 3 s: 181 cuadros, 1 disposición(es) distinta(s) · 12 capturas seguidas: 1 distinta(s)
+  «Ver detalle» abre el detalle: true · R2 Pedregoso – Universidad Tec
+Galaxy S24
+  primera pantalla con cápsula: aviso ESCONDIDO · zoom sí, «mi ubicación» sí · encimados: ninguno · 3 s: 181 cuadros, 1 disposición(es) distinta(s) · 12 capturas seguidas: 1 distinta(s)
+  ruta R2 + tablero plegado: aviso A LA VISTA y «Ver detalle» tocable · zoom sí, «mi ubicación» sí · encimados: ninguno · 3 s: 181 cuadros, 1 disposición(es) distinta(s) · 12 capturas seguidas: 1 distinta(s)
+  ruta R2 + tablero abierto: aviso A LA VISTA y «Ver detalle» tocable · zoom sí, «mi ubicación» sí · encimados: ninguno · 3 s: 181 cuadros, 1 disposición(es) distinta(s) · 12 capturas seguidas: 1 distinta(s)
+  plegado otra vez: aviso A LA VISTA y «Ver detalle» tocable · zoom sí, «mi ubicación» sí · encimados: ninguno · 3 s: 181 cuadros, 1 disposición(es) distinta(s) · 12 capturas seguidas: 1 distinta(s)
+  «Ver detalle» abre el detalle: true · R2 Pedregoso – Universidad Tec
+Galaxy S9+
+  primera pantalla con cápsula: aviso ESCONDIDO · zoom sí, «mi ubicación» sí · encimados: ninguno · 3 s: 181 cuadros, 1 disposición(es) distinta(s) · 12 capturas seguidas: 1 distinta(s)
+  ruta R2 + tablero plegado: aviso A LA VISTA y «Ver detalle» tocable · zoom sí, «mi ubicación» sí · encimados: ninguno · 3 s: 181 cuadros, 1 disposición(es) distinta(s) · 12 capturas seguidas: 1 distinta(s)
+  ruta R2 + tablero abierto: aviso A LA VISTA y «Ver detalle» tocable · zoom sí, «mi ubicación» sí · encimados: ninguno · 3 s: 181 cuadros, 1 disposición(es) distinta(s) · 12 capturas seguidas: 1 distinta(s)
+  plegado otra vez: aviso A LA VISTA y «Ver detalle» tocable · zoom sí, «mi ubicación» sí · encimados: ninguno · 3 s: 181 cuadros, 1 disposición(es) distinta(s) · 12 capturas seguidas: 1 distinta(s)
+  «Ver detalle» abre el detalle: true · R2 Pedregoso – Universidad Tec
+iPhone 13 260×443
+  primera pantalla con cápsula: aviso ESCONDIDO · zoom sí, «mi ubicación» sí · encimados: ninguno · 3 s: 91 cuadros, 1 disposición(es) distinta(s) · 12 capturas seguidas: 1 distinta(s)
+  ruta R2 + tablero plegado: aviso ESCONDIDO · zoom sí, «mi ubicación» sí · encimados: ninguno · 3 s: 91 cuadros, 1 disposición(es) distinta(s) · 12 capturas seguidas: 1 distinta(s)
+  ruta R2 + tablero abierto: aviso ESCONDIDO · zoom NO, «mi ubicación» NO · encimados: ninguno · 3 s: 91 cuadros, 1 disposición(es) distinta(s) · 12 capturas seguidas: 1 distinta(s)
+  plegado otra vez: aviso ESCONDIDO · zoom sí, «mi ubicación» sí · encimados: ninguno · 3 s: 91 cuadros, 1 disposición(es) distinta(s) · 12 capturas seguidas: 1 distinta(s)
+  sin aviso: por ☰ se llega al detalle: true · R2 Pedregoso – Universidad Tec
+iPhone 13 320×460
+  primera pantalla con cápsula: aviso ESCONDIDO · zoom sí, «mi ubicación» sí · encimados: ninguno · 3 s: 91 cuadros, 1 disposición(es) distinta(s) · 12 capturas seguidas: 1 distinta(s)
+  ruta R2 + tablero plegado: aviso A LA VISTA y «Ver detalle» tocable · zoom sí, «mi ubicación» sí · encimados: ninguno · 3 s: 91 cuadros, 1 disposición(es) distinta(s) · 12 capturas seguidas: 1 distinta(s)
+  ruta R2 + tablero abierto: aviso ESCONDIDO · zoom sí, «mi ubicación» sí · encimados: ninguno · 3 s: 91 cuadros, 1 disposición(es) distinta(s) · 12 capturas seguidas: 1 distinta(s)
+  plegado otra vez: aviso A LA VISTA y «Ver detalle» tocable · zoom sí, «mi ubicación» sí · encimados: ninguno · 3 s: 91 cuadros, 1 disposición(es) distinta(s) · 12 capturas seguidas: 1 distinta(s)
+  «Ver detalle» abre el detalle: true · R2 Pedregoso – Universidad Tec
+Galaxy S24 240×520
+  primera pantalla con cápsula: aviso ESCONDIDO · zoom sí, «mi ubicación» sí · encimados: ninguno · 3 s: 181 cuadros, 1 disposición(es) distinta(s) · 12 capturas seguidas: 1 distinta(s)
+  ruta R2 + tablero plegado: aviso A LA VISTA y «Ver detalle» tocable · zoom sí, «mi ubicación» sí · encimados: ninguno · 3 s: 181 cuadros, 1 disposición(es) distinta(s) · 12 capturas seguidas: 2 distinta(s)
+  ruta R2 + tablero abierto: aviso ESCONDIDO · zoom sí, «mi ubicación» sí · encimados: ninguno · 3 s: 181 cuadros, 1 disposición(es) distinta(s) · 12 capturas seguidas: 1 distinta(s)
+  plegado otra vez: aviso A LA VISTA y «Ver detalle» tocable · zoom sí, «mi ubicación» sí · encimados: ninguno · 3 s: 181 cuadros, 1 disposición(es) distinta(s) · 12 capturas seguidas: 1 distinta(s)
+  «Ver detalle» abre el detalle: true · R2 Pedregoso – Universidad Tec
+Galaxy S24 280×560
+  primera pantalla con cápsula: aviso ESCONDIDO · zoom sí, «mi ubicación» sí · encimados: ninguno · 3 s: 181 cuadros, 1 disposición(es) distinta(s) · 12 capturas seguidas: 1 distinta(s)
+  ruta R2 + tablero plegado: aviso A LA VISTA y «Ver detalle» tocable · zoom sí, «mi ubicación» sí · encimados: ninguno · 3 s: 181 cuadros, 1 disposición(es) distinta(s) · 12 capturas seguidas: 1 distinta(s)
+  ruta R2 + tablero abierto: aviso ESCONDIDO · zoom sí, «mi ubicación» sí · encimados: ninguno · 3 s: 181 cuadros, 1 disposición(es) distinta(s) · 12 capturas seguidas: 1 distinta(s)
+  plegado otra vez: aviso A LA VISTA y «Ver detalle» tocable · zoom sí, «mi ubicación» sí · encimados: ninguno · 3 s: 181 cuadros, 1 disposición(es) distinta(s) · 12 capturas seguidas: 1 distinta(s)
+  «Ver detalle» abre el detalle: true · R2 Pedregoso – Universidad Tec
