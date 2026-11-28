@@ -35,3 +35,11 @@ Borradas: 0 (`git diff --numstat web/src/estilos.css`).
 `.cam-pie .cam-destino`, `.ficha-bus-pie`, `.ficha-bus-pie .ficha-enlaces`, `@media (max-width: 340px)` para `.cam-min`,
 `.bus-mapa`, `.bus-mosaico-mapa`, `.bus-mosaico-mapa svg`, `.bus-rotulo`, `.bus-mapa` (reducir movimiento).
 Borradas: 0.
+
+## Parte 4 · lista de paradas vertical (agregados al final)
+`.linea-paradas`, `.linea-paradas li`, `.linea-paradas li::before`, `.linea-paradas li.primera::before`,
+`.linea-paradas li.ultima::before`, `.linea-paradas li.primera.ultima::before`, `.parada-fila`, `.parada-fila:focus-visible`,
+`.parada-fila[aria-current]`, `.pf-nombre`, `.primera .pf-nombre, .ultima .pf-nombre`, `.pf-nodo`, `.pf-nodo.ubicado`,
+`.pf-nodo.aprox`, `.pf-nodo.sinpunto`, `.primera .parada-fila, .ultima .parada-fila`, `.primera .pf-nodo, .ultima .pf-nodo`,
+`.primera .pf-nodo.sinpunto, .ultima .pf-nodo.sinpunto`, `.lp-leyenda`, `.lp-ley-item`, `.lp-ley-item .pf-nodo`.
+Borradas: 0 (`git diff --numstat web/src/estilos.css` por parte: solo líneas agregadas).

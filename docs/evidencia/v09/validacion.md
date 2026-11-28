@@ -78,3 +78,23 @@ Oráculo de los números: calculados a mano (encabezado de la prueba): a las 11:
 
 Límite dicho: con la explicación abierta la ficha crece hasta ~85 % del alto (como la maqueta) y en 320 × 658 cubre el
 zoom y «mi ubicación» mientras se lee; cerrada no tapa nada (p3-n lo revisa solo cerrada).
+
+## Parte 4 · lista de paradas (`pruebas-navegador/v09-parte4.spec.mjs`, 10 pruebas)
+Todas con la compilación en código 0 antes de correr las pruebas:
+| Defecto puesto | Antes del arreglo fallaban |
+|---|---|
+| P4-A · se ve el código de parada en cada fila | 2 de 10 (p4-a, p4-e) |
+| P4-B · vuelve el encabezado «Paradas en orden · N» | 1 de 10 (p4-a) |
+| P4-C · tocar una fila no abre la ficha | 2 de 10 (p4-d, p4-f) |
+| P4-D · la vuelta lista las paradas de la ida | 2 de 10 (p4-a, p4-e) |
+| P4-E · los nombres del medio sin achicar (13 px) | 1 de 10 (p4-c) |
+| P4-F · el estado «aproximado» se dibuja como «ubicado» | 1 de 10 (p4-b) |
+| P4-G · los nombres largos no se parten (se salen) | 4 de 10 (p4-g en 390, 320, 844 × 280 y 1280) |
+| P4-H · tocar una fila consulta la red | 1 de 10 (p4-f) |
+
+## Prueba vieja que se ajustó con una excepción anotada
+`scripts/pruebas/selector.test.mjs` («áreas táctiles de al menos 44 px») exigía 44 px a todo `min-height`. Las filas de la
+lista de paradas de la maqueta aprobada miden **36 px** (D-77, ajuste 2.3: «para ver más paradas con menos scroll»). La
+prueba ahora exige que la única excepción sea `.parada-fila` con exactamente 36 px (su inicio y fin siguen en 44 px) y
+sigue exigiendo 44 px a todo lo demás. Validada: otra fila a 30 px falla (N8) y la lista a 30 px falla (N9).
+**Pregunta para Miguel** (lección 14): ¿se acepta la excepción, o las filas suben a 44 px (menos paradas por pantalla)?

@@ -44,6 +44,8 @@ export function etiquetaTipo(tipo: string): HTMLElement {
 // Escala visual de la duración (D-52): 3 puntos hasta 29 min, 4 desde 30 y uno más cada 10 min.
 const puntosDuracion = (min: number) => Math.max(3, Math.floor(min / 10) + 1);
 const TIPOS = { urbana: 'Urbana', intermunicipal: 'Intermunicipal' } as const;
+const ESTADO_CLASE = { UBICADO: 'ubicado', APROXIMADO: 'aprox', 'SIN PUNTO': 'sinpunto' } as const;
+const ESTADO_TXT = { UBICADO: 'en el mapa', APROXIMADO: 'ubicación aproximada', 'SIN PUNTO': 'sin punto en el mapa' } as const;
 const conValor = <T>(v: Valor<T> | undefined): v is Valor<T> & { valor: T } => !!v && v.tipo !== 'POR CAPTURAR' && v.valor != null;
 
 interface Montaje {
@@ -201,6 +203,35 @@ export function montarRutas({ mapa, config, trazos, alParada }: Montaje) {
     });
     traz.append(fila, expl);
     cont.append(traz);
+
+    // Paradas en orden (ajuste 1.5 y 2.3): línea de tiempo vertical, círculos unidos por una línea y el nombre a la
+    // derecha; sin código de parada y sin encabezado repetido. El estado se ve en el círculo (lleno / punteado / hueco
+    // gris); inicio y fin con iconos grandes; nombres y círculos intermedios 25 % más chicos.
+    const n = d.paradas.length;
+    const ol = el('ol', 'linea-paradas');
+    for (const p of d.paradas) {
+      const li = el('li', p.orden === 1 ? 'primera' : p.orden === n ? 'ultima' : '');
+      const b = el('button', 'parada-fila');
+      b.type = 'button';
+      b.dataset.orden = String(p.orden);
+      b.dataset.codigo = p.numero; // solo para pruebas: nunca visible
+      b.dataset.estado = p.estado;
+      b.setAttribute('aria-label', `Parada ${p.orden}: ${p.nombre}, ${ESTADO_TXT[p.estado] ?? p.estado}`);
+      const nodo = el('span', `pf-nodo ${ESTADO_CLASE[p.estado] ?? 'sinpunto'}`);
+      nodo.setAttribute('aria-hidden', 'true');
+      b.append(nodo, el('span', 'pf-nombre', p.nombre));
+      b.addEventListener('click', () => alParada?.(p.orden));
+      li.append(b);
+      ol.append(li);
+    }
+    cont.append(ol);
+    const ley = el('p', 'lp-leyenda');
+    for (const [clase, txt2] of [['ubicado', 'En el mapa'], ['aprox', 'Aproximado'], ['sinpunto', 'Sin punto']]) {
+      const it = el('span', 'lp-ley-item');
+      it.append(el('span', `pf-nodo ${clase}`), txt2);
+      ley.append(it);
+    }
+    cont.append(ley);
     cont.append(pie(d));
   }
 
@@ -208,7 +239,7 @@ export function montarRutas({ mapa, config, trazos, alParada }: Montaje) {
     const p = el('div', 'detalle-pie');
     p.append(el('span', 'etiqueta', 'ESTIMADO'));
     p.append(el('p', 'detalle-aviso', 'Datos en proceso de validación'));
-    if (d) p.append(el('p', 'detalle-aviso', 'Paradas oficiales por sentido; el punto en el mapa es ESTIMADO (OpenStreetMap).'));
+    if (d) p.append(el('p', 'detalle-aviso', 'Paradas oficiales por sentido; el punto en el mapa es ESTIMADO (OpenStreetMap). Las de círculo hueco gris (sin punto) no se dibujan.'));
     return p;
   }
 

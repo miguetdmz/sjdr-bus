@@ -692,3 +692,33 @@ button { font: inherit; color: inherit; cursor: pointer; }
   box-shadow: 0 2px 6px rgba(18, 38, 45, .18);
 }
 @media (prefers-reduced-motion: reduce) { .bus-mapa { transition: none; } }
+
+/* ════════════════════════════════════════════════════════════════════════════
+   D-77 · v0.9 parte 4 (maqueta aprobada: docs/maquetas/integral/app.css): lista de paradas vertical en el detalle de
+   la ruta. Solo se AGREGA (lección 13).
+   ════════════════════════════════════════════════════════════════════════════ */
+/* Lista de paradas (ajuste 1.5): línea de tiempo vertical, círculos unidos por una línea y el nombre a la derecha. Sin
+   código de parada. El estado se ve en el círculo: lleno = en el mapa, contorno punteado = aproximado, hueco gris = sin
+   punto. Primera y última con el círculo más marcado. */
+.linea-paradas { list-style: none; margin: 0; padding: 0; }
+.linea-paradas li { position: relative; }
+.linea-paradas li::before { content: ''; position: absolute; left: 17px; top: 0; bottom: 0; width: 2px; background: #a9d6cf; }
+.linea-paradas li.primera::before { top: 50%; }
+.linea-paradas li.ultima::before { bottom: 50%; }
+.linea-paradas li.primera.ultima::before { display: none; }
+.parada-fila { position: relative; width: 100%; display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 2px 10px 2px 6px; border: 0; border-radius: 14px; background: none; text-align: left; }
+.parada-fila:focus-visible { outline: 3px solid var(--primario); outline-offset: 2px; }
+.parada-fila[aria-current] { background: rgba(13, 122, 114, .12); box-shadow: inset 0 0 0 2px var(--primario); }
+/* Ajuste 2: nombres y círculos de las paradas intermedias 25 % más chicos (13 → 9.75 px, 12 → 9 px); inicio y fin se quedan. */
+.pf-nombre { min-width: 0; font-size: 9.75px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.primera .pf-nombre, .ultima .pf-nombre { font-size: 13px; font-weight: 800; }
+.pf-nodo { flex: none; box-sizing: border-box; width: 9px; height: 9px; margin: 0 7.5px; border-radius: 50%; box-shadow: 0 0 0 2px var(--primario-suave); }
+.pf-nodo.ubicado { background: var(--primario); border: 2px solid var(--primario); }
+.pf-nodo.aprox { background: #fff; border: 2px dashed var(--primario); }
+.pf-nodo.sinpunto { background: #fff; border: 2px solid #aab5b9; }
+.primera .parada-fila, .ultima .parada-fila { min-height: 44px; }
+.primera .pf-nodo, .ultima .pf-nodo { width: 18px; height: 18px; margin: 0 3px; border-width: 3px; box-shadow: 0 0 0 3px var(--primario-suave), 0 0 0 5px rgba(13, 122, 114, .35); }
+.primera .pf-nodo.sinpunto, .ultima .pf-nodo.sinpunto { box-shadow: 0 0 0 3px var(--primario-suave), 0 0 0 5px #aab5b9; }
+.lp-leyenda { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 6px 0 0 4px; font-size: 10.5px; line-height: 1.4; color: var(--suave); }
+.lp-ley-item { display: inline-flex; align-items: center; gap: 5px; }
+.lp-ley-item .pf-nodo { width: 10px; height: 10px; margin: 0; box-shadow: none; border-width: 1.5px; }

@@ -45,7 +45,13 @@ test('sentido: control segmentado aparte, Ida (0) y Vuelta (1), operable con tec
 });
 
 test('áreas táctiles de al menos 44 px', () => {
-  const alturas = [...css.matchAll(/min-height: (\d+)px/g)].map((m) => Number(m[1]));
+  // Única excepción, de la maqueta aprobada (D-77, ajuste 2.3, Miguel, 27 nov 2026): las filas de la lista de paradas del
+  // detalle (.parada-fila) miden 36 px para ver más paradas con menos scroll; su inicio y fin (.primera / .ultima) miden 44 px.
+  // Queda anotada como pregunta para Miguel (regla de 44 px contra lo aprobado).
+  const regla = /\.parada-fila \{[^}]*\}/;
+  assert.match(css.match(regla)?.[0] ?? '', /min-height: 36px/, 'la excepción de la lista de paradas es de 36 px y no otra');
+  assert.match(css, /\.primera \.parada-fila, \.ultima \.parada-fila \{ min-height: 44px; \}/);
+  const alturas = [...css.replace(regla, '').matchAll(/min-height: (\d+)px/g)].map((m) => Number(m[1]));
   assert.ok(alturas.length >= 2);
   for (const a of alturas) assert.ok(a >= 44, `min-height ${a}px < 44px`);
 });
