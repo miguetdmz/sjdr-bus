@@ -157,3 +157,6 @@
 .calc-campo input { width: 0; }
 
 .calc-pin.abajo span { bottom: auto; top: 9px; }
+
+/* D-78: en teléfonos de 320 px (p. ej. Galaxy S9+) faltaban 2 px para ver el siguiente camión sin scroll. */
+@media (max-width: 340px) { .calc-pasos { gap: 2px; } }

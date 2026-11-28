@@ -2656,3 +2656,20 @@ Miguel).
   con su prueba en WebKit iPhone 13 y la primera pantalla en teléfono idéntica a v0.8 (D-53).
   Dudas abiertas del ajuste 1 que no frenan: el «5» duplicado en la ficha, el nombre «SJDR Bus» en la cápsula y
   «Ida/Vuelta» contra «IDA/REGRESO» en Calcula.
+
+## D-78 · Prueba de usuario en una matriz de teléfonos: iPhone y Android (27 nov 2026)
+- **Pregunta de Miguel (7:22 pm):** «¿Por qué iPhone 13? ¿Qué pasa con los usuarios de Android?… si se puede de
+  manera sencilla, lo dejamos como estándar en esta app y luego lo replicamos a otras».
+- **Por qué era iPhone 13:** la prueba nació con la lección 5 (la bitácora y la página de campo fallaron en el iPhone
+  de Miguel): se eligió el motor de Safari (WebKit) y el perfil «iPhone 13» de Playwright (390×664 visibles), tamaño
+  típico de iPhone. Android usa otro motor (Chromium, el de Chrome) y otros tamaños: no estaba cubierto.
+- **Decisión (Miguel, 7:22 pm):** la prueba de usuario corre en 6 teléfonos, cada uno con el motor de su
+  sistema y una segunda pasada a 320 px: iPhone 13 (390×664), iPhone 17 (402×681), iPhone 17 Pro Max (440×763),
+  Pixel 7 (412×839), Galaxy S24 (360×780) y Galaxy S9+ (320×658, el más angosto). Tamaños: perfiles de Playwright.
+  Comando: `bash docs/evidencia/d77/probar-telefonos.sh`; un teléfono: `DISPOSITIVO="Pixel 7" node docs/evidencia/d77/probar-iphone.mjs`.
+- **Límite (dicho):** es emulación (motor y tamaño reales, no el teléfono físico): no ve teclados, barras del
+  navegador que se esconden, ni la letra de cada marca. La prueba en el teléfono de Miguel sigue siendo la final.
+- **Primer resultado:** los 6 pasaban 14 de 15; la única falla, igual en todos, era a 320 px (Calcula: el siguiente
+  camión 2 px bajo el borde). Arreglo: pasos de Calcula más juntos a ≤ 340 px.
+- **Impacta:** construcción en `web/` (v0.9): toda pantalla nueva se prueba en la matriz antes del PR. Para otros
+  proyectos: propuesta para Second Brain (no se sube a `standards.md` sin el sí de Miguel).

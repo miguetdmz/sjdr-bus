@@ -1,0 +1,7 @@
+== iPhone 13: pasan 30, fallan 0 (código 0)
+== iPhone 17: pasan 30, fallan 0 (código 0)
+== iPhone 17 Pro Max: pasan 30, fallan 0 (código 0)
+== Pixel 7: pasan 30, fallan 0 (código 0)
+== Galaxy S24: pasan 30, fallan 0 (código 0)
+== Galaxy S9+: pasan 30, fallan 0 (código 0)
+Teléfonos con alguna falla: 0 de 6

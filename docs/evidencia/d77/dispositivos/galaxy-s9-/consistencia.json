@@ -1,0 +1,120 @@
+{
+ "filas": [
+  {
+   "tema": "R1 IDA parada 3 («PEDREGOSO-CIRÓN») a las 10:15: data-proximo de la ficha vs de Calcula",
+   "a": "26",
+   "b": "26",
+   "tol": 0,
+   "igual": true,
+   "nota": "mismo componente SJDR_PROXIMO; reloj de la demo en los dos"
+  },
+  {
+   "tema": "Rango «Puede variar de A a B min»: mínimo ficha vs Calcula",
+   "a": 0,
+   "b": 0,
+   "tol": 0,
+   "igual": true,
+   "nota": ""
+  },
+  {
+   "tema": "Rango «Puede variar de A a B min»: máximo ficha vs Calcula",
+   "a": 31,
+   "b": 31,
+   "tol": 0,
+   "igual": true,
+   "nota": ""
+  },
+  {
+   "tema": "Nombre de la parada: Calcula vs ficha (comparado sin acentos ni mayúsculas, 1 = igual)",
+   "a": 1,
+   "b": 1,
+   "tol": 0,
+   "igual": true,
+   "nota": ""
+  },
+  {
+   "tema": "Parada de la barra (data-parada) vs la que se lee en pantalla «N/M»",
+   "a": 10,
+   "b": 10,
+   "tol": 0,
+   "igual": true,
+   "nota": ""
+  },
+  {
+   "tema": "% de la barra vs % del camión según bus.infos() (el mismo que mueve el marcador), tolerancia 1",
+   "a": "33",
+   "b": 33,
+   "tol": 1,
+   "igual": true,
+   "nota": ""
+  },
+  {
+   "tema": "Distancia en px entre el camión dibujado en el mapa y el punto del trazo al % de la barra",
+   "a": 0,
+   "b": 0,
+   "tol": 3,
+   "igual": true,
+   "nota": "tolerancia 3 px"
+  },
+  {
+   "tema": "«Va en la parada N»: N de la barra vs la última que pasó según bus.infos() (siguiente − 1)",
+   "a": 10,
+   "b": 10,
+   "tol": 0,
+   "igual": true,
+   "nota": ""
+  },
+  {
+   "tema": "Conteo de paradas, chip, encabezado y sin códigos, 84 ruta-sentidos y 42 tarjetas: diferencias",
+   "a": 0,
+   "b": 0,
+   "tol": 0,
+   "igual": true,
+   "nota": ""
+  }
+ ],
+ "diferencias": [],
+ "datos": {
+  "fichaAlTocarRuta": null,
+  "calcula": {
+   "insignia": "R1",
+   "sentido": "IDA",
+   "parada": "Pedregoso-Cirón",
+   "data_proximo": "26",
+   "rango": "Puede variar de 0 a 31 min"
+  },
+  "orden": 3,
+  "ficha": {
+   "nombre": "PEDREGOSO-CIRÓN",
+   "cab": "3/29 R1",
+   "data_proximo": "26",
+   "rango": "Puede variar de 0 a 31 min",
+   "hora_app": "10:15"
+  },
+  "camiones": 1,
+  "camion": {
+   "pct": "33",
+   "pctTxt": "10/29",
+   "paradaBarra": "10",
+   "fracciones": [
+    33.1
+   ],
+   "infoPct": [
+    33
+   ],
+   "siguiente": [
+    11
+   ],
+   "distMinPx": 0,
+   "n": 1
+  }
+ },
+ "barrido": {
+  "dif": [],
+  "n": 84,
+  "tarjetas": {
+   "n": 42,
+   "dif": []
+  }
+ }
+}

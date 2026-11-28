@@ -5,7 +5,7 @@
 // Uso:  node docs/evidencia/d77/probar-iphone.mjs            (capturas en docs/evidencia/d77/iphone/)
 //       DEFECTO=1 node docs/evidencia/d77/probar-iphone.mjs  (lección 15: inyecta «P-3107» y «EN VIVO» y exige que los
 //                                                              pasos c y e pasen a FALLA; no escribe capturas ni json)
-import { webkit, devices } from 'playwright';
+import { webkit, chromium, devices } from 'playwright';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { mkdirSync, writeFileSync, readFileSync, readdirSync, rmSync } from 'node:fs';
@@ -13,7 +13,12 @@ import vm from 'node:vm';
 
 const DEFECTO = process.env.DEFECTO === '1';
 const aqui = dirname(fileURLToPath(import.meta.url));
-const dirCap = join(aqui, 'iphone');
+// D-78: el teléfono se elige con DISPOSITIVO (nombre de Playwright). Sin él: iPhone 13, capturas en iphone/ (como antes).
+// Con él: motor del propio teléfono (WebKit = Safari en iPhone; Chromium = Chrome en Android) y capturas en
+// dispositivos/<nombre>/. La segunda pasada sigue siendo a 320 px de ancho con el mismo motor.
+const DISPOSITIVO = process.env.DISPOSITIVO || 'iPhone 13';
+if (!devices[DISPOSITIVO]) { console.error('DISPOSITIVO desconocido: ' + DISPOSITIVO); process.exit(2); }
+const dirCap = process.env.DISPOSITIVO ? join(aqui, 'dispositivos', DISPOSITIVO.replace(/[^A-Za-z0-9]+/g, '-').toLowerCase()) : join(aqui, 'iphone');
 mkdirSync(dirCap, { recursive: true });
 if (!DEFECTO) for (const f of readdirSync(dirCap)) if (/\.(jpg|json)$/.test(f)) rmSync(join(dirCap, f));   // capturas viejas: no se mezclan
 const raiz = join(aqui, '..', '..', 'maquetas', 'integral');
@@ -21,9 +26,11 @@ const URL_APP = pathToFileURL(join(raiz, 'app.html')).href;
 const RE_CODIGO = /P-\d{3,}/;            // código de parada a la vista (ajuste 1: no debe verse)
 const RE_ENVIVO = /EN\s+VIVO/i;          // regla 2: nunca
 
-const b = await webkit.launch();
-const IPHONE = { ...devices['iPhone 13'] };
-const IPHONE_320 = { ...devices['iPhone 13'], viewport: { width: 320, height: 640 }, screen: { width: 320, height: 640 } };
+const motor = devices[DISPOSITIVO].defaultBrowserType === 'chromium' ? chromium : webkit;
+console.log(`Teléfono: ${DISPOSITIVO} · ${devices[DISPOSITIVO].viewport.width}×${devices[DISPOSITIVO].viewport.height} · motor ${devices[DISPOSITIVO].defaultBrowserType}`);
+const b = await motor.launch();
+const IPHONE = { ...devices[DISPOSITIVO] };
+const IPHONE_320 = { ...devices[DISPOSITIVO], viewport: { width: 320, height: 640 }, screen: { width: 320, height: 640 } };
 const errores = [];
 let p = null;
 function nuevoContexto(opciones, etq) {

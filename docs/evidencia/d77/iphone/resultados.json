@@ -192,13 +192,13 @@
   {
    "paso": "f@320",
    "titulo": "«Calcula tu ruta»: «centro» → destino de la lista → tu parada → indicaciones compactas → ruta con iconos y siguiente camión, sin scroll",
-   "ok": false,
-   "vio": "lugar «Centro Inicio o fin de ruta · zona aprox» → parada «TU PARADA Pedregoso-Cirón a 120 m de ti, en línea recta · ESTIMADO» → ruta «R1 Pedregoso – Centro IDA · hacia 5 de Mayo-Prof. Mercedes C»; indicaciones: 4 pasos (151 px de alto); iconos de la ruta 3; siguiente camión: ≈ 26 min (data-proximo); ruta recomendada visible sin scroll: false; siguiente camión sin scroll: false (faltan 2 px de scroll para verlo completo)",
+   "ok": true,
+   "vio": "lugar «Centro Inicio o fin de ruta · zona aprox» → parada «TU PARADA Pedregoso-Cirón a 120 m de ti, en línea recta · ESTIMADO» → ruta «R1 Pedregoso – Centro IDA · hacia 5 de Mayo-Prof. Mercedes C»; indicaciones: 4 pasos (142 px de alto); iconos de la ruta 3; siguiente camión: ≈ 26 min (data-proximo); ruta recomendada visible sin scroll: false; siguiente camión sin scroll: true (faltan 0 px de scroll para verlo completo)",
    "notas": [
     "Lugares ofrecidos para «centro»: 5",
     "Rutas que pasan por la parada: 4: [\"R4 Col. Industrial Nuevo San Juan – Centro IDA · h\",\"R1 Pedregoso – Centro IDA · hacia 5 de Mayo-Prof. \",\"R31 Pedregoso – PITSA IDA · hacia 5 de Mayo-Prof. \",\"R5 Pedregoso 2ª Sección – Central de Autobuses IDA\"]",
     "Justo tras tocar la ruta: {\"hojaAbierta\":true,\"ficha\":false,\"fichaProximo\":null}",
-    "Vista de la hoja con la ruta elegida (sin scroll del usuario): {\"faltaScroll\":2,\"cuerpo\":{\"top\":128,\"bottom\":604},\"H\":640,\"ruta\":{\"top\":363,\"bottom\":616,\"completo\":false},\"sig\":{\"top\":456,\"bottom\":606,\"completo\":false},\"pasos\":{\"top\":202,\"bottom\":353,\"completo\":true},\"proximo\":\"26\",\"iconos\":3,\"nPasos\":4,\"pasosAlto\":150.96875}"
+    "Vista de la hoja con la ruta elegida (sin scroll del usuario): {\"faltaScroll\":0,\"cuerpo\":{\"top\":128,\"bottom\":604},\"H\":640,\"ruta\":{\"top\":354,\"bottom\":607,\"completo\":false},\"sig\":{\"top\":447,\"bottom\":597,\"completo\":true},\"pasos\":{\"top\":202,\"bottom\":344,\"completo\":true},\"proximo\":\"26\",\"iconos\":3,\"nPasos\":4,\"pasosAlto\":141.96875}"
    ],
    "capturas": [
     "113-w320-f-calcula-abierta.jpg",
@@ -213,7 +213,7 @@
    "paso": "h@320",
    "titulo": "Ancho 320 px: sin desborde horizontal (scrollWidth ≤ 320) en las vistas de los pasos a, c, d, e y f",
    "ok": true,
-   "vio": "ancho de la ventana 320 px; los pasos repetidos a 320: a@320 PASA, b@320 PASA, c@320 PASA, d@320 PASA, e@320 PASA, f@320 FALLA",
+   "vio": "ancho de la ventana 320 px; los pasos repetidos a 320: a@320 PASA, b@320 PASA, c@320 PASA, d@320 PASA, e@320 PASA, f@320 PASA",
    "notas": [
     "a: 2 vistas (a-al-abrir: sw 320, der 320; a-inicio-sin-bienvenida: sw 320, der 320)",
     "c: 3 vistas (c-panel-ruta-arriba: sw 320, der 320; c-trazo-explicado: sw 320, der 320; c-lista-paradas: sw 320, der 320)",
