@@ -22,12 +22,15 @@ import {
   nivelDe,
   norm,
   planear,
+  distancia,
+  textoRepetido,
   type Clave,
   type LugarBusqueda,
   type Opcion,
   type Plan,
 } from './calcula-plan';
 
+const SIN_RESULTADOS = 'No está entre los lugares guardados: las zonas de inicio o fin de ruta y los lugares con nombre de OpenStreetMap.';
 const BUS =
   '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M8 20v-3M16 20v-3"/></svg>';
 const IC = {
@@ -67,6 +70,7 @@ interface Estado {
   elegida: Opcion | null;
   capa: L.LayerGroup | null;
   eligiendoOrigen: boolean;
+  origenPrevio: Origen | null; // D-81: para «Cancelar»
 }
 
 export interface MontajeCalcula {
@@ -82,6 +86,8 @@ export interface MontajeCalcula {
   ubicar: () => Promise<{ lat: number; lon: number }>;
   yo: () => { lat: number; lon: number } | null;
   ahora: () => Date;
+  // D-81: cierra el menú en el teléfono, centra el mapa en el punto y abre su ficha.
+  verEnMapa: (punto: { lat: number; lon: number }, titulo: string, lineas: string[]) => void;
   relleno?: () => { arriba?: number; abajo?: number; izq?: number; der?: number };
 }
 
@@ -93,7 +99,7 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
   const totalRutas = Object.keys(config || {}).length || rutas.length;
   const color = (id: string) => op.colorRuta(id) ?? { fondo: '#0d7a72', texto: '#fff' };
 
-  const S: Estado = { origen: null, destinoLugar: null, texto: '', verMas: 0, plan: null, abierta: false, verOtras: false, elegida: null, capa: null, eligiendoOrigen: false };
+  const S: Estado = { origen: null, destinoLugar: null, texto: '', verMas: 0, plan: null, abierta: false, verOtras: false, elegida: null, capa: null, eligiendoOrigen: false, origenPrevio: null };
   // Ejemplos ya calculados con el algoritmo (zonas de inicio/fin de ruta); solo se ofrecen los que salen directos.
   const zona = (n: string) => op.zonas.find((z) => norm(z.lugar) === norm(n));
   const EJEMPLOS = (
@@ -153,6 +159,8 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
       L.polyline([[b.lat, b.lon], [plan.destino.lat, plan.destino.lon]], { color: '#a8432a', weight: 3, dashArray: '2 8', lineCap: 'round' }).addTo(c);
       puntos.push([b.lat, b.lon]);
     }
+    if (plan.tipo === 'sin-directa' && plan.paradaCercaDestino)
+      L.marker([plan.paradaCercaDestino.lat, plan.paradaCercaDestino.lon], { icon: L.divIcon({ className: 'calc-punto-destino', html: '<i></i>', iconSize: [16, 16], iconAnchor: [8, 8] }), keyboard: false, interactive: false }).addTo(c);
     if (plan.tipo === 'sin-directa' && plan.paradaCercaDestino) puntos.push([plan.paradaCercaDestino.lat, plan.paradaCercaDestino.lon]);
     if (puntos.length > 1) {
       const r = op.relleno ? op.relleno() : {};
@@ -173,12 +181,23 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
         </div>
         <p class="calc-aviso" data-r="aviso-gps" hidden></p>`;
   }
+  // D-81 (D-56 f2): desde dónde se miden los lugares con el mismo nombre: desde ti si ya diste tu ubicación; si no, del Centro.
+  function desdeLista(): { desde: { lat: number; lon: number } | null; deTi: boolean } {
+    const yo = op.yo();
+    if (yo && (!S.origen || S.origen.gps)) return { desde: yo, deTi: true };
+    return { desde: zona('Centro') ?? null, deTi: false };
+  }
+  function filaLugar(l: LugarBusqueda, dato: 'i' | 'o'): string {
+    const { desde, deTi } = desdeLista();
+    const lejos = l.repetido && desde ? ` <span class="calc-lejos">${textoRepetido(distancia(desde, l), deTi)}</span>` : '';
+    return `<button type="button" class="calc-lugar" data-${dato}="${catalogo.indexOf(l)}">
+          <span class="calc-lugar-ic">${IC.lupa}</span><span><b>${esc(l.nombre)}</b><small>${esc(l.tipo)} · ${esc(l.fuente)}${lejos}</small></span></button>`;
+  }
   function pintarCampo(): void {
     const dest = S.destinoLugar;
-    const resultados = S.texto ? buscarLugar(catalogo, S.texto) : [];
+    const resultados = S.texto ? buscarLugar(catalogo, S.texto, desdeLista().desde) : [];
     const n = VISIBLES * (1 + S.verMas);
-    const fila = (l: LugarBusqueda) => `<button type="button" class="calc-lugar" data-i="${catalogo.indexOf(l)}">
-          <span class="calc-lugar-ic">${IC.lupa}</span><span><b>${esc(l.nombre)}</b><small>${esc(l.tipo)} · ${esc(l.fuente)}</small></span></button>`;
+    const fila = (l: LugarBusqueda) => filaLugar(l, 'i');
     zonaCampo.innerHTML = `
         <label class="calc-mini" for="calc-destino">¿A dónde quieres ir?</label>
         <div class="calc-campo">${IC.lupa}<input id="calc-destino" type="text" inputmode="search" autocomplete="off" enterkeyhint="search"
@@ -190,7 +209,7 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
             ? `<div class="calc-lugares">${
                 resultados.length
                   ? resultados.slice(0, n).map(fila).join('') + (resultados.length > n ? `<button type="button" class="calc-vermas" data-acc="vermas">Ver ${Math.min(VISIBLES, resultados.length - n)} más · quedan ${resultados.length - n}</button>` : '')
-                  : '<p class="calc-nota">No está entre los lugares guardados: las zonas de inicio o fin de ruta y los lugares con nombre de OpenStreetMap.</p>'
+                  : `<p class="calc-nota">${SIN_RESULTADOS}</p>`
               }</div>`
             : ''
         }`;
@@ -310,11 +329,15 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
           <p class="calc-nota">${esc(plan.motivo)}. Hay ${plan.rutasConPunto} de ${totalRutas} rutas con paradas ubicadas; el resto sigue por ubicar.</p></div>`;
     } else if (plan.tipo === 'sin-directa') {
       const faltantes = (plan.sinPunto || []).map((x) => `${esc(x.insignia)} (${x.sentido}): le ${x.n === 1 ? 'falta' : 'faltan'} ${x.n} ${x.n === 1 ? 'parada' : 'paradas'} por ubicar después de la tuya, ahí podría estar la bajada, pero sin punto no se puede comprobar. `).join('');
-      h = `<div class="calc-tarjeta aviso"><b>Sin ruta directa con los datos de hoy</b>
+      h = `<details class="calc-tarjeta aviso calc-mas"><summary><b>Sin ruta directa con los datos de hoy</b><span class="calc-mas-txt"><span class="calc-ver-mas">Ver más</span><span class="calc-ver-menos">Ver menos</span>${IC.flecha}</span></summary>
           <p>Ninguna ruta ubicada te lleva de ${esc(plan.origen.nombre)} a ${esc(plan.destino.nombre)} sin cambiar de camión. No se inventa un transbordo.</p>
           <p class="calc-nota">Tu parada más cercana: <b>${esc(bonito(plan.paradaCerca!.nombre))}</b> (${mTxt(plan.caminaA as number)} en línea recta, ESTIMADO); ahí pasan ${esc((plan.pasanAqui || []).join(', '))}.
-          La parada más cercana a tu destino queda a ${mTxt(plan.caminaD as number)} de él.
-          ${faltantes}Solo hay ${plan.rutasConPunto} de ${totalRutas} rutas con paradas ubicadas: puede existir una directa que todavía no se ve.</p></div>`;
+          ${faltantes}Solo hay ${plan.rutasConPunto} de ${totalRutas} rutas con paradas ubicadas: puede existir una directa que todavía no se ve.</p></details>
+          <button type="button" class="calc-parada-destino" data-acc="parada-destino" aria-label="Ver en el mapa la parada más cercana a tu destino: ${esc(bonito(plan.paradaCercaDestino!.nombre))}, a ${mTxt(plan.caminaD as number)}">
+            <span class="calc-parada-ic">${BUS}</span>
+            <span class="calc-parada-txt"><span class="calc-mini">Parada más cercana a tu destino</span><b>${esc(bonito(plan.paradaCercaDestino!.nombre))}</b>
+              <small>a ${mTxt(plan.caminaD as number)} de ${esc(plan.destino.nombre)}, en línea recta · ESTIMADO</small></span>
+            <span class="calc-chev lado">${IC.flecha}</span></button>`;
     } else {
       const p = plan.parada!;
       const opciones = plan.opciones as Opcion[];
@@ -440,6 +463,28 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
       if (o) irARuta(o.ruta.route_id, o.sentido, o.subida.orden);
       return;
     }
+    if (acc === 'parada-destino') {
+      const g = S.plan!.paradaCercaDestino!;
+      const pasan = [...new Set(g.miembros.map((m) => m.ruta.insignia))];
+      const aprox = g.miembros.every((m) => m.parada.estado !== 'UBICADO');
+      op.verEnMapa(g, bonito(g.nombre), [
+        `A ${mTxt(S.plan!.caminaD as number)} de ${S.plan!.destino.nombre}, en línea recta · ESTIMADO`,
+        `${pasan.length === 1 ? 'Pasa' : 'Pasan'}: ${pasan.join(', ')}`,
+        'Nombre: lista oficial · punto: OpenStreetMap',
+        aprox ? 'Ubicación aproximada · POR VERIFICAR EN CAMPO' : 'POR VERIFICAR EN CAMPO',
+      ]);
+      return;
+    }
+    if (acc === 'cancelar-salida') {
+      S.eligiendoOrigen = false;
+      S.origen = S.origenPrevio;
+      S.origenPrevio = null;
+      if (!S.origen) usarYo();
+      else if (S.destinoLugar && !S.plan) calcular();
+      todo();
+      (zonaSalida.querySelector('[data-acc="otro"]') as HTMLElement | null)?.focus({ preventScroll: true });
+      return;
+    }
     if (acc === 'parada') {
       S.abierta = !S.abierta;
       pintarResultado();
@@ -489,6 +534,7 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
       return;
     }
     if (acc === 'otro') {
+      S.origenPrevio = S.origen;
       S.origen = null;
       S.eligiendoOrigen = true;
       pintarSalida();
@@ -499,16 +545,34 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
   // «Salgo de otro lugar»: se escribe el lugar en una línea y se elige de la lista guardada.
   function pedirOrigen(): void {
     zonaSalida.innerHTML = `<label class="calc-mini" for="calc-origen">¿Desde dónde sales?</label>
-        <div class="calc-campo salida">${IC.lupa}<input id="calc-origen" type="text" autocomplete="off" placeholder="Escribe el lugar" aria-label="Salida"></div>
-        <div class="calc-lugares" data-r="lista-origen"></div>`;
+        <div class="calc-campo salida">${IC.lupa}<input id="calc-origen" type="text" autocomplete="off" placeholder="Escribe el lugar" aria-label="Salida">
+          <button type="button" class="calc-quitar" data-acc="cancelar-salida" aria-label="Cancelar">${IC.x}</button></div>
+        <div class="calc-lugares" data-r="lista-origen"></div>
+        <button type="button" class="calc-usar-gps" data-acc="gps">${IC.gps}<span>Usar mi ubicación</span></button>
+        <p class="calc-aviso" data-r="aviso-gps" hidden></p>`;
     const inp = zonaSalida.querySelector('#calc-origen') as HTMLInputElement;
     const lista = zonaSalida.querySelector('[data-r="lista-origen"]') as HTMLElement;
     inp.focus({ preventScroll: true });
+    let visibles = VISIBLES;
+    const pintarLista = () => {
+      const rs = buscarLugar(catalogo, inp.value, desdeLista().desde);
+      lista.innerHTML = !inp.value.trim()
+        ? ''
+        : rs.length
+          ? rs.slice(0, visibles).map((l) => filaLugar(l, 'o')).join('') +
+            (rs.length > visibles ? `<button type="button" class="calc-vermas" data-vermas-salida>Ver ${Math.min(VISIBLES, rs.length - visibles)} más · quedan ${rs.length - visibles}</button>` : '')
+          : `<p class="calc-nota">${SIN_RESULTADOS}</p>`;
+    };
     inp.addEventListener('input', () => {
-      const rs = buscarLugar(catalogo, inp.value).slice(0, VISIBLES);
-      lista.innerHTML = rs.map((l) => `<button type="button" class="calc-lugar" data-o="${catalogo.indexOf(l)}"><span class="calc-lugar-ic">${IC.lupa}</span><span><b>${esc(l.nombre)}</b><small>${esc(l.tipo)} · ${esc(l.fuente)}</small></span></button>`).join('');
+      visibles = VISIBLES;
+      pintarLista();
     });
     lista.addEventListener('click', (ev) => {
+      if ((ev.target as HTMLElement).closest('[data-vermas-salida]')) {
+        visibles += VISIBLES;
+        pintarLista();
+        return;
+      }
       const b = (ev.target as HTMLElement).closest('button[data-o]') as HTMLElement | null;
       if (!b) return;
       const l = catalogo[+(b.dataset.o as string)];

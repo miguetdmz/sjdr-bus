@@ -195,6 +195,7 @@ export interface LugarBusqueda {
   tipo: string;
   fuente: string;
   zona?: true;
+  repetido?: true; // D-81: otro lugar con el mismo nombre (a más de 100 m)
 }
 const TIPO_LUGAR_ORDEN = ['Terminal', 'Hospital', 'Clínica', 'Plaza comercial', 'Mercado', 'Gobierno', 'Supermercado', 'Tienda', 'Servicio público', 'Banco', 'Cultura', 'Hotel', 'Deportivo', 'Zona industrial', 'Ciudad', 'Localidad', 'Colonia', 'Fraccionamiento', 'Barrio', 'Escuela', 'Templo', 'Centro penitenciario', 'Parque'];
 
@@ -211,16 +212,23 @@ export function armarCatalogo(zonas: { lugar: string; lat: number; lon: number }
     if (lista.some((l) => !l.zona && norm(l.nombre) === norm(o.nombre) && distancia(l, o) <= 100)) continue;
     lista.push({ nombre: o.nombre, lat: o.lat, lon: o.lon, tipo: o.tipo, fuente: 'OpenStreetMap' });
   }
+  // D-81 (D-56 f2, «repetidos con su distancia»): el mismo nombre en dos lugares distintos se marca.
+  const cuantos = new Map<string, number>();
+  for (const l of lista) if (!l.zona) cuantos.set(norm(l.nombre), (cuantos.get(norm(l.nombre)) || 0) + 1);
+  for (const l of lista) if (!l.zona && (cuantos.get(norm(l.nombre)) as number) > 1) l.repetido = true;
   return lista;
 }
 
-export function buscarLugar(cat: LugarBusqueda[], texto: string): LugarBusqueda[] {
+// D-81: «· a 1.4 km de ti» / «· a 310 m del Centro» (en línea recta), como en D-56 fase 2.
+export const textoRepetido = (m: number, deTi: boolean): string => `· a ${mTxt(m)} ${deTi ? 'de ti' : 'del Centro'}`;
+
+export function buscarLugar(cat: LugarBusqueda[], texto: string, desde: { lat: number; lon: number } | null = null): LugarBusqueda[] {
   const t = norm(texto);
   if (!t) return [];
   const c = (n: string) => (n.startsWith(t) ? 0 : n.split(/[^a-z0-9]+/).some((w) => w.startsWith(t)) ? 1 : 2);
   return cat
     .filter((l) => norm(l.nombre).includes(t))
-    .map((l) => ({ l, c: c(norm(l.nombre)), p: l.zona ? 0 : TIPO_LUGAR_ORDEN.indexOf(l.tipo) + 1 || 99 }))
-    .sort((a, b) => a.c - b.c || a.p - b.p || a.l.nombre.localeCompare(b.l.nombre, 'es'))
+    .map((l) => ({ l, c: c(norm(l.nombre)), p: l.zona ? 0 : TIPO_LUGAR_ORDEN.indexOf(l.tipo) + 1 || 99, d: desde ? distancia(desde, l) : 0 }))
+    .sort((a, b) => a.c - b.c || a.p - b.p || a.l.nombre.localeCompare(b.l.nombre, 'es') || a.d - b.d)
     .map((x) => x.l);
 }

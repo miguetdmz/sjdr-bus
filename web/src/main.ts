@@ -1017,6 +1017,50 @@ if ('permissions' in navigator) {
     .catch(() => undefined);
 }
 
+// D-81: la parada más cercana al destino (Calcula, sin ruta directa): cierra el menú en el teléfono, centra el mapa y abre su ficha.
+// Carreras (lección 16): si hay un acercamiento animado en curso se espera a que termine; y cuando el menú acaba de cerrarse (el mapa
+// se vuelve a medir a los 320 ms) se revisa una vez que la ficha siga a la vista.
+let turnoVerEnMapa = 0;
+function verEnMapa(p: Punto, titulo: string, lineas: string[]): void {
+  const turno = ++turnoVerEnMapa;
+  quitarPanelEnTelefono();
+  const ficha = fichaConMargenes(260);
+  ficha.options.autoPan = false;
+  ficha.setContent(() => cajaFicha(titulo, lineas, (_, linea) => linea.includes('POR VERIFICAR')));
+  const r = (e: Element) => e.getBoundingClientRect();
+  const lienzo = document.querySelector<HTMLElement>('#mapa')!;
+  const colocar = (): void => {
+    if (turno !== turnoVerEnMapa) return;
+    if ((mapa as unknown as { _animatingZoom?: boolean })._animatingZoom) {
+      mapa.once('zoomend', colocar);
+      return;
+    }
+    mapa.stop();
+    mapa.invalidateSize({ animate: false, pan: false });
+    mapa.setView([p.lat, p.lon], Math.max(17, mapa.getZoom()), { animate: false });
+    ficha.setLatLng([p.lat, p.lon]).openOn(mapa);
+    // La ficha no queda bajo el menú abierto, la barra, el zoom, «mi ubicación» ni el tablero de D-79: el mapa se recorre lo justo.
+    const c = r(ficha.getElement()!);
+    const m = r(lienzo);
+    const izq = (panelAbierto() ? Math.max(m.left, r(hoja).right) : m.left) + 8;
+    const dx = Math.max(0, izq - c.left);
+    let tope = m.top + margenesFicha().arriba.y - 8;
+    for (const e of document.querySelectorAll('.leaflet-control-zoom, #ubicame, #cercana .cn-caja, #cercana button')) {
+      const k = r(e);
+      if (k.height && k.right > c.left + dx && k.left < c.right + dx && k.bottom + 8 > tope && k.top < c.bottom) tope = k.bottom + 8;
+    }
+    const dy = Math.max(0, Math.min(tope - c.top, m.bottom - 60 - c.bottom));
+    if (dx || dy) mapa.panBy([-dx, -dy], { animate: false });
+  };
+  colocar();
+  window.setTimeout(() => {
+    if (turno !== turnoVerEnMapa || !ficha.isOpen()) return;
+    const c = r(ficha.getElement()!);
+    const m = r(lienzo);
+    if (c.top < m.top || c.bottom > m.bottom || c.left < m.left || c.right > m.right) colocar();
+  }, 420);
+}
+
 // --- Arranque ------------------------------------------------------------------
 cargarDatos()
   .then((datos) => {
@@ -1057,6 +1101,7 @@ cargarDatos()
           },
           yo: () => estado.yo,
           ahora: () => new Date(),
+          verEnMapa,
         });
       })
       .catch((error: unknown) => console.error(error));
