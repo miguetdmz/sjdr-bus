@@ -2719,9 +2719,11 @@ Miguel).
   fallan 3 y 4 de 45; animación sin salto, 0 bytes). Artefacto versión 1795841026-e21c.
 - **APROBADA (Miguel, 27 nov 2026, 10:45 pm):** «Sí, apruebo D-79», tal como está la propuesta: pastilla «Activa tu
   ubicación» sin ubicación (no se pregunta sola); con ubicación, cápsula de lado a lado y el zoom y «mi ubicación» bajan lo
-  que mide; el nombre de la parada se corta en la cápsula plegada y va completo en el tablero; horizontal en esquina;
+  que mide; el nombre de la parada se corta en la cápsula plegada y va completo en el tablero (ver «Corrección» abajo); horizontal en esquina;
   computadora bajo la cabecera. Alternativas A (sin pastilla), B (siempre abierto) y C (columna lateral): **no**.
   **Cambia D-53 en teléfono**: la primera pantalla suma la pastilla; lo demás, idéntico a v0.8. Entra a v0.9 como parte 7.
+- **Corrección del orquestador (28 nov 2026):** «completo en el tablero» lo escribió Claude al pedir el sí y era falso: la
+  maqueta también lo cortaba. v0.9 lo construye en 2 renglones (H-16), como se le dijo a Miguel. Queda por confirmar con él.
 
 ## D-80 · Revisión final por un agente Fable antes del PR de v0.9 (27 nov 2026)
 - **Pedido de Miguel (9:59 pm):** que el último evaluador, el que use la app de punta a punta y valide, sea un agente
@@ -2745,9 +2747,16 @@ Miguel).
 - **Resultado (28 nov 2026, de las 2:17 a las 5:44 am):** auditoría de c75ebc7 (v0.9 construida): 1 crítico, 5 mayores,
   10 menores, 12 observaciones (`docs/evidencia/v09-fable/reporte.md`). El crítico, H-01: «≈ 0 min» en el 2 % de los
   momentos del día (las pruebas del equipo usaban solo las 11:55). Tres rondas de corrección (d7180ab…dcaa431) y tres
-  confirmaciones de Fable (`re-auditoria.md`, `-2.md`, `-3.md`): **todos los hallazgos asignados CERRADOS** y sin defectos
-  nuevos; registro por hallazgo en `docs/evidencia/v09/correcciones-fable.md`. Puerta de calidad TODO PASÓ (navegador 265
+  confirmaciones de Fable (`re-auditoria.md`, `-2.md`, `-3.md`): **de los 19 puntos mandados a corregir, 18 cerrados y H-10 a
+  medias a propósito** (H-13 y H-14 se corrigieron solo en parte, por decisión de alcance); registro por hallazgo en `docs/evidencia/v09/correcciones-fable.md`. Puerta de calidad TODO PASÓ (navegador 265
   de 265), matriz D-78 6 de 6, primera pantalla a 390 px 0 px fuera de la pastilla de D-79.
+  - **Alcance real (corrección del orquestador, 28 nov 2026):** Fable recorrió cada persona en 1 o 2 equipos y la matriz de 6
+    teléfonos aparte; no las 8 personas en los 6 teléfonos que pedía D-80. Usó 43 min de las 2 h. De las pruebas nuevas de
+    las correcciones, varias son «guarda» y pasaban también con el código anterior (p. ej. 25 de 27 fallaban en el grupo A,
+    18 de 23 en el B, 4 de 18 en la tercera ronda); el registro está en `correcciones-fable.md`.
+  - **Retirado en la parte 5 sin preguntarle a Miguel:** se borraron `d56f2.spec.mjs` y `d57.spec.mjs`, y con ellas salió de la
+    app lo que vigilaban y la maqueta de Calcula ya no trae: los repetidos con su distancia al Centro y la parada más
+    cercana al destino (D-56 fase 2, D-57). Se adaptaron además 11 archivos de pruebas viejas. **Pregunta para Miguel.**
   - Una corrección se revirtió por chocar con lo aprobado (lección 14): el pie legal se había puesto bajo el menú; la regla
     6 pide la atribución de OSM visible, así que volvió encima. Solo quedó que sus enlaces abren en otra pestaña.
   - **Para Miguel, antes del PR** (no se tocaron): H-11 (recargar o «atrás» borran lo elegido), titular «Dato por

@@ -13,8 +13,9 @@ abrir el PR (Miguel integra).**
   Fable y tres rondas de corrección (c588b8c…98f7c42).
 - Evidencia: `npm run verificar` TODO PASÓ (navegador 265 de 265, node 243 de 244 con 1 omitida); matriz D-78 con la app
   construida 6 de 6 (`bash docs/evidencia/v09/probar-telefonos.sh`); primera pantalla a 390 px = v0.8 + la pastilla de D-79
-  (0 px fuera de ella); toda prueba nueva corrida con su defecto puesto (`docs/evidencia/v09/validacion.md`,
-  `correcciones-fable.md`). Auditoría: `docs/evidencia/v09-fable/` (todos los hallazgos asignados cerrados).
+  (0 px fuera de ella); validación con defecto puesto, con sus excepciones («guarda»), en
+  `docs/evidencia/v09/validacion.md` y `correcciones-fable.md`. Auditoría: `docs/evidencia/v09-fable/` (18 de 19 puntos
+  cerrados; H-10 a medias a propósito). Alcance real y pruebas retiradas: D-80.
 - Decisiones pendientes de Miguel: lista en D-80 «Para Miguel, antes del PR».
 
 ### Relevo para la siguiente sesión (28 nov 2026, 5:44 am)

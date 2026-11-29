@@ -2,7 +2,7 @@
 
 Auditor: agente Fable (no construyó la app). Rama `b3/d77-integral`, commit `c75ebc7`. App compilada (`npm run build`, código 0) y servida con `npx vite preview --port 4331`. 28 nov 2026, de las 2:17 a las 3:00 am, hora de México. No se arregló nada.
 
-> Nota del orquestador: el auditor no pudo escribir este archivo (su herramienta bloquea que un subagente escriba reportes); lo devolvió como texto y el orquestador lo guardó aquí sin cambios de contenido.
+> Nota del orquestador (corregida el 28 nov 2026): el auditor no pudo escribir este archivo (su herramienta lo bloquea a un subagente); lo devolvió como texto y el orquestador lo copió con retoques: cambió la primera persona, ajustó las tablas del inicio y quitó una nota (un intento de borrar capturas que el candado bloqueó; no se borró nada). Los hallazgos no cambian. Las copias duplicadas que menciona al final se movieron a `referencias/` (fuera de git).
 
 Analogía: es el reporte de no conformidades de una auditoría de producto. Cada hallazgo trae la pantalla, la regla que no cumple, cómo repetirlo y cuántas veces salió.
 

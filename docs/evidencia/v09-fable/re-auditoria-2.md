@@ -2,7 +2,7 @@
 
 Auditor: agente Fable. Rama `b3/d77-integral`, HEAD `94b1577`. App compilada (`npm run build`, código 0) y servida con `vite preview` en el puerto 4331; servidor apagado al terminar. 28 nov 2026, de las 5:08 a las 5:14 am, hora de México. No se arregló nada, sin commit ni push.
 
-> Nota del orquestador: texto devuelto por el auditor y guardado aquí sin cambios de contenido. El recorrido completo (`capturas/R2/`, 18 MB) quedó en `referencias/` (fuera de git).
+> Nota del orquestador (corregida el 28 nov 2026): es un RESUMEN del orquestador del texto que devolvió el auditor, no la copia íntegra; conserva estados, conteos y capturas. El recorrido completo (`capturas/R2/`, 18 MB) quedó en `referencias/` (fuera de git).
 
 ## Resumen
 De los 5 puntos: **3 CERRADO, 2 PARCIAL (R-02 y R-03), 0 ABIERTO.** Defectos nuevos: ninguno.
