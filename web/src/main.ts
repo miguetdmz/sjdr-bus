@@ -28,6 +28,7 @@ import { montarRutas } from './rutas-mapa';
 import { montarFicha } from './ficha-est';
 import { montarAutobus } from './autobus';
 import { insumos, posicionesBuses } from './estimador';
+import { ahoraSJR } from './hora';
 import {
   ICONO_CALCULA,
   ICONO_CERRAR,
@@ -165,7 +166,7 @@ const entradaFicha = (r: Ruta) => ({ route_id: r.route_id, insignia: insignia(r)
 const bus = montarAutobus({
   mapa,
   config,
-  ahora: () => new Date(),
+  ahora: ahoraSJR,
   alToque: (info) => {
     const ruta = estado.ruta;
     const d = ruta && rutasUI.sentido(info.route_id, info.sentido);
@@ -181,7 +182,7 @@ const bus = montarAutobus({
 const estUI = montarFicha({
   cont: fichaEl,
   config,
-  ahora: () => new Date(),
+  ahora: ahoraSJR,
   colorRuta: (id) => colores.get(id),
   alCerrar: () => {
     rutasUI.resaltar(null);
@@ -536,7 +537,7 @@ function textoEstadoBus(): string {
   if (!ruta) return '';
   const d = rutasUI.sentido(ruta.route_id, claveSentido());
   if (!d || d.estado !== 'con trazo') return '';
-  const ahora = new Date();
+  const ahora = ahoraSJR();
   const n = posicionesBuses({ config, route_id: ruta.route_id, sentido: claveSentido(), ahora }).length;
   const ins = insumos(config, ruta.route_id, claveSentido());
   if (ins.falta && ins.falta.length) return `Sin autobús ESTIMADO: dato por capturar (${ins.falta.join(', ')}).`;
@@ -984,7 +985,7 @@ cercana = montarCercana({
   },
   cerrarPanel: () => ponerPanel(false, false),
   pedir: ubicarmeEnMapa,
-  ahora: () => new Date(),
+  ahora: ahoraSJR,
 });
 // D-80 R-03: por el espacio real, no por un alto fijo. Si el aviso de la ruta («Ver detalle») se encimaría con el zoom, «mi ubicación» o el
 // tablero, el aviso se aparta; si los controles se encimarían con el tablero abierto, se apartan los controles (vuelven al plegar).
@@ -1100,7 +1101,7 @@ cargarDatos()
             return yo;
           },
           yo: () => estado.yo,
-          ahora: () => new Date(),
+          ahora: ahoraSJR,
           verEnMapa,
         });
       })
