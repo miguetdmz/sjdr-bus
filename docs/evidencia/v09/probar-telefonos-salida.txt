@@ -6,4 +6,3 @@ Compilación OK (código 0)
 == Galaxy S24: pasan 20, fallan 0
 == Galaxy S9+: pasan 20, fallan 0
 Teléfonos con alguna falla: 0 de 6
-CODIGO 0

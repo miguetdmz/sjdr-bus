@@ -2792,4 +2792,20 @@ Miguel).
 - **Visto, sin tocar (ya era así en v0.9):** en computadora el encuadre no descuenta el menú y tapa el destino; el ícono del
   círculo de ubicación de Calcula sale oscuro sobre verde; a 320 px la parada del destino queda abajo del aviso.
 - **Página para revisarla (privada):** https://claude.ai/artifact/Aiuph76U62q1YpFJ9tXZRT
-- **Estado:** MAQUETA PROPUESTA; espera el sí de Miguel para construir en `web/` antes de integrar el PR 12.
+- **APROBADA con un ajuste (Miguel, 28 nov, 9:54 pm):** «todo lo demás me encantó»; el aviso «Sin ruta directa con los datos de hoy»
+  ocupaba mucho: que solo se vea el título con «Ver más», y la explicación completa se despliegue y se repliegue. Hecho en la
+  maqueta (`sin-directa-desplegado-*.jpg`): nace plegado (2 renglones, ~51 px a 390), y así la parada del destino se ve a 320 px.
+- **Construida en `web/` (28 nov):** `calcula.ts`, `calcula-plan.ts`, `main.ts` (`verEnMapa`) y `estilos.css` (solo se agregan
+  líneas). Pruebas nuevas `pruebas-navegador/v09-d81.spec.mjs` (20). **Ninguna prueba vieja se tocó ni se borró.**
+  - Puerta de calidad TODO PASÓ (navegador 285 de 285); matriz D-78 6 de 6; prueba de usuario D-81 sobre la app construida 100 de
+    100; primera pantalla a 390 px idéntica byte por byte a la de antes de D-81.
+  - Validación (lecciones 15 y 17, compilación en código 0 cada vez): 15 defectos distintos (17 corridas), 14 atrapados (`validacion-salida.txt`).
+    El que no, D81-13 (no esperar al acercamiento), lo rescata la segunda barrera: son dos para la misma falla.
+  - **Dos defectos encontrados y corregidos en el camino:** (1) la prueba vieja p5-g detuvo el botón nuevo porque usaba la clase
+    de «Tu parada»; se corrigió el código, no la prueba. (2) En una corrida (1 de 100) la ficha quedó fuera de la pantalla en el
+    iPhone 17 Pro Max; no se repitió en 85 intentos, pero la misma clase de carrera (lección 16) sí se provocó con un
+    acercamiento en curso (fallaban 2 de 3) y con el mapa mal medido (1 de 1). Arreglado; 80 de 80 en repeticiones. La causa
+    exacta de ese caso del iPhone queda [sin verificar].
+  - Una corrida de la puerta falló por espera agotada (35 s) con la Mac saturada (carga de 70); sola pasó 25 de 25 y la puerta
+    repetida pasó completa.
+- **Estado:** APROBADA Y CONSTRUIDA; falta subirla al PR 12 (con el permiso de Miguel) y que Miguel integre.

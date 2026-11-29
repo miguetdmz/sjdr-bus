@@ -8,3 +8,15 @@
 .calc-punto-destino i { display: block; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 4px solid #a8432a; box-sizing: border-box; }
 /* La × de «¿Desde dónde sales?» (campo de 44 px): se toca a 44 px y se ve de 32 px, dentro del borde. */
 .calc .calc-campo.salida .calc-quitar { padding: 6px; background-clip: content-box; }
+/* Ajuste de Miguel (28 nov, 9:54 pm): el aviso se pliega; la explicación completa va en «Ver más». */
+.calc .calc-mas { gap: 0; padding: 0 14px; }
+.calc .calc-mas > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 8px 0; list-style: none; cursor: pointer; }
+.calc-mas > summary::-webkit-details-marker { display: none; }
+.calc-mas > summary b { flex: 1; min-width: 0; font-size: 14px; line-height: 1.25; }
+.calc .calc-mas-txt { flex: none; display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 700; color: var(--calc-pri); text-decoration: underline; white-space: nowrap; }
+.calc-mas-txt svg { width: 16px; height: 16px; }
+.calc-mas[open] .calc-mas-txt svg { transform: rotate(180deg); }
+.calc-mas .calc-ver-menos, .calc-mas[open] .calc-ver-mas { display: none; }
+.calc-mas[open] .calc-ver-menos { display: inline; }
+.calc .calc-mas[open] { padding-bottom: 12px; }
+.calc .calc-mas > p + p { margin-top: 6px; }

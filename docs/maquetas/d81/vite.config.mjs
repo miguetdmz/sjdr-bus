@@ -1,3 +1,4 @@
+// HISTÓRICA: compila sobre v0.9 antes de D-81 (9f63fef); con D-81 ya en web/ se niega a compilar a propósito.
 // Maqueta D-81 (D-54): la app v0.9 REAL con solo los cambios propuestos, sin tocar web/. Los dos archivos de esta carpeta
 // sustituyen a los de web/src/ al compilar. No instala el service worker. Uso: npx vite build -c docs/maquetas/d81/vite.config.mjs
 import { defineConfig } from 'vite';

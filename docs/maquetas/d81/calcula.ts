@@ -329,10 +329,10 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
           <p class="calc-nota">${esc(plan.motivo)}. Hay ${plan.rutasConPunto} de ${totalRutas} rutas con paradas ubicadas; el resto sigue por ubicar.</p></div>`;
     } else if (plan.tipo === 'sin-directa') {
       const faltantes = (plan.sinPunto || []).map((x) => `${esc(x.insignia)} (${x.sentido}): le ${x.n === 1 ? 'falta' : 'faltan'} ${x.n} ${x.n === 1 ? 'parada' : 'paradas'} por ubicar después de la tuya, ahí podría estar la bajada, pero sin punto no se puede comprobar. `).join('');
-      h = `<div class="calc-tarjeta aviso"><b>Sin ruta directa con los datos de hoy</b>
+      h = `<details class="calc-tarjeta aviso calc-mas"><summary><b>Sin ruta directa con los datos de hoy</b><span class="calc-mas-txt"><span class="calc-ver-mas">Ver más</span><span class="calc-ver-menos">Ver menos</span>${IC.flecha}</span></summary>
           <p>Ninguna ruta ubicada te lleva de ${esc(plan.origen.nombre)} a ${esc(plan.destino.nombre)} sin cambiar de camión. No se inventa un transbordo.</p>
           <p class="calc-nota">Tu parada más cercana: <b>${esc(bonito(plan.paradaCerca!.nombre))}</b> (${mTxt(plan.caminaA as number)} en línea recta, ESTIMADO); ahí pasan ${esc((plan.pasanAqui || []).join(', '))}.
-          ${faltantes}Solo hay ${plan.rutasConPunto} de ${totalRutas} rutas con paradas ubicadas: puede existir una directa que todavía no se ve.</p></div>
+          ${faltantes}Solo hay ${plan.rutasConPunto} de ${totalRutas} rutas con paradas ubicadas: puede existir una directa que todavía no se ve.</p></details>
           <button type="button" class="calc-parada destino" data-acc="parada-destino" aria-label="Ver en el mapa la parada más cercana a tu destino: ${esc(bonito(plan.paradaCercaDestino!.nombre))}, a ${mTxt(plan.caminaD as number)}">
             <span class="calc-parada-ic">${BUS}</span>
             <span class="calc-parada-txt"><span class="calc-mini">Parada más cercana a tu destino</span><b>${esc(bonito(plan.paradaCercaDestino!.nombre))}</b>

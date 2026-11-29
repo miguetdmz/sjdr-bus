@@ -194,3 +194,54 @@ P7-M · el encuadre de la ruta ignora el tablero (teléfono parado): compilació
     pruebas-navegador/v09-parte7.spec.mjs:398:1 › p7-p: con una ruta ALTA elegida
 P7-M · el encuadre de la ruta ignora el tablero (teléfono parado): compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte7.spec.mjs
     pruebas-navegador/v09-parte7.spec.mjs:398:1 › p7-p: con una ruta ALTA elegida
+D81-1 · sin distancia: compilación OK (código 0); antes del arreglo fallaban 3 de 16 en pruebas-navegador/v09-d81.spec.mjs
+    pruebas-navegador/v09-d81.spec.mjs:91:5 › 390 px › d81-a: sin ubicación, los repetidos dic
+    pruebas-navegador/v09-d81.spec.mjs:91:5 › 320 px › d81-a: sin ubicación, los repetidos dic
+    pruebas-navegador/v09-d81.spec.mjs:202:3 › con tu ubicación
+D81-2 · orden sin distancia: compilación OK (código 0); antes del arreglo fallaban 3 de 16 en pruebas-navegador/v09-d81.spec.mjs
+    pruebas-navegador/v09-d81.spec.mjs:91:5 › 390 px › d81-a: sin ubicación, los repetidos dic
+    pruebas-navegador/v09-d81.spec.mjs:91:5 › 320 px › d81-a: sin ubicación, los repetidos dic
+    pruebas-navegador/v09-d81.spec.mjs:202:3 › con tu ubicación
+D81-3 · siempre del Centro: compilación OK (código 0); antes del arreglo fallaban 1 de 16 en pruebas-navegador/v09-d81.spec.mjs
+    pruebas-navegador/v09-d81.spec.mjs:202:3 › con tu ubicación
+D81-4 · de ti aunque la salida sea otro lugar: compilación OK (código 0); antes del arreglo fallaban 1 de 16 en pruebas-navegador/v09-d81.spec.mjs
+    pruebas-navegador/v09-d81.spec.mjs:202:3 › con tu ubicación
+D81-5 · Cancelar no regresa la salida: compilación OK (código 0); antes del arreglo fallaban 2 de 16 en pruebas-navegador/v09-d81.spec.mjs
+    pruebas-navegador/v09-d81.spec.mjs:101:5 › 390 px › d81-b: × cancela: regresan la salida y
+    pruebas-navegador/v09-d81.spec.mjs:101:5 › 320 px › d81-b: × cancela: regresan la salida y
+D81-6 · sin Ver 5 más en la salida: compilación OK (código 0); antes del arreglo fallaban 2 de 16 en pruebas-navegador/v09-d81.spec.mjs
+    pruebas-navegador/v09-d81.spec.mjs:121:5 › 390 px › d81-c: la salida enseña 5 y «Ver 5 más
+    pruebas-navegador/v09-d81.spec.mjs:121:5 › 320 px › d81-c: la salida enseña 5 y «Ver 5 más
+D81-7 · sin aviso sin resultados: compilación OK (código 0); antes del arreglo fallaban 2 de 16 en pruebas-navegador/v09-d81.spec.mjs
+    pruebas-navegador/v09-d81.spec.mjs:121:5 › 390 px › d81-c: la salida enseña 5 y «Ver 5 más
+    pruebas-navegador/v09-d81.spec.mjs:121:5 › 320 px › d81-c: la salida enseña 5 y «Ver 5 más
+D81-8 · sin Usar mi ubicación: compilación OK (código 0); antes del arreglo fallaban 2 de 16 en pruebas-navegador/v09-d81.spec.mjs
+    pruebas-navegador/v09-d81.spec.mjs:220:3 › con tu ubicación
+    pruebas-navegador/v09-d81.spec.mjs:243:1 › d81-i: sin permiso, «Usar mi ubicación» lo dice
+D81-9 · aviso nace abierto: compilación OK (código 0); antes del arreglo fallaban 2 de 16 en pruebas-navegador/v09-d81.spec.mjs
+    pruebas-navegador/v09-d81.spec.mjs:147:5 › 390 px › d81-d: sin ruta directa, el aviso nace
+    pruebas-navegador/v09-d81.spec.mjs:147:5 › 320 px › d81-d: sin ruta directa, el aviso nace
+D81-10 · Ver más choca con .ver: compilación OK (código 0); antes del arreglo fallaban 2 de 16 en pruebas-navegador/v09-d81.spec.mjs
+    pruebas-navegador/v09-d81.spec.mjs:147:5 › 390 px › d81-d: sin ruta directa, el aviso nace
+    pruebas-navegador/v09-d81.spec.mjs:147:5 › 320 px › d81-d: sin ruta directa, el aviso nace
+D81-11 · ficha sin recorrer el mapa: compilación OK (código 0); antes del arreglo fallaban 2 de 16 en pruebas-navegador/v09-d81.spec.mjs
+    pruebas-navegador/v09-d81.spec.mjs:177:5 › 320 px › d81-e: sin ruta directa, la parada del
+    pruebas-navegador/v09-d81.spec.mjs:256:5 › computadora 1024 px › d81-j: el menú se queda y
+D81-12 · el menú no se cierra: compilación OK (código 0); antes del arreglo fallaban 3 de 16 en pruebas-navegador/v09-d81.spec.mjs
+    pruebas-navegador/v09-d81.spec.mjs:177:5 › 390 px › d81-e: sin ruta directa, la parada del
+    pruebas-navegador/v09-d81.spec.mjs:177:5 › 320 px › d81-e: sin ruta directa, la parada del
+    pruebas-navegador/v09-d81.spec.mjs:231:3 › con tu ubicación
+D81-11b · ficha sin recorrer el mapa: compilación OK (código 0); antes del arreglo fallaban 2 de 20 en pruebas-navegador/v09-d81.spec.mjs
+    pruebas-navegador/v09-d81.spec.mjs:177:5 › 320 px › d81-e: sin ruta directa, la parada del
+    pruebas-navegador/v09-d81.spec.mjs:256:5 › computadora 1024 px › d81-j: el menú se queda y
+D81-12b · el menú no se cierra: compilación OK (código 0); antes del arreglo fallaban 4 de 20 en pruebas-navegador/v09-d81.spec.mjs
+    pruebas-navegador/v09-d81.spec.mjs:177:5 › 390 px › d81-e: sin ruta directa, la parada del
+    pruebas-navegador/v09-d81.spec.mjs:177:5 › 320 px › d81-e: sin ruta directa, la parada del
+    pruebas-navegador/v09-d81.spec.mjs:231:3 › con tu ubicación
+    pruebas-navegador/v09-d81.spec.mjs:279:1 › d81-l: si el mapa se mide mal un instante mient
+D81-13 · no espera al acercamiento: compilación OK (código 0); antes del arreglo fallaban 0 de 20 en pruebas-navegador/v09-d81.spec.mjs
+    
+D81-14 · no revisa después: compilación OK (código 0); antes del arreglo fallaban 1 de 20 en pruebas-navegador/v09-d81.spec.mjs
+    pruebas-navegador/v09-d81.spec.mjs:279:1 › d81-l: si el mapa se mide mal un instante mient
+D81-15 · el botón usa la clase de «Tu parada»: compilación OK (código 0); antes del arreglo fallaban 1 de 1 en pruebas-navegador/v09-parte5.spec.mjs (-g p5-g)
+    pruebas-navegador/v09-parte5.spec.mjs:149:1 › p5-g: sin ruta directa: se dice, se da la pa

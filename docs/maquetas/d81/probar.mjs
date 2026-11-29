@@ -92,6 +92,13 @@ const PASOS = {
   'i sin ruta directa: la parada del destino con nombre; al tocarla abre su ficha en el mapa, a la vista': async (p, tel) => {
     await calcula(p); await dedo(p, '[data-acc="otro"]'); await escribir(p, '#calc-origen', 'loma alta'); await dedo(p, '[data-r="lista-origen"] .calc-lugar');
     await escribir(p, '#calc-destino', 'central de autobuses'); await dedo(p, '.calc-lugares .calc-lugar'); await cabe(p);
+    // El aviso nace plegado: solo el título y «Ver más»; se despliega y se repliega.
+    const av = p.locator('.calc-mas'); const nota = av.locator('.calc-nota');
+    exige((await av.locator('b').first().innerText()).startsWith('Sin ruta directa') && !(await nota.isVisible()) && /Ver más/.test(await av.locator('summary').innerText()), 'no nace plegado');
+    const plegado = (await av.boundingBox()).height; exige(plegado <= 84, `plegado mide ${plegado}`);
+    await dedo(p, '.calc-mas > summary'); exige(await nota.isVisible() && /Ver menos/.test(await av.locator('summary').innerText()), 'no despliega'); await cabe(p);
+    await dedo(p, '.calc-mas > summary'); exige(!(await nota.isVisible()) && Math.abs((await av.boundingBox()).height - plegado) < 1, 'no repliega igual');
+    const bb = await p.locator('[data-acc="parada-destino"]').boundingBox(); const cu = await p.locator('#cuerpo').boundingBox(); if (tel) exige(bb.y < cu.y + cu.height - 20 || p.viewportSize().height < 400, 'la parada del destino no se asoma');
     const b = p.locator('[data-acc="parada-destino"]'); const nom = await b.locator('b').innerText(); exige(/ESTIMADO/.test(await b.innerText()), 'sin ESTIMADO'); await dedo(p, b); await p.waitForTimeout(700);
     const fi = p.locator('.leaflet-popup .ficha-parada'); exige((await fi.innerText()).includes(nom) && /ESTIMADO/.test(await fi.innerText()) && /POR VERIFICAR/.test(await fi.innerText()), 'ficha');
     const c = await p.locator('.leaflet-popup').boundingBox(); const v = p.viewportSize(); exige(c.x >= 0 && c.y >= 0 && c.x + c.width <= v.width && c.y + c.height <= v.height, `ficha cortada ${JSON.stringify(c)}`);
@@ -117,7 +124,7 @@ if (MODO === 'capturas') {
     const x = await abrir(chromium, url, { viewport: { width: w, height: h }, deviceScaleFactor: w === 390 ? 2 : 1, hasTouch: true, isMobile: w < 768 }, { gps: v.gps });
     await v.f(x.p); await x.p.evaluate(() => document.activeElement?.blur()); await x.p.waitForTimeout(700);
     await x.p.screenshot({ path: `${CAP}${n}-${lado}-${w}x${h}.jpg`, type: 'jpeg', quality: 82 });
-    if (n === 'sin-directa' && lado === 'ahora') { await dedo(x.p, '[data-acc="parada-destino"]'); await x.p.waitForTimeout(1800); await x.p.screenshot({ path: `${CAP}ficha-ahora-${w}x${h}.jpg`, type: 'jpeg', quality: 82 }); }
+    if (n === 'sin-directa' && lado === 'ahora') { await dedo(x.p, '.calc-mas > summary'); await x.p.screenshot({ path: `${CAP}sin-directa-desplegado-${w}x${h}.jpg`, type: 'jpeg', quality: 82 }); await dedo(x.p, '.calc-mas > summary'); await dedo(x.p, '[data-acc="parada-destino"]'); await x.p.waitForTimeout(1800); await x.p.screenshot({ path: `${CAP}ficha-ahora-${w}x${h}.jpg`, type: 'jpeg', quality: 82 }); }
     await x.nav.close();
   }
   console.log('capturas listas');

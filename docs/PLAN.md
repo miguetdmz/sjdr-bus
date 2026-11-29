@@ -4,15 +4,15 @@ Estado: v2 · 17 nov 2026
 Referencias: `docs/HANDOFF.md` (contrato de origen) y `docs/DECISIONES.md`
 (manda sobre el HANDOFF).
 
-## Estado actual (28 nov 2026, 9:17 pm)
+## Estado actual (29 nov 2026, 12:15 am)
 
-**B3 · D-81 maqueta de Calcula, hacia v0.9 · publicada sigue v0.8 · PR abierto, sin integrar:**
-https://github.com/miguetdmz/sjdr-bus/pull/12 (rama `b3/d77-integral`; Miguel dio el sí a las 6:49 pm y a las 8:31 pm decidió no
-integrarlo todavía; Auto-fix no).
-- Maqueta D-81 en `docs/maquetas/d81/` (3 cambios de Calcula, 100 de 100 pruebas de usuario); `web/` sin cambios. Los commits de
-  la maqueta son locales: subirlos cambia el PR y corre la puerta.
-- Sigue: el sí de Miguel a D-81; con él, construir en `web/` con sus pruebas, puerta, matriz y subir al mismo PR.
-- El relevo de abajo (5:44 am) sigue valiendo, menos su punto 1 (el PR ya está abierto).
+**B3 · D-81 construida, hacia v0.9 · publicada sigue v0.8 · PR abierto, sin integrar:**
+https://github.com/miguetdmz/sjdr-bus/pull/12 (rama `b3/d77-integral`; Miguel dio el sí al PR el 28 nov, 6:49 pm, y a las 8:31 pm
+decidió no integrarlo todavía; Auto-fix no).
+- D-81 (APROBADA con el ajuste de «Ver más», 9:54 pm) construida en `web/`: puerta TODO PASÓ (285 de 285), matriz 6 de 6, usuario
+  100 de 100. Commits locales sin subir: falta el permiso de Miguel para subirlos al mismo PR.
+- Sigue: subir, que GitHub pase «verificar», y que Miguel integre v0.9.
+- El relevo de abajo (5:44 am) sigue valiendo, menos su punto 1 (el PR ya está abierto). Domingo 29: F-01 a F-04.
 
 ## Estado anterior (28 nov 2026, 5:44 am)
 
