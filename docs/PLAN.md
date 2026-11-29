@@ -4,7 +4,17 @@ Estado: v2 · 17 nov 2026
 Referencias: `docs/HANDOFF.md` (contrato de origen) y `docs/DECISIONES.md`
 (manda sobre el HANDOFF).
 
-## Estado actual (28 nov 2026, 5:44 am)
+## Estado actual (28 nov 2026, 9:17 pm)
+
+**B3 · D-81 maqueta de Calcula, hacia v0.9 · publicada sigue v0.8 · PR abierto, sin integrar:**
+https://github.com/miguetdmz/sjdr-bus/pull/12 (rama `b3/d77-integral`; Miguel dio el sí a las 6:49 pm y a las 8:31 pm decidió no
+integrarlo todavía; Auto-fix no).
+- Maqueta D-81 en `docs/maquetas/d81/` (3 cambios de Calcula, 100 de 100 pruebas de usuario); `web/` sin cambios. Los commits de
+  la maqueta son locales: subirlos cambia el PR y corre la puerta.
+- Sigue: el sí de Miguel a D-81; con él, construir en `web/` con sus pruebas, puerta, matriz y subir al mismo PR.
+- El relevo de abajo (5:44 am) sigue valiendo, menos su punto 1 (el PR ya está abierto).
+
+## Estado anterior (28 nov 2026, 5:44 am)
 
 **B3 · v0.9 construida y auditada (D-77, D-79, D-80) · publicada sigue v0.8 · esperando el sí de Miguel para subir la rama y
 abrir el PR (Miguel integra).**

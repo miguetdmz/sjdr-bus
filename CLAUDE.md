@@ -497,6 +497,19 @@ puede, convertir la regla en una prueba automática.
    un aviso si hay más de una rama de trabajo sin integrar o una con más de 24 h. Prueba:
    con dos ramas sin integrar, el aviso aparece.
 
+20. **Se borraron dos pruebas y con ellas salieron funciones aprobadas, sin preguntar (28 nov 2026).** En la parte 5 de
+   v0.9 (D-77) se borraron `d56f2.spec.mjs` y `d57.spec.mjs` porque «la maqueta manda»; salieron de la app los repetidos con
+   distancia, la parada del destino con nombre y Cancelar, «Ver 5 más» y el aviso al elegir la salida. Se anotó en un reporte
+   técnico, pero no se le dijo a Miguel al pedir el sí del PR, y el reporte decía que lo de la salida sí tenía reemplazo.
+   Causa: una prueba en rojo se trató como prueba vieja y no como el plano de algo ya aprobado; aprobar una maqueta nueva no es
+   aprobar quitar lo que esa maqueta no muestra. Regla (**Miguel, 28 nov, 8:31 pm**): no se borra ninguna prueba sin su sí, ni
+   se quitan casos de una; si choca con lo nuevo, se le presenta cada función que saldría, antes de quitarla. Detección
+   temprana: `git diff --diff-filter=D --name-only origin/main -- '*.test.mjs' '*.spec.mjs'` debe salir vacío antes de un PR.
+   - 2026-11-28 (1.ª vez): este caso (D-80, D-81).
+   Ocurrencias: 1 · Estado: ACTIVA. Relacionada con la 13 y la 14. **PROPUESTA DE CONTROL** (con el sí de Miguel): que
+   `npm run verificar` falle si falta una prueba que está en `main` y no hay una línea de DECISIONES con el sí de Miguel.
+   Aplica a todos los proyectos: propuesta para `standards.md` (no se sube sin el sí de Miguel).
+
 ## Disparador de chat nuevo (acordado con Miguel, 17 nov 2026)
 Lo que ocurra primero:
 1. Se cierra un bloque o se integra un entregable a `main`.

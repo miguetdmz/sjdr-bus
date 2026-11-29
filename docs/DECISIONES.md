@@ -2765,3 +2765,31 @@ Miguel).
     detalle» se aparta (se llega por ☰), filas de la lista a 36 px, la leyenda «Tu ubicación no sale del teléfono», la
     salida vacía de Calcula, el centrado con permiso ya concedido, y O-02, O-03, O-04, O-06, O-08, O-12.
   - Recorridos completos de Fable (~70 MB de capturas) en `referencias/v09-fable-recorrido/` (fuera de git).
+
+## D-81 · 28 nov 2026 · Calcula tu ruta: recuperar lo que v0.9 perdió de D-56 fase 2 · MAQUETA PROPUESTA
+- **Origen (Miguel, 8:31 pm):** no integra el PR 12 todavía; pidió ver cómo se veía y cómo queda Calcula sin lo que vigilaban
+  `d56f2.spec.mjs` y `d57.spec.mjs`. Auto-fix del PR: **no**. **Regla de Miguel (8:31 pm): desde hoy no se borra ninguna prueba
+  sin su sí** (se aplica también a quitar casos dentro de una prueba; lección 20).
+- **Comparación (solo lectura, datos del 28 nov):** tu parada más cercana (D-57) sí la sustituye D-79. La parada del destino
+  (solo D-56 f2, no D-57: corrige D-80) la sustituye en parte: con ruta directa mejora; sin ruta directa se perdió su nombre y el
+  toque. Los repetidos con distancia no los sustituye nada (8 nombres, 20 lugares; la fila más lejana salía primero).
+  Además se perdió, sin decírselo: «Cancelar», «Ver 5 más», el aviso sin resultados y «usar mi ubicación» al elegir la salida;
+  «Rutas que empiezan o terminan cerca» y el nombre del lugar en las etiquetas del mapa.
+- **Miguel (8:35 pm): «Sí, haz la maqueta».** `docs/maquetas/d81/` (D-54): compila la app v0.9 sustituyendo `calcula.ts` y
+  `calcula-plan.ts`; **`web/` no cambia**. Diferencias contra v0.9 (lección 14), solo estas tres:
+  1. Repetidos con «· a N del Centro» o «· a N de ti», el más cercano primero (también al elegir la salida).
+  2. «¿Desde dónde sales?»: × para cancelar (regresa la salida y el resultado), «Ver 5 más · quedan N», aviso sin resultados y
+     «Usar mi ubicación» (en v0.8 decía «Buscar mi parada más cercana»).
+  3. Sin ruta directa: la frase de la parada del destino pasa a ser un botón terracota con su nombre; al tocarlo se cierra el
+     menú (en teléfono), el mapa va a la parada, marcada con un punto, y abre su ficha. Sale de las paradas de las rutas
+     (D-77), no de las 49 de OSM de antes.
+- **No se recupera (como recomendó Claude):** la cadena completa que Miguel llamó confusa en D-72 A, «Rutas que empiezan o
+  terminan cerca» y los nombres en las etiquetas.
+- **Evidencia:** `docs/maquetas/d81/probar.mjs`: 100 de 100 (6 teléfonos de D-78, 320, 1024, 1280 y 844×390 acostado). Contra v0.9
+  (lección 15) fallan 9 de 10 pasos por equipo; el décimo es guarda. Defectos de la primera maqueta vistos en las capturas y
+  corregidos: la ficha quedaba bajo el zoom a 320 px (la prueba no lo medía; ahora mide 9 puntos y toca su ×), letra oscura en
+  «Usar mi ubicación» y la × encima del borde del campo.
+- **Visto, sin tocar (ya era así en v0.9):** en computadora el encuadre no descuenta el menú y tapa el destino; el ícono del
+  círculo de ubicación de Calcula sale oscuro sobre verde; a 320 px la parada del destino queda abajo del aviso.
+- **Página para revisarla (privada):** https://claude.ai/artifact/Aiuph76U62q1YpFJ9tXZRT
+- **Estado:** MAQUETA PROPUESTA; espera el sí de Miguel para construir en `web/` antes de integrar el PR 12.
