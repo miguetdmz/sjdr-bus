@@ -14,7 +14,7 @@
     "empaquetar": "node scripts/empaquetar-gtfs.mjs",
     "licencias": "node scripts/licencias.mjs",
     "reglas": "node scripts/reglas.mjs",
-    "test": "node --test \"scripts/pruebas/*.test.mjs\"",
+    "test": "node scripts/datos-app.mjs && node --test \"scripts/pruebas/*.test.mjs\"",
     "verificar": "bash scripts/verificar.sh",
     "datos-app": "node scripts/datos-app.mjs",
     "investigacion": "node scripts/investigacion.mjs",
