@@ -2943,3 +2943,9 @@ Miguel).
 - **Arranque (Miguel, 2 dic, 11:13 pm):** Miguel aprobó la forma de hacerlo con el prompt de arranque de este chat (B4 · D-84,
   rama `b4/d84-recorrido`). Con su sí se borraron 12 ramas locales viejas sin trabajo pendiente (respaldadas en GitHub o ya
   contenidas en `main`); sus hashes para recuperarlas están en `docs/evidencia/d84/ramas-borradas.txt`.
+- **Recorrido de Fable (2 dic, de 11:16 pm a 11:38 pm):** sitio publicado, iPhone (WebKit, 390 px) y computadora (1280 px), solo
+  toques; 73 capturas y reporte en `docs/evidencia/d84/recorrido-fable.md`. Confirmó M-1 a M-7 y M-10; M-8 y M-9 parciales (la ✕
+  borra el texto pero no la ruta; la R2 sí se dibuja, pero solo con «Ver en el mapa», que saca de Calcula). 23 hallazgos nuevos
+  (F-1 a F-23). Claude los revisó contra su captura: tabla única de 21 renglones por gravedad en
+  `docs/evidencia/d84/tabla-hallazgos.md` (3 ALTA, 12 MEDIA, 6 BAJA; F-16 descartado por falta de captura). **Pendiente: Miguel
+  elige qué renglones entran a la maqueta de v0.10.**

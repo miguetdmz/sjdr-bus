@@ -18,7 +18,7 @@ el PR y en `main`; https://sjdrbus-sjr.vercel.app responde). Rama `b3/d77-integr
 0. Fase 0: `TZ=America/Mexico_City date`, `git status -sb`, leer D-84 y compararla con el arranque; si no cuadra, parar.
 1. Antes de crear la rama del día, `git branch --no-merged origin/main` (lección 19): si salen ramas viejas, pedirle a Miguel una
    sola vez el sí para borrarlas (diciendo cuáles tienen commits que no están en `main`).
-2. Recorrido de Fable (D-84), sin construir nada. Después, tabla única M-1 a M-10 + Fable para que Miguel elija; maqueta; v0.10.
+2. Recorrido de Fable (D-84) HECHO: tabla en `docs/evidencia/d84/tabla-hallazgos.md`. Falta que Miguel elija renglones; luego maqueta (D-54) y v0.10.
 
 ## Estado anterior (2 dic 2026, 8:10 pm)
 
