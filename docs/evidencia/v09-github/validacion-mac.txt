@@ -1,0 +1,9 @@
+SIN DEFECTO (código del arreglo) · compilación OK · 7 passed 
+DEFECTO 1: parado, el mapa no se recorre · compilación OK · 2 failed 5 passed 
+   ✘ c-01 390 × 844
+   ✘ c-01 320 × 658
+DEFECTO 2: el de v0.9 (acostado, la parada usa la regla del teléfono parado) · compilación OK · 2 failed 5 passed 
+   ✘ c-01 acostado 844 × 280
+   ✘ p2-i acostado 844 × 280 
+DEFECTO 3: acostado, el mapa no se recorre · compilación OK · 1 failed 6 passed 
+   ✘ c-01 acostado 844 × 280

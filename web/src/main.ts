@@ -19,6 +19,7 @@
 //       consulta Nominatim ni OSRM (regla 7) y la ubicación no sale del teléfono.
 import 'leaflet/dist/leaflet.css';
 import './estilos.css';
+import './acomodo'; // D-83: acomodar el número de la ficha si no cabe
 import L from 'leaflet';
 import { cargarDatos, type Ruta } from './datos';
 import type { NombreSentido } from './detalle';
@@ -660,7 +661,9 @@ function asegurarVisible(punto: L.LatLng, camion = false): void {
   const abajo = (fichaEl.hidden ? m.bottom : fichaEl.getBoundingClientRect().top) - m.top - 28;
   const izquierda = panelAbierto() ? hoja.getBoundingClientRect().right - m.left + 20 : 24;
   // D-80 H-12: acostado la ficha va a la izquierda y el camión (icono de 44 px) debe quedar a su lado, a la vista.
-  if (camion && acostado.matches && !fichaEl.hidden) {
+  // D-83 (2 dic 2026): lo mismo para una parada. Antes la parada usaba la regla del teléfono parado (la ficha abajo), tomaba
+  // el borde de arriba de la ficha como límite de abajo y la empujaba bajo la barra (p2-i acostado 844 × 280).
+  if (acostado.matches && !fichaEl.hidden) {
     const f = fichaEl.getBoundingClientRect();
     const libre = f.right - m.left + 16 + 22;
     const dxc = p.x < libre ? p.x - libre : p.x > m.width - 90 ? p.x - (m.width - 90) : 0;

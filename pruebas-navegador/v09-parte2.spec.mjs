@@ -22,9 +22,9 @@ function proximoR1(orden, total, duracionMin, hhmm) {
 }
 const choca = (a, b) => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
 
-async function abrir(page, hhmm = '11:55') {
+async function abrir(page, hhmm = '11:55', { corre = false } = {}) {
   await page.route(/tile\.openstreetmap\.org/, (r) => r.abort());
-  await fijarHora(page, hhmm, { corre: false });
+  await fijarHora(page, hhmm, { corre });
   await page.goto('/');
   await page.waitForLoadState('networkidle');
 }
@@ -173,7 +173,9 @@ for (const [nombre, v, movil] of [['390 × 844', { width: 390, height: 844 }, tr
   test.describe(`p2-i ${nombre}`, () => {
     test.use({ viewport: v, isMobile: movil, hasTouch: movil });
     test('la ficha cabe en la pantalla, no desborda de lado y la parada elegida se ve y no queda bajo la ficha, el zoom ni «mi ubicación»', async ({ page }) => {
-      await abrir(page);
+      // Reloj corriendo (Miguel, 2 dic 2026, D-83): Leaflet anima el mapa con `new Date()`; con la hora congelada el mapa
+      // nunca se recorre y la prueba medía un mapa quieto. Esta prueba mide posiciones, no minutos.
+      await abrir(page, '11:55', { corre: true });
       await rutaYParada(page, 5);
       await page.waitForTimeout(900); // el mapa se acomoda para que la parada quede a la vista
       await mapaQuieto(page);

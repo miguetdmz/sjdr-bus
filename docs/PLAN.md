@@ -4,7 +4,35 @@ Estado: v2 · 17 nov 2026
 Referencias: `docs/HANDOFF.md` (contrato de origen) y `docs/DECISIONES.md`
 (manda sobre el HANDOFF).
 
-## Estado actual (29 nov 2026, 12:15 am)
+## Estado actual (2 dic 2026, 8:10 pm)
+
+**B3 · v0.9 cierre · publicada sigue v0.8 · PR 12 abierto, sin integrar:** https://github.com/miguetdmz/sjdr-bus/pull/12
+(rama `b3/d77-integral`; Miguel integra).
+- Las 5 fallas de GitHub (letra de Linux, DejaVu Sans) quedaron resueltas con D-83 (`docs/evidencia/v09-github/diagnostico.md`):
+  p2-i corre con el reloj andando (sí de Miguel) y destapó un defecto real con el teléfono acostado, ya arreglado con la prueba
+  nueva c-01; la búsqueda y la ficha «se acomodan si no caben» (maqueta aprobada el 2 dic a las 5:29 pm, construida en `web/`).
+- fb-09 (intermitente desde antes de D-83, instrumento saturado) mide el tiempo real entre toques (sí de Miguel, 7:40 pm).
+- Puerta completa: Mac 298 de 298 (`verificar-mac-final.txt`) y Linux con la letra de GitHub 298 de 298 (`linux-final.txt`).
+- D-82 (datos de choferes): PROPUESTA; hoja de la R24 en `docs/gestiones/choferes/captura-R24.md`, esperando las respuestas del
+  chofer (camiones y minutos entre salidas no cuadran con la vuelta de 70 min).
+- Sigue: push al PR 12 con el permiso de Miguel → GitHub en verde → Miguel integra v0.9 → chat nuevo para la R24 (D-82).
+
+## Estado anterior (2 dic 2026, 4:27 pm)
+
+**B3 · v0.9 cierre · publicada sigue v0.8 · PR 12 abierto, sin integrar:** https://github.com/miguetdmz/sjdr-bus/pull/12
+(rama `b3/d77-integral` = origin, último commit e6cfa17 del 29 nov; Auto-fix no; Miguel integra).
+- D-81 ya está subida al PR 12. En la Mac la puerta pasó 295 de 295; en GitHub «verificar» sale en rojo.
+- Diagnóstico (`docs/evidencia/v09-github/diagnostico.md`): fallan 5 pruebas de navegador, solo con la letra de Linux (DejaVu
+  Sans). p6-e (búsqueda cortada a 320 y 375 px) y fd-01 (ESTIMADO escondido a 240×520) son defectos reales de la app; p2-i es
+  defecto de la prueba (hora congelada = mapa sin animar). Se reproduce en la Mac con `correr-en-linux.sh` (Docker, $0).
+- D-83 (decisiones de Miguel): p2-i ya corre con el reloj andando; eso destapó un defecto real (acostado, la parada tocada quedaba
+  bajo la barra), arreglado en `web/src/main.ts` con la prueba nueva `v09-cierre.spec.mjs` y validado con el defecto puesto.
+  Maqueta «acomodar si no cabe» lista en `docs/maquetas/d83/`, esperando el sí de Miguel. Todo esto, sin commit ni push todavía.
+- D-82 (datos de choferes): PROPUESTA registrada; esperan respuestas de Miguel a 4 puntos que no cuadran.
+- Sigue: sí de Miguel a la maqueta D-83 → construir en `web/` → puerta en la Mac y en Linux → commit → push con su permiso →
+  GitHub en verde → Miguel integra v0.9.
+
+## Estado anterior (29 nov 2026, 12:15 am)
 
 **B3 · D-81 construida, hacia v0.9 · publicada sigue v0.8 · PR abierto, sin integrar:**
 https://github.com/miguetdmz/sjdr-bus/pull/12 (rama `b3/d77-integral`; Miguel dio el sí al PR el 28 nov, 6:49 pm, y a las 8:31 pm

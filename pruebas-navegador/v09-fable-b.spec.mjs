@@ -214,17 +214,40 @@ test('fb-08 (H-15): con el menú abierto el foco se queda dentro del menú (Tab 
 
 // ───────────────────────────── O-05 ─────────────────────────────
 test('fb-09 (O-05): doble toque muy rápido (≤ 60 ms) en «¿A dónde quieres ir?» de la bienvenida: el menú queda abierto, igual que con un toque', async ({ browser }) => {
+  // D-83 (2 dic 2026, con el sí de Miguel): la prueba pedía «0 ms entre toques», pero con la máquina cargada los dos clics
+  // llegaron a 124 ms uno del otro y la guarda de la app (120 ms) los tomó, con razón, como dos toques: fallaba el instrumento,
+  // no la app (docs/evidencia/v09-github/diagnostico.md). Ahora se mide el tiempo real entre los dos clics; si la máquina los
+  // separó más de la pausa + 40 ms (lo normal es 25 a 34 ms de más), ese par no cuenta y se repite, hasta 5 veces. Si llegaron
+  // a tiempo y el menú se cerró, la prueba falla igual que antes.
   for (const pausa of [0, 30, 60]) {
-    const { ctx, page } = await abrir(browser, { bienvenida: true });
-    const b = await page.locator('#bienvenida-destino').boundingBox();
-    const x = b.x + b.width / 2, y = b.y + b.height / 2;
-    await page.touchscreen.tap(x, y);
-    if (pausa) await page.waitForTimeout(pausa);
-    await page.touchscreen.tap(x, y);
-    await page.waitForTimeout(700);
-    expect(await page.locator('#hoja').getAttribute('class'), `con ${pausa} ms entre toques`).not.toContain('cerrada');
-    await expect(page.locator('#calc-destino')).toBeVisible();
-    await ctx.close();
+    const limite = pausa + 40;
+    const medidos = [];
+    let valido = false;
+    for (let intento = 1; intento <= 5 && !valido; intento++) {
+      const { ctx, page } = await abrir(browser, { bienvenida: true });
+      await page.evaluate(() => {
+        window.__clics = [];
+        window.addEventListener('click', (e) => { if (e.isTrusted) window.__clics.push(performance.now()); }, true); // solo los clics de un toque, no los que la app genera
+      });
+      const b = await page.locator('#bienvenida-destino').boundingBox();
+      const x = b.x + b.width / 2, y = b.y + b.height / 2;
+      await page.touchscreen.tap(x, y);
+      if (pausa) await page.waitForTimeout(pausa);
+      await page.touchscreen.tap(x, y);
+      await page.waitForTimeout(700);
+      const clics = await page.evaluate(() => window.__clics);
+      expect(clics.length, `con ${pausa} ms: los dos toques dieron dos clics`).toBe(2);
+      const entre = Math.round(clics[1] - clics[0]);
+      medidos.push(entre);
+      if (entre <= limite) {
+        valido = true;
+        expect(await page.locator('#hoja').getAttribute('class'), `con ${pausa} ms entre toques (medidos: ${entre} ms)`).not.toContain('cerrada');
+        await expect(page.locator('#calc-destino')).toBeVisible();
+      }
+      await ctx.close();
+    }
+    test.info().annotations.push({ type: 'fb-09', description: `pausa ${pausa} ms · medidos ${medidos.join(', ')} ms` });
+    expect(valido, `con ${pausa} ms: en 5 intentos la máquina nunca dio los dos clics en ${limite} ms o menos (${medidos.join(', ')} ms)`).toBe(true);
   }
 });
 

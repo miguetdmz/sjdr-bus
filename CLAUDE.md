@@ -171,7 +171,13 @@ puede, convertir la regla en una prueba automática.
      (`https://…`), como texto normal (nunca entre comillas invertidas) y apuntando al sitio
      publicado, no a una vista previa con candado. Detección temprana: antes de mandar un link,
      preguntarse «¿lo puede tocar en su iPhone y abre sin iniciar sesión?».
-   Ocurrencias: 6 · Estado: ACTIVA · **PROPUESTA DE CONTROL** (con el sí de Miguel): sumar
+   - 2026-12-02 (7.ª vez, diagnosticada el 2 dic desde las 4:07 pm): el PR 12 (v0.9) pasó 295 de 295 en la Mac y en GitHub
+     fallaron 5 pruebas de navegador. Causa verificada: en GitHub `system-ui` es DejaVu Sans (~15 % más ancha); en Docker con
+     esa letra fallan las mismas 5 con los mismos números y sin ella pasan. Detección temprana nueva: antes de subir,
+     `bash docs/evidencia/v09-github/correr-en-linux.sh` (Linux en Docker con la letra de GitHub, $0). Hallazgo aparte: con
+     `fijarHora(..., { corre: false })` Leaflet no anima el mapa (usa `new Date()`), así que esas pruebas miden un mapa que no
+     se movió (`docs/evidencia/v09-github/diagnostico.md`).
+   Ocurrencias: 7 · Estado: ACTIVA · **PROPUESTA DE CONTROL** (con el sí de Miguel): sumar
    a `npm run verificar` la prueba de usuario en WebKit con iPhone de cada página que Miguel
    use en su teléfono; además, toda prueba de posición o tamaño corre también a 320 px y con una fuente más ancha
    que la de la Mac (proyecto extra de Playwright), para ver en la Mac lo que verá

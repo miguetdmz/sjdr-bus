@@ -1,0 +1,11 @@
+SIN DEFECTO · compilación OK · 3 passed 
+DEFECTO 1: sin guarda (el velo cierra al instante) · compilación OK · 3 failed 
+      1 con 0 ms entre toques (medidos: 17 ms)
+      1 con 0 ms entre toques (medidos: 18 ms)
+      1 con 0 ms entre toques (medidos: 22 ms)
+DEFECTO 2: guarda de 10 ms · compilación OK · 3 failed 
+      1 con 0 ms entre toques (medidos: 17 ms)
+      1 con 0 ms entre toques (medidos: 21 ms)
+      1 con 0 ms entre toques (medidos: 22 ms)
+DEFECTO 3: guarda de 40 ms (cubre 0 ms, no 30 ni 60) · compilación OK · 3 failed 
+      3 con 30 ms entre toques (medidos: 50 ms)

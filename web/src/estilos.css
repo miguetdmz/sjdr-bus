@@ -1130,3 +1130,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .calc-mas[open] .calc-ver-menos { display: inline; }
 .calc .calc-mas[open] { padding-bottom: 12px; }
 .calc .calc-mas > p + p { margin-top: 6px; }
+
+/* D-83 (maqueta aprobada por Miguel el 2 dic 2026, docs/maquetas/d83/): «acomodar si no cabe». Solo actúa cuando el texto no cabe
+   (letra más ancha que la de iPhone y Android: la de Linux, otra letra del sistema o letra agrandada); con letra normal la pantalla
+   queda igual (0 px).
+   1. «¿A dónde quieres ir?»: si no cabe en un renglón pasa a dos, repartidos parejo; nunca más de dos (a 240 px el final se corta
+      con «…», como ya se cortaba). La letra no cambia. */
+.buscar span { white-space: normal; text-wrap: balance; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+/* 2. Ficha de la parada: si «≈ 12 min» no cabe al lado del camioncito, el número baja de tamaño (dos pasos, web/src/acomodo.ts) en
+      vez de bajar de renglón: ESTIMADO y EJEMPLO no quedan bajo el borde de la ficha (regla 2). «Llegando» ya es más chico: no se toca. */
+.ficha-est .proximo.px-justo-1 .proximo-num:not(.proximo-llegando) b { font-size: 36px; }
+.ficha-est .proximo.px-justo-1 .px-aprox { font-size: 22px; }
+.ficha-est .proximo.px-justo-1 .px-min { font-size: 15px; }
+.ficha-est .proximo.px-justo-2 .proximo-num:not(.proximo-llegando) b { font-size: 30px; }
+.ficha-est .proximo.px-justo-2 .px-aprox { font-size: 19px; }
+.ficha-est .proximo.px-justo-2 .px-min { font-size: 14px; }

@@ -2697,7 +2697,7 @@ Miguel).
 - **Impacta:** construcción en `web/` (v0.9): toda pantalla nueva se prueba en la matriz antes del PR. Para otros
   proyectos: propuesta para Second Brain (no se sube a `standards.md` sin el sí de Miguel).
 
-## D-79 · PROPUESTA: «Tu parada más cercana» en la primera pantalla, tipo tablero de aeropuerto (27 nov 2026)
+## D-79 · 27 nov 2026 · «Tu parada más cercana» en la primera pantalla, tipo tablero de aeropuerto · APROBADA (Miguel, 27 nov, 10:45 pm) y construida en v0.9 (PR 12, sin integrar)
 - **Idea de Miguel (9:51 pm):** al abrir la app, abajo del buscador, una cápsula con la parada más cercana a la
   ubicación del usuario, los metros y minutos caminando, y las siguientes 2 rutas que pasan con su tiempo; que se
   actualice sola, con aparición escalonada (filas que entran en tiempos distintos, como tablero de aeropuerto), premium,
@@ -2766,7 +2766,7 @@ Miguel).
     salida vacía de Calcula, el centrado con permiso ya concedido, y O-02, O-03, O-04, O-06, O-08, O-12.
   - Recorridos completos de Fable (~70 MB de capturas) en `referencias/v09-fable-recorrido/` (fuera de git).
 
-## D-81 · 28 nov 2026 · Calcula tu ruta: recuperar lo que v0.9 perdió de D-56 fase 2 · MAQUETA PROPUESTA
+## D-81 · 28 nov 2026 · Calcula tu ruta: recuperar lo que v0.9 perdió de D-56 fase 2 · APROBADA (Miguel, 28 nov, 9:54 pm) y construida (PR 12, sin integrar)
 - **Origen (Miguel, 8:31 pm):** no integra el PR 12 todavía; pidió ver cómo se veía y cómo queda Calcula sin lo que vigilaban
   `d56f2.spec.mjs` y `d57.spec.mjs`. Auto-fix del PR: **no**. **Regla de Miguel (8:31 pm): desde hoy no se borra ninguna prueba
   sin su sí** (se aplica también a quitar casos dentro de una prueba; lección 20).
@@ -2808,4 +2808,94 @@ Miguel).
     exacta de ese caso del iPhone queda [sin verificar].
   - Una corrida de la puerta falló por espera agotada (35 s) con la Mac saturada (carga de 70); sola pasó 25 de 25 y la puerta
     repetida pasó completa.
-- **Estado:** APROBADA Y CONSTRUIDA; falta subirla al PR 12 (con el permiso de Miguel) y que Miguel integre.
+- **Estado:** APROBADA Y CONSTRUIDA; subida al PR 12 (último commit e6cfa17, 29 nov). Falta que «verificar» pase en GitHub y que Miguel integre.
+- **«verificar» en rojo en GitHub (diagnóstico del 2 dic 2026, `docs/evidencia/v09-github/diagnostico.md`):** con e6cfa17 las
+  pruebas de node pasan (243, 0 fallas: la causa vieja de la descripción del PR ya la había arreglado b618dc9) y fallan 5 de
+  navegador, no 3: p6-e a 320 y 375 px, p2-i a 320×658 y fd-01 a 240×520 con y sin ubicación. Reproducidas en la Mac con Linux en
+  Docker (`correr-en-linux.sh`): con la letra de GitHub (DejaVu Sans) fallan las mismas 5 con los mismos números; sin ella pasan.
+  p6-e y fd-01 son defectos reales de la app con letra más ancha; p2-i es defecto de la prueba (la hora congelada detiene la
+  animación del mapa de Leaflet). Arreglos: esperan el sí de Miguel.
+
+## D-82 · 2 dic 2026 · Datos de choferes: el chofer y la tarjeta de despacho como fuente nueva del estimador · PROPUESTA (sin construir)
+- **Origen (Miguel, arranque del 2 dic, 4:04 pm):** los choferes le dieron datos reales: recorridos de ida y vuelta, salidas al
+  día y minutos de ida y de vuelta. Fotos de 4 tarjetas de despacho (rutas 2, 11, 24 y 43, más un rol del día) guardadas por el
+  chat de v0.9 en `referencias/choferes/2026-12-02/` (fuera de git, D-07), con `LECTURA.md`: lectura POR CONFIRMAR y huellas
+  sha256. La R1 se dio de palabra («11 al día»), sin tarjeta.
+- **Respuestas de Miguel (2 dic, entre 4:27 y 4:34 pm):** las rutas son R24, R11, R2 y R43. «10 al día» en la R24 = «hay 10
+  camiones de la ruta 24, que cada uno sale cada 10 min».
+- **No cuadra (estándar 12, se pregunta antes de construir):**
+  1. R24: 10 camiones con salidas cada 10 min dan una vuelta completa de 100 min (camiones = vuelta ÷ intervalo); la tarjeta
+     del camión 4 muestra salidas cada 70 min. O son 7 camiones, o el intervalo es de 7 min, o la tarjeta es de otra variante.
+  2. R1: «11 al día» contra unidades = 5 (DATO de Miguel, 27 nov, «hay días con 4»). Si 11 son camiones, choca con el dato.
+  3. R24: la tarjeta habla de Mercado Oriente y Floresta; en los datos hay U-024 (Praderas del Sol – Centro) y U-024C (Las
+     Torres – Central). Miguel dijo R24: falta confirmar que la tarjeta es de esa.
+  4. Rutas 2 y 11: las duraciones de la tarjeta son casi el doble de las de Moovit (R2: ida 64–72 min contra 30; R11: 57–66 contra
+     41). Pueden ser terminales distintas: no se mezclan sin entenderlo.
+- **Propuesta (a) · fuente nueva «CHOFER» / «TARJETA DEL OPERADOR»:** un valor del estimador lleva `tipo: "DATO"` con
+  `fuente: "Tarjeta de despacho del operador (foto)"` o `"Chofer (de palabra)"`, la fecha y la huella sha256 de la foto. Sin
+  nombres de choferes, sin números de camión y sin fotos en el repositorio. En la pantalla sigue diciendo ESTIMADO (regla 2): es un
+  horario programado, no una posición GPS. Lo de palabra entra solo si cuadra con una tarjeta o con campo; si no, queda como nota.
+- **Propuesta (b) · plantilla de captura, una por ruta y por sentido** (insumos de `datos/estimador/config.json`, regla 10: un
+  sentido nunca toma el dato del otro):
+  | Campo | Ejemplo R11 (lectura POR CONFIRMAR) | Va a |
+  |---|---|---|
+  | ruta, sentido y terminal de salida | U-011 · IDA · la terminal de su lista oficial | qué sentido es |
+  | unidades (camiones al día) | rol del día o chofer | `unidades` |
+  | vueltas de cada camión | 6 (renglones de la tarjeta) | `vueltas_dia` |
+  | primera salida y último viaje | 06:00 · 21:50 | `horario` |
+  | minutos de la ida / de la vuelta, por franja | 57 · 66 (mañana), 71 (tarde) | `IDA` / `REGRESO` `duracion_min` |
+  | fuente, fecha, huella de la foto | tarjeta · 2 dic 2026 · sha256 | trazabilidad |
+  Revisión automática al capturar: camiones × intervalo ≈ vuelta completa, con tolerancia; si no cuadra, el dato queda POR VERIFICAR.
+- **Propuesta (c) · cómo se cargan los recorridos:** cada punto de control de la tarjeta (Módulo, Intra, KCM, Corral de la
+  Vaca…) se liga a una parada de la lista oficial de ese sentido o queda POR VERIFICAR; nunca se ubica a ojo (lección 4). Hoy
+  ninguno está en nuestros datos (0 coincidencias, lectura del 2 dic). Al repositorio entran solo las cifras derivadas (duraciones
+  por tramo entre puntos de control, intervalo, vueltas) en un archivo de fuentes con su huella; las fotos se quedan en
+  `referencias/`. Con dos o más tarjetas de la misma ruta se toma la mediana y se guarda el rango.
+- **Estado:** PROPUESTA. Antes de construir: respuestas de Miguel a los 4 puntos que no cuadran y a las preguntas de `LECTURA.md`.
+- **Respuestas de Miguel (2 dic, 5:29 pm):**
+  - Lo de la R1 («11 al día») era un ejemplo: se ignora. Solo hay datos de R24, R2, R11 y R43. **Se empieza por la R24**; si su
+    configuración funciona, se hacen las otras y Miguel va pidiendo el resto de los datos.
+  - R24 = la R24. IDA: Mercado Oriente → Retorno → Sale Floresta → Mercado Oriente → KMC (Kimberly Clark) → Guerrero → 5 de Mayo.
+    REGRESO: 5 de Mayo → Juárez → Intra (Av. Universidad) → Mercado Oriente → Retorno → Sale Floresta. Miguel leyó 45 min de ida y
+    38 de vuelta.
+- **Corrección de Claude (lectura de la foto):** el regreso son 25 min, no 38. Los 13 min de Mercado Oriente a Sale Floresta son el
+  principio de la ida siguiente; contados en los dos sentidos, la suma da 83 y la tarjeta sale cada 70 (45 + 25 = 70). Queda POR
+  CONFIRMAR con Miguel.
+- **Hoja de captura de la R24:** `docs/gestiones/choferes/captura-R24.md`, con lo que ya sale de la tarjeta, las 7 preguntas para el
+  chofer, la revisión camiones × intervalo ≈ 70 min y la vista previa de cómo quedaría en la app (sin aplicar). Sigue abierto: 10
+  camiones cada 10 min no cuadra con la vuelta de 70 min.
+
+## D-83 · 2 dic 2026 · Cierre de v0.9 en GitHub: arreglos de las 5 fallas con la letra de Linux · APROBADA (p2-i, y la maqueta el 2 dic a las 5:29 pm) y construida
+- **Diagnóstico:** `docs/evidencia/v09-github/diagnostico.md` (ver D-81, «verificar» en rojo).
+- **Decisiones de Miguel (2 dic, entre 4:27 y 4:34 pm):**
+  1. Búsqueda y ficha: **«acomodar si no cabe»**, con maqueta primero (D-54) y sin tocar pruebas.
+  2. p2-i: **cambiar solo p2-i** para que corra con el reloj andando (lección 20: con su sí).
+- **Hecho con el sí de p2-i:** p2-i corre con el reloj andando. Al hacerlo salió un **defecto real escondido** por la hora
+  congelada: con el teléfono acostado, al tocar una parada, el mapa la empujaba 154 px hacia arriba, bajo la barra (en la Mac y en
+  Linux). Arreglo en `asegurarVisible` (`web/src/main.ts`): acostado, la parada se acomoda a la derecha de la ficha, como ya se
+  hacía con el camión (D-80 H-12). Es arreglo de defecto contra lo aprobado («la parada elegida nunca queda bajo la barra»), no
+  cambio de diseño.
+  - Prueba nueva `pruebas-navegador/v09-cierre.spec.mjs` (c-01, 3 tamaños): arrastra el mapa para dejar la parada donde abrirá la
+    ficha y revisa que el mapa la recorra. Ninguna prueba se borró; p2-i solo cambió su reloj.
+  - Validación con el defecto puesto (`validar-defectos.sh`, compilación OK en cada corrida, `validacion-mac.txt`): sin defecto, 7
+    de 7; mapa parado sin recorrer, fallan 2; el defecto de v0.9, fallan 2 (c-01 y p2-i acostado); acostado sin recorrer, falla 1.
+    p2-i parado es «guarda»: con el mapa sin recorrer también pasa (la parada ya se veía).
+- **Maqueta `docs/maquetas/d83/` (búsqueda y ficha, `web/` sin cambios):** solo actúa cuando el texto no cabe.
+  1. «¿A dónde quieres ir?» pasa a 2 renglones repartidos parejo (máximo 2; a 240 px el final se corta con «…», como ya se cortaba).
+  2. En la ficha, «≈ 12 min» baja de tamaño (44 → 36 → 30 px) en vez de bajar de renglón; ESTIMADO queda a la vista (regla 2).
+  - Diferencias contra v0.9 (lección 14), medidas píxel por píxel: en la Mac, 0 px a 320, 375, 390, 844×390 y 1280; la única
+    diferencia es la búsqueda a 240 px («¿A dónde» cortado → «¿A / dónd…»). En Linux cambian solo la búsqueda (240, 320 y 375 px)
+    y la ficha a 240×520.
+  - Pruebas sobre la maqueta: p6-e, fd-01, la parte 2 y c-01, 49 de 49 en la Mac y 49 de 49 en Linux con la letra de GitHub.
+  - Capturas: `docs/maquetas/d83/capturas/` (tableros `1-busqueda-letra-ancha.png` y `2-ficha-240-letra-ancha.png`).
+- **Maqueta APROBADA (Miguel, 2 dic, 5:29 pm): «Sí, apruebo».** Construida en `web/`: `web/src/acomodo.ts` (nuevo), `estilos.css`
+  (solo se agregan líneas al final) y una línea en `main.ts`. Única diferencia con la maqueta: el tamaño menor no se aplica a
+  «Llegando», que ya es más chico (si no, crecería). La app construida es igual a la maqueta píxel por píxel (0 px en los 12
+  tamaños) y, en la Mac, igual a v0.9 salvo la búsqueda a 240 px.
+- **fb-09 (falla previa a D-83, intermitente en Linux):** la prueba pedía «0 ms entre toques» y con la máquina cargada los toques
+  llegaban a 124 ms; la guarda de la app (120 ms) los tomaba, con razón, como dos toques. **Miguel aprobó cambiar la prueba (2 dic,
+  7:40 pm: «Sí, cambia fb-09», lección 20):** mide el tiempo real entre los dos clics y repite el par si llegó más de 40 ms después
+  de la pausa pedida. Validada con el defecto puesto: sin guarda, guarda de 10 ms y de 40 ms, 3 de 3 fallan cada una. Detalle en
+  `docs/evidencia/v09-github/diagnostico.md`.
+- **Puerta completa (2 dic, 8:10 pm):** Mac 298 de 298 y Linux con la letra de GitHub 298 de 298 (`docs/evidencia/v09-github/`
+  `verificar-mac-final.txt` y `linux-final.txt`). **Falta:** push con el permiso de Miguel y GitHub en verde.
