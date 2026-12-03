@@ -2898,4 +2898,48 @@ Miguel).
   de la pausa pedida. Validada con el defecto puesto: sin guarda, guarda de 10 ms y de 40 ms, 3 de 3 fallan cada una. Detalle en
   `docs/evidencia/v09-github/diagnostico.md`.
 - **Puerta completa (2 dic, 8:10 pm):** Mac 298 de 298 y Linux con la letra de GitHub 298 de 298 (`docs/evidencia/v09-github/`
-  `verificar-mac-final.txt` y `linux-final.txt`). **Falta:** push con el permiso de Miguel y GitHub en verde.
+  `verificar-mac-final.txt` y `linux-final.txt`). Subido con el sí de Miguel (2 dic, 10:10 pm); «verificar» en verde en el PR y en `main`.
+  **Miguel integró el PR 12 el 2 dic a las 10:39 pm (`e461e42`): v0.9 publicada.**
+
+## D-84 · 2 dic 2026 · Recorrido de Miguel como usuario sanjuanense (v0.9 publicada) y prueba de usuario con Fable · PROPUESTA (sin construir)
+- **Origen (Miguel, 2 dic, 11:03 pm), antes de seguir con la R24:** contó cómo usa la app hoy y qué se le dificultó. Pide que un
+  agente Fable repita el uso como usuario sanjuanense, con su experiencia de referencia (y capturas que adjuntará), y que proponga
+  más mejoras, sobre todo en la pestaña Rutas. Prueba manual primero (en Second Brain esto iba a ser «el MVP»).
+- **Lo que observó Miguel (POR CONFIRMAR con maqueta, D-54; nada se construye sin su sí):**
+  - **Rutas**
+    - M-1. Al elegir la R24 y ver sus paradas: alejado solo se ven puntos y acercado solo números; ya no se ve el icono del camión,
+      que era la ayuda visual de «aquí hay parada». Pide el icono del camión en cada parada, con el número de parada chiquito
+      dentro, en Rutas y en Calcula.
+    - M-2. Al bajar en el menú para ver las paradas y el detalle, se pierde «Cambiar ruta». Debe estar a la vista siempre.
+    - M-3. La lista de todas las paradas no dice nada abierta: que sea un desplegable que se abre al tocarlo.
+    - M-4. «Datos en proceso de validación · paradas oficiales por sentido · sin autobús estimado» va dentro de «¿Qué lo mueve?».
+      La leyenda ESTIMADO se queda; su detalle se ve al pasar el cursor (computadora) o al desplegar.
+  - **Calcula tu ruta (la que más le costó entender)**
+    - M-5. En el mapa la parada sale como «Tu parada»: debe salir el nombre de la parada que tengamos (p. ej. «Pedregoso Cirón»);
+      «tu parada» puede ir abajo del nombre, como detalle.
+    - M-6. Las rutas que pasan por la parada salen en píldoras horizontales de tamaño distinto: que salgan como en Rutas (tarjetas en
+      grupos de 3, la misma información más chica), para que el ojo aprenda una sola forma de reconocer una ruta.
+    - M-7. En computadora, opciones e indicaciones en la misma pantalla, sin bajar (en el teléfono puede ser distinto): al tocar su
+      parada, el usuario ve sus opciones y lo que tiene que hacer de un vistazo.
+    - M-8. Falta un botón para borrar la consulta, como icono intuitivo (no una píldora con la palabra «Borrar»), también en Rutas:
+      sin él la ruta sigue cargada y confunde.
+    - M-9. Con destino Galerías San Juan del Río, al elegir la R2 recomendada (desde Lomas del Pedregoso, deja a ~1 km) no se dibuja
+      el recorrido de la R2. Debe dibujarse también en Calcula, no solo en Rutas.
+  - Le funcionó: indicaciones a pie hasta la parada, qué ruta tomar y en qué parada bajarse; la leyenda ESTIMADO.
+- **Capturas de Miguel (2 dic, 11:08 pm), en `referencias/recorrido-miguel-2026-12-02/` (fuera de git), computadora:**
+  - 1 y 2 (Calcula, Pedregoso → Galerías, R2 elegida): el mapa muestra los iconos de camión de muchas paradas, pero **no el trazo
+    de la R2** ni dónde bajarse (Av. Ayuntamiento-Av. Juárez Poniente, a 30 paradas). Para qué lo quiere Miguel: ver el recorrido
+    sirve de referencia para saber qué parada lo deja más cerca de su destino (M-9). Se ven además: la etiqueta «Tu parada» en vez
+    del nombre (M-5), las rutas en tarjetas distintas a las de Rutas (M-6), indicaciones que obligan a bajar (M-7) y el titular
+    «Dato por capturar: unidades, vueltas al día…» en letra grande dentro de la tarjeta de la R2 (H-13 de D-80).
+  - 3 (Rutas, R1 ida): el trazo punteado sí sale, con las paradas como números y sin icono de camión (M-1). La etiqueta
+    «Tu parada» tapa el número de la parada 5 («Tu pa5a»): hallazgo nuevo, M-10.
+- **Propuesta de Claude (forma de hacerlo, espera el sí de Miguel):** chat nuevo (v0.9 ya se integró: disparador 1), Opus como
+  orquestador y un subagente **Fable** como usuario sanjuanense sobre el sitio publicado, con solo toques, sin leer el código (lección
+  5, 6.ª: usar la app como si fuera Miguel, desde cero), en iPhone (WebKit, 390 px) y computadora (1280 px). Fable no toca código.
+  Después: una sola tabla con M-1 a M-10 más lo de Fable, ordenada por gravedad (Pareto); Miguel elige; maqueta a 390 y 1280 px;
+  con su sí, se construye como v0.10. La R24 (D-82) sigue esperando las respuestas del chofer.
+
+- **Arranque (Miguel, 2 dic, 11:13 pm):** Miguel aprobó la forma de hacerlo con el prompt de arranque de este chat (B4 · D-84,
+  rama `b4/d84-recorrido`). Con su sí se borraron 12 ramas locales viejas sin trabajo pendiente (respaldadas en GitHub o ya
+  contenidas en `main`); sus hashes para recuperarlas están en `docs/evidencia/d84/ramas-borradas.txt`.

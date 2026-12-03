@@ -4,7 +4,23 @@ Estado: v2 · 17 nov 2026
 Referencias: `docs/HANDOFF.md` (contrato de origen) y `docs/DECISIONES.md`
 (manda sobre el HANDOFF).
 
-## Estado actual (2 dic 2026, 8:10 pm)
+## Estado actual (2 dic 2026, 11:04 pm)
+
+**B3 · v0.9 integrada · publicada v0.9** (`e461e42`, Miguel integró el PR 12 el 2 dic a las 10:39 pm; «verificar» en verde en
+el PR y en `main`; https://sjdrbus-sjr.vercel.app responde). Rama `b3/d77-integral` ya integrada.
+- **Siguiente: D-84 (PROPUESTA).** Miguel contó su uso de v0.9 (M-1 a M-10: icono del camión en las paradas, «Cambiar ruta» siempre
+  a la vista, paradas en desplegable, avisos dentro de «¿Qué lo mueve?», nombre de la parada en Calcula, rutas como tarjetas en
+  Calcula, todo de un vistazo en computadora, botón borrar con icono, recorrido de la ruta elegida en Calcula, «Tu parada» que tapa el número). Pide una prueba
+  de usuario con un agente Fable que tome su experiencia como referencia. Chat nuevo, Opus orquesta y Fable recorre.
+- **En espera:** D-82 R24 (respuestas del chofer); decisiones pendientes de D-80 (v0.9.1).
+
+### Relevo para la siguiente sesión (2 dic 2026, 11:04 pm)
+0. Fase 0: `TZ=America/Mexico_City date`, `git status -sb`, leer D-84 y compararla con el arranque; si no cuadra, parar.
+1. Antes de crear la rama del día, `git branch --no-merged origin/main` (lección 19): si salen ramas viejas, pedirle a Miguel una
+   sola vez el sí para borrarlas (diciendo cuáles tienen commits que no están en `main`).
+2. Recorrido de Fable (D-84), sin construir nada. Después, tabla única M-1 a M-10 + Fable para que Miguel elija; maqueta; v0.10.
+
+## Estado anterior (2 dic 2026, 8:10 pm)
 
 **B3 · v0.9 cierre · publicada sigue v0.8 · PR 12 abierto, sin integrar:** https://github.com/miguetdmz/sjdr-bus/pull/12
 (rama `b3/d77-integral`; Miguel integra).
