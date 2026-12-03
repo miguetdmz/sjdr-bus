@@ -78,6 +78,7 @@ test('p5-b: el siguiente camión es el MISMO componente que la ficha de parada y
   expect(enCalcula).toMatch(/^\d+$/);
   expect(await sig.innerText()).toMatch(/≈\s*\d+\s*min/);
   await page.locator('.calc-enlace-mapa').click();
+  await page.locator('.calc-pin84.et-parada .calc-et').click(); // D-84 renglón 4 (maqueta aprobada el 3 dic 2026): «Ver en el mapa» ya no abre la ficha; se abre tocando tu parada en el mapa
   await expect(page.locator('#ficha-est .proximo')).toBeVisible();
   expect(await numero(page.locator('#ficha-est .proximo')), 'la ficha de la misma parada dice otro número').toBe(enCalcula);
 });
@@ -169,12 +170,17 @@ test('p5-h: «Ver en el mapa» abre la ruta en SU sentido (la vuelta, no la ida)
   expect(orden).toContain('R11');
   const enCalcula = await numero(page.locator('.calc-sig .proximo'));
   await page.locator('.calc-enlace-mapa').click();
+  await page.locator('.calc-pin84.et-parada .calc-et').click(); // D-84 renglón 4 (maqueta aprobada el 3 dic 2026): «Ver en el mapa» ya no abre la ficha; se abre tocando tu parada en el mapa
   await expect(page.locator('#hoja')).toHaveClass(/cerrada/);
   await expect(page.locator('#ficha-est')).toBeVisible();
   await expect(page.locator('#chip-ruta')).toBeHidden();
-  await page.locator('#boton-menu').click();
-  await expect(page.locator('#segmento input[value="vuelta"]')).toBeChecked();
-  await page.keyboard.press('Escape');
+  // D-84 (sí de Miguel, 3 dic 2026): «Ver en el mapa» ya no lleva a Rutas (renglón 4). La misma regla por el camino nuevo: el mapa
+  // dibuja las paradas de la VUELTA de la R11, no las de la ida (regla 10).
+  const T = await (await page.request.get('datos/trazos.json')).json();
+  const vta = T.rutas.find((r) => r.insignia === 'R11').sentidos.REGRESO.paradas.filter((p) => p.lat != null).map((p) => `Parada ${p.orden}: ${p.nombre}`);
+  const enMapa = await page.locator('.leaflet-marker-pane .leaflet-marker-icon.parada-num').evaluateAll((ms) => ms.map((m) => m.getAttribute('title') || ''));
+  expect(enMapa.length).toBe(vta.length);
+  expect(enMapa.filter((t) => !vta.includes(t))).toEqual([]);
   const subida = await page.locator('#ficha-est .ficha-est-cab').getAttribute('aria-label');
   expect(subida).toMatch(/Vuelta, ruta R11/);
   expect(await numero(page.locator('#ficha-est .proximo'))).toBe(enCalcula);
@@ -245,6 +251,7 @@ test('p5-k: en computadora (1280 × 800) Calcula tu ruta funciona igual y «Ver 
   await aRuta(page);
   await expect(page.locator('.calc-sig .proximo')).toContainText('ESTIMADO');
   await page.locator('.calc-enlace-mapa').click();
+  await page.locator('.calc-pin84.et-parada .calc-et').click(); // D-84 renglón 4 (maqueta aprobada el 3 dic 2026): «Ver en el mapa» ya no abre la ficha; se abre tocando tu parada en el mapa
   await expect(page.locator('#ficha-est')).toBeVisible();
   await ctx.close();
 });

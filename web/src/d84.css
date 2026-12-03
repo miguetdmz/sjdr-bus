@@ -1,0 +1,188 @@
+/* ════════════════════════════════════════════════════════════════════════════
+   D-84 · v0.10 (maqueta aprobada por Miguel el 3 dic 2026: docs/maquetas/d84/). Se carga DESPUÉS de web/src/estilos.css (lo importa
+   src/main.ts). Solo se AGREGA: ninguna regla de estilos.css se borra (lección 13; inventario en docs/evidencia/d84-v010/). Parte A:
+   renglones 1, 2, 3, 4, 5, 8 y 9 de docs/maquetas/d84/ESPEC.md. Parte B: renglones 6, 7, 10, 11, 12, 13, 14 y 15 (al final, salvo el
+   renglón 6, que reemplaza aquí las reglas de la parte A sobre el marcador de parada). Al final, las respuestas 5 y 15 de Miguel.
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* ── Renglón 6 (parte B): cada parada es el pin de la app (círculo levantado con el camión de frente, D-53) con su número chiquito
+   dentro. La caja de toque (.parada-num, 44 × 44) sigue centrada en el punto exacto, que es la punta de la guía; la cabeza (.pin84)
+   queda arriba. Colores de v0.9: blanca con borde verde; inicio verde; fin terracota; elegida tinta. Sustituye a los círculos
+   numerados de estilos.css, que se dibujaban con «.parada-num span» (aquí ya no hay span: esas reglas no aplican). ── */
+.parada-num { overflow: visible; }
+/* Se toca lo que se ve: la cabeza y la punta (16 px alrededor del punto). La caja de 44 px ya no recibe toques por sí sola: si no, la
+   caja transparente de una parada tapaba la cabeza de su vecina en abanico (renglón 15). */
+.leaflet-marker-icon.parada-num.leaflet-interactive { pointer-events: none; }
+.leaflet-marker-icon.parada-num .pin84, .leaflet-marker-icon.parada-num .pin84-guia .toque { pointer-events: auto; cursor: pointer; }
+/* Área táctil de 44 px alrededor de la cabeza (como la caja de v0.9), sin cambiar el dibujo. */
+.parada-num .pin84::before { content: ''; position: absolute; inset: -9.5px; border-radius: 50%; }
+.mapa.zoom-lejos .parada-num .pin84::before { inset: -15px; }
+.mapa.zoom-lejos .parada-num:is(.inicio, .fin, .elegida, .sube, .baja) .pin84::before { inset: -11.5px; }
+.parada-num .pin84-guia .toque { fill: transparent; stroke: none; }
+.parada-num .pin84 {
+  --dx: calc(var(--k, 0) * 32px); --pv: #fff;
+  position: absolute; box-sizing: border-box; left: calc(7px + var(--dx)); top: -16px; width: 30px; height: 30px; z-index: 1;
+  display: grid; place-content: center; justify-items: center; gap: 0; border-radius: 50%;
+  background: var(--pv); color: var(--primario); border: 2.5px solid var(--primario); box-shadow: 0 2px 5px rgba(18, 38, 45, .3);
+  font: normal 800 9px/1 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; letter-spacing: -0.02em; transform-origin: 50% 100%;
+}
+.parada-num .pin84 b { display: block; font-weight: 800; }
+.parada-num .pin84-bus { display: block; width: 12px; height: 12px; }
+.parada-num .pin84-bus .v { fill: var(--pv); }
+.parada-num .pin84-guia { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; color: var(--primario); }
+.parada-num .pin84-guia line { stroke: currentColor; stroke-width: 2; stroke-dasharray: 0.1 3.4; stroke-linecap: round; }
+.parada-num .pin84-guia circle { fill: currentColor; stroke: #fff; stroke-width: 1; }
+.parada-num .pin84-guia .g-l { display: none; }
+.parada-num.inicio .pin84 { --pv: var(--primario); color: #fff; border-color: #fff; }
+.parada-num.fin .pin84 { --pv: #a8432a; color: #fff; border-color: #fff; }
+/* Renglón 1 (parte A): el viaje de Calcula. Tu parada (sube) y la bajada (baja) resaltadas; las paradas fuera de tu tramo, tenues. */
+.parada-num.sube .pin84 { --pv: var(--primario); color: #fff; border-color: #fff; transform: scale(1.15); }
+.parada-num.baja .pin84 { --pv: var(--tinta); color: #fff; border-color: #fff; transform: scale(1.15); }
+.parada-num.tenue .pin84, .parada-num.tenue .pin84-guia { opacity: .5; }
+.parada-num.elegida .pin84 { --pv: var(--tinta); color: #fff; border-color: #fff; transform: scale(1.3); }
+/* Renglón 15: la parada elegida queda encima de cualquier vecina (la 12 y la 13 de la vuelta de la R24 están en el mismo punto). */
+.leaflet-marker-icon.parada-num.elegida { z-index: 100000 !important; }
+/* Alejado (zoom menor a 16, respuesta 9 de Miguel): el pin más chico y sin número, recto (sin abanico). Inicio, fin, la elegida y las de tu viaje siguen con
+   número, como en v0.9. */
+.mapa.zoom-lejos .parada-num .pin84 { --dx: 0px; left: 13px; top: 0; width: 18px; height: 18px; border-width: 2px; }
+.mapa.zoom-lejos .parada-num .pin84 b { display: none; }
+.mapa.zoom-lejos .parada-num .pin84-bus { width: 10px; height: 10px; }
+.mapa.zoom-lejos .parada-num .pin84-guia .g-c { display: none; }
+.mapa.zoom-lejos .parada-num .pin84-guia .g-l { display: inline; }
+.mapa.zoom-lejos .parada-num:is(.inicio, .fin, .elegida, .sube, .baja) .pin84 { left: 9px; top: -8px; width: 26px; height: 26px; font-size: 8.5px; }
+.mapa.zoom-lejos .parada-num:is(.inicio, .fin, .elegida, .sube, .baja) .pin84 b { display: block; }
+.mapa.zoom-lejos .parada-num:is(.inicio, .fin, .elegida, .sube, .baja) .pin84-bus { width: 10px; height: 10px; }
+
+/* ── Renglón 5: etiquetas del mapa con el nombre de la parada y, abajo y más chico, su papel. Las acomoda etiquetas.ts. ── */
+.calc-pin84, .calc-pin84-punto { background: none; border: 0; }
+.calc-pin84 .calc-et {
+  position: absolute; left: 0; top: 0; display: grid; width: max-content; max-width: 168px; padding: 3px 9px 4px; border-radius: 12px;
+  background: var(--pc, #0d7a72); color: #fff; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(18, 38, 45, .3);
+  font: 800 12px/1.2 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; white-space: normal; overflow-wrap: anywhere; text-align: left;
+}
+.calc-pin84 .calc-et small { font: 600 10px/1.2 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; opacity: .92; }
+.calc-pin84-punto > i {
+  position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: var(--pc, #0d7a72);
+  border: 2px solid #fff; box-shadow: 0 1px 4px rgba(18, 38, 45, .4);
+}
+.calc-pin84-punto .calc-guia { position: absolute; display: none; height: 2px; margin-top: -1px; background: var(--pc, #0d7a72); transform-origin: 0 50%; text-decoration: none; }
+.calc-pin84.leaflet-interactive .calc-et { cursor: pointer; }
+
+/* ── Renglón 3: en Rutas, junto a la ruta elegida, un botón con icono que la quita del mapa. ── */
+.enc-fila { display: flex; align-items: center; gap: 8px; }
+.enc-fila > .enc-ruta { flex: 1; min-width: 0; }
+.quitar-ruta {
+  flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--fondo); color: var(--tinta);
+  display: grid; place-items: center; box-shadow: inset 0 0 0 1px var(--borde);
+}
+.quitar-ruta:focus-visible { outline: 3px solid var(--primario); outline-offset: 2px; }
+
+/* ── Renglón 9: las rutas de Calcula con la MISMA tarjeta de Rutas (tarjeta partida de D-55), en grupos de 3; abajo, «te deja a N m»
+   y la marca de recomendada. Las reglas de abajo solo deshacen lo que el estilo viejo de .calc-ruta y de «.calc button» le ponían. ── */
+.calc .calc-rejilla { gap: 6px; }
+.calc .tarjeta-ruta.calc-ruta {
+  display: grid; grid-template-columns: 36px minmax(0, 1fr); grid-template-rows: 54px auto; align-items: center; justify-items: stretch;
+  gap: 0 3px; width: auto; height: auto; min-height: 0; padding: 4px 4px 6px;
+  background: var(--c); color: var(--ct); text-align: left; box-shadow: 0 1px 4px rgba(18, 38, 45, 0.14);
+}
+.calc .tarjeta-ruta.calc-ruta.sel { background: var(--c); box-shadow: 0 0 0 2px #fff, 0 0 0 5px var(--tinta); }
+.calc .tarjeta-ruta .insignia { font-weight: 800; }
+.calc .tarjeta-ruta.calc-ruta .tarjeta-nombre { align-self: stretch; }
+.calc-tr-pie {
+  grid-column: 1 / -1; display: grid; justify-items: start; gap: 2px; margin-top: 2px; padding: 3px 2px 0;
+  border-top: 1px solid rgba(255, 255, 255, .45); font-size: 10px; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere;
+}
+/* La marca cabe en la tarjeta más angosta (320 px): letra de 9 px y, si no cabe, «★» y «Recomendada» en dos renglones (nunca cortada). */
+.calc-recom {
+  justify-self: start; max-width: 100%; padding: 0 4px; border-radius: 8px; background: #fff; color: var(--ci);
+  font-size: 9px; font-weight: 800; line-height: 1.4; letter-spacing: 0; white-space: normal;
+}
+
+/* ── Renglón 8: «Tu parada» ya no se despliega (las rutas se ven sin tocarla): es una tarjeta, no un botón. ── */
+.calc .calc-parada[data-r="tu-parada"] { cursor: default; }
+.calc-r-cab, .calc-r-ind, .calc-r-ops { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; align-content: start; }
+
+/* Computadora: en Calcula, con resultado, el menú se ensancha a dos columnas: opciones a la izquierda e indicaciones a la derecha. */
+@media (min-width: 768px) and (min-height: 501px) {
+  .app { --hoja-calc: min(760px, calc(100vw - 380px)); }
+  .hoja:has(#modo-calcula:not([hidden]) .calc.dos-col) { width: var(--hoja-calc); }
+  /* Con el menú ancho, la ficha de la parada y los avisos del mapa se centran en el mapa que queda (antes, en 416 px fijos: quedaban
+     medio bajo el menú). La ficha se angosta si no cabe. */
+  .app.menu-abierto:has(#modo-calcula:not([hidden]) .calc.dos-col) .ficha-est {
+    left: calc(16px + var(--hoja-calc) + (100% - 16px - var(--hoja-calc)) / 2); width: min(440px, calc(100% - 16px - var(--hoja-calc) - 32px));
+  }
+  .app.menu-abierto:has(#modo-calcula:not([hidden]) .calc.dos-col) .aviso-mapa { left: calc(16px + var(--hoja-calc) + (100% - 16px - var(--hoja-calc)) / 2); }
+  .calc.dos-col { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto auto auto 1fr; column-gap: 18px; align-items: start; }
+  .calc.dos-col > .calc-salida { grid-column: 1; grid-row: 1; }
+  .calc.dos-col > .calc-bloque { grid-column: 1; grid-row: 2; }
+  .calc.dos-col > .calc-resultado { display: contents; }
+  .calc.dos-col .calc-r-cab { grid-column: 1; grid-row: 3; }
+  .calc.dos-col .calc-r-ops { grid-column: 1; grid-row: 4; }
+  .calc.dos-col > .calc-leyendas { grid-column: 1; grid-row: 5; }
+  .calc.dos-col .calc-r-ind { grid-column: 2; grid-row: 1 / -1; }
+}
+
+/* ════════════════════════════ Parte B (Rutas) ════════════════════════════ */
+
+/* ── Renglón 7: la cabecera del detalle («Tu ruta», «Cambiar ruta», la ruta y su ×) fija arriba al bajar en el panel. ── */
+.ruta-elegida .cab84 { position: sticky; top: 0; z-index: 3; background: var(--tarjeta); padding-bottom: 8px; box-shadow: 0 8px 8px -8px rgba(18, 38, 45, .18); }
+.hoja-cuerpo:has(#modo-rutas:not([hidden]) #ruta-elegida:not([hidden])) { scroll-padding-top: calc(var(--cab84, 0px) + 6px); }
+/* Pantallas bajas (560 px o menos: teléfono acostado, teléfonos chicos o con zoom de página): la cabecera completa se comía el panel y
+   tapaba la lista (lo vio fd-01 a 260 × 443). Ahí se queda fija solo la fila de «Cambiar ruta» (y «Ver mapa»); la ruta sube con lo demás. */
+@media (max-height: 560px) {
+  .ruta-elegida .cab84 { display: contents; }
+  .ruta-elegida .cab84 > .fila-titulo { position: sticky; top: 0; z-index: 3; margin-bottom: 0; padding-bottom: 8px; background: var(--tarjeta); box-shadow: 0 8px 8px -8px rgba(18, 38, 45, .18); }
+  .ruta-elegida .cab84 > .enc-fila { margin-top: 0; }
+}
+/* «Ver detalle» de la ficha de la parada (teléfono): mismo enlace discreto que «¿Qué lo mueve?». */
+.ficha-enlaces .volver84 { font-weight: 700; }
+
+/* ── Renglón 12: «Ver mapa» en la cabecera fija (solo teléfono). A 360 px o menos solo el icono (su nombre sigue en aria-label). ── */
+.fila-titulo .ver-mapa84 {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 22px;
+  background: var(--primario-suave); color: var(--primario); font-size: 13px; font-weight: 700; white-space: nowrap;
+}
+.fila-titulo .ver-mapa84 svg { flex: none; }
+@media (max-width: 360px) {
+  .fila-titulo .ver-mapa84 { width: 44px; padding: 0; justify-content: center; }
+  .fila-titulo .ver-mapa84 span { display: none; }
+}
+@media (min-width: 768px) and (min-height: 501px) { .fila-titulo .ver-mapa84 { display: none; } }
+
+/* ── Renglón 10: sin «Dato por capturar» de titular: «Sin tiempo estimado todavía» y abajo, chico, qué dato falta. ── */
+.proximo-falta84 .proximo-titular84 { margin: 0; font-size: 15px; font-weight: 700; color: var(--tinta, #12262d); }
+.proximo-falta84 .proximo-motivo { margin-top: 2px; font-size: 12px; font-weight: 500; line-height: 1.35; color: var(--suave); }
+
+/* ── Renglón 13: lista de paradas plegable: «Paradas (34)» con flecha. ── */
+.lista84-boton {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 44px; padding: 0 12px;
+  border: 0; border-radius: 14px; background: var(--tarjeta); color: var(--tinta); font-size: 14px; font-weight: 700; text-align: left;
+}
+.lista84-boton .lista84-flecha { flex: none; color: var(--primario); transition: none; }
+.lista84-boton[aria-expanded="true"] .lista84-flecha { transform: rotate(180deg); }
+.lista84[hidden] { display: none; }
+
+/* ── Renglón 14: ESTIMADO se queda a la vista al fondo del detalle; su detalle aparece con el cursor o al tocarlo. ── */
+.detalle-pie .est84 { min-height: 0; cursor: help; font: inherit; font-size: 10px; font-weight: 800; letter-spacing: .04em; }
+.detalle-pie .est84:focus-visible { outline: 3px solid var(--primario); outline-offset: 2px; }
+/* Flota arriba de la etiqueta (no empuja lo de abajo: con el cursor, lo de abajo no brinca). */
+.detalle-pie { position: relative; }
+.detalle-pie .est84-detalle {
+  position: absolute; z-index: 2; left: 0; bottom: calc(100% - 6px); display: grid; gap: 2px; width: min(280px, 100%); padding: 8px 10px;
+  border-radius: 12px; background: var(--tarjeta); box-shadow: 0 4px 14px rgba(18, 38, 45, .22); font-size: 11.5px; line-height: 1.4; color: var(--suave);
+}
+.detalle-pie .est84-detalle[hidden] { display: none; }
+.detalle-pie .est84-detalle b { color: var(--tinta); }
+.mueve .mueve-aviso84 { margin-top: 8px; padding-top: 6px; border-top: 1px solid rgba(13, 122, 114, .25); color: var(--suave); }
+
+/* ── Renglón 15: «34 paradas · 28 en el mapa». ── */
+.fila-paradas .en-mapa84 { font-weight: 600; color: var(--suave); }
+
+/* ── Respuesta 5 de Miguel (3 dic 2026): «hacia …» (el final del sentido) junto a «Ida»/«Vuelta» en la ruta elegida de Calcula. ── */
+.calc-iconos .calc-hacia { font-weight: 600; color: var(--suave); overflow-wrap: anywhere; }
+
+/* ── Respuesta 15 de Miguel (3 dic 2026): el fondo del detalle de Rutas, cuando falta el dato, dice «Sin tiempo estimado todavía» de
+   titular y abajo, chico, qué dato falta (las mismas medidas que la ficha y Calcula, renglón 10). ── */
+.bus-estado.bus-falta84 > span { display: grid; gap: 2px; }
+.bus-estado .bus-titular84 { font-size: 15px; font-weight: 700; color: var(--tinta, #12262d); }
+.bus-estado .bus-detalle84 { font-size: 12px; font-weight: 500; line-height: 1.35; color: var(--suave); }

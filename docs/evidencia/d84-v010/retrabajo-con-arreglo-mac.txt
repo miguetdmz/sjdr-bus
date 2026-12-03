@@ -1,0 +1,18 @@
+# Retrabajo H-1, H-4, H-5 · pruebas nuevas CON el arreglo · Mac
+# Thu Dec  3 16:28:31 CST 2026
+# tipos: npx tsc --noEmit -p web → código 0; compilación: npm run build → código 0 (lección 17)
+
+Running 9 tests using 1 worker
+
+  ✓  1 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › H1 (renglón 3 y respuesta 6) salida «Tu ubicación» + Galerías, luego la R1 en Rutas: tocar «mi ubicación» no quita la R1 ni pone marcas de la consulta; al volver a Calcula la consulta sigue (20.7s)
+  ✓  2 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › H4 (respuesta de Miguel a H-4) Galerías sin ruta elegida: la indicación 2 dice «Ahí o muy cerca puedes tomar: …» (11.6s)
+  ✓  3 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › H5 (renglón 13 y respuesta 13) R24 con la lista abierta: cambiar de sentido la deja abierta; «Cambiar ruta» y la misma R24 otra vez la dejan plegada (14.0s)
+  ✓  4 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › H1 (renglón 3 y respuesta 6) salida «Tu ubicación» + Galerías, luego la R1 en Rutas: tocar «mi ubicación» no quita la R1 ni pone marcas de la consulta; al volver a Calcula la consulta sigue (15.4s)
+  ✓  5 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › H4 (respuesta de Miguel a H-4) Galerías sin ruta elegida: la indicación 2 dice «Ahí o muy cerca puedes tomar: …» (9.6s)
+  ✓  6 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › H5 (renglón 13 y respuesta 13) R24 con la lista abierta: cambiar de sentido la deja abierta; «Cambiar ruta» y la misma R24 otra vez la dejan plegada (12.0s)
+  ✓  7 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › H1 (renglón 3 y respuesta 6) salida «Tu ubicación» + Galerías, luego la R1 en Rutas: tocar «mi ubicación» no quita la R1 ni pone marcas de la consulta; al volver a Calcula la consulta sigue (16.5s)
+  ✓  8 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › H4 (respuesta de Miguel a H-4) Galerías sin ruta elegida: la indicación 2 dice «Ahí o muy cerca puedes tomar: …» (9.4s)
+  ✓  9 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › H5 (renglón 13 y respuesta 13) R24 con la lista abierta: cambiar de sentido la deja abierta; «Cambiar ruta» y la misma R24 otra vez la dejan plegada (11.8s)
+
+  9 passed (2.1m)
+exit=0

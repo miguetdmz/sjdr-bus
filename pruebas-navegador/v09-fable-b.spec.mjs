@@ -5,7 +5,7 @@
 // resultado está en docs/evidencia/v09/correcciones-fable.md.
 import { test, expect } from '@playwright/test';
 import { abrirMenu, elegirRuta, leerDatos } from './ayuda.mjs';
-import { fijarHora, mapaQuieto } from './v09-ayuda.mjs';
+import { abrirListaParadas, fijarHora, mapaQuieto } from './v09-ayuda.mjs';
 
 const YO = { latitude: 20.38529, longitude: -99.96639 };
 const ORIGEN = 'http://localhost:4317';
@@ -29,6 +29,7 @@ const dentro = (r, vw, vh) => r.x >= -0.5 && r.y >= -0.5 && r.x + r.width <= vw 
 const choca = (a, b) => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
 async function abrirFicha(page, route_id, orden) {
   await elegirRuta(page, route_id);
+  await abrirListaParadas(page); // D-84 renglón 13: la lista nace plegada; se abre «Paradas (N)» (respuesta 14 de Miguel)
   await page.locator(`.parada-fila[data-orden="${orden}"]`).click();
   await expect(page.locator('#ficha-est')).toBeVisible();
   await page.waitForTimeout(400);

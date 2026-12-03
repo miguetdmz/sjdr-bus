@@ -1,0 +1,13 @@
+carrera-nuevo.spec.mjs:7:1 › nuevo · R2 con el desplazamiento suave lento a propósito (2.5 s) (26.7s)
+carrera-viejo.spec.mjs:7:1 › viejo · R2 con el desplazamiento suave lento a propósito (2.5 s) (15.7s)
+carrera-nuevo.spec.mjs:7:1 › nuevo · R2 con el desplazamiento suave lento a propósito (2.5 s) (26.4s)
+carrera-viejo.spec.mjs:7:1 › viejo · R2 con el desplazamiento suave lento a propósito (2.5 s) (15.7s)
+carrera-nuevo.spec.mjs:7:1 › nuevo · R2 con el desplazamiento suave lento a propósito (2.5 s) (26.4s)
+carrera-viejo.spec.mjs:7:1 › viejo · R2 con el desplazamiento suave lento a propósito (2.5 s) (15.7s)
+    Error: tapado: .calc-enlace-mapa (en el centro, 87 × 662, está encima: aside#hoja.hoja)
+    Error: tapado: .calc-enlace-mapa (en el centro, 87 × 662, está encima: aside#hoja.hoja)
+    Error: tapado: .calc-enlace-mapa (en el centro, 87 × 662, está encima: aside#hoja.hoja)
+  3 failed
+  3 passed (2.2m)
+
+Lectura: las 3 corridas «nuevo» (dedo que espera quieto) pasan; las 3 «viejo» fallan con «tapado» (los 3 errores de arriba son de «viejo»). Carrera forzada: el desplazamiento suave de la hoja dura 2.5 s a propósito (initScript que reemplaza scrollTo smooth). iPhone 13 WebKit en la Mac.

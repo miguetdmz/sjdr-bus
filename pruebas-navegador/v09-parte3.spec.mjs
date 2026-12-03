@@ -214,7 +214,7 @@ test('p3-i: sin dato (unidades POR CAPTURAR) o fuera de horario no hay camión y
   });
   await abrir(page);
   await elegirRuta(page, R1);
-  await expect(page.locator('#bus-estado')).toContainText('Sin autobús ESTIMADO: dato por capturar (unidades)');
+  await expect(page.locator('#bus-estado')).toContainText('Dato por capturar: unidades'); // D-84 (sí de Miguel, 3 dic 2026): mismo texto que la ficha; mide lo mismo
   await page.keyboard.press('Escape');
   await expect(page.locator('.bus-mapa')).toHaveCount(0);
 });

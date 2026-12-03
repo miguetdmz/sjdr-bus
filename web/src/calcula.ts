@@ -5,11 +5,17 @@
 // Nominatim, ni Overpass (regla 7). Todo tiempo y toda distancia son ESTIMADOS (regla 2).
 // Diferencia con la maqueta (dicha en el reporte): aquí no hay «ubicación de ejemplo» de salida; el origen es tu
 // ubicación (GPS, solo si la das) o un lugar que eliges.
+// D-84 · v0.10 (maqueta aprobada, docs/maquetas/d84/, parte A): renglones 1 (la ruta elegida se dibuja aquí), 2 (un solo nombre para tu parada), 3 (borrar borra todo),
+// 4 («Ver en el mapa» no saca de Calcula), 5 (etiquetas legibles), 8 (de un vistazo) y 9 (las tarjetas de Rutas).
 import L from 'leaflet';
 import type { Config } from './config';
 import { estimar } from './estimador';
 import { crearProximo, ICONO_BUS_PROXIMO } from './proximo';
-import type { RutaTrazos } from './trazos';
+import type { ParadaTrazo, RutaTrazos } from './trazos';
+import type { ColorTarjeta } from './tarjetas';
+import { dibujarViaje } from './rutas-mapa';
+import { tarjetaPartida } from './tarjeta-ruta';
+import { montarEtiquetas } from './etiquetas';
 import {
   CAMINA_M_MIN,
   VISIBLES,
@@ -65,10 +71,10 @@ interface Estado {
   texto: string;
   verMas: number;
   plan: Plan | null;
-  abierta: boolean;
   verOtras: boolean;
   elegida: Opcion | null;
   capa: L.LayerGroup | null;
+  dibujado: boolean; // D-84: la ruta elegida está en el mapa (Rutas puede quitarla al elegir otra ruta)
   eligiendoOrigen: boolean;
   origenPrevio: Origen | null; // D-81: para «Cancelar»
 }
@@ -80,8 +86,17 @@ export interface MontajeCalcula {
   config: Config;
   zonas: { lugar: string; lat: number; lon: number }[];
   lugares: { nombre: string; lat: number; lon: number; tipo: string }[];
-  colorRuta: (route_id: string) => { fondo: string; texto: string } | undefined;
-  irARuta: (route_id: string, sentido: Clave, orden: number) => void;
+  colorRuta: (route_id: string) => ColorTarjeta | undefined;
+  // D-84 renglón 1: antes de dibujar la consulta se quita del mapa la ruta de Rutas (una sola cosa en el mapa a la vez).
+  quitarRutaDeRutas: () => void;
+  // Retrabajo H-1: ¿hay una ruta elegida en Rutas? (entonces actualizar tu ubicación no redibuja la consulta en el mapa).
+  hayRutaEnRutas: () => boolean;
+  // D-84 renglones 2 y 5: tocar una parada del viaje (o su etiqueta) abre la misma ficha de parada que en Rutas.
+  alParadaViaje: (route_id: string, sentido: Clave, orden: number, punto: { lat: number; lon: number }) => void;
+  // D-84 renglón 4: «Ver en el mapa» (en teléfono cierra el menú y deja la barra «R2 · Ver indicaciones»).
+  verViaje: () => void;
+  // D-84 renglón 4: qué viaje queda en el mapa (para la barra de abajo); null = ninguno.
+  alViaje: (v: { route_id: string; sentido: Clave; insignia: string; nombre: string } | null) => void;
   // Pide tu ubicación (la misma del círculo «mi ubicación»); rechaza si no hay permiso o GPS.
   ubicar: () => Promise<{ lat: number; lon: number }>;
   yo: () => { lat: number; lon: number } | null;
@@ -92,14 +107,14 @@ export interface MontajeCalcula {
 }
 
 export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
-  const { mapa, rutas, config, irARuta } = op;
+  const { mapa, rutas, config } = op;
   const ahora = op.ahora;
   const catalogo = armarCatalogo(op.zonas, op.lugares);
   const grupos = agruparParadas(rutas);
   const totalRutas = Object.keys(config || {}).length || rutas.length;
-  const color = (id: string) => op.colorRuta(id) ?? { fondo: '#0d7a72', texto: '#fff' };
+  const color = (id: string): ColorTarjeta => op.colorRuta(id) ?? { fondo: '#0d7a72', texto: '#fff', insignia: '#0d7a72' };
 
-  const S: Estado = { origen: null, destinoLugar: null, texto: '', verMas: 0, plan: null, abierta: false, verOtras: false, elegida: null, capa: null, eligiendoOrigen: false, origenPrevio: null };
+  const S: Estado = { origen: null, destinoLugar: null, texto: '', verMas: 0, plan: null, verOtras: false, elegida: null, capa: null, dibujado: false, eligiendoOrigen: false, origenPrevio: null };
   // Ejemplos ya calculados con el algoritmo (zonas de inicio/fin de ruta); solo se ofrecen los que salen directos.
   const zona = (n: string) => op.zonas.find((z) => norm(z.lugar) === norm(n));
   const EJEMPLOS = (
@@ -130,42 +145,109 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
   const zonaLey = el('<section class="calc-leyendas"></section>');
   cont.append(zonaSalida, zonaCampo, zonaResultado, zonaLey);
 
-  // ── Mapa: capa propia del módulo (la ruta la dibuja irARuta) ──
+  // ── Mapa: capa propia del módulo ──
+  // D-84 renglón 1: la ruta elegida se dibuja AQUÍ (antes solo con «Ver en el mapa», que llamaba a irARuta y te sacaba a Rutas). Todo
+  // lo de la consulta vive en esta capa: borrar la consulta o elegir otra ruta en Rutas la limpia completa (renglón 3).
   function capa(): L.LayerGroup {
     if (!S.capa) S.capa = L.layerGroup().addTo(mapa);
     return S.capa;
   }
-  const limpiarMapa = () => S.capa?.clearLayers();
-  const pin = (colorPin: string, texto: string, abajo?: boolean) =>
-    L.divIcon({ className: `calc-pin${abajo ? ' abajo' : ''}`, iconSize: [0, 0], iconAnchor: [0, 0], html: `<span style="--pc:${colorPin}">${esc(texto)}</span><i style="--pc:${colorPin}"></i>` });
-  function dibujar(plan: Plan, elegida: Opcion | null): void {
+  const libreMapa = () => {
+    const m = mapa.getContainer().getBoundingClientRect();
+    const r = op.relleno ? op.relleno() : {};
+    return { l: m.left + (r.izq || 0), t: m.top + (r.arriba || 0), r: m.right - (r.der || 0), b: m.bottom - (r.abajo || 0) };
+  };
+  const etiquetas = montarEtiquetas(mapa, libreMapa);
+  function limpiarMapa(): void {
+    S.capa?.clearLayers();
+    etiquetas.quitarTodas();
+    if (S.dibujado) op.alViaje(null);
+    S.dibujado = false;
+  }
+  // D-84 renglón 2: la parada que se muestra es aquella donde de verdad se sube a la ruta elegida (su nombre y su punto).
+  // D-84 respuesta 1 de Miguel (3 dic 2026): sin ruta elegida, desde el inicio, la parada donde se sube a la ruta RECOMENDADA (así el
+  // nombre no cambia al elegirla). Solo si no hay recomendada con punto, la esquina agrupada del plan (paradas a ≤ 60 m).
+  function paradaMostrada(plan: Plan, elegida: Opcion | null): { nombre: string; lat: number; lon: number; m: number } | null {
+    const de = elegida ?? (plan.tipo === 'directa' ? plan.recomendada ?? null : null);
+    if (de && de.subida.lat != null && de.subida.lon != null) {
+      const s = de.subida as ParadaTrazo & { lat: number; lon: number };
+      return { nombre: bonito(s.nombre), lat: s.lat, lon: s.lon, m: distancia(plan.origen, s) };
+    }
+    const g = plan.parada || plan.paradaCerca;
+    return g ? { nombre: bonito(g.nombre), lat: g.lat, lon: g.lon, m: plan.caminaA as number } : null;
+  }
+  function dibujar(plan: Plan, elegida: Opcion | null, encuadrar = true): void {
+    // Una sola cosa en el mapa a la vez: la ruta que hubiera en Rutas se quita (renglón 1).
+    op.quitarRutaDeRutas();
+    limpiarMapa();
     const c = capa();
-    c.clearLayers();
     const puntos: [number, number][] = [];
     // Con tu ubicación el punto «Tú» ya lo pone la app; con un lugar elegido se dibuja el punto de salida.
     if (!S.origen?.gps) L.marker([plan.origen.lat, plan.origen.lon], { icon: L.divIcon({ className: 'calc-yo', html: '<i></i>', iconSize: [16, 16], iconAnchor: [8, 8] }), keyboard: false, interactive: false }).addTo(c);
     puntos.push([plan.origen.lat, plan.origen.lon]);
-    L.marker([plan.destino.lat, plan.destino.lon], { icon: pin('#a8432a', 'Destino', true), keyboard: false, interactive: false }).addTo(c);
-    puntos.push([plan.destino.lat, plan.destino.lon]);
-    const p = plan.parada || plan.paradaCerca;
+    // Cualquier ruta elegida se dibuja; si no te acerca (sin bajada), el tramo resaltado va de tu parada al final del sentido.
+    const conRuta = !!elegida;
+    if (conRuta) {
+      const o = elegida as Opcion;
+      const s = o.ruta.sentidos[o.sentido];
+      const hasta = o.directa && o.bajada ? o.bajada.orden : s.paradas[s.paradas.length - 1].orden;
+      dibujarViaje(c, s, o.subida.orden, hasta, (orden) => {
+        const p = s.paradas.find((x) => x.orden === orden);
+        if (p && p.lat != null && p.lon != null) op.alParadaViaje(o.ruta.route_id, o.sentido, orden, { lat: p.lat, lon: p.lon });
+      });
+      S.dibujado = true;
+      op.alViaje({ route_id: o.ruta.route_id, sentido: o.sentido, insignia: o.ruta.insignia, nombre: o.ruta.nombre });
+    }
+    const p = paradaMostrada(plan, elegida);
     if (p) {
-      L.marker([p.lat, p.lon], { icon: pin('#0d7a72', plan.tipo === 'sin-directa' ? 'Parada cercana' : 'Tu parada'), keyboard: false, interactive: false }).addTo(c);
-      L.polyline([[plan.origen.lat, plan.origen.lon], [p.lat, p.lon]], { color: '#1d5b8f', weight: 3, dashArray: '2 8', lineCap: 'round' }).addTo(c);
+      const sub = plan.tipo === 'sin-directa' ? 'parada cercana' : 'tu parada';
+      L.polyline([[plan.origen.lat, plan.origen.lon], [p.lat, p.lon]], { color: '#1d5b8f', weight: 3, dashArray: '2 8', lineCap: 'round', interactive: false }).addTo(c);
+      const o = elegida;
+      etiquetas.poner(c, [p.lat, p.lon], {
+        titulo: p.nombre,
+        sub,
+        color: '#0d7a72',
+        punto: !conRuta,
+        clase: 'et-parada',
+        alTocar: conRuta && o ? () => op.alParadaViaje(o.ruta.route_id, o.sentido, o.subida.orden, p) : undefined,
+      });
       puntos.push([p.lat, p.lon]);
     }
-    if (elegida && elegida.bajada) {
-      const b = elegida.bajada as { lat: number; lon: number };
-      L.marker([b.lat, b.lon], { icon: pin('#12262d', 'Bájate'), keyboard: false, interactive: false }).addTo(c);
-      L.polyline([[b.lat, b.lon], [plan.destino.lat, plan.destino.lon]], { color: '#a8432a', weight: 3, dashArray: '2 8', lineCap: 'round' }).addTo(c);
+    if (elegida && elegida.directa && elegida.bajada) {
+      const o = elegida;
+      const b = o.bajada as ParadaTrazo & { lat: number; lon: number };
+      L.polyline([[b.lat, b.lon], [plan.destino.lat, plan.destino.lon]], { color: '#a8432a', weight: 3, dashArray: '2 8', lineCap: 'round', interactive: false }).addTo(c);
+      etiquetas.poner(c, [b.lat, b.lon], { titulo: bonito(b.nombre), sub: 'bájate', color: '#12262d', punto: false, clase: 'et-bajada', alTocar: () => op.alParadaViaje(o.ruta.route_id, o.sentido, b.orden, b) });
       puntos.push([b.lat, b.lon]);
     }
-    if (plan.tipo === 'sin-directa' && plan.paradaCercaDestino)
+    // D-84 respuesta 3 de Miguel (3 dic 2026): «Destino» lleva el nombre del lugar y abajo, más chico, «destino» (igual que tu parada y
+    // la bajada, lección 3); se acomoda sin traslapes como las demás (renglón 5).
+    etiquetas.poner(c, [plan.destino.lat, plan.destino.lon], { titulo: plan.destino.nombre, sub: 'destino', color: '#a8432a', punto: true, clase: 'et-destino' });
+    puntos.push([plan.destino.lat, plan.destino.lon]);
+    if (plan.tipo === 'sin-directa' && plan.paradaCercaDestino) {
       L.marker([plan.paradaCercaDestino.lat, plan.paradaCercaDestino.lon], { icon: L.divIcon({ className: 'calc-punto-destino', html: '<i></i>', iconSize: [16, 16], iconAnchor: [8, 8] }), keyboard: false, interactive: false }).addTo(c);
-    if (plan.tipo === 'sin-directa' && plan.paradaCercaDestino) puntos.push([plan.paradaCercaDestino.lat, plan.paradaCercaDestino.lon]);
-    if (puntos.length > 1) {
-      const r = op.relleno ? op.relleno() : {};
-      mapa.fitBounds(puntos, { paddingTopLeft: [(r.izq || 0) + 40, (r.arriba || 0) + 40], paddingBottomRight: [(r.der || 0) + 40, (r.abajo || 0) + 40], maxZoom: 16, animate: false });
+      puntos.push([plan.paradaCercaDestino.lat, plan.paradaCercaDestino.lon]);
     }
+    if (encuadrar) encuadrarViaje(puntos);
+  }
+  // El mapa encuadra tu parada, la bajada y el destino (y la salida), descontando lo que lo tapa: el menú en computadora, la barra,
+  // la cápsula de D-79, los controles y la barra de abajo (renglón 1).
+  let ultimos: [number, number][] = [];
+  function encuadrarViaje(puntos: [number, number][] = ultimos): void {
+    ultimos = puntos;
+    if (puntos.length < 2) return;
+    const aplicar = () => {
+      if ((mapa as unknown as { _animatingZoom?: boolean })._animatingZoom) {
+        mapa.once('zoomend', aplicar);
+        return;
+      }
+      mapa.invalidateSize({ animate: false, pan: false });
+      const r = op.relleno ? op.relleno() : {};
+      mapa.fitBounds(puntos, { paddingTopLeft: [(r.izq || 0) + 36, (r.arriba || 0) + 36], paddingBottomRight: [(r.der || 0) + 36, (r.abajo || 0) + 36], maxZoom: 16, animate: false });
+      etiquetas.pedir();
+    };
+    // Después de pintar el resultado: en computadora el menú se ensancha a dos columnas (renglón 8) y cambia lo que tapa.
+    window.requestAnimationFrame(aplicar);
   }
 
   // ── Pintar ──
@@ -202,7 +284,7 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
         <label class="calc-mini" for="calc-destino">¿A dónde quieres ir?</label>
         <div class="calc-campo">${IC.lupa}<input id="calc-destino" type="text" inputmode="search" autocomplete="off" enterkeyhint="search"
           placeholder="Escribe el lugar (Centro, Hospital General…)" value="${esc(dest ? dest.nombre : S.texto)}" aria-label="Destino">
-          ${dest || S.texto ? `<button type="button" class="calc-quitar" data-acc="quitar" aria-label="Borrar destino">${IC.x}</button>` : ''}</div>
+          ${dest || S.texto ? `<button type="button" class="calc-quitar" data-acc="quitar" aria-label="Borrar la consulta" title="Borrar la consulta">${IC.x}</button>` : ''}</div>
         ${!dest && !S.texto && EJEMPLOS.length ? `<div class="calc-ejemplos"><p class="calc-mini">Un resultado ya calculado, para verlo</p>${EJEMPLOS.map((e, i) => `<button type="button" class="calc-ejemplo" data-ej="${i}"><b>${esc(e.A.lugar)} → ${esc(e.B.lugar)}</b><small>Calculado con las paradas de hoy · ESTIMADO · EJEMPLO</small></button>`).join('')}</div>` : ''}
         ${
           !dest && S.texto
@@ -215,18 +297,35 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
         }`;
   }
 
-  function tarjetaRutaHTML(o: Opcion, i: number, elegida: Opcion | null): string {
-    const col = color(o.ruta.route_id);
+  // D-84 renglón 9: las rutas que pasan por tu parada con la MISMA tarjeta de Rutas (tarjeta-ruta.ts), en grupos de 3; abajo, «te deja
+  // a N m» y la marca de recomendada. Conserva las clases de estado de v0.9 (calc-ruta, sel, no, incierta) y el índice data-ruta.
+  function tarjetaRuta(o: Opcion, i: number, elegida: Opcion | null, plan: Plan): HTMLElement {
     const ult = o.ruta.sentidos[o.sentido].paradas;
     const hacia = bonito(ult[ult.length - 1].nombre);
     const sel = !!elegida && elegida.ruta.route_id === o.ruta.route_id && elegida.sentido === o.sentido;
     // D-80 H-06: si después de tu parada hay paradas SIN PUNTO no se sabe si te acerca: no se afirma que «no te acerca».
     const incierta = !o.directa && o.finalSinPunto === true;
-    return `<button type="button" class="calc-ruta${sel ? ' sel' : ''}${o.directa ? '' : incierta ? ' no incierta' : ' no'}" data-ruta="${i}">
-        <span class="calc-camion" style="--c:${col.fondo};--ct:${col.texto}">${BUS}<strong>${esc(o.ruta.insignia)}</strong></span>
-        <span class="calc-ruta-txt"><b>${esc(o.ruta.nombre)}</b>
-          <small>${o.sentido} · hacia ${esc(hacia)}</small>
-          <small class="${o.directa ? 'si' : incierta ? 'incierta' : 'nope'}">${o.directa ? `Te deja a ${mTxt(o.caminaD as number)} de tu destino` : incierta ? 'Pasa aquí; su final aún no está en el mapa' : 'Pasa aquí, pero no te acerca a tu destino'}</small></span></button>`;
+    const reco = o.directa && plan.recomendada === o;
+    const texto = o.directa ? `Te deja a ${mTxt(o.caminaD as number)}` : incierta ? 'Pasa aquí; su final aún no está en el mapa' : 'Pasa aquí, pero no te acerca a tu destino';
+    const largo = o.directa ? `Te deja a ${mTxt(o.caminaD as number)} de tu destino` : texto;
+    const b = tarjetaPartida({
+      route_id: o.ruta.route_id,
+      insignia: o.ruta.insignia,
+      nombre: o.ruta.nombre,
+      etiqueta: `${o.ruta.insignia}: ${o.ruta.nombre} · ${o.sentido === 'REGRESO' ? 'vuelta' : 'ida'}, hacia ${hacia} · ${largo}${reco ? ' · recomendada' : ''}`,
+      color: color(o.ruta.route_id),
+    });
+    b.classList.add('calc-ruta');
+    if (sel) b.classList.add('sel');
+    if (!o.directa) b.classList.add('no');
+    if (incierta) b.classList.add('incierta');
+    b.dataset.ruta = String(i);
+    b.setAttribute('aria-pressed', String(sel));
+    const pie = document.createElement('span');
+    pie.className = `calc-tr-pie ${o.directa ? 'si' : incierta ? 'incierta' : 'nope'}`;
+    pie.innerHTML = `${reco ? '<span class="calc-recom">★ Recomendada</span>' : ''}<span>${esc(texto)}</span>`;
+    b.append(pie);
+    return b;
   }
 
   // C) siguiente camión: el componente compartido (proximo.ts), el MISMO de la ficha de parada (lección 3).
@@ -258,12 +357,15 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
     const col = color(o.ruta.route_id);
     const s = o.ruta.sentidos[o.sentido];
     const vuelta = o.sentido === 'REGRESO';
-    const caminar = o.directa ? (plan.caminaA as number) + (o.caminaD as number) : (plan.caminaA as number);
+    // D-84 respuesta 5 de Miguel (3 dic 2026): «hacia …» (el final del sentido, como en v0.9) vuelve junto a «Ida»/«Vuelta».
+    const hacia = bonito(s.paradas[s.paradas.length - 1].nombre);
+    const aPie = paradaMostrada(plan, o)?.m ?? (plan.caminaA as number); // D-84 renglón 2: hasta la parada donde de verdad subes
+    const caminar = o.directa ? aPie + (o.caminaD as number) : aPie;
     return `<div class="calc-ruta-ficha" data-r="ruta-recomendada">
         <div class="calc-ruta-cab">
           <span class="calc-insignia" style="--c:${col.fondo};--ct:${col.texto}" aria-label="Ruta ${esc(o.ruta.insignia)}"><span class="calc-insignia-bus">${ICONO_BUS_PROXIMO}</span><strong>${esc(o.ruta.insignia)}</strong></span>
           <ul class="calc-iconos">
-            <li data-r="ic-sentido" aria-label="${vuelta ? 'Vuelta' : 'Ida'}">${vuelta ? IC.vuelta : IC.ida}<span>${vuelta ? 'Vuelta' : 'Ida'}</span></li>
+            <li data-r="ic-sentido" aria-label="${vuelta ? 'Vuelta' : 'Ida'}, hacia ${esc(hacia)}">${vuelta ? IC.vuelta : IC.ida}<span>${vuelta ? 'Vuelta' : 'Ida'}</span><span class="calc-hacia" data-r="hacia">hacia ${esc(hacia)}</span></li>
             <li data-r="ic-paradas" aria-label="${s.paradas.length} paradas">${IC.paradas}<span>${s.paradas.length} paradas</span></li>
             <li data-r="ic-pie" aria-label="Caminas ${mTxt(caminar)}">${IC.pie}<span>${mTxt(caminar)}</span><span class="calc-etq mini">ESTIMADO</span></li>
           </ul>
@@ -295,10 +397,12 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
     const rutasTxt = directas.map((o) => o.ruta.insignia).join(' · ');
     const est = '<span class="calc-etq mini">ESTIMADO</span>';
     const li = (n: number, ico: string, html: string) => `<li><span class="calc-num">${n}</span><span class="calc-paso-ic">${ico}</span><span class="calc-paso">${html}</span></li>`;
-    const caminaA = plan.caminaA as number;
-    let h = li(1, IC.pie, `Desde <b>${esc(plan.origen.nombre)}</b> camina <b>${mTxt(caminaA)}</b> a tu parada · ≈ ${minTxt(caminaA)} min ${est}`);
+    // D-84 renglón 2: la indicación 1 dice a qué parada caminar (la misma de la tarjeta «Tu parada» y de la etiqueta del mapa).
+    const p = paradaMostrada(plan, elegida);
+    const caminaA = p ? p.m : (plan.caminaA as number);
+    let h = li(1, IC.pie, `Desde <b>${esc(plan.origen.nombre)}</b> camina <b>${mTxt(caminaA)}</b> a tu parada, <b data-r="paso-parada">${esc(p ? p.nombre : '')}</b> · ≈ ${minTxt(caminaA)} min ${est}`);
     // Con una ruta elegida, el paso 2 nombra ESA ruta: lo que se ve junto es la misma ruta (ajuste 1, punto 4).
-    h += li(2, BUS, elegida && elegida.directa ? `Toma la <b>${esc(elegida.ruta.insignia)}</b>` : `Ahí puedes tomar: <b>${esc(rutasTxt)}</b>`);
+    h += li(2, BUS, elegida && elegida.directa ? `Toma la <b>${esc(elegida.ruta.insignia)}</b>` : `Ahí o muy cerca puedes tomar: <b>${esc(rutasTxt)}</b>`);
     if (elegida && elegida.directa) {
       const baj = elegida.bajada!;
       h += li(3, BUS, `Bájate en <b>${esc(bonito(baj.nombre))}</b> · ${elegida.nParadas} ${elegida.nParadas === 1 ? 'parada' : 'paradas'}${baj.estado !== 'UBICADO' ? ' (ubicación aproximada)' : ''}`);
@@ -311,6 +415,7 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
 
   function pintarResultado(): void {
     const plan = S.plan;
+    if (!plan) cont.classList.remove('dos-col');
     if (!plan) {
       // Con destino pero sin salida: no se inventa el punto de partida (regla 1); se pide.
       zonaResultado.innerHTML =
@@ -321,6 +426,7 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
     }
     const elegida = S.elegida;
     let h = '';
+    let llenar: (() => void) | null = null;
     if (plan.tipo === 'caminar') {
       h = `<div class="calc-tarjeta"><b>Está cerca: ${mTxt(plan.directaMetros)} en línea recta</b>
           <p class="calc-nota">A ${mTxt(plan.directaMetros)} (≈ ${minTxt(plan.directaMetros)} min a pie, ESTIMADO) conviene caminar; no hace falta camión.</p></div>`;
@@ -339,38 +445,41 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
               <small>a ${mTxt(plan.caminaD as number)} de ${esc(plan.destino.nombre)}, en línea recta · ESTIMADO</small></span>
             <span class="calc-chev lado">${IC.flecha}</span></button>`;
     } else {
-      const p = plan.parada!;
+      const p = paradaMostrada(plan, elegida)!;
       const opciones = plan.opciones as Opcion[];
       const usados = elegida ? [elegida] : opciones.filter((o) => o.directa);
       const nivel = nivelDe(usados);
       // D-80 H-06: las que pasan por tu parada y todavía tienen paradas sin punto después de ella van aparte (no se sabe si te acercan).
       const inciertas = opciones.map((o, i) => ({ o, i })).filter((x) => !x.o.directa && x.o.finalSinPunto === true);
       const otras = opciones.map((o, i) => ({ o, i })).filter((x) => !x.o.directa && !(x.o.finalSinPunto === true));
-      h = `<div class="calc-destino-ok"><span class="calc-mini">Destino</span> <b>${esc(plan.destino.nombre)}</b>
+      // D-84 renglón 8: las rutas de tu parada se ven sin tocar «Tu parada» (ya no se despliega: es una tarjeta, no un botón). En
+      // computadora, opciones a la izquierda e indicaciones a la derecha (d84.css); en teléfono primero van las indicaciones.
+      h = `<div class="calc-r-cab"><div class="calc-destino-ok"><span class="calc-mini">Destino</span> <b>${esc(plan.destino.nombre)}</b>
             <span class="calc-etq" title="Nivel ${nivel} (ver «¿Cómo se calcula?»)">ESTIMADO</span></div>
-          <button type="button" class="calc-parada${S.abierta ? ' abierta' : ''}" data-acc="parada" aria-expanded="${S.abierta}"${elegida ? ' aria-label="Tu parada: toca para cambiar de ruta"' : ''}>
+          <div class="calc-parada" data-r="tu-parada">
             <span class="calc-parada-ic">${BUS}</span>
-            <span class="calc-parada-txt"><span class="calc-mini">Tu parada</span><b>${esc(bonito(p.nombre))}</b>
-              <small>a ${mTxt(plan.caminaA as number)} de ${S.origen?.gps ? 'ti' : esc(plan.origen.nombre)}, en línea recta · ESTIMADO</small></span>
-            <span class="calc-chev">${IC.flecha}</span></button>
-          ${
-            S.abierta
-              ? `<div class="calc-rutas" role="list"><p class="calc-mini">Rutas que pasan por esta parada</p>${opciones.map((o, i) => (o.directa ? tarjetaRutaHTML(o, i, elegida) : '')).join('')}${
-                  inciertas.length ? `<p class="calc-mini" data-r="inciertas">Pasan aquí; su final aún no está en el mapa</p>${inciertas.map(({ o, i }) => tarjetaRutaHTML(o, i, elegida)).join('')}` : ''
-                }${
-                  otras.length
-                    ? (S.verOtras ? otras.map(({ o, i }) => tarjetaRutaHTML(o, i, elegida)).join('') : '') +
-                      `<button type="button" class="calc-vermas" data-acc="otras">${S.verOtras ? 'Ocultar' : 'Ver'} ${otras.length} ${otras.length === 1 ? 'ruta que pasa' : 'rutas que pasan'} aquí sin acercarte a tu destino</button>`
-                    : ''
-                }</div>`
-              : elegida
-                ? ''
-                : '<p class="calc-nota calc-toca">Toca la parada para ver qué rutas pasan.</p>'
-          }
-          <h3 class="calc-h">Indicaciones</h3>${pasos(plan, elegida)}
-          ${elegida ? `${bloqueRuta(elegida, plan)}${fichaRuta(elegida)}` : ''}`;
+            <span class="calc-parada-txt"><span class="calc-mini">Tu parada</span><b>${esc(p.nombre)}</b>
+              <small>a ${mTxt(p.m)} de ${S.origen?.gps ? 'ti' : esc(plan.origen.nombre)}, en línea recta · ESTIMADO</small></span></div></div>
+          <div class="calc-r-ind"><h3 class="calc-h">Indicaciones</h3>${pasos(plan, elegida)}
+          ${elegida ? `${bloqueRuta(elegida, plan)}${fichaRuta(elegida)}` : ''}</div>
+          <div class="calc-r-ops"><div class="calc-rutas" role="list"><p class="calc-mini">Rutas que pasan cerca de tu parada</p><div class="rejilla calc-rejilla" data-r="r-directas"></div>${
+            inciertas.length ? `<p class="calc-mini" data-r="inciertas">Pasan aquí; su final aún no está en el mapa</p><div class="rejilla calc-rejilla" data-r="r-inciertas"></div>` : ''
+          }${
+            otras.length
+              ? (S.verOtras ? '<div class="rejilla calc-rejilla" data-r="r-otras"></div>' : '') +
+                `<button type="button" class="calc-vermas" data-acc="otras">${S.verOtras ? 'Ocultar' : 'Ver'} ${otras.length} ${otras.length === 1 ? 'ruta que pasa' : 'rutas que pasan'} aquí sin acercarte a tu destino</button>`
+              : ''
+          }</div></div>`;
+      llenar = () => {
+        const poner = (r: string, lista: { o: Opcion; i: number }[]) => zonaResultado.querySelector(`[data-r="${r}"]`)?.append(...lista.map(({ o, i }) => tarjetaRuta(o, i, elegida, plan)));
+        poner('r-directas', opciones.map((o, i) => ({ o, i })).filter((x) => x.o.directa));
+        poner('r-inciertas', inciertas);
+        if (S.verOtras) poner('r-otras', otras);
+      };
     }
     zonaResultado.innerHTML = h;
+    llenar?.();
+    cont.classList.toggle('dos-col', plan.tipo === 'directa');
     const hueco = zonaResultado.querySelector('[data-r="hueco-sig"]');
     if (hueco && S.elegida) hueco.replaceWith(cajaSiguiente(S.elegida));
   }
@@ -403,9 +512,9 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
     sc.scrollTo({ top: sc.scrollTop + dy, behavior: suave ? 'smooth' : 'auto' });
   }
 
-  function calcular(): void {
+  // enMapa = false (retrabajo H-1): la consulta se recalcula solo en el menú y el mapa no se toca (ni la ruta de Rutas ni marcas nuevas).
+  function calcular(enMapa = true): void {
     S.elegida = null;
-    S.abierta = false;
     S.verOtras = false;
     if (!S.origen || !S.destinoLugar) {
       S.plan = null;
@@ -413,14 +522,15 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
       return;
     }
     S.plan = planear({ rutas, origen: { nombre: S.origen.nombre, lat: S.origen.lat, lon: S.origen.lon }, destino: { nombre: S.destinoLugar.nombre, lat: S.destinoLugar.lat, lon: S.destinoLugar.lon }, grupos });
-    dibujar(S.plan, null);
+    if (enMapa) dibujar(S.plan, null);
+    else limpiarMapa(); // solo la capa de la consulta (si quedara algo); la ruta de Rutas sigue
   }
   function elegirRuta(i: number): void {
     const o = (S.plan!.opciones as Opcion[])[i];
     S.elegida = o;
-    S.abierta = false; // la lista se cierra: lo visible es la ruta elegida (no otra tarjeta)
-    dibujar(S.plan!, o.directa ? o : null);
-    // Elegir NO manda al mapa; la hoja se queda con indicaciones y siguiente camión. «Ver en el mapa» sí llama a irARuta.
+    // D-84 renglón 1: la ruta elegida (la recomendada o cualquier otra) se dibuja en el mapa en el sentido que se toma, y el mapa
+    // encuadra tu parada, la bajada y el destino. Elegir NO cierra el menú: la hoja se queda con indicaciones y siguiente camión.
+    dibujar(S.plan!, o);
   }
   function todo(): void {
     pintarSalida();
@@ -458,9 +568,14 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
       desplazarAResultado();
       return;
     }
+    // D-84 renglón 4: «Ver en el mapa» ya no te lleva a Rutas: se queda en Calcula, dibuja el viaje si Rutas lo había quitado y lo
+    // encuadra. En teléfono el menú baja y queda la barra «R2 · Ver indicaciones».
     if (acc === 'mapa') {
-      const o = S.elegida;
-      if (o) irARuta(o.ruta.route_id, o.sentido, o.subida.orden);
+      if (S.plan && S.elegida) {
+        if (!S.dibujado) dibujar(S.plan, S.elegida, false);
+        op.verViaje();
+        encuadrarViaje();
+      }
       return;
     }
     if (acc === 'parada-destino') {
@@ -483,11 +598,6 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
       else if (S.destinoLugar && !S.plan) calcular();
       todo();
       (zonaSalida.querySelector('[data-acc="otro"]') as HTMLElement | null)?.focus({ preventScroll: true });
-      return;
-    }
-    if (acc === 'parada') {
-      S.abierta = !S.abierta;
-      pintarResultado();
       return;
     }
     if (acc === 'otras') {
@@ -608,7 +718,9 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
     const yo = op.yo();
     if (!yo || S.eligiendoOrigen || (S.origen && !S.origen.gps)) return;
     S.origen = { nombre: 'Tu ubicación', lat: yo.lat, lon: yo.lon, gps: true };
-    if (S.destinoLugar) calcular();
+    // Retrabajo H-1 (renglón 3 y respuesta 6 de D-84): solo escribir o elegir un destino quita la ruta de Rutas. Si hay una ruta
+    // elegida en Rutas, actualizar tu ubicación recalcula la consulta por dentro (se ve al volver a Calcula) sin tocar el mapa.
+    if (S.destinoLugar) calcular(!op.hayRutaEnRutas());
     todo();
   }
 
@@ -629,7 +741,10 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
     caja.replaceWith(nuevo);
   }
   window.setInterval(refrescarSiguiente, 15000);
-  return { refrescarSiguiente, usarYo, estado: () => S };
+  // D-84 renglón 3: elegir otra ruta en Rutas quita del mapa lo de la consulta (la consulta sigue en el menú; «Ver en el mapa» la vuelve
+  // a dibujar).
+  const quitarDelMapa = (): void => limpiarMapa();
+  return { refrescarSiguiente, usarYo, quitarDelMapa, estado: () => S };
 }
 
 export type Calcula = ReturnType<typeof montarCalcula>;

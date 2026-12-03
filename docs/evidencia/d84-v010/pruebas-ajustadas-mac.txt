@@ -1,0 +1,138 @@
+
+Running 103 tests using 2 workers
+
+  ✓    2 pruebas-navegador/v09-fable-a.spec.mjs:84:3 › fa-01 (H-01): a las 06:46, una parada con menos de 1 min dice «llegando» en la ficha, no «≈ 0 min» (1.5s)
+  ✓    1 pruebas-navegador/v09-fable-b.spec.mjs:47:3 › fb-01 (H-05): teléfono parado de 260×443: no es «acostado»; la ficha cabe en la pantalla y su ✕ se puede tocar (1.9s)
+  ✓    3 pruebas-navegador/v09-fable-a.spec.mjs:84:3 › fa-01 (H-01): a las 17:33, una parada con menos de 1 min dice «llegando» en la ficha, no «≈ 0 min» (1.3s)
+  ✓    4 pruebas-navegador/v09-fable-b.spec.mjs:47:3 › fb-01 (H-05): teléfono parado de 320×460: no es «acostado»; la ficha cabe en la pantalla y su ✕ se puede tocar (1.8s)
+  ✓    5 pruebas-navegador/v09-fable-a.spec.mjs:84:3 › fa-01 (H-01): a las 05:30, una parada con menos de 1 min dice «llegando» en la ficha, no «≈ 0 min» (1.3s)
+  ✓    7 pruebas-navegador/v09-fable-a.spec.mjs:84:3 › fa-01 (H-01): a las 07:09, una parada con menos de 1 min dice «llegando» en la ficha, no «≈ 0 min» (1.3s)
+  ✓    8 pruebas-navegador/v09-fable-a.spec.mjs:84:3 › fa-01 (H-01): a las 22:00, una parada con menos de 1 min dice «llegando» en la ficha, no «≈ 0 min» (1.3s)
+  ✓    6 pruebas-navegador/v09-fable-b.spec.mjs:64:1 › fb-01b (H-05): acostado de verdad (más ancho que alto, 500 px de alto o menos) sigue acostado: ficha de 320 px a la izquierda y zoom abajo (5.1s)
+  ✓   10 pruebas-navegador/v09-fable-b.spec.mjs:80:3 › fb-02 (H-09): a 390×844, con «¿Cómo se calcula?» y «¿Qué lo mueve?» abiertos la ✕ sigue a la vista y la ficha no queda bajo la barra ni la cápsula (2.1s)
+  ✓   11 pruebas-navegador/v09-fable-b.spec.mjs:80:3 › fb-02 (H-09): a 320×658, con «¿Cómo se calcula?» y «¿Qué lo mueve?» abiertos la ✕ sigue a la vista y la ficha no queda bajo la barra ni la cápsula (2.2s)
+  ✓   12 pruebas-navegador/v09-fable-b.spec.mjs:80:3 › fb-02 (H-09): a 360×780, con «¿Cómo se calcula?» y «¿Qué lo mueve?» abiertos la ✕ sigue a la vista y la ficha no queda bajo la barra ni la cápsula (2.2s)
+  ✓    9 pruebas-navegador/v09-fable-a.spec.mjs:103:1 › fa-01b (H-01): la ficha del camión dice «llegando» (no «menos de 1 min») y nunca «0 min»; el mismo texto que las demás pantallas (9.5s)
+  ✓   14 pruebas-navegador/v09-fable-a.spec.mjs:124:1 › fa-02 (H-02, H-13): a las 00:10 la ficha dice que no hay servicio, con su horario y EJEMPLO; ni «Faltan datos» ni «no se inventa» (1.3s)
+  ✓   13 pruebas-navegador/v09-fable-b.spec.mjs:80:3 › fb-02 (H-09): a 260×443, con «¿Cómo se calcula?» y «¿Qué lo mueve?» abiertos la ✕ sigue a la vista y la ficha no queda bajo la barra ni la cápsula (2.2s)
+  ✓   15 pruebas-navegador/v09-fable-a.spec.mjs:140:1 › fa-02b (H-13): lo que NO cambia: una ruta sin datos sigue con su titular «Dato por capturar…» y su explicación (1.4s)
+  ✓   16 pruebas-navegador/v09-fable-b.spec.mjs:80:3 › fb-02 (H-09): a 844×390, con «¿Cómo se calcula?» y «¿Qué lo mueve?» abiertos la ✕ sigue a la vista y la ficha no queda bajo la barra ni la cápsula (2.2s)
+  ✓   17 pruebas-navegador/v09-fable-a.spec.mjs:157:1 › fa-07 (H-07): a las 22:03, con camión en el mapa, la ficha de una parada que le falta da «≈ N min» y no «Fuera del horario» (1.3s)
+  ✓   19 pruebas-navegador/v09-fable-a.spec.mjs:172:1 › fa-03 (H-02, H-08): a las 00:10 la cápsula plegada y el tablero dicen el MISMO motivo (fuera del horario, con EJEMPLO) y los minutos a pie llevan ESTIMADO (1.7s)
+  ✓   18 pruebas-navegador/v09-fable-b.spec.mjs:80:3 › fb-02 (H-09): a 1024×700 (computadora), con «¿Cómo se calcula?» y «¿Qué lo mueve?» abiertos la ✕ sigue a la vista y la ficha no queda bajo la barra ni la cápsula (2.2s)
+  ✓   20 pruebas-navegador/v09-fable-a.spec.mjs:193:1 › fa-03b (H-01): la cápsula y el tablero dicen «llegando» con menos de 1 min (la misma función), nunca «≈ 0 min» (1.7s)
+  ✓   22 pruebas-navegador/v09-fable-a.spec.mjs:220:3 › fa-04 (H-03): con la ubicación en Ciudad de México (lejos de toda parada) la cápsula dice que no hay paradas cerca, sin nombre, distancia ni minutos (752ms)
+  ✓   23 pruebas-navegador/v09-fable-a.spec.mjs:220:3 › fa-04 (H-03): con la ubicación en 0,0 (lejos de toda parada) la cápsula dice que no hay paradas cerca, sin nombre, distancia ni minutos (748ms)
+  ✓   24 pruebas-navegador/v09-fable-a.spec.mjs:220:3 › fa-04 (H-03): con la ubicación en Tequisquiapan (lejos de toda parada) la cápsula dice que no hay paradas cerca, sin nombre, distancia ni minutos (787ms)
+  ✓   25 pruebas-navegador/v09-fable-a.spec.mjs:231:1 › fa-04b (H-03): el tope es el de Calcula (1500 m): a 1.4 km de la parada más cercana sí hay cápsula; a 1.6 km, el aviso (1.5s)
+  ✓   26 pruebas-navegador/v09-fable-a.spec.mjs:263:3 › fa-05 (H-04): a 260 px a las 11:55, ESTIMADO y EJEMPLO se ven completos y dentro de la pantalla en la cápsula plegada (1.3s)
+  ✓   21 pruebas-navegador/v09-fable-b.spec.mjs:105:1 › fb-02b (H-09): la ficha del camión con «¿Qué lo mueve?» abierto también deja la ✕ a la vista (7.2s)
+  ✓   27 pruebas-navegador/v09-fable-a.spec.mjs:263:3 › fa-05 (H-04): a 288 px a las 11:55, ESTIMADO y EJEMPLO se ven completos y dentro de la pantalla en la cápsula plegada (1.3s)
+  ✓   29 pruebas-navegador/v09-fable-a.spec.mjs:263:3 › fa-05 (H-04): a 320 px a las 11:55, ESTIMADO y EJEMPLO se ven completos y dentro de la pantalla en la cápsula plegada (1.3s)
+  ✓   28 pruebas-navegador/v09-fable-b.spec.mjs:126:3 › fb-03 (H-12): acostado a 844×390 con la R1, la ficha del camión no tapa al camión que se tocó (queda a la vista, a su lado) (3.5s)
+  ✓   30 pruebas-navegador/v09-fable-a.spec.mjs:263:3 › fa-05 (H-04): a 360 px con letra ×1.3 a las 11:55, ESTIMADO y EJEMPLO se ven completos y dentro de la pantalla en la cápsula plegada (1.6s)
+  ✓   32 pruebas-navegador/v09-fable-a.spec.mjs:263:3 › fa-05 (H-04): a 320 px a las 00:10, ESTIMADO y EJEMPLO se ven completos y dentro de la pantalla en la cápsula plegada (1.3s)
+  ✓   33 pruebas-navegador/v09-fable-a.spec.mjs:263:3 › fa-05 (H-04): a 260 px a las 00:10, ESTIMADO y EJEMPLO se ven completos y dentro de la pantalla en la cápsula plegada (1.3s)
+  ✓   31 pruebas-navegador/v09-fable-b.spec.mjs:126:3 › fb-03 (H-12): acostado a 932×430 con la R1, la ficha del camión no tapa al camión que se tocó (queda a la vista, a su lado) (3.5s)
+  ✓   34 pruebas-navegador/v09-fable-a.spec.mjs:286:3 › fa-06 (H-16): a 390 px el tablero abierto muestra el nombre de la parada completo (hasta 2 renglones); plegada se sigue cortando (2.3s)
+  ✓   36 pruebas-navegador/v09-fable-a.spec.mjs:286:3 › fa-06 (H-16): a 440 px el tablero abierto muestra el nombre de la parada completo (hasta 2 renglones); plegada se sigue cortando (2.3s)
+  ✓   35 pruebas-navegador/v09-fable-b.spec.mjs:126:3 › fb-03 (H-12): acostado a 740×360 con la R1, la ficha del camión no tapa al camión que se tocó (queda a la vista, a su lado) (3.8s)
+  ✓   37 pruebas-navegador/v09-fable-a.spec.mjs:286:3 › fa-06 (H-16): a 360 px el tablero abierto muestra el nombre de la parada completo (hasta 2 renglones); plegada se sigue cortando (2.3s)
+  ✓   38 pruebas-navegador/v09-fable-b.spec.mjs:126:3 › fb-03 (H-12): acostado a 844×390 con la R11, la ficha del camión no tapa al camión que se tocó (queda a la vista, a su lado) (3.8s)
+  ✓   39 pruebas-navegador/v09-fable-a.spec.mjs:286:3 › fa-06 (H-16): a 320 px el tablero abierto muestra el nombre de la parada completo (hasta 2 renglones); plegada se sigue cortando (2.3s)
+  ✓   41 pruebas-navegador/v09-fable-a.spec.mjs:312:1 › fa-07b (O-01): «+N rutas más» se lee como texto normal (no del color de los enlaces y sin subrayado) (1.7s)
+  ✓   40 pruebas-navegador/v09-fable-b.spec.mjs:126:3 › fb-03 (H-12): acostado a 932×430 con la R11, la ficha del camión no tapa al camión que se tocó (queda a la vista, a su lado) (3.6s)
+  ✓   42 pruebas-navegador/v09-fable-a.spec.mjs:332:1 › fa-08 (H-14): al tocar «mi ubicación» se pide una lectura nueva (maximumAge 0) y la cápsula se recalcula con la posición nueva (1.2s)
+  ✓   44 pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 260×443 ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta (2.2s)
+  ✓   43 pruebas-navegador/v09-fable-b.spec.mjs:126:3 › fb-03 (H-12): acostado a 740×360 con la R11, la ficha del camión no tapa al camión que se tocó (queda a la vista, a su lado) (3.8s)
+  ✓   46 pruebas-navegador/v09-fable-b.spec.mjs:149:1 › fb-04 (H-10): los enlaces del pie abren en otra pestaña (no sacan de la app) (710ms)
+  ✓   45 pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 240×520 ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta (2.2s)
+  ✓   47 pruebas-navegador/v09-fable-b.spec.mjs:161:1 › fb-05 (H-15): la bienvenida recibe el foco, es modal, atrapa el foco y Escape la cierra devolviendo el foco al menú (770ms)
+  ✓   48 pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 320×460 ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta (2.2s)
+  ✓   49 pruebas-navegador/v09-fable-b.spec.mjs:180:1 › fb-06 (H-15): Escape cierra la ficha abierta (1.7s)
+  ✓   51 pruebas-navegador/v09-fable-b.spec.mjs:188:1 › fb-07 (H-15): al elegir una ruta con Enter el foco va al detalle de la ruta, no se pierde (795ms)
+  ✓   52 pruebas-navegador/v09-fable-b.spec.mjs:198:1 › fb-08 (H-15): con el menú abierto el foco se queda dentro del menú (Tab y Mayús+Tab dan la vuelta) (837ms)
+  ✓   50 pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 390×844 ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta (2.2s)
+  ✓   54 pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 402×874 ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta (2.1s)
+  ✓   53 pruebas-navegador/v09-fable-b.spec.mjs:217:1 › fb-09 (O-05): doble toque muy rápido (≤ 60 ms) en «¿A dónde quieres ir?» de la bienvenida: el menú queda abierto, igual que con un toque (4.4s)
+  ✓   55 pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 440×763 ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta (2.1s)
+  ✓   56 pruebas-navegador/v09-fable-b.spec.mjs:256:1 › fb-10 (O-07): una intermunicipal sin ninguna parada con punto dice «Ninguna de sus 12 paradas tiene punto aún», no «solo 0…», y no repite «Sin trazo» (1.3s)
+  ✓   57 pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 412×915 ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta (2.1s)
+  ✓   58 pruebas-navegador/v09-parte4.spec.mjs:22:1 › p4-a: la lista trae las paradas de ESTE sentido, en orden, sin códigos y sin encabezado repetido (1.3s)
+  ✓   60 pruebas-navegador/v09-parte4.spec.mjs:44:1 › p4-b: el círculo dice el estado de cada parada (lleno, punteado, hueco gris) y una leyenda lo explica; cuadra con el mapa (1.2s)
+  ✓   59 pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 360×780 ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta (2.2s)
+  ✓   61 pruebas-navegador/v09-parte4.spec.mjs:59:1 › p4-c: inicio y fin con iconos grandes; nombres y círculos del medio 25 % más chicos (ajuste 2.3) (1.3s)
+  ✓   63 pruebas-navegador/v09-parte4.spec.mjs:77:1 › p4-d: tocar una parada de la lista abre su ficha con el «próximo camión» y la resalta; también una SIN PUNTO (1.6s)
+  ✓   62 pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 320×658 ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta (2.2s)
+  ✓   65 pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 260×443 SIN ubicación ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta (2.1s)
+  ✓   66 pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 240×520 SIN ubicación ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta (2.2s)
+  ✓   67 pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 320×460 SIN ubicación ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta (2.1s)
+  ✓   64 pruebas-navegador/v09-parte4.spec.mjs:101:1 › p4-e: en las 42 rutas y sus 2 sentidos la lista trae SUS paradas, de la primera a la última (reglas 9 y 10) (6.9s)
+  ✓   69 pruebas-navegador/v09-parte4.spec.mjs:115:1 › p4-f: tocar una parada de la lista no hace ninguna petición de red (regla 7) (1.2s)
+  ✓   68 pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 390×844 SIN ubicación ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta (2.1s)
+  ✓   70 pruebas-navegador/v09-parte4.spec.mjs:127:5 › p4-g 390 × 844 › la lista no desborda de lado, los nombres largos se parten, y se llega al final del detalle (1.3s)
+  ✓   72 pruebas-navegador/v09-parte4.spec.mjs:127:5 › p4-g 320 × 658 › la lista no desborda de lado, los nombres largos se parten, y se llega al final del detalle (1.3s)
+  ✓   73 pruebas-navegador/v09-parte4.spec.mjs:127:5 › p4-g acostado 844 × 280 › la lista no desborda de lado, los nombres largos se parten, y se llega al final del detalle (1.3s)
+  ✓   71 pruebas-navegador/v09-fable-d.spec.mjs:59:3 › fd-02 (R-03): a 320×460 con ruta elegida y el tablero abierto, nada se encima con el aviso de la ruta («Ver detalle») (3.6s)
+  ✓   74 pruebas-navegador/v09-parte4.spec.mjs:127:5 › p4-g computadora 1280 × 800 › la lista no desborda de lado, los nombres largos se parten, y se llega al final del detalle (1.3s)
+  ✓   76 pruebas-navegador/v09-parte5.spec.mjs:40:1 › p5-a: Granjas Banthí → Centro: UNA parada sugerida, las rutas que pasan, la ruta con iconos y 4 indicaciones; «Centro» no se repite como lugar y como parada (1.3s)
+  ✓   75 pruebas-navegador/v09-fable-d.spec.mjs:59:3 › fd-02 (R-03): a 260×443 con ruta elegida y el tablero abierto, nada se encima con el aviso de la ruta («Ver detalle») (3.9s)
+  ✓   77 pruebas-navegador/v09-parte5.spec.mjs:68:1 › p5-b: el siguiente camión es el MISMO componente que la ficha de parada y da el MISMO número (lección 3) (2.2s)
+  ✓   79 pruebas-navegador/v09-parte5.spec.mjs:86:1 › p5-c: el destino se busca entre lugares ya guardados, dice su tipo y fuente, y nunca consulta la red en vivo (2.2s)
+  ✓   78 pruebas-navegador/v09-fable-d.spec.mjs:59:3 › fd-02 (R-03): a 240×520 con ruta elegida y el tablero abierto, nada se encima con el aviso de la ruta («Ver detalle») (3.5s)
+  ✓   80 pruebas-navegador/v09-parte5.spec.mjs:107:1 › p5-d: sin salida no se inventa el punto de partida: «Falta saber de dónde sales» (ninguna ubicación de EJEMPLO) (1.2s)
+  ✓   82 pruebas-navegador/v09-parte5.spec.mjs:117:1 › p5-e: casos sin número: dato por capturar, fuera de horario y sin ruta directa (nunca «≈ 0 min» ni transbordo inventado) (1.5s)
+  ✓   81 pruebas-navegador/v09-fable-d.spec.mjs:59:3 › fd-02 (R-03): a 280×560 con ruta elegida y el tablero abierto, nada se encima con el aviso de la ruta («Ver detalle») (3.5s)
+  ✓   83 pruebas-navegador/v09-parte5.spec.mjs:140:1 › p5-f: fuera de horario (23:30) el siguiente camión dice el motivo y no da número (2.2s)
+  ✓   84 pruebas-navegador/v09-fable-d.spec.mjs:94:1 › fd-02b (R-03): los teléfonos altos no cambian: el aviso de la ruta sigue visible con el tablero abierto (390×844) (2.2s)
+  ✓   85 pruebas-navegador/v09-parte5.spec.mjs:150:1 › p5-g: sin ruta directa: se dice, se da la parada cercana y no se inventa un transbordo (1.2s)
+  ✓   86 pruebas-navegador/v09-fable-d.spec.mjs:108:3 › fd-03 (H-12): 390×844 con la R1: tocar el camión parado y girar deja al camión libre, no bajo la ficha (4.7s)
+  ✘   87 pruebas-navegador/v09-parte5.spec.mjs:162:1 › p5-h: «Ver en el mapa» abre la ruta en SU sentido (la vuelta, no la ida) y la parada de subida; el número coincide (regla 10) (7.5s)
+  ✓   88 pruebas-navegador/v09-fable-d.spec.mjs:108:3 › fd-03 (H-12): 390×844 con la R11: tocar el camión parado y girar deja al camión libre, no bajo la ficha (4.6s)
+  ✓   89 pruebas-navegador/v09-parte5.spec.mjs:185:1 › p5-i: tu ubicación (GPS emulado) es la salida, sin la etiqueta de EJEMPLO; sin permiso se dice y la app sigue (2.6s)
+  ✓   91 pruebas-navegador/v09-parte5.spec.mjs:214:3 › p5-j: a 390 × 844 nada se sale del ancho y el siguiente camión queda a la vista sin scroll manual (D-78) (2.3s)
+  ✓   90 pruebas-navegador/v09-fable-d.spec.mjs:108:3 › fd-03 (H-12): 360×780 con la R11: tocar el camión parado y girar deja al camión libre, no bajo la ficha (4.6s)
+  ✓   92 pruebas-navegador/v09-parte5.spec.mjs:214:3 › p5-j: a 360 × 780 nada se sale del ancho y el siguiente camión queda a la vista sin scroll manual (D-78) (2.2s)
+  ✓   94 pruebas-navegador/v09-parte5.spec.mjs:214:3 › p5-j: a 320 × 658 nada se sale del ancho y el siguiente camión queda a la vista sin scroll manual (D-78) (2.3s)
+  ✓   93 pruebas-navegador/v09-fable-d.spec.mjs:108:3 › fd-03 (H-12): 320×658 con la R11: tocar el camión parado y girar deja al camión libre, no bajo la ficha (4.6s)
+  ✓   95 pruebas-navegador/v09-parte5.spec.mjs:214:3 › p5-j: a 320 × 640 nada se sale del ancho y el siguiente camión queda a la vista sin scroll manual (D-78) (2.3s)
+  ✓   97 pruebas-navegador/v09-parte5.spec.mjs:241:1 › p5-k: en computadora (1280 × 800) Calcula tu ruta funciona igual y «Ver en el mapa» deja el menú abierto con la ficha (2.3s)
+  ✓   96 pruebas-navegador/v09-fable-d.spec.mjs:108:3 › fd-03 (H-12): 412×915 con la R11: tocar el camión parado y girar deja al camión libre, no bajo la ficha (4.6s)
+  ✓   98 pruebas-navegador/v09-parte5.spec.mjs:255:1 › p5-l: la lista de lugares enseña 5 y «Ver 5 más · quedan N» hasta mostrarlos todos; al escribir otra cosa vuelve a 5 (1.2s)
+  ✓  100 pruebas-navegador/v09-parte5.spec.mjs:272:3 › p5-m: a 320 px los pasos de las indicaciones llevan 2px de separación (D-78) (1.2s)
+  ✓  101 pruebas-navegador/v09-parte5.spec.mjs:272:3 › p5-m: a 340 px los pasos de las indicaciones llevan 2px de separación (D-78) (1.2s)
+  ✓  102 pruebas-navegador/v09-parte5.spec.mjs:272:3 › p5-m: a 360 px los pasos de las indicaciones llevan 5px de separación (D-78) (1.2s)
+  ✓   99 pruebas-navegador/v09-fable-d.spec.mjs:108:3 › fd-03 (H-12): 440×763 con la R11: tocar el camión parado y girar deja al camión libre, no bajo la ficha (4.5s)
+  ✓  103 pruebas-navegador/v09-parte5.spec.mjs:272:3 › p5-m: a 390 px los pasos de las indicaciones llevan 5px de separación (D-78) (1.2s)
+
+
+  1) pruebas-navegador/v09-parte5.spec.mjs:162:1 › p5-h: «Ver en el mapa» abre la ruta en SU sentido (la vuelta, no la ida) y la parada de subida; el número coincide (regla 10) 
+
+    Error: expect(locator).toBeChecked() failed
+
+    Locator:  locator('#segmento input[value="vuelta"]')
+    Expected: checked
+    Received: unchecked
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeChecked" locator('#segmento input[value="vuelta"]') with timeout 5000ms
+      - waiting for locator('#segmento input[value="vuelta"]')
+        14 × locator resolved to <input type="radio" name="sentido" value="vuelta"/>
+           - unexpected value "unchecked"
+
+
+      176 |   await expect(page.locator('#chip-ruta')).toBeHidden();
+      177 |   await page.locator('#boton-menu').click();
+    > 178 |   await expect(page.locator('#segmento input[value="vuelta"]')).toBeChecked();
+          |                                                                 ^
+      179 |   await page.keyboard.press('Escape');
+      180 |   const subida = await page.locator('#ficha-est .ficha-est-cab').getAttribute('aria-label');
+      181 |   expect(subida).toMatch(/Vuelta, ruta R11/);
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-parte5.spec.mjs:178:65
+
+    Error Context: test-results/v09-parte5-p5-h-«Ver-en-el-53bd5-l-número-coincide-regla-10-/error-context.md
+
+  1 failed
+    pruebas-navegador/v09-parte5.spec.mjs:162:1 › p5-h: «Ver en el mapa» abre la ruta en SU sentido (la vuelta, no la ida) y la parada de subida; el número coincide (regla 10) 
+  102 passed (2.0m)

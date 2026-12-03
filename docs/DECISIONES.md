@@ -2965,3 +2965,25 @@ Miguel).
   «Ver mapa» solo con icono; 13) la lista se queda abierta al cambiar de sentido; 14) las 38 pruebas que tocan la lista abren antes
   «Paradas (N)» y siguen midiendo lo mismo, ninguna se borra (lección 20, con su sí); 15) el detalle de Rutas también dice «Sin tiempo
   estimado todavía» con el detalle en letra chica. Siguiente: construir v0.10 en `web/`.
+- **v0.10 construida en `web/` (3 dic), sin commit:** evidencia en `docs/evidencia/d84-v010/`. Mac: 384 de 385 pruebas de navegador;
+  Linux con la letra de GitHub: las 87 pruebas d84 pasan (con el dedo corregido) y fuera de ellas solo falla p5-h. Ninguna prueba borrada
+  ni `expect` quitado; 38 pruebas con el paso «abrir Paradas (N)» (respuesta 14) y p5-b, p5-k con el toque a tu parada en el mapa.
+  **Pendiente de Miguel (sin commit hasta resolverlo, lección 10):**
+  (A) p5-h revisaba que «Ver en el mapa» llevara a Rutas con Vuelta marcada; con el renglón 4 ya no va a Rutas. Opciones: cambiar esa
+  línea por la misma regla en el camino nuevo (la ficha dice Vuelta y el mapa muestra la vuelta) o que «Ver en el mapa» también marque
+  Vuelta en Rutas. (B) El detalle chico del fondo de Rutas sigue diciendo «Sin autobús ESTIMADO: dato por capturar (…)» y la ficha
+  «Dato por capturar: …» (mismo dato, dos textos; cambiarlo toca la aserción de p3-i). (C) «Rutas que pasan por esta parada» lista las
+  rutas de la esquina agrupada (R5, R39, R43) aunque «Tu parada» ahora dice Calle Cuarzo-Pedregoso (`P1-1280`, `P3-1280`).
+- **Respuestas de Miguel (3 dic, recibidas a las 4:09 pm), las tres recomendadas:** (A) p5-h mide lo mismo por el camino nuevo: la ficha dice Vuelta
+  y el mapa muestra las paradas de la vuelta (lección 20, con su sí: cambia una línea, no se quita lo que medía). (B) Se unifica: el
+  detalle chico del fondo de Rutas dice «Dato por capturar: …» como la ficha; p3-i solo cambia el texto esperado (con su sí). (C) El
+  título pasa a «Rutas que pasan cerca de tu parada»; la lista se queda igual.
+- **Revisión independiente (revisor-spec con Fable, 3 dic, recibida a las 4:17 pm): DEVUELTO** por H-1 a H-7
+  (`docs/evidencia/d84-v010/retrabajo.md`). Nota: con A y B, p5-h y p3-i sí cambiaron una línea cada una (con el sí de Miguel); lo que
+  arriba dice «ningún `expect` cambió» y «p5-h falla» quedó viejo.
+- **Respuestas de Miguel a H-3 y H-4 (anotadas a las 4:21 pm):** H-3: sí, la prueba de usuario en iPhone (WebKit) queda fija en
+  `npm run verificar` y en GitHub Actions (control de la lección 5, $0). H-4: la indicación 2 dice «Ahí o muy cerca puedes tomar: …»,
+  igual que el título «Rutas que pasan cerca de tu parada».
+- **Retrabajo cerrado (3 dic, 5:43 pm):** H-1 a H-7 resueltos (`docs/evidencia/d84-v010/retrabajo.md`). Puerta completa en verde: Mac
+  394 de 394 y Linux con la letra de GitHub 394 de 394; pruebas de node 245 pasan, 0 fallan; gitleaks sin fugas. **Pendiente de Miguel:**
+  caminos A y B de H-1 (cambiar la salida dentro de Calcula quita la ruta de Rutas) y el permiso de push.

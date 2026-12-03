@@ -1,0 +1,17 @@
+system-ui en este Linux: DejaVuSans.ttf: "DejaVu Sans" "Book"
+compilación OK
+
+Running 9 tests using 1 worker
+
+  ✓  1 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R2 Galerías + R2: el nombre de tu parada es el mismo en la tarjeta, la indicación 1, la etiqueta del mapa y la ficha (22.3s)
+  ✓  2 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R3a Calcula: el botón con icono borra destino, ruta, tu parada, Bájate y Destino del mapa; la salida se queda (21.6s)
+  ✓  3 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R4 «Ver en el mapa»: la pestaña sigue en Calcula y Bájate se ve; en teléfono la barra de abajo regresa a las indicaciones (18.4s)
+  ✓  4 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R2 Galerías + R2: el nombre de tu parada es el mismo en la tarjeta, la indicación 1, la etiqueta del mapa y la ficha (20.5s)
+  ✓  5 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R3a Calcula: el botón con icono borra destino, ruta, tu parada, Bájate y Destino del mapa; la salida se queda (21.8s)
+  ✓  6 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R4 «Ver en el mapa»: la pestaña sigue en Calcula y Bájate se ve; en teléfono la barra de abajo regresa a las indicaciones (18.3s)
+  ✓  7 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R2 Galerías + R2: el nombre de tu parada es el mismo en la tarjeta, la indicación 1, la etiqueta del mapa y la ficha (20.6s)
+  ✓  8 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R3a Calcula: el botón con icono borra destino, ruta, tu parada, Bájate y Destino del mapa; la salida se queda (21.5s)
+  ✓  9 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R4 «Ver en el mapa»: la pestaña sigue en Calcula y Bájate se ve; en teléfono la barra de abajo regresa a las indicaciones (18.5s)
+
+  9 passed (3.1m)
+exit=0

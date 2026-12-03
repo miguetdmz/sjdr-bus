@@ -1,0 +1,166 @@
+
+Running 87 tests using 2 workers
+
+  ✓   2 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R1 viniendo de la R1 en Rutas, Galerías + R2: el trazo es el de la R2, nada de la R1, y tu parada, Bájate y Destino se ven sin tocar el mapa (15.9s)
+  ✓   1 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R1 viniendo de la R1 en Rutas, Galerías + R2: el trazo es el de la R2, nada de la R1, y tu parada, Bájate y Destino se ven sin tocar el mapa (18.5s)
+  ✓   3 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R1b Pedregoso → Loma Alta, R11 en vuelta: se dibujan las paradas de la vuelta de la R11 y la ficha de tu parada dice Vuelta (12.2s)
+  ✓   4 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R1b Pedregoso → Loma Alta, R11 en vuelta: se dibujan las paradas de la vuelta de la R11 y la ficha de tu parada dice Vuelta (13.3s)
+  ✓   5 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R2 Galerías + R2: el nombre de tu parada es el mismo en la tarjeta, la indicación 1, la etiqueta del mapa y la ficha (18.3s)
+  ✓   6 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R2 Galerías + R2: el nombre de tu parada es el mismo en la tarjeta, la indicación 1, la etiqueta del mapa y la ficha (20.4s)
+  ✓   7 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R3a Calcula: el botón con icono borra destino, ruta, tu parada, Bájate y Destino del mapa; la salida se queda (17.2s)
+  ✓   8 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R3a Calcula: el botón con icono borra destino, ruta, tu parada, Bájate y Destino del mapa; la salida se queda (21.7s)
+  ✓   9 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R3b Rutas: después de Galerías + R2, al elegir la R1 en Rutas no hay Bájate ni Destino (ni tu parada) (17.6s)
+  ✓  11 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R3c Rutas: junto a la ruta elegida hay un botón con icono que la quita del mapa y regresa a las tarjetas; «Cambiar ruta» se queda (6.8s)
+  ✓  10 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R3b Rutas: después de Galerías + R2, al elegir la R1 en Rutas no hay Bájate ni Destino (ni tu parada) (20.1s)
+  ✓  13 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R3c Rutas: junto a la ruta elegida hay un botón con icono que la quita del mapa y regresa a las tarjetas; «Cambiar ruta» se queda (7.8s)
+  ✓  12 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R4 «Ver en el mapa»: la pestaña sigue en Calcula y Bájate se ve; en teléfono la barra de abajo regresa a las indicaciones (15.3s)
+  ✓  15 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R5a Galerías + R2 en Calcula: tu parada y Bájate dicen el nombre y su papel; 0 traslapes (14.8s)
+  ✓  14 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R4 «Ver en el mapa»: la pestaña sigue en Calcula y Bájate se ve; en teléfono la barra de abajo regresa a las indicaciones (18.4s)
+  ✓  16 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R5b Pedregoso → Centro + R1 en Calcula: 0 traslapes; la ficha de tu parada da el mismo próximo camión (lección 3) (9.1s)
+  ✓  18 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R5c R1 ida en Rutas (después de una consulta): 0 traslapes de etiquetas con paradas (10.1s)
+  ✓  17 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R5a Galerías + R2 en Calcula: tu parada y Bájate dicen el nombre y su papel; 0 traslapes (16.8s)
+  ✓  20 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R5b Pedregoso → Centro + R1 en Calcula: 0 traslapes; la ficha de tu parada da el mismo próximo camión (lección 3) (10.0s)
+  ✓  19 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R8a Galerías: las rutas de tu parada se ven sin tocar «Tu parada» (11.7s)
+  ✓  21 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R5c R1 ida en Rutas (después de una consulta): 0 traslapes de etiquetas con paradas (11.0s)
+  ✓  22 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R8b Galerías + R2: en computadora las 4 indicaciones y la tarjeta de la R2 completas sin desplazar; en teléfono primero las indicaciones (13.4s)
+  ✓  23 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R8a Galerías: las rutas de tu parada se ven sin tocar «Tu parada» (13.2s)
+  ✓  24 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R9 las tarjetas de Calcula usan el mismo componente y estilo base que las de Rutas, en grupos de 3, con «te deja a N m» y la recomendada (11.6s)
+  ✓  26 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R6a R24 ida en Rutas, alejado y acercado: cada parada dibujada es un icono de camión; acercado, todas llevan número (se ve) (9.2s)
+  ✓  25 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R8b Galerías + R2: en computadora las 4 indicaciones y la tarjeta de la R2 completas sin desplazar; en teléfono primero las indicaciones (15.0s)
+  ✓  27 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R6b Calcula, Galerías + R2: cada parada del viaje es el mismo icono de camión (10.9s)
+  ✓  28 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R9 las tarjetas de Calcula usan el mismo componente y estilo base que las de Rutas, en grupos de 3, con «te deja a N m» y la recomendada (12.1s)
+  ✓  29 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R7a R24 vuelta con la lista abierta y el panel bajado hasta el fondo: «Cambiar ruta» está a la vista y se puede tocar (8.0s)
+  ✓  31 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R10a ficha de una parada de la R24: ningún «Dato por capturar…» con letra de más de 14 px, y el detalle de lo que falta sigue (6.4s)
+  ✓  30 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R6a R24 ida en Rutas, alejado y acercado: cada parada dibujada es un icono de camión; acercado, todas llevan número (se ve) (14.0s)
+  ✓  32 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R10b Calcula, Galerías + R2: la tarjeta de la ruta no tiene «Dato por capturar…» con letra de más de 14 px (9.8s)
+  ✓  33 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R6b Calcula, Galerías + R2: cada parada del viaje es el mismo icono de camión (11.8s)
+  ✓  35 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R7a R24 vuelta con la lista abierta y el panel bajado hasta el fondo: «Cambiar ruta» está a la vista y se puede tocar (8.0s)
+  ✓  34 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R11 R24: «¿Qué lo mueve?» no dice «El camión del mapa se mueve» y dice que falta el dato; la R11 (con camión) sigue igual y la R1 (sin camión a esa hora) lo dice (16.1s)
+  ✓  37 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R13 recién elegida la R24, la lista de paradas está plegada y dice «Paradas (34)»; un toque la abre y otro la cierra (5.4s)
+  ✓  36 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R7b (solo teléfono) con la ficha de una parada abierta hay cómo volver al detalle de la ruta, en un toque (8.3s)
+  ✓  38 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R14 R24: el aviso de datos ya no está suelto al fondo del detalle y sí en «¿Qué lo mueve?»; ESTIMADO sigue a la vista con su detalle (6.9s)
+  ✓  39 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R10a ficha de una parada de la R24: ningún «Dato por capturar…» con letra de más de 14 px, y el detalle de lo que falta sigue (7.3s)
+  ✓  41 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R10b Calcula, Galerías + R2: la tarjeta de la ruta no tiene «Dato por capturar…» con letra de más de 14 px (10.2s)
+  ✓  40 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R15 R24: junto al número de paradas dice cuántas están en el mapa y cuadra con lo dibujado; el «1» de la ida se ve; la 12 de la vuelta (encimada con la 13) se ve al elegirla (12.7s)
+  ✓  43 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › P1 (respuesta 1) Galerías, antes de elegir ruta: «Tu parada» ya es la parada de la ruta recomendada, con su distancia, y no cambia al elegirla; al elegir otra ruta es la de esa ruta (renglón 2) (14.3s)
+  ✓  42 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R11 R24: «¿Qué lo mueve?» no dice «El camión del mapa se mueve» y dice que falta el dato; la R11 (con camión) sigue igual y la R1 (sin camión a esa hora) lo dice (17.7s)
+  ✓  45 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R12 (solo teléfono) recién elegida la R24 hay un control a la vista que lleva al mapa en un toque y deja «R24 · Ver detalle» (6.7s)
+  ✓  44 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › P3 (respuesta 3) Galerías + R2: la etiqueta del destino dice el nombre del lugar y abajo, más chico, «destino»; 0 traslapes (14.9s)
+  ✓  46 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R13 recién elegida la R24, la lista de paradas está plegada y dice «Paradas (34)»; un toque la abre y otro la cierra (5.9s)
+  ✓  48 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R14 R24: el aviso de datos ya no está suelto al fondo del detalle y sí en «¿Qué lo mueve?»; ESTIMADO sigue a la vista con su detalle (7.2s)
+  ✘  47 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › P5 (respuesta 5) Galerías + R2 (ida) y Pedregoso → Loma Alta + R11 (vuelta): junto al sentido dice «hacia» y el final de ESE sentido, sin salirse (19.2s)
+  ✓  49 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R15 R24: junto al número de paradas dice cuántas están en el mapa y cuadra con lo dibujado; el «1» de la ida se ve; la 12 de la vuelta (encimada con la 13) se ve al elegirla (17.0s)
+  ✓  50 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › P9 (respuesta 9) R24 ida en Rutas: a zoom 15 las paradas van sin número y desde zoom 16 todas lo llevan (zoom medido en la pantalla) (9.4s)
+  ✓  52 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › P15 (respuesta 15) R24 en Rutas: el fondo del detalle dice «Sin tiempo estimado todavía» de titular, como la ficha, y qué dato falta en letra chica (6.8s)
+  ✓  51 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › P1 (respuesta 1) Galerías, antes de elegir ruta: «Tu parada» ya es la parada de la ruta recomendada, con su distancia, y no cambia al elegirla; al elegir otra ruta es la de esa ruta (renglón 2) (15.3s)
+  ✓  53 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R1 viniendo de la R1 en Rutas, Galerías + R2: el trazo es el de la R2, nada de la R1, y tu parada, Bájate y Destino se ven sin tocar el mapa (16.6s)
+  ✓  54 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › P3 (respuesta 3) Galerías + R2: la etiqueta del destino dice el nombre del lugar y abajo, más chico, «destino»; 0 traslapes (17.0s)
+  ✓  55 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R1b Pedregoso → Loma Alta, R11 en vuelta: se dibujan las paradas de la vuelta de la R11 y la ficha de tu parada dice Vuelta (12.4s)
+  ✘  56 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › P5 (respuesta 5) Galerías + R2 (ida) y Pedregoso → Loma Alta + R11 (vuelta): junto al sentido dice «hacia» y el final de ESE sentido, sin salirse (19.6s)
+  ✓  57 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R2 Galerías + R2: el nombre de tu parada es el mismo en la tarjeta, la indicación 1, la etiqueta del mapa y la ficha (19.5s)
+  ✓  58 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › P9 (respuesta 9) R24 ida en Rutas: a zoom 15 las paradas van sin número y desde zoom 16 todas lo llevan (zoom medido en la pantalla) (14.7s)
+  ✓  59 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R3a Calcula: el botón con icono borra destino, ruta, tu parada, Bájate y Destino del mapa; la salida se queda (20.5s)
+  ✓  60 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › P10 (respuesta 10, solo teléfono) Galerías + R2: la ficha de tu parada abierta desde el mapa lleva «Ver indicaciones», que regresa a Calcula (19.7s)
+  ✓  62 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › P15 (respuesta 15) R24 en Rutas: el fondo del detalle dice «Sin tiempo estimado todavía» de titular, como la ficha, y qué dato falta en letra chica (8.4s)
+  ✓  61 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R3b Rutas: después de Galerías + R2, al elegir la R1 en Rutas no hay Bájate ni Destino (ni tu parada) (19.3s)
+  ✓  63 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R3c Rutas: junto a la ruta elegida hay un botón con icono que la quita del mapa y regresa a las tarjetas; «Cambiar ruta» se queda (6.8s)
+  ✓  64 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R4 «Ver en el mapa»: la pestaña sigue en Calcula y Bájate se ve; en teléfono la barra de abajo regresa a las indicaciones (17.4s)
+  ✓  65 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R5a Galerías + R2 en Calcula: tu parada y Bájate dicen el nombre y su papel; 0 traslapes (16.6s)
+  ✓  66 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R5b Pedregoso → Centro + R1 en Calcula: 0 traslapes; la ficha de tu parada da el mismo próximo camión (lección 3) (9.6s)
+  ✓  67 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R5c R1 ida en Rutas (después de una consulta): 0 traslapes de etiquetas con paradas (10.7s)
+  ✓  68 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R8a Galerías: las rutas de tu parada se ven sin tocar «Tu parada» (12.9s)
+  ✓  69 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R8b Galerías + R2: en computadora las 4 indicaciones y la tarjeta de la R2 completas sin desplazar; en teléfono primero las indicaciones (14.7s)
+  ✓  70 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R9 las tarjetas de Calcula usan el mismo componente y estilo base que las de Rutas, en grupos de 3, con «te deja a N m» y la recomendada (11.7s)
+  ✓  71 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R6a R24 ida en Rutas, alejado y acercado: cada parada dibujada es un icono de camión; acercado, todas llevan número (se ve) (13.5s)
+  ✓  72 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R6b Calcula, Galerías + R2: cada parada del viaje es el mismo icono de camión (11.5s)
+  ✓  73 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R7a R24 vuelta con la lista abierta y el panel bajado hasta el fondo: «Cambiar ruta» está a la vista y se puede tocar (7.6s)
+  ✓  74 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R7b (solo teléfono) con la ficha de una parada abierta hay cómo volver al detalle de la ruta, en un toque (7.9s)
+  ✓  75 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R10a ficha de una parada de la R24: ningún «Dato por capturar…» con letra de más de 14 px, y el detalle de lo que falta sigue (7.0s)
+  ✓  76 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R10b Calcula, Galerías + R2: la tarjeta de la ruta no tiene «Dato por capturar…» con letra de más de 14 px (9.9s)
+  ✓  77 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R11 R24: «¿Qué lo mueve?» no dice «El camión del mapa se mueve» y dice que falta el dato; la R11 (con camión) sigue igual y la R1 (sin camión a esa hora) lo dice (17.3s)
+  ✓  78 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R12 (solo teléfono) recién elegida la R24 hay un control a la vista que lleva al mapa en un toque y deja «R24 · Ver detalle» (6.2s)
+  ✓  79 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R13 recién elegida la R24, la lista de paradas está plegada y dice «Paradas (34)»; un toque la abre y otro la cierra (5.5s)
+  ✓  80 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R14 R24: el aviso de datos ya no está suelto al fondo del detalle y sí en «¿Qué lo mueve?»; ESTIMADO sigue a la vista con su detalle (6.9s)
+  ✓  81 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R15 R24: junto al número de paradas dice cuántas están en el mapa y cuadra con lo dibujado; el «1» de la ida se ve; la 12 de la vuelta (encimada con la 13) se ve al elegirla (16.9s)
+  ✓  82 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › P1 (respuesta 1) Galerías, antes de elegir ruta: «Tu parada» ya es la parada de la ruta recomendada, con su distancia, y no cambia al elegirla; al elegir otra ruta es la de esa ruta (renglón 2) (14.9s)
+  ✓  83 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › P3 (respuesta 3) Galerías + R2: la etiqueta del destino dice el nombre del lugar y abajo, más chico, «destino»; 0 traslapes (16.5s)
+  ✘  84 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › P5 (respuesta 5) Galerías + R2 (ida) y Pedregoso → Loma Alta + R11 (vuelta): junto al sentido dice «hacia» y el final de ESE sentido, sin salirse (19.3s)
+  ✓  85 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › P9 (respuesta 9) R24 ida en Rutas: a zoom 15 las paradas van sin número y desde zoom 16 todas lo llevan (zoom medido en la pantalla) (13.7s)
+  ✓  86 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › P10 (respuesta 10, solo teléfono) Galerías + R2: la ficha de tu parada abierta desde el mapa lleva «Ver indicaciones», que regresa a Calcula (19.2s)
+  ✓  87 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › P15 (respuesta 15) R24 en Rutas: el fondo del detalle dice «Sin tiempo estimado todavía» de titular, como la ficha, y qué dato falta en letra chica (7.3s)
+
+
+  1) pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › P5 (respuesta 5) Galerías + R2 (ida) y Pedregoso → Loma Alta + R11 (vuelta): junto al sentido dice «hacia» y el final de ESE sentido, sin salirse 
+
+    TimeoutError: locator.waitFor: Timeout 6000ms exceeded.
+    Call log:
+      - waiting for locator('.calc-lugar').filter({ hasText: 'Loma Alta' }).first() to be visible
+
+
+       at d84-pasos.mjs:54
+
+      52 | async function dedo(u, sel) {
+      53 |   const el = typeof sel === 'string' ? u.p.locator(sel).first() : sel.first();
+    > 54 |   await el.waitFor({ state: 'visible' });
+         |            ^
+      55 |   await el.evaluate((e) => e.scrollIntoView({ block: 'nearest' }));
+      56 |   await u.p.waitForTimeout(150);
+      57 |   const b = await el.boundingBox();
+        at dedo (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:54:12)
+        at lomaAltaR11 (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:182:9)
+        at P5 (respuesta 5) Galerías + R2 (ida) y Pedregoso → Loma Alta + R11 (vuelta): junto al sentido dice «hacia» y el final de ESE sentido, sin salirse (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:991:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-iphone.spec.mjs:14:7
+
+    Error Context: test-results/d84-iphone-d84-·-iPhone-13-acf62--de-ESE-sentido-sin-salirse/error-context.md
+
+  2) pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › P5 (respuesta 5) Galerías + R2 (ida) y Pedregoso → Loma Alta + R11 (vuelta): junto al sentido dice «hacia» y el final de ESE sentido, sin salirse 
+
+    TimeoutError: locator.waitFor: Timeout 6000ms exceeded.
+    Call log:
+      - waiting for locator('.calc-lugar').filter({ hasText: 'Loma Alta' }).first() to be visible
+
+
+       at d84-pasos.mjs:54
+
+      52 | async function dedo(u, sel) {
+      53 |   const el = typeof sel === 'string' ? u.p.locator(sel).first() : sel.first();
+    > 54 |   await el.waitFor({ state: 'visible' });
+         |            ^
+      55 |   await el.evaluate((e) => e.scrollIntoView({ block: 'nearest' }));
+      56 |   await u.p.waitForTimeout(150);
+      57 |   const b = await el.boundingBox();
+        at dedo (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:54:12)
+        at lomaAltaR11 (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:182:9)
+        at P5 (respuesta 5) Galerías + R2 (ida) y Pedregoso → Loma Alta + R11 (vuelta): junto al sentido dice «hacia» y el final de ESE sentido, sin salirse (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:991:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-computadora-1280-99e30--de-ESE-sentido-sin-salirse/error-context.md
+
+  3) pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › P5 (respuesta 5) Galerías + R2 (ida) y Pedregoso → Loma Alta + R11 (vuelta): junto al sentido dice «hacia» y el final de ESE sentido, sin salirse 
+
+    TimeoutError: locator.waitFor: Timeout 6000ms exceeded.
+    Call log:
+      - waiting for locator('.calc-lugar').filter({ hasText: 'Loma Alta' }).first() to be visible
+
+
+       at d84-pasos.mjs:54
+
+      52 | async function dedo(u, sel) {
+      53 |   const el = typeof sel === 'string' ? u.p.locator(sel).first() : sel.first();
+    > 54 |   await el.waitFor({ state: 'visible' });
+         |            ^
+      55 |   await el.evaluate((e) => e.scrollIntoView({ block: 'nearest' }));
+      56 |   await u.p.waitForTimeout(150);
+      57 |   const b = await el.boundingBox();
+        at dedo (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:54:12)
+        at lomaAltaR11 (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:182:9)
+        at P5 (respuesta 5) Galerías + R2 (ida) y Pedregoso → Loma Alta + R11 (vuelta): junto al sentido dice «hacia» y el final de ESE sentido, sin salirse (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:991:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-teléfono-320-×-6-36863--de-ESE-sentido-sin-salirse/error-context.md
+
+  3 failed
+    pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › P5 (respuesta 5) Galerías + R2 (ida) y Pedregoso → Loma Alta + R11 (vuelta): junto al sentido dice «hacia» y el final de ESE sentido, sin salirse 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › P5 (respuesta 5) Galerías + R2 (ida) y Pedregoso → Loma Alta + R11 (vuelta): junto al sentido dice «hacia» y el final de ESE sentido, sin salirse 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › P5 (respuesta 5) Galerías + R2 (ida) y Pedregoso → Loma Alta + R11 (vuelta): junto al sentido dice «hacia» y el final de ESE sentido, sin salirse 
+  84 passed (12.0m)
