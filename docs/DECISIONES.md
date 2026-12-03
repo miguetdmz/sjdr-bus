@@ -2987,3 +2987,5 @@ Miguel).
 - **Retrabajo cerrado (3 dic, 5:43 pm):** H-1 a H-7 resueltos (`docs/evidencia/d84-v010/retrabajo.md`). Puerta completa en verde: Mac
   394 de 394 y Linux con la letra de GitHub 394 de 394; pruebas de node 245 pasan, 0 fallan; gitleaks sin fugas. **Pendiente de Miguel:**
   caminos A y B de H-1 (cambiar la salida dentro de Calcula quita la ruta de Rutas) y el permiso de push.
+- **Respuestas de Miguel (anotadas a las 5:55 pm):** caminos A y B de H-1: se dejan así (lo que se hace dentro de Calcula dibuja el viaje y
+  reemplaza la ruta de Rutas). Da permiso de subir `b4/d84-recorrido` y abrir el PR de v0.10 hacia `main`; Miguel integra.
