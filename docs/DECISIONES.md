@@ -2956,3 +2956,12 @@ Miguel).
   `docs/maquetas/d84/ENTREGA.md`. Los 15 criterios de `ESPEC.md` pasan (A 39 de 39, B 31 de 31, Mac y Linux; contra v0.9, 0). Pruebas
   existentes 257 de 298: las 41 que fallan esperan lo que se pidió cambiar (renglones 4 y 13); ninguna se tocó. **Pendiente: sí de
   Miguel y sus respuestas a las preguntas 1 a 15** (`diferencias.md`).
+- **Sí de Miguel (3 dic, 1:31 pm): «Sí, apruebo todo».** Aprueba la maqueta (renglones 1 a 15) y las 15 recomendaciones de
+  `docs/maquetas/d84/ENTREGA.md`: 1) «Tu parada» muestra desde el inicio la parada de la ruta recomendada; 2) basta la × de la caja;
+  3) «Destino» con el nombre del lugar y abajo «destino»; 4) se quita plegar la lista de rutas tocando «Tu parada» (lección 20, con su sí);
+  5) «hacia …» vuelve junto a «Ida» en la ruta elegida; 6) escribir un destino quita la ruta abierta en Rutas; 7) alejado, inicio, fin,
+  la elegida, tu parada y la bajada conservan número; 8) pines blancos con borde verde; 9) números de parada desde zoom 16;
+  10) «Ver indicaciones» también en la ficha abierta desde Calcula; 11) se queda «A esta hora no hay camión…»; 12) a 360 px o menos
+  «Ver mapa» solo con icono; 13) la lista se queda abierta al cambiar de sentido; 14) las 38 pruebas que tocan la lista abren antes
+  «Paradas (N)» y siguen midiendo lo mismo, ninguna se borra (lección 20, con su sí); 15) el detalle de Rutas también dice «Sin tiempo
+  estimado todavía» con el detalle en letra chica. Siguiente: construir v0.10 en `web/`.
