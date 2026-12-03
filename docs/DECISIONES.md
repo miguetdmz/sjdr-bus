@@ -2574,3 +2574,328 @@ Miguel).
   `datos/investigacion/cruces.json`, `datos/investigacion/lugares-dudosos.json`.
 - **Estado:** VIGENTE, construido. Faltan: las respuestas de Miguel a los 5 dudosos, subirlo
   (con su sí) y su merge.
+
+## D-77 · 26 nov 2026 · Modo acelerado: maqueta integral (rutas, estimador, autobús, Calcula tu ruta) con orquestador y subagentes · VIGENTE
+- **Pedido (Miguel, 26 nov 2026, 3:03 pm):** «Si antes avanzábamos a 25 km/h, ahora a 100 km/h.»
+  Claude es el orquestador: descompone, asigna a subagentes lo que es construir (datos,
+  maquetas, interfaces), revisa con evidencia y consolida. Miguel solo aprueba: ve la maqueta
+  armada y da el sí. Las validaciones de campo llegan después de lanzar la interfaz completa.
+  Avanzar en B3, B4 y B6 en paralelo. Referencia de rutas (Miguel, 3:19 pm):
+  `https://qrobus.gob.mx/Rutas/001`, solo texto (D-69, D-71); la lista por sentido ya está leída.
+- **Entregable:** `docs/maquetas/integral/` (D-54: maqueta antes de construir en `web/`):
+  explicación inicial, rutas en el mapa, estimador por parada, autobús animado, Calcula tu ruta
+  (D-72 A, B, C) y ficha «datos que necesito de ti» por ruta.
+- **Criterio medible (escrito antes de construir, 26 nov 2026, 3:27 pm):**
+  1. **Secuencias (R-03 fase 3):** `datos/investigacion/secuencias.json` con **84 de 84**
+     ruta-sentidos en el orden de `routes.txt`; cada parada oficial con estado UBICADO,
+     APROXIMADO (nivel C) o SIN PUNTO y su motivo; saltos ≤ 3 km entre paradas con punto (los
+     mayores se marcan dudosos, no se esconden); ningún sentido copiado del otro (regla 10).
+     Cero consultas nuevas a Nominatim u Overpass: solo lo ya guardado en `datos/cache/`.
+  2. **Trazos (R-04):** OSRM público solo al construir, una consulta por ruta-sentido, pausa
+     ≥ 2 s, respuesta guardada en `datos/cache/osrm/` con fecha y la secuencia usada; ninguna
+     consulta repetida si ya hay caché. La app y la maqueta nunca consultan OSRM.
+  3. **Trazo en pantalla:** siempre punteado y con «ESTIMADO · Nivel C» (regla 8); cambiar de
+     sentido cambia trazo, paradas y duración (regla 10).
+  4. **Estimador:** fórmula de HANDOFF §5.2 visible; casillas por ruta y sentido (unidades,
+     vueltas al día, horario de servicio, duración del sentido). Sin dato real: «dato por
+     capturar» y sin número, o un valor marcado **EJEMPLO**; ningún número inventado como real.
+     La espera por frecuencia va como rango, nunca minuto exacto.
+  5. **Autobús animado:** icono de línea monocromo (Q-3), avanza sobre el trazo según el
+     estimado, marcado ESTIMADO; nunca EN VIVO (regla 2).
+  6. **Lo aprobado no cambia (lección 14):** primera pantalla de D-53 (mapa, ☰, «¿A dónde
+     quieres ir?», botón de paradas), tarjetas en el orden de `routes.txt` con insignia.
+  7. **Evidencia:** capturas a 390 y 1280 px, medida a 320 px (sin desborde) y prueba como
+     usuario en WebKit con iPhone 13, desde cero y solo con toques (lección 5). Cada prueba
+     nueva de datos se corre con el defecto puesto y debe fallar (lecciones 15 y 17).
+  8. **$0, sin Google** (reglas 3 y 6).
+- **Organización:** rama del día `b3/d77-integral` (renombrada desde `b3/r03-fase3`, sin subir;
+  D-73). Subagentes con archivos propios; nadie más escribe en `docs/PLAN.md` ni en este archivo.
+- **Recorrido de la 001 en qrobus (Claude, 26 nov 2026, 3:32 pm; navegador integrado, solo texto):**
+  IDA 29 paradas (primera P-3537 LABRADORITA-GALEANA) y REGRESO 21 (primera P-3434 5 DE
+  MAYO-HEROICO COLEGIO MILITAR): **cuadran con `paradas-sentido.json`** (D-71). Además de la lista,
+  «Ver ruta» muestra solo, por parada, las rutas que pasan ahí (ya leído en D-71). **No muestra
+  horario, frecuencia, tarifa ni unidades.** Hallazgo: el mapa dice «Los vehículos se actualizarán
+  en 16 segundos» (posiciones de camiones que se refrescan) y hay una pestaña «Rutas Nocturnas».
+  **No se leyó nada de eso** (mapa de Google y consulta interna: regla 6, D-69, D-71); queda como
+  pregunta para Miguel. Sin lectura nueva.
+- **Impacta:** R-03 fase 3, R-04, R-06 (`docs/COLA-NOCTURNA.md`), B4, B6 (D-72), `docs/PLAN.md`.
+- **Ajuste 1 (Miguel, 27 nov 2026, 5:22 pm), cambios a la maqueta antes de construir:**
+  1. **Autobús del mapa:** mismo estilo que el botón de paradas de arriba (camión en un mosaico
+     redondo), más premium. **Cambia Q-3** (camión de línea fino sin relleno) solo para el autobús del
+     mapa: el dibujo del camión sigue de línea y de un solo color, ahora dentro de su mosaico.
+  2. **Ficha de parada:** fuera el código de parada (P-3107); «parada 5 de 29» e «Ida» pasan a mini
+     iconos (5/29 y flecha de sentido); la insignia R1 se queda si hace falta (se valida). «Próximo
+     camión» se anuncia con una mini animación de un camión llegando y, junto, «≈ 20 min» grande.
+     «Sale un camión cada…, sin GPS» va dentro de «¿Cómo se calcula?». «¿Cómo se calcula?» y «¿Qué lo
+     mueve?» son textos de enlace chicos y discretos, no botones.
+  3. **Ficha del autobús:** «va al 69 % del recorrido» como barra de progreso con el camión encima;
+     «rumbo a la parada 21» como nota chica abajo; la explicación completa solo dentro de «¿Qué lo
+     mueve?»; el título «Autobús R1» se cambia por iconos.
+  4. **Calcula tu ruta:** indicaciones más compactas para que se vea la ruta recomendada; la ruta se
+     anuncia con más iconos; el siguiente camión con el mismo diseño de la ficha de parada.
+  5. **Lista de paradas de la ruta:** sin el encabezado repetido «Paradas en orden · 29» y sin códigos
+     de parada; línea vertical de paradas unidas (como el icono de «29 paradas») con el nombre de cada
+     una. «ESTIMADO · Nivel C» y su explicación pasan a enlaces («¿Cómo obtenemos el trazo?»).
+  6. **Versión web (computadora):** icono nuevo de la app; sin la barra verde de lado a lado: título en
+     una cápsula con su icono, la búsqueda «¿A dónde quieres ir?» y el botón de paradas en mostaza.
+  - **Lo que no se toca (lección 14):** primera pantalla en teléfono (D-53). El nombre visible sigue
+    siendo «SJDR Bus» (D-28). La palabra ESTIMADO se queda junto a cada tiempo y al autobús (regla 2) y
+    EJEMPLO junto a cada valor de muestra (regla 1), en chico; solo sus explicaciones pasan a enlaces.
+- **Ajuste 2 (Miguel, 27 nov 2026, 6:57 pm), últimos ajustes a la maqueta:**
+  1. «Puede variar de 0 a N min» sale de todas las pantallas y va dentro de «¿Cómo se calcula?». **Cambia el
+     criterio 4** («la espera va como rango» a la vista): en pantalla queda «≈ N min» con ESTIMADO; el rango, en la
+     explicación.
+  2. Ficha del autobús: en vez del % del recorrido, un visual de «va en la parada N de M»; sin textos ni nombres de
+     parada; los extremos de la barra dicen «Inicio» y «Fin».
+  3. Lista de paradas: se quedan los iconos grandes de inicio y fin; letra de los nombres y círculos 25 % más chicos
+     para ver más paradas con menos scroll.
+  4. Computadora: la barra «¿A dónde quieres ir?» 25 % más larga.
+- **Aprobada (Miguel, 27 nov 2026, 7:08 pm):** «TODO LO DEMÁS APROBADO», con el ajuste 2 aplicado. Maqueta
+  publicada (artefacto privado, versión 1795828720-d0a0). Siguiente: construir en `web/` hacia v0.9 por partes
+  (rutas punteadas → próximo camión → autobús → Calcula tu ruta → cabecera de computadora e icono), cada una
+  con su prueba en WebKit iPhone 13 y la primera pantalla en teléfono idéntica a v0.8 (D-53).
+- **Ajuste 3 (Miguel, 27 nov 2026, 8:00 pm), después de aprobar:**
+  1. Ficha del camión: además de «N/M», «Próxima parada: <nombre> · en ≈ N min ESTIMADO» (lo que tarda el camión
+     en llegar a su siguiente parada, del mismo cálculo que lo mueve).
+  2. Ficha de parada: el nombre de la parada con letra más chica.
+  3. Barra «¿A dónde quieres ir?»: letra un poco más chica donde no cabe (teléfonos angostos, como el Galaxy S9+ de
+     320 px). **Toca la primera pantalla de D-53 solo en teléfonos angostos**; a 390 px sigue idéntica a v0.8.
+  4. Se quita del mapa «21 de 29 paradas con punto · ESTIMADO»: pasa a «¿Cómo obtenemos el trazo?». En pantalla
+     quedan la leyenda general y ESTIMADO junto al camión y al trazo del panel (D-52).
+- **Ajuste 4 (Miguel, 27 nov 2026, 8:39 pm), pendiente de construir en la maqueta (chat siguiente):**
+  1. Ficha del camión en tránsito: no le convence «20/29» con barra. Pide algo más premium y compacto, **del mismo
+     tamaño que la ficha de parada** (su referencia), para que luzca la ruta en el mapa. Idea suya: un camión que
+     parpadea o late para indicar que va en movimiento, y el texto («Próxima parada … en ≈ N min») al lado, no abajo.
+     Pidió que Claude lo use como usuario y proponga el visual que mejor quede con el look and feel.
+  2. «Así funciona» (bienvenida): los pasos 1, 2 y 3 con tonos distintos, en transición de progreso del 1 al 3.
+  3. Dato de unidades (R1): «hay días que son 4, pero mayormente son 5» camiones al día (promedio del último mes, dicho
+     como ejemplo de lo que vería un usuario). **Antes de usarlo como DATO, confirmar con Miguel** que es real y de la
+     R1 (fuente y fecha, regla 1); mientras, sigue EJEMPLO. El estimador ya usa «unidades» en la frecuencia.
+  - **Dato real (Miguel, 27 nov 2026, 8:54 pm):** la R1 trabaja **5 camiones al día (hay días con 4)**, promedio del
+    último mes. Entra como DATO en `docs/maquetas/integral/datos/config.js` (U-001, unidades = 5, fuente Miguel, nota «hay
+    días con 4»). Las demás rutas siguen POR CAPTURAR o EJEMPLO hasta que Miguel consiga su dato; las otras casillas
+    de la R1 (vueltas, horario, duración) siguen EJEMPLO, así que su tiempo sigue diciendo EJEMPLO.
+- **Ajuste 4 aprobado (Miguel, 27 nov 2026, 9:31 pm):** «Sí, apruebo». Maqueta final: artefacto versión
+  1795836250-d62e, commit b2b3d4e. Sigue construir en `web/` hacia v0.9.
+  Dudas abiertas del ajuste 1 que no frenan: el «5» duplicado en la ficha, el nombre «SJDR Bus» en la cápsula y
+  «Ida/Vuelta» contra «IDA/REGRESO» en Calcula.
+
+## D-78 · Prueba de usuario en una matriz de teléfonos: iPhone y Android (27 nov 2026)
+- **Pregunta de Miguel (7:22 pm):** «¿Por qué iPhone 13? ¿Qué pasa con los usuarios de Android?… si se puede de
+  manera sencilla, lo dejamos como estándar en esta app y luego lo replicamos a otras».
+- **Por qué era iPhone 13:** la prueba nació con la lección 5 (la bitácora y la página de campo fallaron en el iPhone
+  de Miguel): se eligió el motor de Safari (WebKit) y el perfil «iPhone 13» de Playwright (390×664 visibles), tamaño
+  típico de iPhone. Android usa otro motor (Chromium, el de Chrome) y otros tamaños: no estaba cubierto.
+- **Decisión (Miguel, 7:22 pm):** la prueba de usuario corre en 6 teléfonos, cada uno con el motor de su
+  sistema y una segunda pasada a 320 px: iPhone 13 (390×664), iPhone 17 (402×681), iPhone 17 Pro Max (440×763),
+  Pixel 7 (412×839), Galaxy S24 (360×780) y Galaxy S9+ (320×658, el más angosto). Tamaños: perfiles de Playwright.
+  Comando: `bash docs/evidencia/d77/probar-telefonos.sh`; un teléfono: `DISPOSITIVO="Pixel 7" node docs/evidencia/d77/probar-iphone.mjs`.
+- **Límite (dicho):** es emulación (motor y tamaño reales, no el teléfono físico): no ve teclados, barras del
+  navegador que se esconden, ni la letra de cada marca. La prueba en el teléfono de Miguel sigue siendo la final.
+- **Primer resultado:** los 6 pasaban 14 de 15; la única falla, igual en todos, era a 320 px (Calcula: el siguiente
+  camión 2 px bajo el borde). Arreglo: pasos de Calcula más juntos a ≤ 340 px.
+- **Impacta:** construcción en `web/` (v0.9): toda pantalla nueva se prueba en la matriz antes del PR. Para otros
+  proyectos: propuesta para Second Brain (no se sube a `standards.md` sin el sí de Miguel).
+
+## D-79 · 27 nov 2026 · «Tu parada más cercana» en la primera pantalla, tipo tablero de aeropuerto · APROBADA (Miguel, 27 nov, 10:45 pm) y construida en v0.9 (PR 12, sin integrar)
+- **Idea de Miguel (9:51 pm):** al abrir la app, abajo del buscador, una cápsula con la parada más cercana a la
+  ubicación del usuario, los metros y minutos caminando, y las siguientes 2 rutas que pasan con su tiempo; que se
+  actualice sola, con aparición escalonada (filas que entran en tiempos distintos, como tablero de aeropuerto), premium,
+  sin tapar la ruta del mapa, en vertical y en horizontal. Referencia: captura de una app externa de un amigo (solo
+  como idea de información; no se copia su diseño). Claude decide dónde va (pestaña aparte solo si no cabe).
+- **Propuesta de Claude (sin construir):** cápsula plegada bajo «¿A dónde quieres ir?» con una línea («parada · 150 m ·
+  R14 ≈ 3 min ESTIMADO»); al tocarla se abre el tablero con 2 rutas que entran escalonadas y se reordenan cada 15 s.
+  En horizontal va como tarjeta en la esquina, sin tapar la ruta.
+- **Reglas que la limitan:**
+  - Nunca dice EN VIVO, solo ESTIMADO (regla 2). Se siente viva por el movimiento, no por la palabra.
+  - Solo aparece si el usuario ya dio su ubicación; si no, «Activa tu ubicación» y no se pregunta sola al abrir.
+  - Rutas sin datos: «dato por capturar», sin número. Hoy solo 001, 011 y 014 tienen valores.
+  - Toca la primera pantalla aprobada (D-53): necesita maqueta y el sí de Miguel (D-54).
+  - Animación sin salto (lección 5).
+- **Dónde se trabaja:** en el chat siguiente, como maqueta (Fase A), antes de construir; luego entra a v0.9 junto con lo
+  ya aprobado.
+- **Maqueta (27 nov 2026, commit 2b57f7b):** `docs/maquetas/integral/modulos/cercana.js` y `cercana.css`; evidencia en
+  `docs/evidencia/d79/` (prueba de usuario 45 de 45 en iPhone 13 y Pixel 7; matriz D-78 6 de 6; con defecto puesto
+  fallan 3 y 4 de 45; animación sin salto, 0 bytes). Artefacto versión 1795841026-e21c.
+- **APROBADA (Miguel, 27 nov 2026, 10:45 pm):** «Sí, apruebo D-79», tal como está la propuesta: pastilla «Activa tu
+  ubicación» sin ubicación (no se pregunta sola); con ubicación, cápsula de lado a lado y el zoom y «mi ubicación» bajan lo
+  que mide; el nombre de la parada se corta en la cápsula plegada y va completo en el tablero (ver «Corrección» abajo); horizontal en esquina;
+  computadora bajo la cabecera. Alternativas A (sin pastilla), B (siempre abierto) y C (columna lateral): **no**.
+  **Cambia D-53 en teléfono**: la primera pantalla suma la pastilla; lo demás, idéntico a v0.8. Entra a v0.9 como parte 7.
+- **Corrección del orquestador (28 nov 2026):** «completo en el tablero» lo escribió Claude al pedir el sí y era falso: la
+  maqueta también lo cortaba. v0.9 lo construye en 2 renglones (H-16), como se le dijo a Miguel. Queda por confirmar con él.
+
+## D-80 · Revisión final por un agente Fable antes del PR de v0.9 (27 nov 2026)
+- **Pedido de Miguel (9:59 pm):** que el último evaluador, el que use la app de punta a punta y valide, sea un agente
+  con el modelo Fable (el más capaz). Una corrida larga (~2 h) haciéndose pasar por distintos usuarios, para encontrar
+  fallas que nosotros no vemos.
+- **Cómo (Fase C del chat que construye v0.9):** al terminar la construcción y con la puerta de calidad en verde, el
+  orquestador lanza **un** subagente con `model: fable`.
+  - **Personas, al menos 8:** adulto mayor con letra grande, estudiante con prisa, usuario sin ubicación, Android
+    angosto (Galaxy S9+), iPhone grande, computadora, teléfono horizontal y ruta sin datos.
+  - **Cómo las recorre:** las 6 de la matriz D-78, más las que proponga, solo con toques y escribiendo como usuario.
+    Que intente romperla (toques rápidos, girar el teléfono, volver atrás, sin red).
+  - **Qué puede y qué no:** solo lee el código de la app y escribe en `docs/evidencia/v09-fable/` (guiones, capturas y
+    reporte). **No arregla nada.**
+  - **Tope:** 2 horas o lo que termine primero.
+- **Entrega:** lista de hallazgos ordenada por gravedad (tipo Pareto), cada uno con su captura y sus pasos para
+  repetirlo. El orquestador los corrige; Fable vuelve a probar solo lo corregido. Lo que no se corrija se le presenta
+  a Miguel antes del PR.
+- **Costo:** $0. Usa el límite semanal de Fable del plan Pro (iba en 3 % el 27 nov), no dinero.
+- **Analogía de Miguel (10:03 pm):** es un auditor de tercera parte, como el de una casa certificadora que audita
+  ISO 9001 o IATF 16949 en una planta automotriz: no construyó la app, la audita con evidencia y emite hallazgos.
+- **Resultado (28 nov 2026, de las 2:17 a las 5:44 am):** auditoría de c75ebc7 (v0.9 construida): 1 crítico, 5 mayores,
+  10 menores, 12 observaciones (`docs/evidencia/v09-fable/reporte.md`). El crítico, H-01: «≈ 0 min» en el 2 % de los
+  momentos del día (las pruebas del equipo usaban solo las 11:55). Tres rondas de corrección (d7180ab…dcaa431) y tres
+  confirmaciones de Fable (`re-auditoria.md`, `-2.md`, `-3.md`): **de los 19 puntos mandados a corregir, 18 cerrados y H-10 a
+  medias a propósito** (H-13 y H-14 se corrigieron solo en parte, por decisión de alcance); registro por hallazgo en `docs/evidencia/v09/correcciones-fable.md`. Puerta de calidad TODO PASÓ (navegador 265
+  de 265), matriz D-78 6 de 6, primera pantalla a 390 px 0 px fuera de la pastilla de D-79.
+  - **Alcance real (corrección del orquestador, 28 nov 2026):** Fable recorrió cada persona en 1 o 2 equipos y la matriz de 6
+    teléfonos aparte; no las 8 personas en los 6 teléfonos que pedía D-80. Usó 43 min de las 2 h. De las pruebas nuevas de
+    las correcciones, varias son «guarda» y pasaban también con el código anterior (p. ej. 25 de 27 fallaban en el grupo A,
+    18 de 23 en el B, 4 de 18 en la tercera ronda); el registro está en `correcciones-fable.md`.
+  - **Retirado en la parte 5 sin preguntarle a Miguel:** se borraron `d56f2.spec.mjs` y `d57.spec.mjs`, y con ellas salió de la
+    app lo que vigilaban y la maqueta de Calcula ya no trae: los repetidos con su distancia al Centro y la parada más
+    cercana al destino (D-56 fase 2, D-57). Se adaptaron además 11 archivos de pruebas viejas. **Pregunta para Miguel.**
+  - Una corrección se revirtió por chocar con lo aprobado (lección 14): el pie legal se había puesto bajo el menú; la regla
+    6 pide la atribución de OSM visible, así que volvió encima. Solo quedó que sus enlaces abren en otra pestaña.
+  - **Para Miguel, antes del PR** (no se tocaron): H-11 (recargar o «atrás» borran lo elegido), titular «Dato por
+    capturar: unidades, vueltas…» de las 39 rutas (H-13), seguimiento continuo de la ubicación (H-14), pie legal encima del
+    menú (H-10), O-11 (pellizco bloqueado, D-59), O-R1 (a 260 px la cápsula no dice qué parada), a 260×443 el aviso «Ver
+    detalle» se aparta (se llega por ☰), filas de la lista a 36 px, la leyenda «Tu ubicación no sale del teléfono», la
+    salida vacía de Calcula, el centrado con permiso ya concedido, y O-02, O-03, O-04, O-06, O-08, O-12.
+  - Recorridos completos de Fable (~70 MB de capturas) en `referencias/v09-fable-recorrido/` (fuera de git).
+
+## D-81 · 28 nov 2026 · Calcula tu ruta: recuperar lo que v0.9 perdió de D-56 fase 2 · APROBADA (Miguel, 28 nov, 9:54 pm) y construida (PR 12, sin integrar)
+- **Origen (Miguel, 8:31 pm):** no integra el PR 12 todavía; pidió ver cómo se veía y cómo queda Calcula sin lo que vigilaban
+  `d56f2.spec.mjs` y `d57.spec.mjs`. Auto-fix del PR: **no**. **Regla de Miguel (8:31 pm): desde hoy no se borra ninguna prueba
+  sin su sí** (se aplica también a quitar casos dentro de una prueba; lección 20).
+- **Comparación (solo lectura, datos del 28 nov):** tu parada más cercana (D-57) sí la sustituye D-79. La parada del destino
+  (solo D-56 f2, no D-57: corrige D-80) la sustituye en parte: con ruta directa mejora; sin ruta directa se perdió su nombre y el
+  toque. Los repetidos con distancia no los sustituye nada (8 nombres, 20 lugares; la fila más lejana salía primero).
+  Además se perdió, sin decírselo: «Cancelar», «Ver 5 más», el aviso sin resultados y «usar mi ubicación» al elegir la salida;
+  «Rutas que empiezan o terminan cerca» y el nombre del lugar en las etiquetas del mapa.
+- **Miguel (8:35 pm): «Sí, haz la maqueta».** `docs/maquetas/d81/` (D-54): compila la app v0.9 sustituyendo `calcula.ts` y
+  `calcula-plan.ts`; **`web/` no cambia**. Diferencias contra v0.9 (lección 14), solo estas tres:
+  1. Repetidos con «· a N del Centro» o «· a N de ti», el más cercano primero (también al elegir la salida).
+  2. «¿Desde dónde sales?»: × para cancelar (regresa la salida y el resultado), «Ver 5 más · quedan N», aviso sin resultados y
+     «Usar mi ubicación» (en v0.8 decía «Buscar mi parada más cercana»).
+  3. Sin ruta directa: la frase de la parada del destino pasa a ser un botón terracota con su nombre; al tocarlo se cierra el
+     menú (en teléfono), el mapa va a la parada, marcada con un punto, y abre su ficha. Sale de las paradas de las rutas
+     (D-77), no de las 49 de OSM de antes.
+- **No se recupera (como recomendó Claude):** la cadena completa que Miguel llamó confusa en D-72 A, «Rutas que empiezan o
+  terminan cerca» y los nombres en las etiquetas.
+- **Evidencia:** `docs/maquetas/d81/probar.mjs`: 100 de 100 (6 teléfonos de D-78, 320, 1024, 1280 y 844×390 acostado). Contra v0.9
+  (lección 15) fallan 9 de 10 pasos por equipo; el décimo es guarda. Defectos de la primera maqueta vistos en las capturas y
+  corregidos: la ficha quedaba bajo el zoom a 320 px (la prueba no lo medía; ahora mide 9 puntos y toca su ×), letra oscura en
+  «Usar mi ubicación» y la × encima del borde del campo.
+- **Visto, sin tocar (ya era así en v0.9):** en computadora el encuadre no descuenta el menú y tapa el destino; el ícono del
+  círculo de ubicación de Calcula sale oscuro sobre verde; a 320 px la parada del destino queda abajo del aviso.
+- **Página para revisarla (privada):** https://claude.ai/artifact/Aiuph76U62q1YpFJ9tXZRT
+- **APROBADA con un ajuste (Miguel, 28 nov, 9:54 pm):** «todo lo demás me encantó»; el aviso «Sin ruta directa con los datos de hoy»
+  ocupaba mucho: que solo se vea el título con «Ver más», y la explicación completa se despliegue y se repliegue. Hecho en la
+  maqueta (`sin-directa-desplegado-*.jpg`): nace plegado (2 renglones, ~51 px a 390), y así la parada del destino se ve a 320 px.
+- **Construida en `web/` (28 nov):** `calcula.ts`, `calcula-plan.ts`, `main.ts` (`verEnMapa`) y `estilos.css` (solo se agregan
+  líneas). Pruebas nuevas `pruebas-navegador/v09-d81.spec.mjs` (20). **Ninguna prueba vieja se tocó ni se borró.**
+  - Puerta de calidad TODO PASÓ (navegador 285 de 285); matriz D-78 6 de 6; prueba de usuario D-81 sobre la app construida 100 de
+    100; primera pantalla a 390 px idéntica byte por byte a la de antes de D-81.
+  - Validación (lecciones 15 y 17, compilación en código 0 cada vez): 15 defectos distintos (17 corridas), 14 atrapados (`validacion-salida.txt`).
+    El que no, D81-13 (no esperar al acercamiento), lo rescata la segunda barrera: son dos para la misma falla.
+  - **Dos defectos encontrados y corregidos en el camino:** (1) la prueba vieja p5-g detuvo el botón nuevo porque usaba la clase
+    de «Tu parada»; se corrigió el código, no la prueba. (2) En una corrida (1 de 100) la ficha quedó fuera de la pantalla en el
+    iPhone 17 Pro Max; no se repitió en 85 intentos, pero la misma clase de carrera (lección 16) sí se provocó con un
+    acercamiento en curso (fallaban 2 de 3) y con el mapa mal medido (1 de 1). Arreglado; 80 de 80 en repeticiones. La causa
+    exacta de ese caso del iPhone queda [sin verificar].
+  - Una corrida de la puerta falló por espera agotada (35 s) con la Mac saturada (carga de 70); sola pasó 25 de 25 y la puerta
+    repetida pasó completa.
+- **Estado:** APROBADA Y CONSTRUIDA; subida al PR 12 (último commit e6cfa17, 29 nov). Falta que «verificar» pase en GitHub y que Miguel integre.
+- **«verificar» en rojo en GitHub (diagnóstico del 2 dic 2026, `docs/evidencia/v09-github/diagnostico.md`):** con e6cfa17 las
+  pruebas de node pasan (243, 0 fallas: la causa vieja de la descripción del PR ya la había arreglado b618dc9) y fallan 5 de
+  navegador, no 3: p6-e a 320 y 375 px, p2-i a 320×658 y fd-01 a 240×520 con y sin ubicación. Reproducidas en la Mac con Linux en
+  Docker (`correr-en-linux.sh`): con la letra de GitHub (DejaVu Sans) fallan las mismas 5 con los mismos números; sin ella pasan.
+  p6-e y fd-01 son defectos reales de la app con letra más ancha; p2-i es defecto de la prueba (la hora congelada detiene la
+  animación del mapa de Leaflet). Arreglos: esperan el sí de Miguel.
+
+## D-82 · 2 dic 2026 · Datos de choferes: el chofer y la tarjeta de despacho como fuente nueva del estimador · PROPUESTA (sin construir)
+- **Origen (Miguel, arranque del 2 dic, 4:04 pm):** los choferes le dieron datos reales: recorridos de ida y vuelta, salidas al
+  día y minutos de ida y de vuelta. Fotos de 4 tarjetas de despacho (rutas 2, 11, 24 y 43, más un rol del día) guardadas por el
+  chat de v0.9 en `referencias/choferes/2026-12-02/` (fuera de git, D-07), con `LECTURA.md`: lectura POR CONFIRMAR y huellas
+  sha256. La R1 se dio de palabra («11 al día»), sin tarjeta.
+- **Respuestas de Miguel (2 dic, entre 4:27 y 4:34 pm):** las rutas son R24, R11, R2 y R43. «10 al día» en la R24 = «hay 10
+  camiones de la ruta 24, que cada uno sale cada 10 min».
+- **No cuadra (estándar 12, se pregunta antes de construir):**
+  1. R24: 10 camiones con salidas cada 10 min dan una vuelta completa de 100 min (camiones = vuelta ÷ intervalo); la tarjeta
+     del camión 4 muestra salidas cada 70 min. O son 7 camiones, o el intervalo es de 7 min, o la tarjeta es de otra variante.
+  2. R1: «11 al día» contra unidades = 5 (DATO de Miguel, 27 nov, «hay días con 4»). Si 11 son camiones, choca con el dato.
+  3. R24: la tarjeta habla de Mercado Oriente y Floresta; en los datos hay U-024 (Praderas del Sol – Centro) y U-024C (Las
+     Torres – Central). Miguel dijo R24: falta confirmar que la tarjeta es de esa.
+  4. Rutas 2 y 11: las duraciones de la tarjeta son casi el doble de las de Moovit (R2: ida 64–72 min contra 30; R11: 57–66 contra
+     41). Pueden ser terminales distintas: no se mezclan sin entenderlo.
+- **Propuesta (a) · fuente nueva «CHOFER» / «TARJETA DEL OPERADOR»:** un valor del estimador lleva `tipo: "DATO"` con
+  `fuente: "Tarjeta de despacho del operador (foto)"` o `"Chofer (de palabra)"`, la fecha y la huella sha256 de la foto. Sin
+  nombres de choferes, sin números de camión y sin fotos en el repositorio. En la pantalla sigue diciendo ESTIMADO (regla 2): es un
+  horario programado, no una posición GPS. Lo de palabra entra solo si cuadra con una tarjeta o con campo; si no, queda como nota.
+- **Propuesta (b) · plantilla de captura, una por ruta y por sentido** (insumos de `datos/estimador/config.json`, regla 10: un
+  sentido nunca toma el dato del otro):
+  | Campo | Ejemplo R11 (lectura POR CONFIRMAR) | Va a |
+  |---|---|---|
+  | ruta, sentido y terminal de salida | U-011 · IDA · la terminal de su lista oficial | qué sentido es |
+  | unidades (camiones al día) | rol del día o chofer | `unidades` |
+  | vueltas de cada camión | 6 (renglones de la tarjeta) | `vueltas_dia` |
+  | primera salida y último viaje | 06:00 · 21:50 | `horario` |
+  | minutos de la ida / de la vuelta, por franja | 57 · 66 (mañana), 71 (tarde) | `IDA` / `REGRESO` `duracion_min` |
+  | fuente, fecha, huella de la foto | tarjeta · 2 dic 2026 · sha256 | trazabilidad |
+  Revisión automática al capturar: camiones × intervalo ≈ vuelta completa, con tolerancia; si no cuadra, el dato queda POR VERIFICAR.
+- **Propuesta (c) · cómo se cargan los recorridos:** cada punto de control de la tarjeta (Módulo, Intra, KCM, Corral de la
+  Vaca…) se liga a una parada de la lista oficial de ese sentido o queda POR VERIFICAR; nunca se ubica a ojo (lección 4). Hoy
+  ninguno está en nuestros datos (0 coincidencias, lectura del 2 dic). Al repositorio entran solo las cifras derivadas (duraciones
+  por tramo entre puntos de control, intervalo, vueltas) en un archivo de fuentes con su huella; las fotos se quedan en
+  `referencias/`. Con dos o más tarjetas de la misma ruta se toma la mediana y se guarda el rango.
+- **Estado:** PROPUESTA. Antes de construir: respuestas de Miguel a los 4 puntos que no cuadran y a las preguntas de `LECTURA.md`.
+- **Respuestas de Miguel (2 dic, 5:29 pm):**
+  - Lo de la R1 («11 al día») era un ejemplo: se ignora. Solo hay datos de R24, R2, R11 y R43. **Se empieza por la R24**; si su
+    configuración funciona, se hacen las otras y Miguel va pidiendo el resto de los datos.
+  - R24 = la R24. IDA: Mercado Oriente → Retorno → Sale Floresta → Mercado Oriente → KMC (Kimberly Clark) → Guerrero → 5 de Mayo.
+    REGRESO: 5 de Mayo → Juárez → Intra (Av. Universidad) → Mercado Oriente → Retorno → Sale Floresta. Miguel leyó 45 min de ida y
+    38 de vuelta.
+- **Corrección de Claude (lectura de la foto):** el regreso son 25 min, no 38. Los 13 min de Mercado Oriente a Sale Floresta son el
+  principio de la ida siguiente; contados en los dos sentidos, la suma da 83 y la tarjeta sale cada 70 (45 + 25 = 70). Queda POR
+  CONFIRMAR con Miguel.
+- **Hoja de captura de la R24:** `docs/gestiones/choferes/captura-R24.md`, con lo que ya sale de la tarjeta, las 7 preguntas para el
+  chofer, la revisión camiones × intervalo ≈ 70 min y la vista previa de cómo quedaría en la app (sin aplicar). Sigue abierto: 10
+  camiones cada 10 min no cuadra con la vuelta de 70 min.
+
+## D-83 · 2 dic 2026 · Cierre de v0.9 en GitHub: arreglos de las 5 fallas con la letra de Linux · APROBADA (p2-i, y la maqueta el 2 dic a las 5:29 pm) y construida
+- **Diagnóstico:** `docs/evidencia/v09-github/diagnostico.md` (ver D-81, «verificar» en rojo).
+- **Decisiones de Miguel (2 dic, entre 4:27 y 4:34 pm):**
+  1. Búsqueda y ficha: **«acomodar si no cabe»**, con maqueta primero (D-54) y sin tocar pruebas.
+  2. p2-i: **cambiar solo p2-i** para que corra con el reloj andando (lección 20: con su sí).
+- **Hecho con el sí de p2-i:** p2-i corre con el reloj andando. Al hacerlo salió un **defecto real escondido** por la hora
+  congelada: con el teléfono acostado, al tocar una parada, el mapa la empujaba 154 px hacia arriba, bajo la barra (en la Mac y en
+  Linux). Arreglo en `asegurarVisible` (`web/src/main.ts`): acostado, la parada se acomoda a la derecha de la ficha, como ya se
+  hacía con el camión (D-80 H-12). Es arreglo de defecto contra lo aprobado («la parada elegida nunca queda bajo la barra»), no
+  cambio de diseño.
+  - Prueba nueva `pruebas-navegador/v09-cierre.spec.mjs` (c-01, 3 tamaños): arrastra el mapa para dejar la parada donde abrirá la
+    ficha y revisa que el mapa la recorra. Ninguna prueba se borró; p2-i solo cambió su reloj.
+  - Validación con el defecto puesto (`validar-defectos.sh`, compilación OK en cada corrida, `validacion-mac.txt`): sin defecto, 7
+    de 7; mapa parado sin recorrer, fallan 2; el defecto de v0.9, fallan 2 (c-01 y p2-i acostado); acostado sin recorrer, falla 1.
+    p2-i parado es «guarda»: con el mapa sin recorrer también pasa (la parada ya se veía).
+- **Maqueta `docs/maquetas/d83/` (búsqueda y ficha, `web/` sin cambios):** solo actúa cuando el texto no cabe.
+  1. «¿A dónde quieres ir?» pasa a 2 renglones repartidos parejo (máximo 2; a 240 px el final se corta con «…», como ya se cortaba).
+  2. En la ficha, «≈ 12 min» baja de tamaño (44 → 36 → 30 px) en vez de bajar de renglón; ESTIMADO queda a la vista (regla 2).
+  - Diferencias contra v0.9 (lección 14), medidas píxel por píxel: en la Mac, 0 px a 320, 375, 390, 844×390 y 1280; la única
+    diferencia es la búsqueda a 240 px («¿A dónde» cortado → «¿A / dónd…»). En Linux cambian solo la búsqueda (240, 320 y 375 px)
+    y la ficha a 240×520.
+  - Pruebas sobre la maqueta: p6-e, fd-01, la parte 2 y c-01, 49 de 49 en la Mac y 49 de 49 en Linux con la letra de GitHub.
+  - Capturas: `docs/maquetas/d83/capturas/` (tableros `1-busqueda-letra-ancha.png` y `2-ficha-240-letra-ancha.png`).
+- **Maqueta APROBADA (Miguel, 2 dic, 5:29 pm): «Sí, apruebo».** Construida en `web/`: `web/src/acomodo.ts` (nuevo), `estilos.css`
+  (solo se agregan líneas al final) y una línea en `main.ts`. Única diferencia con la maqueta: el tamaño menor no se aplica a
+  «Llegando», que ya es más chico (si no, crecería). La app construida es igual a la maqueta píxel por píxel (0 px en los 12
+  tamaños) y, en la Mac, igual a v0.9 salvo la búsqueda a 240 px.
+- **fb-09 (falla previa a D-83, intermitente en Linux):** la prueba pedía «0 ms entre toques» y con la máquina cargada los toques
+  llegaban a 124 ms; la guarda de la app (120 ms) los tomaba, con razón, como dos toques. **Miguel aprobó cambiar la prueba (2 dic,
+  7:40 pm: «Sí, cambia fb-09», lección 20):** mide el tiempo real entre los dos clics y repite el par si llegó más de 40 ms después
+  de la pausa pedida. Validada con el defecto puesto: sin guarda, guarda de 10 ms y de 40 ms, 3 de 3 fallan cada una. Detalle en
+  `docs/evidencia/v09-github/diagnostico.md`.
+- **Puerta completa (2 dic, 8:10 pm):** Mac 298 de 298 y Linux con la letra de GitHub 298 de 298 (`docs/evidencia/v09-github/`
+  `verificar-mac-final.txt` y `linux-final.txt`). **Falta:** push con el permiso de Miguel y GitHub en verde.

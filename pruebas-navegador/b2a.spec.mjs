@@ -12,6 +12,12 @@ const { rutas } = leerDatos('rutas.json');
 const { paradas } = leerDatos('paradas.json');
 const soloInventario = rutas.find((r) => r.grupo === 'solo-inventario');
 const r001 = rutas.find((r) => r.route_id === 'U-001');
+// v0.9 (D-77): paradas y trazo salen de datos/trazos.json (oficial por sentido, D-71); duración y horario, de la
+// configuración del estimador con su tipo (POR CAPTURAR / EJEMPLO / DATO).
+const trazos = leerDatos('trazos.json');
+const estimador = leerDatos('estimador.json').rutas;
+const paradasDe = (id, k) => trazos.rutas.find((r) => r.route_id === id).sentidos[k].paradas.length;
+const duracionDe = (id, k) => estimador[id][k].duracion_min.valor;
 
 async function captura(page, nombre) {
   if (CAPTURAS) await page.screenshot({ path: `docs/evidencia/b2a/${nombre}.jpg`, type: 'jpeg', quality: 80 });
@@ -94,19 +100,21 @@ test('áreas táctiles de al menos 44 px y tarjetas operables con teclado', asyn
   await expect(page.locator('input[name="sentido"][value="vuelta"]')).toBeChecked();
 });
 
-test('detalle por sentido: la 001 vuelta 23 paradas / 16 min y la ida sus propias cifras', async ({ page }) => {
+test('detalle por sentido: la 001 trae las paradas y la duración de CADA sentido (regla 10)', async ({ page }) => {
   await elegirRuta(page, 'U-001');
   const detalle = page.locator('#detalle');
-  await expect(detalle).toContainText(String(r001.sentidos.ida.paradas));
-  await expect(detalle).toContainText(`${r001.sentidos.ida.duracion_min} min`);
-  await expect(detalle).toContainText('Nivel C');
+  await expect(detalle.locator('.fila-paradas .valor')).toHaveText(String(paradasDe('U-001', 'IDA')));
+  await expect(detalle).toContainText(`${duracionDe('U-001', 'IDA')} min`);
+  await expect(detalle.locator('.fila-duracion .etiqueta')).toHaveText('EJEMPLO');
+  await expect(detalle).toContainText('Trazo ESTIMADO');
   // D-52: sin fuentes en pantalla (siguen en los datos); leyenda general abajo.
   await expect(detalle).not.toContainText('Moovit');
   await expect(page.locator('#pie')).toContainText('datos en proceso de validación');
   await sentido(page, 1);
-  await expect(detalle).toContainText('23');
-  await expect(detalle).toContainText('16 min');
-  await expect(detalle).not.toContainText(`${r001.sentidos.ida.duracion_min} min`);
+  await expect(detalle.locator('.fila-paradas .valor')).toHaveText(String(paradasDe('U-001', 'REGRESO')));
+  await expect(detalle).toContainText(`${duracionDe('U-001', 'REGRESO')} min`);
+  expect(paradasDe('U-001', 'IDA'), 'los dos sentidos no repiten su conteo').not.toBe(paradasDe('U-001', 'REGRESO'));
+  await expect(detalle).not.toContainText(`${duracionDe('U-001', 'IDA')} min`);
   // Encabezado: insignia R1 y nombre; nunca «Ruta 001» (D-53, 6:23 pm).
   await expect(page.locator('#encabezado-ruta .camion')).toHaveText('R1');
   await expect(page.locator('#encabezado-ruta .enc-nombre')).toHaveText(r001.nombre);
@@ -116,29 +124,35 @@ test('detalle por sentido: la 001 vuelta 23 paradas / 16 min y la ida sus propia
     const caja = await page.locator(sel).boundingBox();
     expect(Math.min(caja.width, caja.height), `${sel} mide al menos 44 px`).toBeGreaterThanOrEqual(44);
   }
-  await expect(page.locator('#detalle dd').filter({ hasText: '16 min' })).toBeInViewport();
+  await expect(page.locator('#detalle dd').filter({ hasText: `${duracionDe('U-001', 'REGRESO')} min` })).toBeInViewport();
 });
 
-test('solo inventario: dice «en verificación» y no muestra ninguna cifra', async ({ page }) => {
+// v0.9 (D-77): antes «solo inventario: en verificación»; ahora toda ruta trae su lista oficial de paradas y lo que
+// no tiene dato dice «dato por capturar» (sin número) con su etiqueta POR CAPTURAR; nunca un minuto inventado.
+test('una ruta sin dato del estimador dice «dato por capturar» y no muestra ningún minuto ni horario', async ({ page }) => {
   await elegirRuta(page, soloInventario.route_id);
   const datos = page.locator('#detalle-datos');
-  await expect(datos).toContainText('en verificación');
-  await expect(datos.locator('.fila-paradas, .fila-duracion, .fila-horario')).toHaveCount(0);
-  expect(await datos.locator('dl').innerText()).not.toMatch(/\d/);
+  await expect(datos.locator('.fila-duracion')).toContainText('Duración: dato por capturar');
+  await expect(datos.locator('.fila-horario')).toContainText('Horario: dato por capturar');
+  await expect(datos.locator('.fila-duracion .etiqueta, .fila-horario .etiqueta')).toHaveText(['POR CAPTURAR', 'POR CAPTURAR']);
+  await expect(datos.locator('.fila-paradas .valor')).toHaveText(String(paradasDe(soloInventario.route_id, 'IDA')));
+  expect(await datos.locator('dl').innerText()).not.toMatch(/\d+ min|\d{2}:\d{2}/);
   await captura(page, '3-solo-inventario-390');
 });
 
-test('sin restos al cambiar de ruta, ni trazo en el mapa', async ({ page }) => {
+test('sin restos al cambiar de ruta, ni línea continua en el mapa', async ({ page }) => {
   await elegirRuta(page, 'U-001');
   await sentido(page, 1);
-  await expect(page.locator('#detalle')).toContainText('16 min');
+  await expect(page.locator('#detalle')).toContainText(`${duracionDe('U-001', 'REGRESO')} min`);
   await elegirRuta(page, soloInventario.route_id);
   const datos = page.locator('#detalle-datos');
-  await expect(datos.locator('.fila-paradas, .fila-duracion, .fila-horario')).toHaveCount(0);
+  await expect(datos.locator('.fila-duracion')).toContainText('dato por capturar');
   await expect(datos).not.toContainText('min');
   await expect(page.locator('#encabezado-ruta .camion')).toHaveText(insignia(soloInventario));
-  // Nivel C: ninguna línea dibujada en el mapa (regla 8).
-  await expect(page.locator('.leaflet-overlay-pane path')).toHaveCount(0);
+  // Nivel C: ninguna línea CONTINUA en el mapa (regla 8): todo lo dibujado es punteado y es el de ESTA ruta.
+  const lineas = await page.locator('.leaflet-overlay-pane path').evaluateAll((ps) => ps.map((p) => p.getAttribute('stroke-dasharray')));
+  for (const d of lineas) expect(d, 'línea punteada').toMatch(/\d/);
+  await expect(page.locator('.parada-num')).toHaveCount(trazos.rutas.find((r) => r.route_id === soloInventario.route_id).sentidos.IDA.paradas.filter((p) => p.lat != null).length);
   // «Cambiar ruta» vuelve a las tarjetas sin restos.
   await page.locator('#cambiar-ruta').click();
   await expect(page.locator('#ruta-elegida')).toBeHidden();
@@ -204,7 +218,7 @@ test.describe('teléfono con pantalla baja', () => {
 test.describe('computadora 1280 × 800', () => {
   test.use({ viewport: { width: 1280, height: 800 }, isMobile: false, hasTouch: false });
 
-  test('menú integrado: no tapa el mapa; el pie sigue a la vista', async ({ page }) => {
+  test('menú integrado: flota sobre el mapa sin recorrerlo; el pie sigue a la vista', async ({ page }) => {
     await expect(page.locator('.marca-barra')).toHaveText('SJDR Bus');
     await expect(page.locator('#hoja')).toHaveClass(/cerrada/);
     await elegirRuta(page, 'U-001');
@@ -212,7 +226,9 @@ test.describe('computadora 1280 × 800', () => {
     await expect(async () => {
       const hoja = await page.locator('#hoja').boundingBox();
       const mapa = await page.locator('#mapa').boundingBox();
-      expect(mapa.x, 'el mapa empieza donde termina el menú').toBeGreaterThanOrEqual(hoja.x + hoja.width - 1);
+      // v0.9 parte 6 (maqueta aprobada): el menú es una tarjeta flotante sobre el mapa; el mapa ya no se recorre.
+      expect(hoja.x, 'el menú flota a la izquierda, a 16 px del borde').toBe(16);
+      expect(mapa.x, 'el mapa llega completo, sin recorrerse').toBe(0);
       const seg = await page.locator('#segmento').boundingBox();
       expect(seg.x >= hoja.x && seg.x + seg.width <= hoja.x + hoja.width, 'el sentido va dentro del menú').toBe(true);
     }).toPass();

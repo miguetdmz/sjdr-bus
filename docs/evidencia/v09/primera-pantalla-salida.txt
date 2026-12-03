@@ -1,0 +1,2 @@
+bienvenida-cerrada: pastilla en x 10–181, y 70–110 (390×844); píxeles distintos FUERA de la caja + 40 px: 0; dentro: 17210; fuera de la caja sin margen (sombra): 10199; en los 3 círculos de «Así funciona» (ajuste 4.2): 0 → 0 FUERA: IDÉNTICA salvo la pastilla
+bienvenida-abierta: pastilla en x 10–181, y 70–110 (390×844); píxeles distintos FUERA de la caja + 40 px: 0; dentro: 17210; fuera de la caja sin margen (sombra): 10199; en los 3 círculos de «Así funciona» (ajuste 4.2): 2241 → 0 FUERA: IDÉNTICA salvo la pastilla

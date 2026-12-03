@@ -1,0 +1,77 @@
+# 03 · Calcula · iPhone 13 · 11:55
+
+== A · sin ubicación: destino «hospital» sin elegir salida
+  lista: SALES DE Elige de dónde sales ¿A DÓNDE QUIERES IR? Hospital General Inicio o fin de ruta · zona aproximada · POR VERIFICAR Hospital San José Clínica · OpenStreetMap IMSS Hospital General de Zona 3 Hospital · OpenStreetMap Fuentes y por qué es ESTIMADO
+  tras elegir destino SIN salida: SALES DE Elige de dónde sales ¿A DÓNDE QUIERES IR? Falta saber de dónde sales Toca el círculo de tu ubicación (solo si quieres darla) o elige otro lugar de salida. Fuentes y por qué es ESTIMADO
+   [A1] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por div#velo.velo
+   [A1] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por div#velo.velo
+   [A1] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por div#velo.velo
+   [A1] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por img#.
+   [A1] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 250×52 por h1#.nombre
+   [A1] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por div#velo.velo
+  tras «Usar mi ubicación» (negada): SALES DE Elige de dónde sales No diste permiso para usar tu ubicación. Puedes elegir otro lugar de salida. ¿A DÓNDE QUIERES IR? Falta saber de dónde sales Toca el círculo de tu ubicación (solo si quieres darla) o elige otro lugar de salida. Fuentes y por qué es ESTIMADO
+   [A2] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por div#velo.velo
+   [A2] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por div#velo.velo
+   [A2] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por div#velo.velo
+   [A2] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por img#.
+   [A2] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 250×52 por h1#.nombre
+   [A2] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por div#velo.velo
+  tras «Salgo de otro lugar»: ¿DESDE DÓNDE SALES? ¿A DÓNDE QUIERES IR? Falta saber de dónde sales Toca el círculo de tu ubicación (solo si quieres darla) o elige otro lugar de salida. Fuentes y por qué es ESTIMADO
+  lista salida: ¿DESDE DÓNDE SALES? Pedregoso Inicio o fin de ruta · zona aproximada · POR VERIFICAR Pedregoso 2ª Sección Inicio o fin de ruta · zona aproximada · POR VERIFICAR Mercado del Pedregoso Plaza comercial · OpenStreetMap Acuática Municipal Oriente Pedregoso Deportivo · OpenStreetMap INFONAVIT Pedregoso Colonia · OpenStreetMap ¿A DÓNDE QUIERES IR? Falta saber de dónde sales Toca el círculo de tu ubicación (solo si quieres darla) o elige otro lugar de salida. Fuentes y por qué es ESTIMADO
+  lugares de salida: 5
+  tras elegir salida: SALES DE Pedregoso ¿A DÓNDE QUIERES IR? DESTINO Hospital General ESTIMADO TU PARADA Labradorita-Arcilla a 70 m de Pedregoso, en línea recta · ESTIMADO Toca la parada para ver qué rutas pasan. INDICACIONES 1 Desde Pedregoso camina 70 m a tu parada · ≈ 1 min ESTIMADO 2 Ahí puedes tomar: R4 3 Elige una ruta para ver dónde bajarte y cuánto caminar. Fuentes y por qué es ESTIMADO
+   [A5] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por div#velo.velo
+   [A5] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por div#velo.velo
+   [A5] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por div#velo.velo
+   [A5] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por img#.
+   [A5] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 250×52 por h1#.nombre
+   [A5] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por div#velo.velo
+  rutas de la parada: RUTAS QUE PASAN POR ESTA PARADA R4 Col. Industrial Nuevo San Juan – Centro REGRESO · hacia Eje Norte Sur-Oriente 2 Te deja a 380 m de tu destino Ver 1 ruta que pasa aquí sin acercarte a tu destino
+   [A6] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por div#velo.velo
+   [A6] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por div#velo.velo
+   [A6] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por div#velo.velo
+   [A6] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por img#.
+   [A6] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 250×52 por h1#.nombre
+   [A6] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por div#velo.velo
+   ruta 0: «R4 Col. Industrial Nuevo San Juan – Centro REGRESO · hacia Eje Norte Sur-Oriente 2 Te deja a 380 m de tu destino» clase=calc-ruta
+  ► ruta «R4 Col. Industrial Nuevo San J»: SALES DE Pedregoso ¿A DÓNDE QUIERES IR? DESTINO Hospital General ESTIMADO TU PARADA Labradorita-Arcilla a 70 m de Pedregoso, en línea recta · ESTIMADO INDICACIONES 1 Desde Pedregoso camina 70 m a tu parada · ≈ 1 min ESTIMADO 2 Toma la R4 3 Bájate en Durango-Av. México · 5 paradas 4 Camina 380 m a Hospital General · ≈ 5 minESTIMADO R4 Vuelta 32 paradas 450 m ESTIMADO Dato por capturar: unidades, vueltas al día, horario de servicio, duración de IDA, duración de REGRESO Ver en el mapa Sentido REGRESO Paradas de este sentido 32 (LISTA OFICIAL) Duración del recorrido dato por capturar Horario de servicio dato por capturar Unidades dato por capturar Vueltas al día dato por capturar Fuentes y por qué es ESTIMADO
+   [A7-0] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por div#velo.velo
+   [A7-0] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por div#velo.velo
+   [A7-0] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por div#velo.velo
+   [A7-0] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por img#.
+   [A7-0] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 250×52 por h1#.nombre
+   [A7-0] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por div#velo.velo
+   [A7-0] TAPADO button.calc-redondo «Usar mi ubicación» 52×52 por div#.hoja-cabeza
+   [A7-0] TAPADO button.calc-redondo.borde «Salgo de otro lugar» 52×52 por div#.hoja-cabeza
+  «Ver en el mapa»: DestinoTu paradaBájate 1 2 5 8 9 10 11 12 13 14 15 16 18 19 20 21 22 23 24 25 26 27 28 30 31 32 + − ¿A dónde quieres ir? 20 LABRADORITA-ARCILLA 20/32 R4 Dato por capturar: unidades, vueltas al día, horario de servicio, duración de IDA, duración de REGRESO No hay número hasta tener el dato: no se inventa. ¿Cómo se calcula? ¿Qué lo mueve? Iniciativa ciudadana independiente · no oficial · datos en proceso de validación · Leaflet | © colaboradores de OpenStreetMap Activa tu ubicación
+   [A8] TAPADO div.leaflet-marker-icon.parada-num.leaflet-zoom-animated.leaflet-inter «16» 44×44 por button#cercana-pill.cn-pill
+   [A8] CHICO button#cercana-pill.cn-pill «Activa tu ubicación» 171×40
+  al volver a Calcula: SALES DE Pedregoso ¿A DÓNDE QUIERES IR? DESTINO Hospital General ESTIMADO TU PARADA Labradorita-Arcilla a 70 m de Pedregoso, en línea recta · ESTIMADO INDICACIONES 1 Desde Pedregoso camina 70 m a tu parada · ≈ 1 min ESTIMADO 2 Toma la R4 3 Bájate en Durango-Av. México · 5 paradas 4 Camina 380 m a Hospital General · ≈ 5 minESTIMADO R4 Vuelta 32 paradas 450 m ESTIMADO Dato por capturar: unidades, vueltas al día, horario de servicio, duración de IDA, duración de REGRESO Ver en el mapa Sentido REGRE
+   ERRORES DE CONSOLA (1): warning: Service Worker registration blocked by Playwright
+
+== B · textos raros
+  «   » → 0 lugares · campo 3 car. · desborde 0/0 ·  No está entre los lugares guardados: las zonas de inicio o fin de ruta y los lugares con nombre de OpenStreetMap. Fuentes y por qué es ESTIMADO
+  «álamos» → 0 lugares · campo 6 car. · desborde 0/0 ·  No está entre los lugares guardados: las zonas de inicio o fin de ruta y los lugares con nombre de OpenStreetMap. Fuentes y por qué es ESTIMADO
+  «ALAMOS» → 0 lugares · campo 6 car. · desborde 0/0 ·  No está entre los lugares guardados: las zonas de inicio o fin de ruta y los lugares con nombre de OpenStreetMap. Fuentes y por qué es ESTIMADO
+  «alamos» → 0 lugares · campo 6 car. · desborde 0/0 ·  No está entre los lugares guardados: las zonas de inicio o fin de ruta y los lugares con nombre de OpenStreetMap. Fuentes y por qué es ESTIMADO
+  «hospital general» → 2 lugares · campo 16 car. · desborde 0/0 ·  Hospital General Inicio o fin de ruta · zona aproximada · POR VERIFICAR IMSS Hospital General de Zona 3 Hospital · OpenStreetMap Fuentes y por qué es ESTIMADO
+  «Hospital  General» → 0 lugares · campo 17 car. · desborde 0/0 ·  No está entre los lugares guardados: las zonas de inicio o fin de ruta y los lugares con nombre de OpenStreetMap. Fuentes y por qué es ESTIMADO
+  «ñ» → 5 lugares · campo 1 car. · desborde 0/0 ·  Nuevo Parque Industrial Inicio o fin de ruta · zona aproximada · POR VERIFICAR Nueva Iglesia de Santa Cruz Nieto Templo · OpenStreetMap Nuevo Templo San Pedro Apóstol Templo · OpenStreetMap Manantiales / Nogales Inicio o fin de ruta · zona aproximada · POR VE
+  «a» → 5 lugares · campo 1 car. · desborde 0/0 ·  Acuática Municipal Oriente Pedregoso Deportivo · OpenStreetMap Aditivos Mexicanos Chevron Zona industrial · OpenStreetMap AP Resinas Zona industrial · OpenStreetMap Arcila Localidad · OpenStreetMap Antigua Capilla de Santa Cruz Nieto Templo · OpenStreetMap Ve
+  «🚌🚌» → 0 lugares · campo 4 car. · desborde 0/0 ·  No está entre los lugares guardados: las zonas de inicio o fin de ruta y los lugares con nombre de OpenStreetMap. Fuentes y por qué es ESTIMADO
+  «zzzzqqq» → 0 lugares · campo 7 car. · desborde 0/0 ·  No está entre los lugares guardados: las zonas de inicio o fin de ruta y los lugares con nombre de OpenStreetMap. Fuentes y por qué es ESTIMADO
+  «<img src=x onerror=alert(1)>» → 0 lugares · campo 28 car. · desborde 0/0 ·  No está entre los lugares guardados: las zonas de inicio o fin de ruta y los lugares con nombre de OpenStreetMap. Fuentes y por qué es ESTIMADO
+  «centro'"--» → 0 lugares · campo 10 car. · desborde 0/0 ·  No está entre los lugares guardados: las zonas de inicio o fin de ruta y los lugares con nombre de OpenStreetMap. Fuentes y por qué es ESTIMADO
+  «xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx»…(200) → 0 lugares · campo 200 car. · desborde 0/0 ·  No está entre los lugares guardados: las zonas de inicio o fin de ruta y los lugares con nombre de OpenStreetMap. Fuentes y por qué es ESTIMADO
+  «centro centro centro centro centro centr»…(210) → 0 lugares · campo 210 car. · desborde 0/0 ·  No está entre los lugares guardados: las zonas de inicio o fin de ruta y los lugares con nombre de OpenStreetMap. Fuentes y por qué es ESTIMADO
+  «5 de mayo» → 4 lugares · campo 9 car. · desborde 0/0 ·  5 de Mayo Inicio o fin de ruta · zona aproximada · POR VERIFICAR 5 de Mayo central Terminal · OpenStreetMap Mercado 5 de mayo Mercado · OpenStreetMap Plaza 15 de Mayo Parque · OpenStreetMap Fuentes y por qué es ESTIMADO
+  «utsjr» → 2 lugares · campo 5 car. · desborde 0/0 ·  Universidad Tecnológica (UTSJR) Inicio o fin de ruta · zona aproximada · POR VERIFICAR Biblioteca UTSJR Cultura · OpenStreetMap Fuentes y por qué es ESTIMADO
+  «uteq» → 0 lugares · campo 4 car. · desborde 0/0 ·  No está entre los lugares guardados: las zonas de inicio o fin de ruta y los lugares con nombre de OpenStreetMap. Fuentes y por qué es ESTIMADO
+  «central» → 3 lugares · campo 7 car. · desborde 0/0 ·  Central de Autobuses Inicio o fin de ruta · zona aproximada · POR VERIFICAR central Camionera Terminal · OpenStreetMap 5 de Mayo central Terminal · OpenStreetMap Fuentes y por qué es ESTIMADO
+  «imss» → 3 lugares · campo 4 car. · desborde 0/0 ·  IMSS Inicio o fin de ruta · zona aproximada · POR VERIFICAR IMSS Hospital General de Zona 3 Hospital · OpenStreetMap IMSS Unidad de Medicina Familiar No.7 Hospital · OpenStreetMap Fuentes y por qué es ESTIMADO
+  «plaza» → 5 lugares · campo 5 car. · desborde 0/0 ·  Plaza Punta Victoria Plaza comercial · OpenStreetMap Plaza Santa Cruz Nieto Plaza comercial · OpenStreetMap Plaza Aurora Mercado · OpenStreetMap Plaza 15 de Mayo Parque · OpenStreetMap Plaza Agua Rica Parque · OpenStreetMap Ver 5 más · quedan 13 Fuentes y por
+  «san juan» → 5 lugares · campo 8 car. · desborde 0/0 ·  San Juan del Río Inicio o fin de ruta · zona aproximada · POR VERIFICAR San Juan del Río Business Park Zona industrial · OpenStreetMap Galerías San Juan del Río Plaza comercial · OpenStreetMap Municipio de San Juan Del Rio Gobierno · OpenStreetMap Presidencia
+  «.*» → 0 lugares · campo 2 car. · desborde 0/0 ·  No está entre los lugares guardados: las zonas de inicio o fin de ruta y los lugares con nombre de OpenStreetMap. Fuentes y por qué es ESTIMADO
+  «\» → 0 lugares · campo 1 car. · desborde 0/0 ·  No está entre los lugares guardados: las zonas de inicio o fin de ruta y los lugares con nombre de OpenStreetMap. Fuentes y por qué es ESTIMADO
+  «((» → 0 lugares · campo 2 car. · desborde 0/0 ·  No está entre los lugares guardados: las zonas de inicio o fin de ruta y los lugares con nombre de OpenStreetMap. Fuentes y por qué es ESTIMADO
+   ERRORES DE CONSOLA (2): warning: Service Worker registration blocked by Playwright ## pageerror: ResizeObserver loop completed with undelivered notifications.

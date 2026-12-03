@@ -73,6 +73,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-size: 16px; font-weight: 600; color: var(--suave); text-align: left; white-space: nowrap; overflow: hidden;
 }
 .buscar svg { flex: none; }
+/* Ajuste 3 (D-77 v0.9 parte 6): en teléfonos angostos (< 375 px) la letra de «¿A dónde quieres ir?» baja para leerse completa. A 390 px no cambia. */
+@media (max-width: 374px) {
+  .buscar { font-size: 12.5px; gap: 8px; padding: 0 10px; }
+}
 
 /* ── Pie legal único (D-53, ajustes 1 y 2): chico, verde, sin fondo, abajo.
    Lleva la atribución de Leaflet y OpenStreetMap (regla 6). ── */
@@ -160,7 +164,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   transition: transform 280ms cubic-bezier(.2, .8, .2, 1), opacity 280ms ease, visibility 0s linear 280ms;
 }
 .hoja-cabeza { flex: none; display: flex; align-items: center; gap: 10px; padding-bottom: 10px; }
-.logo { flex: none; width: 34px; height: 34px; border-radius: 50%; /* D-58: círculo (antes 10px) */ background: var(--primario); display: grid; place-items: center; }
+/* Ajuste 1 (D-77 v0.9 parte 6): el icono nuevo de la app (iconos/icono-sjdr-bus.svg) reemplaza al camión en círculo verde. */
+.logo { flex: none; width: 36px; height: 36px; display: grid; place-items: center; }
+.logo img { display: block; width: 36px; height: 36px; }
 .hoja-marca { flex: 1; min-width: 0; }
 .nombre { margin: 0; font-size: 16px; line-height: 1.2; letter-spacing: -0.01em; }
 .leyenda { margin: 0; font-size: 11px; color: var(--suave); }
@@ -400,7 +406,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .pasos li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; font-size: 14.5px; line-height: 1.35; }
 .num { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 15px; background: var(--primario-suave); color: var(--primario); }
-.pasos li:nth-child(3) .num { background: var(--acento-suave); color: #8a5300; }
+/* Ajuste 4 (D-77 v0.9 parte 6): tres tonos del verde de la app, de claro a fuerte (progreso 1 → 3); número con contraste ≥ 4.5:1. */
+.pasos li:nth-child(1) .num { background: #d3ece8; color: #0a5a54; }
+.pasos li:nth-child(2) .num { background: #7cc4ba; color: #08312e; }
+.pasos li:nth-child(3) .num { background: #0d7a72; color: #fff; }
 .acciones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
 .acciones button { min-height: 46px; border-radius: 999px; /* D-58: píldora (antes 12px) */ font-size: 14px; font-weight: 700; }
 .acciones .lleno { border: 0; background: var(--primario); color: #fff; }
@@ -436,33 +445,33 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .hoja, .hoja.cerrada, .mapa { transition: none; }
 }
 
-/* ── Computadora: barra verde a todo lo ancho con ☰ y nombre; el menú queda
-   pegado a la izquierda, debajo de la barra, y el mapa se recorre. ── */
+/* ── Computadora (ajuste 1): sin barra verde de lado a lado. El mapa llega hasta arriba y flotan encima ☰, la
+   cápsula blanca con el icono y «SJDR Bus», la búsqueda y el botón de paradas en mostaza; el panel
+   (Rutas / Calcula tu ruta) es una tarjeta flotante a la izquierda, debajo de la cápsula. ── */
 /* D-59, 2: computadora = ancho de 768 px o más Y alto de más de 500 px. Un teléfono
    acostado (unos 844 × 390) se queda con la vista de teléfono. Igual en main.ts. */
 @media (min-width: 768px) and (min-height: 501px) {
-  .barra {
-    top: 0; left: 0; right: 0; height: 60px; padding: 0 12px; gap: 10px; z-index: 1300;
-    background: var(--primario); box-shadow: 0 2px 10px rgba(18, 38, 45, 0.18);
+  .barra { top: 16px; left: 16px; right: auto; gap: 12px; z-index: 1300; }
+  .marca-barra {
+    display: flex; align-items: center; flex: none; gap: 10px; height: 52px; padding: 0 22px 0 10px; border-radius: 26px;
+    background: var(--tarjeta); box-shadow: var(--sombra); color: var(--tinta); white-space: nowrap;
+    font-size: 18px; font-weight: 800; letter-spacing: -0.01em;
   }
-  .boton-menu { width: 48px; height: 48px; border-radius: 12px; background: transparent; box-shadow: none; color: #fff; }
-  .boton-menu:focus-visible { outline-color: #fff; }
-  .marca-barra { display: block; color: #fff; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; margin-right: 16px; }
-  .buscar { flex: 0 1 460px; height: 44px; box-shadow: none; font-size: 15px; }
-  .boton-paradas { width: 44px; height: 44px; box-shadow: none; }
-  .boton-paradas[aria-pressed="true"] { background: var(--acento); color: var(--tinta); }
+  .marca-barra img { display: block; flex: none; width: 32px; height: 32px; }
+  /* Ajuste 2: «¿A dónde quieres ir?» 25 % más larga (208 → 260 px a 1280). */
+  .buscar { flex: 0 1 260px; width: 260px; font-size: 15px; }
+  .boton-paradas, .boton-paradas[aria-pressed="true"] { background: var(--acento); color: var(--tinta); }
+  .boton-paradas[aria-pressed="true"] { box-shadow: var(--sombra), inset 0 0 0 3px var(--tinta); }
   .pie { text-align: right; font-size: 10px; }
   .aviso-mapa { bottom: 16px; }
   .chip-ruta { bottom: 32px; right: auto; width: 420px; left: 50%; transform: translateX(-50%); }
-  /* D-62 ajuste (Miguel, 22 nov 2026, 3:43 pm): zoom y círculo arriba a la derecha,
-     12 px bajo la barra verde (el mapa ya empieza abajo de ella). */
-  .leaflet-top.leaflet-right { margin-top: 0; }
+  /* D-62 ajuste (Miguel, 22 nov 2026, 3:43 pm): zoom y círculo arriba a la derecha (ahora el mapa llega
+     hasta arriba: 4 px + los 12 px del zoom = 16 px del borde). */
+  .leaflet-top.leaflet-right { margin-top: 4px; }
 
-  .mapa { top: 60px; transition: left 280ms cubic-bezier(.2, .8, .2, 1); }
-  .app.menu-abierto .mapa { left: 400px; }
-  .app.menu-abierto .aviso-mapa { transform: none; left: calc(400px + (100% - 400px) / 2); translate: -50% 0; }
+  .app.menu-abierto .aviso-mapa { transform: none; left: calc(416px + (100% - 416px) / 2); translate: -50% 0; }
   .velo { display: none !important; }
-  .hoja { top: 60px; width: 400px; border-radius: 0; box-shadow: 1px 0 0 var(--borde); padding: 0 16px 24px; }
+  .hoja { top: 84px; bottom: 40px; left: 16px; width: 400px; border-radius: 22px; overflow: hidden; box-shadow: var(--sombra); padding: 4px 16px 20px; }
   .hoja-cabeza { display: none; }
   .pestanas button { min-height: 52px; font-size: 14px; }
   /* D-55 (Miguel, 10:20 pm): 3 columnas en computadora (antes 4). Las de «cerca»
@@ -481,7 +490,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
    bajo las pestañas y abajo (solo el renglón del pie). (3) Con ruta elegida, el chip va
    a la izquierda y en vertical (insignia, nombre, «Ver detalle»), 30 % más chico, para
    que se vea el mapa; «Ver detalle» se ve de 31 px y el botón mide 44 px. */
-@media (max-height: 500px) {
+@media (max-height: 500px) and (orientation: landscape) { /* D-80 H-05: acostado = 500 px de alto o menos Y más ancho que alto */
   .leaflet-control-zoom.leaflet-bar { margin-bottom: calc(var(--abajo) + 30px); }
   /* D-62 (maqueta aprobada por Miguel, 22 nov 2026, 3:47 pm): el círculo «mi
      ubicación» a la izquierda del zoom, alineado con su parte de abajo, 10 px de
@@ -518,3 +527,621 @@ button { font: inherit; color: inherit; cursor: pointer; }
   }
 }
 /* (Bloque al final del archivo: así gana a las reglas base de .hoja y .chip-ruta.) */
+
+/* ════════════════════════════════════════════════════════════════════════════
+   D-77 · v0.9 parte 1 (maqueta aprobada: docs/maquetas/integral/app.css): rutas con trazo punteado
+   «Trazo ESTIMADO», paradas numeradas en el mapa y el detalle con los tipos de dato.
+   Solo se AGREGA: ninguna regla de arriba se tocó (lección 13; inventario en
+   docs/evidencia/v09/inventario-selectores.md).
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* Etiquetas de tipo de dato: ESTIMADO (la de siempre), EJEMPLO, POR CAPTURAR, DATO. */
+.etiqueta.ejemplo { background: #fff; border: 1px dashed #c98a1d; color: #8a5300; }
+.etiqueta.captura { background: var(--fondo); border-color: var(--borde); color: var(--suave); }
+.etiqueta.dato { background: var(--primario-suave); border-color: #a9d6cf; color: var(--primario); }
+.etiqueta.esq { background: #fff; border-color: #c98a1d; color: #8a5300; }
+.etiqueta.osrm { background: var(--primario-suave); border-color: #a9d6cf; color: var(--primario); }
+.etiqueta.pegada { margin-left: 6px; align-self: center; }
+
+#detalle-datos > *, .detalle > * { min-width: 0; }
+.detalle-filas .fila dd { font-size: 14px; }
+.en-verificacion { padding: 10px 12px; border-radius: 14px; background: var(--tarjeta); font-size: 13px; line-height: 1.4; }
+.en-verificacion p { margin: 4px 0 0; color: var(--suave); font-size: 12px; }
+.trazo-info { display: grid; gap: 4px; font-size: 12px; line-height: 1.4; }
+.trazo-fila { display: flex; align-items: center; flex-wrap: wrap; gap: 0 10px; }
+.trazo-pill { font-size: 9px; padding: 0 6px; }
+.trazo-explica { display: grid; gap: 6px; padding: 10px 12px; border-radius: 14px; background: var(--tarjeta); }
+.trazo-explica p { margin: 0; color: var(--suave); }
+.trazo-etiquetas { display: flex; flex-wrap: wrap; gap: 6px; }
+/* EJEMPLO / ESTIMADO en el detalle de la ruta: chips más chicos (ajuste 1). */
+.detalle-filas .etiqueta { font-size: 9px; padding: 0 6px; }
+/* Enlace discreto (ajuste 1): ≈13 px, subrayado y color primario; el área táctil mide 44 px de alto con su padding. */
+.enlace { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--primario); font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.enlace:focus-visible { outline: 3px solid var(--primario); outline-offset: 1px; border-radius: 6px; }
+
+/* Marcadores de paradas del recorrido (numeradas por orden). */
+.parada-num { background: none; border: 0; display: grid; place-items: center; }
+.parada-num span {
+  width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--primario);
+  border: 2.5px solid var(--primario); font-size: 9.5px; font-weight: 800; box-shadow: 0 2px 5px rgba(18, 38, 45, .3);
+}
+/* Con el mapa lejos (zoom menor a 15) las paradas son puntos sin número, para que se vea el trazo; inicio y fin siguen grandes. */
+.mapa.zoom-lejos .parada-num:not(.inicio):not(.fin):not(.elegida) span { width: 11px; height: 11px; border-width: 2px; font-size: 0; }
+.mapa.zoom-lejos .parada-num.inicio span, .mapa.zoom-lejos .parada-num.fin span { width: 22px; height: 22px; font-size: 10px; }
+.parada-num.inicio span { background: var(--primario); color: #fff; border-color: #fff; }
+.parada-num.fin span { background: #a8432a; color: #fff; border-color: #fff; }
+.parada-num.elegida span { background: var(--tinta); color: #fff; border-color: #fff; transform: scale(1.3); }
+
+/* ════════════════════════════════════════════════════════════════════════════
+   D-77 · v0.9 parte 2 (maqueta aprobada: docs/maquetas/integral/app.css y comun/proximo.css): ficha de
+   parada con el «próximo camión». Solo se AGREGA (lección 13).
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* «Próximo camión» (componente compartido). */
+.proximo { display: grid; gap: 2px; }
+.proximo-fila { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.proximo-anim { position: relative; width: 64px; height: 36px; flex: none; }
+.px-via { position: absolute; left: 2px; right: 8px; top: 50%; border-top: 2px dashed color-mix(in srgb, var(--primario, #0d7a72) 45%, transparent); }
+.px-parada { position: absolute; right: 0; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%;
+  background: #fff; border: 3px solid var(--primario, #0d7a72); box-sizing: border-box; }
+.px-bus { position: absolute; left: 0; top: 50%; width: 28px; height: 28px; margin-top: -14px; border-radius: 9px;
+  background: var(--primario, #0d7a72); color: #fff; display: grid; place-items: center;
+  box-shadow: 0 3px 8px rgba(13, 122, 114, .35); animation: px-llega 2.8s ease-in-out infinite; }
+.px-bus svg { width: 18px; height: 18px; }
+/* 0 % y 100 %: invisible → el reinicio no se ve (lección 5). 22 px = llega junto a la parada, sin pasarse. */
+@keyframes px-llega {
+  0%   { transform: translateX(0);    opacity: 0; }
+  15%  { transform: translateX(4px);  opacity: 1; }
+  70%  { transform: translateX(22px); opacity: 1; }
+  88%  { transform: translateX(22px); opacity: 1; }
+  100% { transform: translateX(22px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .px-bus { animation: none; transform: translateX(22px); opacity: 1; } }
+.proximo-num { display: flex; align-items: baseline; gap: 4px; color: var(--tinta, #12262d); line-height: 1; }
+.proximo-num b { font-size: 44px; font-weight: 800; letter-spacing: -1px; }
+.px-aprox { font-size: 26px; font-weight: 700; }
+.px-min { font-size: 18px; font-weight: 700; }
+.proximo-chips { display: flex; gap: 6px; align-items: center; }
+.px-chip { font-size: 10.5px; font-weight: 800; letter-spacing: .6px; padding: 2px 7px; border-radius: 999px; }
+.px-estimado { background: #fdf1dc; color: #8a5a00; border: 1px solid #f0d49a; }
+.px-ejemplo { color: #8a5a00; border: 1px dashed #c9962c; }
+.proximo-motivo { margin: 0; font-size: 15px; font-weight: 700; color: var(--tinta, #12262d); }
+
+/* Ficha de parada: abajo, sobre el mapa, en el lugar del aviso de la ruta. */
+.ficha-est {
+  position: absolute; z-index: 1100; left: 12px; right: 12px; bottom: calc(var(--abajo) + 44px);
+  max-height: calc(100% - var(--abajo) - 44px - 236px); overflow-y: auto; padding: 10px 14px 12px; border-radius: 22px;
+  background: var(--tarjeta); box-shadow: var(--sombra); display: grid; gap: 8px; overscroll-behavior: contain;
+}
+.ficha-est > * { min-width: 0; }
+.ficha-est-cab { display: flex; align-items: center; gap: 10px; }
+.ficha-orden { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--primario); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 13px; }
+.ficha-est-titulo { flex: 1; min-width: 0; }
+.ficha-est-titulo b { display: block; font-size: 10.2px; line-height: 1.25; overflow-wrap: anywhere; }
+.ficha-est .cerrar { background: var(--fondo); }
+.formula { padding: 10px 12px; border-radius: 14px; background: var(--primario-suave); font-size: 12.5px; line-height: 1.4; }
+.formula ol { margin: 6px 0; padding-left: 18px; display: grid; gap: 4px; }
+.formula small { display: block; margin-top: 6px; color: var(--suave); font-size: 11px; }
+.formula-frec, .formula-rango { margin: 6px 0 0; }
+/* Explicación abierta: la ficha crece hasta ~85 % del alto, sin pasar bajo la barra de arriba (sin transición). */
+.ficha-est.expl { max-height: min(85%, calc(100% - var(--abajo) - 44px - 80px)); }
+.ficha-enlaces { display: flex; flex-wrap: wrap; gap: 0 14px; margin: -4px 0 -6px; }
+/* Mini iconos de la ficha (ajuste 1): «5/29», sentido (flecha) e insignia. */
+.ficha-minis { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; margin-top: 4px; }
+.mini-orden { display: inline-flex; align-items: center; gap: 3px; padding: 1px 7px 1px 5px; border-radius: 999px; background: var(--primario-suave); color: var(--primario); font-size: 11.5px; line-height: 1.3; }
+.mini-orden b { font-weight: 800; }
+.mini-sentido { display: inline-grid; place-items: center; width: 24px; height: 20px; border-radius: 999px; background: var(--primario-suave); color: var(--primario); }
+.mini-insignia { padding: 1px 8px; border-radius: 999px; background: var(--primario); color: #fff; font-size: 11.5px; font-weight: 800; line-height: 1.3; letter-spacing: -0.02em; }
+.insumos { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 4px; font-size: 12px; }
+.insumo-nota { color: var(--suave); font-size: 11.5px; line-height: 1.3; }
+
+@media (min-width: 768px) and (min-height: 501px) {
+  .ficha-est { left: 50%; right: auto; width: 440px; transform: translateX(-50%); bottom: 32px; max-height: calc(100% - 120px); }
+  .ficha-est.expl { max-height: calc(100% - 120px); }
+  /* Con el menú abierto el mapa empieza a 400 px (v0.8): la ficha se centra en lo que queda de mapa. */
+  .app.menu-abierto .ficha-est { left: calc(416px + (100% - 416px) / 2); }
+}
+@media (max-height: 500px) and (orientation: landscape) { /* D-80 H-05: acostado = 500 px de alto o menos Y más ancho que alto */
+  .ficha-est { left: max(12px, env(safe-area-inset-left)); right: auto; width: 320px; bottom: calc(var(--abajo) + 26px); max-height: calc(100% - 80px); }
+  .ficha-est.expl { max-height: calc(100% - 80px); }
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   D-77 · v0.9 parte 3 (maqueta aprobada: docs/maquetas/integral/app.css): el autobús ESTIMADO en el mapa (mosaico
+   verde con «R1 · ESTIMADO») y su ficha compacta. Solo se AGREGA (lección 13).
+   ════════════════════════════════════════════════════════════════════════════ */
+.mueve { padding: 10px 12px; border-radius: 14px; background: var(--primario-suave); font-size: 12.5px; line-height: 1.4; }
+.mueve p { margin: 4px 0 0; }
+.bus-estado { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; line-height: 1.35; color: var(--primario); }
+.bus-estado > span { flex: 1 1 150px; min-width: 0; }
+.bus-mosaico { flex: none; display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 12px; background: var(--primario); color: #fff; box-shadow: 0 3px 8px rgba(13, 122, 114, .35); }
+.bus-mosaico svg { width: 21px; height: 21px; }
+.ficha-bus-id { flex: 1; min-width: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; }
+.ficha-bus-id .etiqueta { font-size: 10px; }
+/* Ficha del camión en tránsito (ajuste 4): mosaico con halo a la izquierda; «Próxima parada», nombre y «≈ N min» al lado;
+   una línea chica abajo. Mide lo mismo o menos que la ficha de parada. */
+.cam { display: grid; grid-template-columns: 64px minmax(0, 1fr) 44px; column-gap: 6px; align-items: center; }
+.cam > * { min-width: 0; }
+.cam-celda { grid-column: 1; grid-row: 1 / 3; position: relative; width: 64px; height: 64px; display: grid; place-items: center; }
+.cam-celda .bus-mosaico { position: relative; z-index: 1; width: 46px; height: 46px; border-radius: 16px; }
+.cam-celda .bus-mosaico svg { width: 27px; height: 27px; }
+/* Halo que late: crece de detrás del mosaico y se desvanece. Primer y último cuadro son el mismo dibujo (anillo oculto
+   tras el mosaico / transparente) y no se pasa de su destino (ease-out, sin resorte). Lección 5. */
+.cam-halo { position: absolute; left: 9px; top: 9px; width: 46px; height: 46px; box-sizing: border-box; border-radius: 16px; border: 3px solid var(--primario); background: rgba(13, 122, 114, .18); opacity: 0; transform: scale(.9); animation: cam-latido 2.4s ease-out infinite; pointer-events: none; }
+@keyframes cam-latido { 0% { transform: scale(.9); opacity: .6; } 100% { transform: scale(1.38); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cam-halo { animation: none; opacity: 0; transform: scale(.9); } }
+.cam-cab { grid-column: 2; grid-row: 1; display: grid; gap: 1px; align-self: end; }
+.cam .cerrar { grid-column: 3; grid-row: 1; align-self: start; }
+.cam-rotulo { font-size: 11px; line-height: 1.2; color: var(--suave); font-weight: 600; }
+.cam-nombre { font-size: 12.5px; line-height: 1.2; font-weight: 800; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.cam-prox { grid-column: 2 / 4; grid-row: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+.cam-prox[hidden] { display: none; }
+.cam-min { display: flex; align-items: baseline; gap: 4px; line-height: 1; color: var(--tinta); }
+.cam-min .cam-aprox { font-size: 22px; font-weight: 800; }
+.cam-min b { font-size: 34px; font-weight: 800; letter-spacing: -1px; }
+.cam-min .cam-u { font-size: 15px; font-weight: 700; }
+.cam-min.corto { font-size: 17px; font-weight: 800; }
+.cam-chips { display: grid; gap: 3px; justify-items: start; }
+.cam-chips .etiqueta { font-size: 9.5px; line-height: 1.35; }
+.cam-pie { margin: 0; font-size: 11.5px; line-height: 1.3; color: var(--suave); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 5px; }
+.cam-pie b { color: var(--tinta); }
+.cam-pie .cam-ins { padding: 0 6px; border-radius: 999px; background: var(--primario); color: #fff; font-weight: 800; }
+.cam-pie .cam-destino { min-width: 0; overflow-wrap: anywhere; }
+.ficha-bus-pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 10px; }
+.ficha-bus-pie .ficha-enlaces { margin: 0; }
+@media (max-width: 340px) { .cam-min b { font-size: 30px; } .cam-min .cam-aprox { font-size: 19px; } }
+
+/* El camión estimado del mapa (mosaico con borde blanco y la pastilla «R1 · ESTIMADO»). */
+.bus-mapa { background: none; border: 0; transition: opacity 450ms ease; display: grid; place-items: center; }
+.bus-mosaico-mapa { width: 40px; height: 40px; border-radius: 14px; border: 2px solid #fff; box-sizing: border-box; box-shadow: 0 6px 16px rgba(18, 38, 45, .28), 0 2px 5px rgba(13, 122, 114, .4); }
+.bus-mosaico-mapa svg { width: 23px; height: 23px; }
+.bus-rotulo {
+  position: absolute; left: 50%; top: 37px; transform: translateX(-50%); white-space: nowrap; padding: 1px 6px; border-radius: 999px;
+  background: var(--acento-suave); border: 1px solid #f3cf95; color: #8a5300; font-size: 8.5px; font-weight: 800; line-height: 1.3; letter-spacing: .03em;
+  box-shadow: 0 2px 6px rgba(18, 38, 45, .18);
+}
+@media (prefers-reduced-motion: reduce) { .bus-mapa { transition: none; } }
+
+/* ════════════════════════════════════════════════════════════════════════════
+   D-77 · v0.9 parte 4 (maqueta aprobada: docs/maquetas/integral/app.css): lista de paradas vertical en el detalle de
+   la ruta. Solo se AGREGA (lección 13).
+   ════════════════════════════════════════════════════════════════════════════ */
+/* Lista de paradas (ajuste 1.5): línea de tiempo vertical, círculos unidos por una línea y el nombre a la derecha. Sin
+   código de parada. El estado se ve en el círculo: lleno = en el mapa, contorno punteado = aproximado, hueco gris = sin
+   punto. Primera y última con el círculo más marcado. */
+.linea-paradas { list-style: none; margin: 0; padding: 0; }
+.linea-paradas li { position: relative; }
+.linea-paradas li::before { content: ''; position: absolute; left: 17px; top: 0; bottom: 0; width: 2px; background: #a9d6cf; }
+.linea-paradas li.primera::before { top: 50%; }
+.linea-paradas li.ultima::before { bottom: 50%; }
+.linea-paradas li.primera.ultima::before { display: none; }
+.parada-fila { position: relative; width: 100%; display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 2px 10px 2px 6px; border: 0; border-radius: 14px; background: none; text-align: left; }
+.parada-fila:focus-visible { outline: 3px solid var(--primario); outline-offset: 2px; }
+.parada-fila[aria-current] { background: rgba(13, 122, 114, .12); box-shadow: inset 0 0 0 2px var(--primario); }
+/* Ajuste 2: nombres y círculos de las paradas intermedias 25 % más chicos (13 → 9.75 px, 12 → 9 px); inicio y fin se quedan. */
+.pf-nombre { min-width: 0; font-size: 9.75px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.primera .pf-nombre, .ultima .pf-nombre { font-size: 13px; font-weight: 800; }
+.pf-nodo { flex: none; box-sizing: border-box; width: 9px; height: 9px; margin: 0 7.5px; border-radius: 50%; box-shadow: 0 0 0 2px var(--primario-suave); }
+.pf-nodo.ubicado { background: var(--primario); border: 2px solid var(--primario); }
+.pf-nodo.aprox { background: #fff; border: 2px dashed var(--primario); }
+.pf-nodo.sinpunto { background: #fff; border: 2px solid #aab5b9; }
+.primera .parada-fila, .ultima .parada-fila { min-height: 44px; }
+.primera .pf-nodo, .ultima .pf-nodo { width: 18px; height: 18px; margin: 0 3px; border-width: 3px; box-shadow: 0 0 0 3px var(--primario-suave), 0 0 0 5px rgba(13, 122, 114, .35); }
+.primera .pf-nodo.sinpunto, .ultima .pf-nodo.sinpunto { box-shadow: 0 0 0 3px var(--primario-suave), 0 0 0 5px #aab5b9; }
+.lp-leyenda { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 6px 0 0 4px; font-size: 10.5px; line-height: 1.4; color: var(--suave); }
+.lp-ley-item { display: inline-flex; align-items: center; gap: 5px; }
+.lp-ley-item .pf-nodo { width: 10px; height: 10px; margin: 0; box-shadow: none; border-width: 1.5px; }
+
+/* ════════════════════════════════════════════════════════════════════════════
+   D-77 · v0.9 parte 5 (maqueta aprobada: docs/maquetas/integral/modulos/calcula.css): «Calcula tu ruta» (D-72 A, B y C).
+   Todo cuelga de .calc. Solo se AGREGA (lección 13; inventario en docs/evidencia/v09/inventario-selectores.md).
+   ════════════════════════════════════════════════════════════════════════════ */
+.calc {
+  --calc-tinta: var(--tinta, #12262d); --calc-pri: var(--primario, #0d7a72); --calc-pri-s: var(--primario-suave, #e3f2ef);
+  --calc-acento-s: var(--acento-suave, #fdf0dc); --calc-fondo: var(--fondo, #f4f2ec); --calc-suave: var(--suave, #566870);
+  --calc-borde: var(--borde, #e3e0d8); --calc-dest: #a8432a; --calc-dest-s: #fbece7;
+  color: var(--calc-tinta); font-size: 14px; line-height: 1.35; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: start;
+}
+.calc *, .calc *::before, .calc *::after { box-sizing: border-box; }
+.calc button { font: inherit; color: inherit; cursor: pointer; }
+.calc b, .calc strong { font-weight: 700; }
+.calc small { font-size: 11.5px; color: var(--calc-suave); }
+.calc p { margin: 0; }
+.calc-mini { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--calc-suave); }
+.calc-nota { font-size: 11.5px; line-height: 1.4; color: var(--calc-suave); }
+.calc-gris { color: var(--calc-suave); font-style: italic; }
+.calc-etq {
+  display: inline-block; max-width: 100%; padding: 1px 7px; font-size: 10px; font-weight: 800; letter-spacing: .04em; border-radius: 999px;
+  background: var(--calc-acento-s); color: #8a5300; border: 1px solid #f3cf95; white-space: nowrap; vertical-align: middle;
+}
+.calc-etq.ej { background: #fff; border-color: #8a5300; }
+.calc-etq.dato { background: var(--calc-pri-s); color: var(--calc-pri); border-color: var(--calc-pri); }
+
+/* Salida: «Sales de …» + círculos (GPS, otro lugar) */
+.calc-fila-salida { display: flex; align-items: center; gap: 8px; }
+.calc-salida-texto { flex: 1; min-width: 0; display: grid; gap: 2px; justify-items: start; }
+.calc-salida-texto .calc-etq { white-space: normal; }
+.calc-salida-texto b { font-size: 15px; overflow-wrap: anywhere; }
+.calc-redondo {
+  flex: none; width: 52px; height: 52px; border: 0; border-radius: 50%; background: var(--calc-pri); color: #fff;
+  display: grid; place-items: center;
+}
+.calc-redondo.borde { background: #fff; color: var(--calc-pri); box-shadow: inset 0 0 0 2px var(--calc-pri); }
+.calc-aviso { margin-top: 6px; font-size: 11.5px; color: var(--calc-suave); }
+
+/* Campo de destino */
+.calc-bloque { display: grid; gap: 6px; }
+.calc-campo {
+  display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 8px 0 14px; border-radius: 25px;
+  border: 2px solid var(--calc-pri); background: #fff; color: var(--calc-pri);
+}
+.calc-campo.salida { height: 44px; }
+.calc-campo svg { flex: none; }
+.calc-campo input {
+  flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; font: inherit; font-size: 16px; font-weight: 600; color: var(--calc-tinta);
+}
+.calc-campo input::placeholder { color: var(--calc-suave); font-weight: 500; }
+.calc-quitar { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--calc-fondo); color: var(--calc-suave); display: grid; place-items: center; }
+
+/* Lista de lugares */
+.calc-lugares, .calc-ejemplos { display: grid; gap: 6px; }
+.calc-lugar, .calc-ejemplo {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 6px 16px; border: 0; border-radius: 999px;
+  background: var(--calc-fondo); text-align: left;
+}
+.calc-lugar-ic { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--calc-pri); }
+.calc-lugar b, .calc-ejemplo b { display: block; font-size: 14px; overflow-wrap: anywhere; }
+.calc-lugar small, .calc-ejemplo small { display: block; }
+.calc-ejemplo { display: block; border-radius: 22px; padding: 8px 16px; box-shadow: inset 0 0 0 2px var(--calc-pri-s); background: #fff; }
+.calc-vermas { width: 100%; min-height: 44px; border: 0; border-radius: 999px; background: none; box-shadow: inset 0 0 0 2px var(--calc-pri-s); color: var(--calc-pri); font-size: 14px; font-weight: 700; }
+
+/* Resultado */
+.calc-resultado { display: grid; gap: 10px; min-width: 0; }
+.calc-destino-ok { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.calc-destino-ok b { overflow-wrap: anywhere; }
+.calc-tarjeta { display: grid; gap: 6px; padding: 12px 14px; border-radius: 16px; background: var(--calc-pri-s); }
+.calc-tarjeta.aviso { background: var(--calc-acento-s); }
+.calc-h { margin: 6px 0 0; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--calc-suave); }
+
+/* A) UNA parada recomendada: botón que se despliega */
+.calc-parada {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 8px 14px 8px 12px; border: 0; border-radius: 999px;
+  background: var(--calc-pri-s); box-shadow: inset 0 0 0 2px var(--calc-pri); text-align: left;
+}
+.calc-parada-ic { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--calc-pri); color: #fff; display: grid; place-items: center; }
+.calc-parada-txt { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.calc-parada-txt b { font-size: 14px; overflow-wrap: anywhere; line-height: 1.2; }
+.calc-chev { flex: none; color: var(--calc-pri); display: grid; transition: transform .2s; }
+.calc-parada.abierta .calc-chev { transform: rotate(180deg); }
+.calc-toca { padding-left: 6px; }
+.calc-rutas { display: grid; gap: 6px; padding: 10px; border-radius: 18px; background: var(--calc-fondo); }
+.calc-ruta {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 6px 12px 6px 8px; border: 0; border-radius: 999px;
+  background: #fff; text-align: left;
+}
+.calc-ruta.sel { box-shadow: inset 0 0 0 2px var(--calc-pri); background: var(--calc-pri-s); }
+.calc-ruta.no { opacity: .72; }
+.calc-camion {
+  flex: none; display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px 4px 7px; border-radius: 999px;
+  background: var(--c, var(--calc-pri)); color: var(--ct, #fff); font-size: 15px; font-weight: 800; line-height: 1.2; white-space: nowrap;
+}
+.calc-camion svg { width: 16px; height: 16px; }
+.calc-ruta-txt { flex: 1; min-width: 0; display: grid; gap: 0; }
+.calc-ruta-txt b { font-size: 13.5px; line-height: 1.2; overflow-wrap: anywhere; }
+.calc-ruta-txt small { line-height: 1.25; overflow-wrap: anywhere; }
+.calc-ruta-txt small.si { color: var(--calc-pri); font-weight: 700; }
+
+/* B) Indicaciones: compactas (ajuste 1, punto 1): número e icono chicos, una o dos líneas por paso */
+.calc-pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.calc-pasos li { display: grid; grid-template-columns: 20px 16px minmax(0, 1fr); gap: 6px; align-items: start; font-size: 13px; line-height: 1.25; }
+.calc-num { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 11px; background: var(--calc-pri-s); color: var(--calc-pri); }
+.calc-paso-ic { color: var(--calc-pri); display: grid; padding-top: 1px; }
+.calc-paso-ic svg { width: 16px; height: 16px; }
+.calc-paso { min-width: 0; overflow-wrap: anywhere; }
+.calc-paso small { display: block; }
+.calc-pend { opacity: .8; }
+.calc-etq.mini { padding: 0 5px; font-size: 9px; line-height: 1.5; }
+
+/* Información de la ruta elegida */
+.calc-ficha { margin: 0; display: grid; gap: 4px; padding: 10px 14px; border-radius: 16px; background: var(--calc-fondo); }
+.calc-ficha > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; }
+.calc-ficha dt { font-size: 12.5px; color: var(--calc-suave); }
+.calc-ficha dd { margin: 0; font-weight: 700; text-align: right; min-width: 0; overflow-wrap: anywhere; }
+
+/* La ruta recomendada: insignia grande + mini iconos (ajuste 1, punto 2) y el siguiente camión compartido (punto 3) */
+.calc-ruta-ficha { display: grid; gap: 6px; padding: 10px 12px; border-radius: 16px; background: var(--calc-pri-s); box-shadow: inset 0 0 0 2px var(--calc-pri); }
+.calc-ruta-cab { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; }
+.calc-insignia {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px 5px 8px; border-radius: 14px;
+  background: var(--c, var(--calc-pri)); color: var(--ct, #fff); font-size: 22px; font-weight: 800; line-height: 1.1; white-space: nowrap;
+}
+.calc-insignia-bus { display: grid; }
+.calc-insignia-bus svg { width: 24px; height: 24px; }
+.calc-iconos { list-style: none; margin: 0; padding: 0; flex: 1 1 150px; min-width: 0; display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 12.5px; font-weight: 700; }
+.calc-iconos li { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 4px; max-width: 100%; color: var(--calc-tinta); }
+.calc-iconos svg { color: var(--calc-pri); flex: none; }
+.calc-sig { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; min-width: 0; }
+.calc-sig > .proximo { flex: 1 1 100%; }
+.calc-sig > .calc-enlace[open] { flex: 1 1 100%; }
+.calc-enlace-mapa { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 2px; border: 0; background: none; font-size: 11.5px; font-weight: 600; color: var(--calc-suave); text-decoration: underline; }
+.calc-enlace-mapa svg { color: var(--calc-pri); }
+.calc-sig .proximo-fila { gap: 6px 10px; }
+.calc-sig .proximo-num b { font-size: 36px; }
+
+/* Explicaciones largas: enlaces de texto chicos y discretos (ajuste 1, punto 5). Zona táctil ≥ 44 px sin verse grande. */
+.calc-rango { color: var(--calc-suave); }
+.calc-enlace summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; font-size: 11.5px; font-weight: 600; color: var(--calc-suave); text-decoration: underline; list-style: none; }
+.calc-enlace summary::-webkit-details-marker { display: none; }
+.calc-enlace ul { margin: 0 0 4px; padding-left: 18px; font-size: 11.5px; color: var(--calc-suave); }
+.calc-enlace p { margin: 0 0 4px; font-size: 11.5px; line-height: 1.4; color: var(--calc-suave); }
+
+.calc-leyendas { display: grid; gap: 0; padding-top: 0; }
+
+/* Marcadores del mapa (los dibuja el módulo; la ruta la dibuja irARuta) */
+.calc-pin { background: none; border: 0; }
+.calc-pin span {
+  position: absolute; left: 0; bottom: 9px; transform: translateX(-50%); padding: 3px 9px; border-radius: 13px; background: var(--pc, #0d7a72); color: #fff;
+  font: 800 12px/1.2 system-ui, sans-serif; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(18, 38, 45, .3); white-space: nowrap;
+}
+.calc-pin i { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: var(--pc, #0d7a72); border: 2px solid #fff; box-shadow: 0 1px 4px rgba(18, 38, 45, .4); }
+.calc-yo { background: none; border: 0; }
+.calc-yo i { display: block; width: 16px; height: 16px; border-radius: 50%; background: #1d5b8f; border: 3px solid #fff; box-shadow: 0 0 0 6px rgba(29, 91, 143, .25); }
+
+/* Toda rejilla del módulo usa una sola columna que puede encogerse (un campo de texto no la ensancha). */
+.calc-bloque, .calc-lugares, .calc-ejemplos, .calc-resultado, .calc-rutas, .calc-pasos, .calc-ficha, .calc-sig, .calc-tarjeta,
+.calc-leyendas, .calc-ruta-ficha, .calc-salida-texto { grid-template-columns: minmax(0, 1fr); }
+.calc-campo input { width: 0; }
+
+.calc-pin.abajo span { bottom: auto; top: 9px; }
+
+/* D-78: en teléfonos de 320 px (p. ej. Galaxy S9+) faltaban 2 px para ver el siguiente camión sin scroll. */
+@media (max-width: 340px) { .calc-pasos { gap: 2px; } }
+
+/* ════════════════════════════════════════════════════════════════════════════
+   D-79 · v0.9 parte 7 (maqueta aprobada: docs/maquetas/integral/modulos/cercana.css): «Tu parada más cercana». Solo se AGREGA
+   (lección 13). No se copian el punto azul de «ubicación de EJEMPLO» (la app usa el punto «Tú» del GPS) ni las alternativas
+   ?alt= (A, B y C: Miguel las descartó).
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* ── Posición base: teléfono parado, bajo la barra de arriba ── */
+.cercana {
+  position: absolute; z-index: 960; pointer-events: none;
+  left: max(10px, env(safe-area-inset-left)); right: max(10px, env(safe-area-inset-right));
+  top: calc(var(--arriba) + 52px + 8px);
+}
+.cercana > * { pointer-events: auto; }
+.cercana[hidden] { display: none !important; }
+.cercana.cn-tapada { opacity: 0; visibility: hidden; pointer-events: none; }
+.cercana.cn-tapada > * { pointer-events: none; }
+.app.menu-abierto .cercana { visibility: hidden; opacity: 0; transition: opacity .2s ease-out, visibility 0s linear .2s; }
+
+/* ── Pill «Activa tu ubicación» (sin ubicación) ── */
+.cn-pill {
+  position: relative; display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 14px 0 11px;
+  border: 0; border-radius: 999px; background: var(--tarjeta); box-shadow: var(--sombra);
+  color: var(--primario); font-size: 13px; font-weight: 700; white-space: nowrap;
+}
+.cn-pill::before { content: ''; position: absolute; inset: -2px; }   /* zona de toque de 44 px */
+.cn-pill[hidden] { display: none; }
+.cn-pill:focus-visible, .cn-cab:focus-visible, .cn-fila:focus-visible { outline: 3px solid var(--primario); outline-offset: 2px; }
+
+/* ── Cápsula (plegada) y tablero (abierto): la misma caja ── */
+.cn-caja { container-type: inline-size; background: var(--tarjeta); border-radius: 22px; box-shadow: var(--sombra); overflow: hidden; }
+.cn-caja[hidden] { display: none; }
+.cn-cab {
+  display: flex; align-items: center; gap: 8px; width: 100%; height: 44px; padding: 0 10px 0 8px;
+  border: 0; background: none; text-align: left; color: var(--tinta); font-size: 11.5px; font-weight: 600;
+}
+.cn-ico { flex: none; width: 28px; height: 28px; border-radius: 10px; background: var(--primario); color: #fff; display: grid; place-items: center; box-shadow: 0 3px 8px rgba(13, 122, 114, .3); }
+.cn-ico svg { width: 17px; height: 17px; }
+.cn-nombre { flex: 1 1 0; min-width: 24px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+.cn-pie { flex: none; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; color: var(--suave); font-weight: 600; }
+.cn-pie svg { flex: none; }
+.cn-primera {
+  flex: none; display: inline-flex; align-items: center; gap: 5px; max-width: 220px; overflow: hidden; white-space: nowrap; font-weight: 800;
+  transition: max-width .32s cubic-bezier(.2, .8, .2, 1), opacity .22s ease-out;
+}
+.cn-mini-ins { padding: 2px 6px; border-radius: 7px; background: var(--c, var(--primario)); color: var(--ct, #fff); font-size: 10.5px; font-weight: 800; line-height: 1.2; }
+.cn-mini-t { font-size: 12px; }
+.cn-mini-sin { font-size: 10.5px; font-weight: 700; color: var(--suave); }
+.cn-chev {
+  flex: none; display: grid; place-items: center; width: 0; overflow: hidden; opacity: 0; color: var(--primario);
+  transition: width .32s cubic-bezier(.2, .8, .2, 1), opacity .22s ease-out, transform .32s cubic-bezier(.2, .8, .2, 1);
+}
+/* Lo que se pliega queda invisible (y fuera del lector de pantalla) al terminar de plegarse. */
+.cn-primera { transition: max-width .32s cubic-bezier(.2, .8, .2, 1), opacity .22s ease-out, visibility 0s linear 0s; }
+.cn-chev { visibility: hidden; transition: width .32s cubic-bezier(.2, .8, .2, 1), opacity .22s ease-out, transform .32s cubic-bezier(.2, .8, .2, 1), visibility 0s linear .32s; }
+.cercana[data-abierto="true"] .cn-primera { max-width: 0; opacity: 0; visibility: hidden; transition-delay: 0s, 0s, .32s; }
+.cercana[data-abierto="true"] .cn-chev { width: 24px; opacity: 1; transform: rotate(180deg); visibility: visible; transition-delay: 0s; }
+
+/* Los dos avisos del tiempo (ESTIMADO y EJEMPLO) juntos, en chico (reglas 1 y 2). */
+.cn-chips { display: inline-grid; gap: 1px; justify-items: start; flex: none; }
+.cn-chips i { font-style: normal; font-size: 8px; font-weight: 800; letter-spacing: .4px; line-height: 1; padding: 1.5px 5px; border-radius: 999px; white-space: nowrap; }
+.cn-chips .est { background: #fdf1dc; color: #8a5a00; border: 1px solid #f0d49a; }
+.cn-chips .eje { color: #8a5a00; border: 1px dashed #c9962c; }
+
+/* Cuerpo: se despliega con grid (de 0 a su alto), ease-out. Plegado no se enfoca ni se toca. */
+.cn-cuerpo { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .32s cubic-bezier(.2, .8, .2, 1), visibility 0s linear .32s; }
+.cercana[data-abierto="true"] .cn-cuerpo { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+.cn-cuerpo-in { min-height: 0; overflow: hidden; }
+.cn-lista { position: relative; display: grid; gap: 6px; padding: 2px 8px 4px; }
+.cn-fila {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 54px; padding: 6px 10px 6px 6px;
+  border: 0; border-radius: 16px; background: var(--fondo); text-align: left; color: var(--tinta);
+}
+.cn-ins {
+  flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px; background: var(--c, var(--primario)); color: var(--ct, #fff);
+  font-size: 13.5px; font-weight: 800; box-shadow: 0 3px 8px rgba(18, 38, 45, .18);
+}
+.cn-ruta { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.cn-nom { display: block; font-size: 13px; font-weight: 700; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cn-sen { display: block; font-size: 11px; font-weight: 600; color: var(--suave); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cn-tiempo { flex: none; display: flex; align-items: center; gap: 7px; }
+.cn-valor { display: flex; align-items: baseline; gap: 3px; color: var(--tinta); }
+.cn-aprox { font-size: 15px; font-weight: 700; }
+.cn-num { display: inline-grid; overflow: hidden; height: 1.15em; font-size: 26px; line-height: 1.15; font-weight: 800; letter-spacing: -.5px; font-variant-numeric: tabular-nums; }
+.cn-num b { grid-area: 1 / 1; font-weight: inherit; text-align: right; }
+.cn-min { font-size: 12px; font-weight: 700; }
+.cn-llegando .cn-aprox, .cn-llegando .cn-min { display: none; }
+.cn-llegando .cn-num { font-size: 16px; }
+.cn-sin { max-width: 104px; font-size: 11.5px; font-weight: 700; line-height: 1.25; color: var(--suave); text-align: right; }
+.cn-pie-panel { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 14px 9px; font-size: 10.5px; font-weight: 600; color: var(--suave); }
+.cn-mas { font-weight: 700; color: var(--primario); }
+.cn-mas[hidden] { display: none; }
+.cn-nota { margin-left: auto; text-align: right; }
+
+/* Teléfonos angostos: la cápsula suelta «a pie» y aprieta (el nombre se corta con «…»). */
+@container (max-width: 399px) { .cn-apie { display: none; } }
+@container (max-width: 330px) {
+  .cn-cab { gap: 5px; padding: 0 8px 0 6px; }
+  .cn-pie svg { display: none; }
+  .cn-nombre { min-width: 18px; }
+  .cn-mini-t { font-size: 11px; }
+  .cn-ico { width: 24px; height: 24px; border-radius: 9px; }
+  .cn-mini-ins { padding: 2px 5px; }
+  .cn-fila { gap: 8px; }
+  .cn-sin { max-width: 84px; }
+}
+
+/* ── Teléfono parado: el zoom y «mi ubicación» bajan lo que mide la cápsula (nada se encima) ── */
+@media (max-width: 767px) and (min-height: 501px), (max-width: 767px) and (orientation: portrait) { /* D-80 H-05: también el teléfono parado de 500 px de alto o menos */
+  .app.cercana-con .leaflet-top.leaflet-right { margin-top: calc(var(--arriba) + 52px + 8px + var(--cercana-alto, 44px)); }
+}
+
+/* ── Computadora: bajo la búsqueda, en la cabecera de cápsulas; mosaico y acentos en mostaza ── */
+@media (min-width: 768px) and (min-height: 501px) {
+  .cercana { left: 16px; right: auto; width: 400px; top: 78px; }
+  .cn-ico { background: var(--acento); color: var(--tinta); box-shadow: 0 3px 8px rgba(240, 160, 50, .4); }
+  .cn-mas { color: #8a5300; }
+  .cn-cab { font-size: 12.5px; }
+}
+
+/* ── Teléfono acostado (max-height: 500 px): tarjeta compacta arriba a la izquierda, bajo la barra; el zoom y
+   «mi ubicación» ya están abajo a la derecha (D-60, D-62) y no se tocan ── */
+@media (max-height: 500px) and (orientation: landscape) { /* D-80 H-05: acostado = 500 px de alto o menos Y más ancho que alto */
+  .cercana { left: max(12px, env(safe-area-inset-left)); right: auto; width: min(400px, calc(100% - 24px)); top: calc(var(--arriba) + 52px + 6px); }
+  .cn-fila { min-height: 46px; }
+  .cn-ins { width: 36px; height: 36px; border-radius: 12px; font-size: 12px; }
+  .cn-num { font-size: 22px; }
+  .cn-lista { gap: 4px; }
+  .cn-pie-panel { padding-bottom: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cercana *, .cercana { transition: none !important; animation: none !important; }
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   D-80 · correcciones de la auditoría de tercera parte (v0.9). Solo se AGREGA (lección 13): ninguna regla anterior se borra.
+   ════════════════════════════════════════════════════════════════════════════ */
+/* H-01: «llegando» en lugar de «≈ 0 min» en la ficha de parada (y en Calcula, que usa el mismo componente). */
+.proximo-llegando b { font-size: 30px; letter-spacing: 0; }
+.proximo > .proximo-chips { margin-top: 2px; }
+.formula-fuera { margin: 6px 0 0; }
+.formula-fuera .px-chip { margin-left: 2px; }
+
+/* H-03 y H-04 (cápsula): los minutos a pie con su ESTIMADO; el nombre se corta primero, luego la distancia, nunca las etiquetas. */
+.cn-pie { display: inline-grid; justify-items: start; gap: 1px; }
+.cn-pie-fila { display: inline-flex; align-items: center; gap: 4px; }
+.cn-pie-txt { display: inline; }
+.cn-nombre { min-width: 0; }
+.cn-cab.cn-sin-dist .cn-dist { display: none; }
+.cn-cab.cn-sin-ico .cn-ico { display: none; }
+.cn-lejos { margin: 0; min-height: 44px; display: flex; align-items: center; padding: 6px 14px; font-size: 12.5px; font-weight: 700; color: var(--tinta); }
+.cn-lejos[hidden] { display: none; }
+/* H-16: en el tablero abierto el nombre de la parada va completo (hasta 2 renglones, a lo ancho: la distancia baja a su propio renglón);
+   plegada se sigue cortando con «…». */
+.cercana[data-abierto="true"] .cn-cab { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 8px; row-gap: 2px; align-items: center; height: auto; min-height: 44px; padding-top: 5px; padding-bottom: 5px; }
+.cercana[data-abierto="true"] .cn-ico { grid-column: 1; grid-row: 1; }
+.cercana[data-abierto="true"] .cn-nombre { grid-column: 2; grid-row: 1; white-space: normal; overflow: hidden; text-overflow: clip; line-height: 1.25; line-clamp: 2; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.cercana[data-abierto="true"] .cn-chev { grid-column: 3; grid-row: 1; }
+.cercana[data-abierto="true"] .cn-pie { grid-column: 2 / span 2; grid-row: 2; display: inline-flex; align-items: center; gap: 6px; }
+.cercana[data-abierto="true"] .cn-primera { display: none; }
+/* O-01: «+N rutas más» no hace nada: se lee como texto normal, no como enlace. */
+.cn-mas { color: var(--suave); }
+
+/* H-05 y H-09: la cabecera de la ficha (con su ✕) queda fija arriba y solo el cuerpo se desplaza; con la explicación abierta la
+   ficha crece pero no se mete bajo la barra ni bajo la cápsula/tablero de «Tu parada más cercana». */
+.ficha-est { display: flex; flex-direction: column; overflow: hidden; }
+.ficha-est > .ficha-est-cab, .ficha-est > .cam { flex: none; }
+.ficha-est > .ficha-cuerpo { flex: 0 1 auto; min-height: 0; overflow-y: auto; display: grid; gap: 8px; align-content: start; overscroll-behavior: contain; }
+.ficha-cuerpo > * { min-width: 0; }
+@media (max-width: 767px) and (min-height: 501px), (max-width: 767px) and (orientation: portrait) {
+  .app.cercana-con .ficha-est.expl { max-height: min(85%, calc(100% - var(--abajo) - 44px - (var(--arriba) + 52px + 8px + var(--cercana-alto, 44px) + 8px))); }
+}
+@media (min-width: 768px) and (min-height: 501px) {
+  .app.cercana-con .ficha-est, .app.cercana-con .ficha-est.expl { max-height: calc(100% - 32px - (78px + var(--cercana-alto, 44px) + 8px)); }
+}
+
+/* H-15: el foco de la bienvenida y del encabezado del detalle no dibuja un recuadro de más al enfocarlos por programa. */
+.bienvenida:focus, .enc-ruta:focus { outline: none; }
+
+/* H-06: las rutas que pasan por tu parada con paradas sin punto después: no se afirma que «no te acercan». */
+.calc-ruta small.incierta { color: var(--suave); }
+
+/* H-05: con un teléfono parado de poco alto (zoom de página, iPhone SE) y el tablero abierto, el zoom y «mi ubicación» no se bajan
+   de la pantalla: se quedan como máximo a 170 px del borde de abajo (alto de los dos controles + 8 px de aire). */
+@media (max-width: 767px) and (max-height: 500px) and (orientation: portrait) {
+  .app.cercana-con .leaflet-top.leaflet-right { margin-top: min(calc(var(--arriba) + 52px + 8px + var(--cercana-alto, 44px)), calc(100vh - 170px)); }
+}
+
+/* H-09: acostado, la ficha con la explicación abierta tampoco pasa bajo la barra de arriba (antes se metía 8 px). */
+@media (max-height: 500px) and (orientation: landscape) {
+  .ficha-est, .ficha-est.expl { max-height: calc(100% - var(--abajo) - 26px - (var(--arriba) + 52px + 8px)); }
+}
+
+/* R-02: el cuerpo desplazable avisa que hay más abajo (sombra que aparece solo cuando se puede deslizar). */
+.ficha-est > .ficha-cuerpo {
+  background:
+    linear-gradient(var(--tarjeta) 30%, rgba(255, 255, 255, 0)) 0 0 / 100% 22px no-repeat local,
+    linear-gradient(rgba(255, 255, 255, 0), var(--tarjeta) 70%) 0 100% / 100% 22px no-repeat local,
+    radial-gradient(farthest-side at 50% 0, rgba(18, 38, 45, .22), rgba(18, 38, 45, 0)) 0 0 / 100% 7px no-repeat scroll,
+    radial-gradient(farthest-side at 50% 100%, rgba(18, 38, 45, .22), rgba(18, 38, 45, 0)) 0 100% / 100% 7px no-repeat scroll;
+}
+@media (max-width: 767px) and (max-height: 500px) and (orientation: portrait) {
+  /* R-02: parado y bajito la ficha usa el alto que deja la cápsula (más que antes), para que el número y su ESTIMADO quepan. */
+  /* (tercera ronda: también SIN ubicación, con la pastilla en lugar de la cápsula, que mide lo mismo) */
+  .ficha-est { max-height: calc(100% - var(--abajo) - 44px - (var(--arriba) + 52px + 8px + var(--cercana-alto, 44px) + 8px)); }
+}
+/* R-03 (tercera ronda): por el espacio real, no por un alto fijo: main.ts aparta el aviso de la ruta o los controles cuando se encimarían. */
+.app.chip-aparta .chip-ruta, .app.controles-aparte .leaflet-control-zoom, .app.controles-aparte #ubicame { visibility: hidden; }
+.ficha-est > .proximo { flex: none; }
+
+/* ── D-81 (Miguel, 28 nov 2026): Calcula recupera repetidos con distancia, la salida completa y la parada del destino ── */
+.calc-lejos { white-space: nowrap; }
+.calc .calc-usar-gps { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 46px; margin-top: 8px; border: 0; border-radius: 999px; background: var(--calc-pri); color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+/* Clase propia (no .calc-parada): no es «Tu parada», y la prueba p5-g exige que sin ruta directa no haya ninguna. */
+.calc .calc-parada-destino { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 8px 14px 8px 12px; border: 0; border-radius: 999px; background: var(--calc-dest-s); box-shadow: inset 0 0 0 2px var(--calc-dest); text-align: left; }
+.calc-parada-destino .calc-parada-ic { background: var(--calc-dest); }
+.calc-parada-destino .calc-chev { color: var(--calc-dest); }
+.calc-chev.lado { transform: rotate(-90deg); }
+.calc-punto-destino i { display: block; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 4px solid #a8432a; box-sizing: border-box; }
+/* La × de «¿Desde dónde sales?» (campo de 44 px): se toca a 44 px y se ve de 32 px, dentro del borde. */
+.calc .calc-campo.salida .calc-quitar { padding: 6px; background-clip: content-box; }
+/* Ajuste de Miguel (28 nov, 9:54 pm): el aviso se pliega; la explicación completa va en «Ver más». */
+.calc .calc-mas { gap: 0; padding: 0 14px; }
+.calc .calc-mas > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 8px 0; list-style: none; cursor: pointer; }
+.calc-mas > summary::-webkit-details-marker { display: none; }
+.calc-mas > summary b { flex: 1; min-width: 0; font-size: 14px; line-height: 1.25; }
+.calc .calc-mas-txt { flex: none; display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 700; color: var(--calc-pri); text-decoration: underline; white-space: nowrap; }
+.calc-mas-txt svg { width: 16px; height: 16px; }
+.calc-mas[open] .calc-mas-txt svg { transform: rotate(180deg); }
+.calc-mas .calc-ver-menos, .calc-mas[open] .calc-ver-mas { display: none; }
+.calc-mas[open] .calc-ver-menos { display: inline; }
+.calc .calc-mas[open] { padding-bottom: 12px; }
+.calc .calc-mas > p + p { margin-top: 6px; }
+
+/* D-83 (maqueta aprobada por Miguel el 2 dic 2026, docs/maquetas/d83/): «acomodar si no cabe». Solo actúa cuando el texto no cabe
+   (letra más ancha que la de iPhone y Android: la de Linux, otra letra del sistema o letra agrandada); con letra normal la pantalla
+   queda igual (0 px).
+   1. «¿A dónde quieres ir?»: si no cabe en un renglón pasa a dos, repartidos parejo; nunca más de dos (a 240 px el final se corta
+      con «…», como ya se cortaba). La letra no cambia. */
+.buscar span { white-space: normal; text-wrap: balance; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+/* 2. Ficha de la parada: si «≈ 12 min» no cabe al lado del camioncito, el número baja de tamaño (dos pasos, web/src/acomodo.ts) en
+      vez de bajar de renglón: ESTIMADO y EJEMPLO no quedan bajo el borde de la ficha (regla 2). «Llegando» ya es más chico: no se toca. */
+.ficha-est .proximo.px-justo-1 .proximo-num:not(.proximo-llegando) b { font-size: 36px; }
+.ficha-est .proximo.px-justo-1 .px-aprox { font-size: 22px; }
+.ficha-est .proximo.px-justo-1 .px-min { font-size: 15px; }
+.ficha-est .proximo.px-justo-2 .proximo-num:not(.proximo-llegando) b { font-size: 30px; }
+.ficha-est .proximo.px-justo-2 .px-aprox { font-size: 19px; }
+.ficha-est .proximo.px-justo-2 .px-min { font-size: 14px; }

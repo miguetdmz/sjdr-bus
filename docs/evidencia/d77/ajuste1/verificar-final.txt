@@ -1,0 +1,14 @@
+  ✓  109 pruebas-navegador/d66.spec.mjs:273:1 › c16 (D-75): el resumen de la prueba muestra los huecos del GPS igual que el del recorrido (106ms)
+  ✓  110 pruebas-navegador/d66.spec.mjs:286:1 › c17 (D-75): cada punto guardado lleva una hora creíble (el simulador manda horas del año 58872) (3.9s)
+  ✓  111 pruebas-navegador/d66.spec.mjs:301:1 › c18 (D-75): a 320 px, caminando, «GPS perdido» cabe en su casilla (232ms)
+
+  111 passed (2.8m)
+
+=== 6/6 gitleaks (secretos) ===
+[90m6:19PM[0m [32mINF[0m [1m250 commits scanned.[0m
+[90m6:19PM[0m [32mINF[0m [1mscanned ~10304308 bytes (10.30 MB) in 4.53s[0m
+[90m6:19PM[0m [32mINF[0m [1mno leaks found[0m
+[90m6:20PM[0m [32mINF[0m [1mscanned ~8515476 bytes (8.52 MB) in 921ms[0m
+[90m6:20PM[0m [32mINF[0m [1mno leaks found[0m
+
+PUERTA DE CALIDAD: TODO PASÓ

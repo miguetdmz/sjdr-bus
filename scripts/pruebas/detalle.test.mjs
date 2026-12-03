@@ -53,10 +53,17 @@ test('detalle: una ruta de solo inventario no muestra ninguna cifra', () => {
 
 test('detalle: cambiar de ruta o de sentido reemplaza todo (sin restos) y no se dibuja trazo', () => {
   const main = readFileSync(new URL('../../web/src/main.ts', import.meta.url), 'utf8');
-  assert.match(main, /datosDetalle\.replaceChildren\(lista, pie\)/);
+  // v0.9 (D-77): el detalle lo arma rutas-mapa.ts (pintarDetalle empieza con replaceChildren) y main.ts lo llama.
+  const rutasMapa = readFileSync(new URL('../../web/src/rutas-mapa.ts', import.meta.url), 'utf8');
+  assert.match(main, /rutasUI\.pintarDetalle\(datosDetalle/);
+  assert.match(rutasMapa, /function pintarDetalle[^\n]*\n\s*cont\.replaceChildren\(\);/);
   assert.match(main, /datosDetalle\.replaceChildren\(\);/);
-  // Nivel C: ninguna línea de recorrido (regla 8), ni entre paradas (D-53).
+  // Nivel C: en main.ts ninguna línea de recorrido (regla 8), ni entre paradas (D-53). Las únicas líneas de la
+  // app son las del trazo (rutas-mapa.ts) y SIEMPRE punteadas (dashArray en cada una).
   assert.doesNotMatch(main, /L\.(polyline|polygon|circleMarker|geoJSON)\(/);
+  const lineas = rutasMapa.match(/L\.polyline\([^\n]*\)\.addTo/g) ?? [];
+  assert.ok(lineas.length >= 1);
+  for (const l of lineas) assert.match(l, /dashArray: '\d+ \d+'/, 'toda línea del trazo es punteada (regla 8)');
   // Marcadores permitidos (D-53): las paradas de OSM (de ninguna ruta), la
   // etiqueta de cada zona (inicio, fin, destino), tu punto y tu parada más cercana.
   // D-56 fase 2 (maqueta aprobada, 22 nov 2026): + el lugar elegido de OSM (salida o
@@ -67,7 +74,7 @@ test('detalle: cambiar de ruta o de sentido reemplaza todo (sin restos) y no se 
   const paradas = main.slice(main.indexOf('function dibujarParadas'), main.indexOf('// Botón redondo de paradas'));
   assert.match(paradas, /L\.marker\(\[p\.lat, p\.lon\]/);
   assert.match(paradas, /\.addTo\(capaParadas\)/);
-  const zonas = main.slice(main.indexOf('function dibujarZonas'), main.indexOf('// --- Estado de la app'));
+  const zonas = main.slice(main.indexOf('function dibujarZonas'), main.indexOf('// --- (c) Tarjetas de rutas'));
   assert.match(zonas, /zonasRuta\(estado\.ruta, estado\.sentido\)/);
   assert.match(zonas, /dibujarZona\(capaZonas/);
   // Las zonas van en su propio panel: el de líneas sigue vacío.

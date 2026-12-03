@@ -5,6 +5,7 @@
 // Con CAPTURAS=1 deja cargar las teselas y guarda las pantallas en docs/evidencia/d60/.
 import { test, expect } from '@playwright/test';
 import { leerDatos, elegirRuta } from './ayuda.mjs';
+import { conZonas } from './v09-ayuda.mjs';
 
 const CAPTURAS = process.env.CAPTURAS === '1';
 const { rutas } = leerDatos('rutas.json');
@@ -104,9 +105,11 @@ test.describe('teléfono acostado 844 × 280 · encuadre de la ruta', () => {
     const parado = await browser.newPage({ viewport: { width: 390, height: 844 } });
     await parado.route(/tile\.openstreetmap\.org/, (r) => r.abort());
     await parado.goto('/');
+    await conZonas(parado); // v0.9 (D-77): este encuadre es el de las zonas (sentido sin trazo)
     await elegirRuta(parado, PRIMERA);
     const zParado = await zoomDeRuta(parado);
     await parado.close();
+    await conZonas(page);
     await conRuta(page);
     const zAcostado = await zoomDeRuta(page);
     expect(zAcostado, `zoom acostado ${zAcostado} contra parado ${zParado}`).toBeGreaterThanOrEqual(zParado - 1);

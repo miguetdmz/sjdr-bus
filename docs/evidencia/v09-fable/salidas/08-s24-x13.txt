@@ -1,0 +1,37 @@
+# 08 · letra grande · Galaxy S24 · letra ×1.3
+   letra del título de la bienvenida: 24.7px
+-- bienvenida
+   cajas: {"#bienvenida":{"x":10,"y":347,"w":340,"h":403,"r":350,"b":750},"#bienvenida-rutas":{"x":26,"y":639,"w":150,"h":50,"r":176,"b":689},"#bienvenida-destino":{"x":184,"y":639,"w":150,"h":50,"r":334,"b":689},"#bienvenida-cerrar":{"x":298,"y":355,"w":44,"h":44,"r":342,"b":399}} alto de pantalla 780
+-- primera, pastilla, tablero
+   [03-capsula] DESBORDE scroll 0, borde 388 (SPAN.cn-primera#) contra 360
+   [03-capsula] CORTADO ancho(…) span.cn-nombre «AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ» 470/24
+   [04-tablero] CORTADO ancho(…) span.cn-nombre «AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ» 470/127
+   [04-tablero] CORTADO ancho(…) b.cn-nom «Loma Alta – Central de Autobuses» 273/74
+   [04-tablero] CORTADO ancho(…) small.cn-sen «→ Central de Autobuses» 165/74
+   [04-tablero] CORTADO ancho(…) b.cn-nom «Granjas Banthí – Centro» 192/74
+   [05-ficha-parada] DESBORDE scroll 0, borde 388 (SPAN.cn-primera#) contra 360
+   [05-ficha-parada] CORTADO ancho(…) span.cn-nombre «AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ» 470/24
+   [06-ficha-formula] DESBORDE scroll 0, borde 388 (SPAN.cn-primera#) contra 360
+   [06-ficha-formula] ENCIMADO #cercana .cn-caja ∩ #ficha-est: 336×34 px
+   [06-ficha-formula] ENCIMADO .leaflet-control-zoom ∩ #ficha-est: 46×92 px
+   [06-ficha-formula] ENCIMADO #ubicame ∩ #ficha-est: 46×46 px
+   [06-ficha-formula] CORTADO ancho(…) span.cn-nombre «AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ» 470/24
+-- camión
+   [07-ruta] DESBORDE scroll 0, borde 388 (SPAN.cn-primera#) contra 360
+   [07-ruta] CORTADO ancho(…) span.cn-nombre «AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ» 470/24
+   toque al camión: cae en nada
+   [08-ficha-camion] DESBORDE scroll 0, borde 388 (SPAN.cn-primera#) contra 360
+   [08-ficha-camion] CORTADO ancho(…) span.cn-nombre «AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ» 470/24
+-- menú: detalle y tarjetas
+   [09-menu-detalle] CORTADO ancho legend. «Sentido» 64/1
+   [09-menu-detalle] CORTADO ancho dt.solo-lector «Tipo» 39/1
+   [09-menu-detalle] CORTADO ancho dt.solo-lector «Paradas» 71/1
+   [09-menu-detalle] CORTADO ancho dt.solo-lector «Duración del recorrido en este sentido» 320/1
+   [09-menu-detalle] CORTADO ancho dt.solo-lector «Horario de servicio» 158/1
+   [10-menu-detalle-lista] CORTADO ancho legend. «Sentido» 64/1
+   [10-menu-detalle-lista] CORTADO ancho dt.solo-lector «Tipo» 39/1
+   [10-menu-detalle-lista] CORTADO ancho dt.solo-lector «Paradas» 71/1
+   [10-menu-detalle-lista] CORTADO ancho dt.solo-lector «Duración del recorrido en este sentido» 320/1
+   [10-menu-detalle-lista] CORTADO ancho dt.solo-lector «Horario de servicio» 158/1
+-- Calcula
+   ERRORES DE CONSOLA (1): warning: Service Worker registration blocked by Playwright

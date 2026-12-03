@@ -1,0 +1,17 @@
+/* D-83 · maqueta «acomodar si no cabe». Solo actúa cuando el texto no cabe (letra más ancha que la de iPhone y Android:
+   la de Linux, otra letra del sistema o letra agrandada). Con letra normal, la pantalla queda igual (0 px).
+
+   1. «¿A dónde quieres ir?»: si no cabe en un renglón, pasa a dos, repartidos parejo («¿A dónde / quieres ir?»).
+      La letra no cambia (12.5 px bajo 375 px, 16 px desde 375 px). */
+.buscar span { white-space: normal; text-wrap: balance; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+/*    Nunca más de 2 renglones: en una pantalla de 240 px (más angosta que cualquier teléfono de la matriz) el final se corta con «…»,
+      como ya se cortaba en v0.9. */
+
+/* 2. Ficha de la parada: si «≈ 12 min» no cabe al lado del camioncito, el número baja de tamaño (2 pasos) en vez de bajar de
+      renglón. Así ESTIMADO y EJEMPLO no se esconden bajo el borde de la ficha (regla 2). */
+.ficha-est .proximo.px-justo-1 .proximo-num b { font-size: 36px; }
+.ficha-est .proximo.px-justo-1 .px-aprox { font-size: 22px; }
+.ficha-est .proximo.px-justo-1 .px-min { font-size: 15px; }
+.ficha-est .proximo.px-justo-2 .proximo-num b { font-size: 30px; }
+.ficha-est .proximo.px-justo-2 .px-aprox { font-size: 19px; }
+.ficha-est .proximo.px-justo-2 .px-min { font-size: 14px; }

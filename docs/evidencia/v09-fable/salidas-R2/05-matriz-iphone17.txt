@@ -1,0 +1,148 @@
+# 05 · matriz · iPhone 17 · 11:55
+vista 402×681 · motor webkit
+-- bienvenida (primera visita) y giro
+   [01-bienvenida] CHICO button#cercana-pill.cn-pill «Activa tu ubicación» 171×40
+   [02-bienvenida-acostado] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por p#.recuerda
+   [02-bienvenida-acostado] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por button#bienvenida-destino.borde
+   [02-bienvenida-acostado] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por p#.recuerda
+   [02-bienvenida-acostado] CHICO button#cercana-pill.cn-pill «Activa tu ubicación» 171×40
+   [03-bienvenida-de-vuelta] CHICO button#cercana-pill.cn-pill «Activa tu ubicación» 171×40
+-- primera pantalla
+   [04-primera] CHICO button#cercana-pill.cn-pill «Activa tu ubicación» 171×40
+   [05-primera-acostado] CHICO button#cercana-pill.cn-pill «Activa tu ubicación» 171×40
+   [06-primera-de-vuelta] CHICO button#cercana-pill.cn-pill «Activa tu ubicación» 171×40
+-- pastilla → cápsula → tablero
+   cápsula: AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ COBARUBIAS 150 m · 2 min ESTIMADO R11 ≈ 12 min ESTIMADO EJEMPLO
+   tablero: AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ COBARUBIAS 150 m · 2 min ESTIMADO R11 Loma Alta – Central de Autobuses → Central de Autobuses ≈ 12 min ESTIMADO EJEMPLO R14 Granjas Banthí – Centro → Centro ≈ 13 min ESTIMADO EJEMPLO +10 rutas más A pie ≈ 80 m/min · ESTIMADO
+-- fila del tablero → ruta + ficha de parada
+   ficha: 15 AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ COBARUBIAS 15/35 R11 ≈ 12 min ESTIMADO EJEMPLO ¿Cómo se calcula? ¿Qué lo mueve? | chip: R11Loma Alta – Central de AutobusesIda · ESTIMADOVer detalle
+   tras girar, ficha: 15 AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ COBARUBIAS 15/35 R11 ≈ 12 min ESTIMA | tablero abierto: 2
+   [16-ficha-formula] ENCIMADO .leaflet-control-zoom ∩ #ficha-est: 46×92 px
+   [16-ficha-formula] ENCIMADO #ubicame ∩ #ficha-est: 46×46 px
+   [18-ficha-formula-de-vuelta] ENCIMADO .leaflet-control-zoom ∩ #ficha-est: 46×92 px
+   [18-ficha-formula-de-vuelta] ENCIMADO #ubicame ∩ #ficha-est: 46×46 px
+   [19-ficha-formula-mueve] ENCIMADO .leaflet-control-zoom ∩ #ficha-est: 46×92 px
+   [19-ficha-formula-mueve] ENCIMADO #ubicame ∩ #ficha-est: 46×46 px
+   [21-ficha-formula-mueve-de-vuelta] ENCIMADO .leaflet-control-zoom ∩ #ficha-est: 46×92 px
+   [21-ficha-formula-mueve-de-vuelta] ENCIMADO #ubicame ∩ #ficha-est: 46×46 px
+   ✕ de la ficha a la vista: {"#cerrar-ficha-est":{"x":332,"y":135,"w":44,"h":44,"r":376,"b":179}}
+-- camión del mapa
+   [22-ruta-sin-ficha] TAPADO div.leaflet-marker-icon.parada-num.leaflet-zoom-animated.leaflet-inter «4» 44×44 por svg#.
+   toque al camión cae en: el camión | ficha: Próxima parada PLAZA MORELOS ORIENTE-PANAMERICANA ≈ 1 min ESTIMADO EJEMPLO parada 28 de 35 · R11 → Central de Autobuses ¿Qué lo mueve?
+   [23-ficha-camion] TAPADO div.leaflet-marker-icon.parada-num.leaflet-zoom-animated.leaflet-inter «4» 44×44 por svg#.
+   [24-ficha-camion-acostado] TAPADO div.leaflet-marker-icon.parada-num.leaflet-zoom-animated.leaflet-inter «4» 44×44 por svg#.
+   [25-ficha-camion-de-vuelta] TAPADO div.leaflet-marker-icon.parada-num.leaflet-zoom-animated.leaflet-inter «2» 44×44 por span#.bus-rotulo
+-- menú → detalle de la ruta, vuelta, lista
+   [26-menu-detalle] TAPADO div.leaflet-marker-icon.parada-num.leaflet-zoom-animated.leaflet-inter «2» 44×44 por div#velo.velo
+   [26-menu-detalle] TAPADO div.leaflet-marker-icon.bus-mapa.leaflet-zoom-animated.leaflet-interac «R11 · ESTIMADO» 44×44 por div#.trazo-fila
+   [26-menu-detalle] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por div#velo.velo
+   [26-menu-detalle] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por div#velo.velo
+   [26-menu-detalle] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por div#velo.velo
+   [26-menu-detalle] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por img#.
+   [26-menu-detalle] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 262×52 por h1#.nombre
+   [26-menu-detalle] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por div#velo.velo
+   [27-menu-detalle-acostado] TAPADO div.leaflet-marker-icon.parada-num.leaflet-zoom-animated.leaflet-inter «2» 44×44 por div#velo.velo
+   [27-menu-detalle-acostado] TAPADO div.leaflet-marker-icon.bus-mapa.leaflet-zoom-animated.leaflet-interac «R11 · ESTIMADO» 44×44 por aside#hoja.hoja
+   [27-menu-detalle-acostado] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por div#velo.velo
+   [27-menu-detalle-acostado] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por div#velo.velo
+   [27-menu-detalle-acostado] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por div#velo.velo
+   [27-menu-detalle-acostado] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por img#.
+   [27-menu-detalle-acostado] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 541×52 por button#cerrar-menu.cerrar
+   [27-menu-detalle-acostado] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por div#velo.velo
+   [28-menu-detalle-de-vuelta] TAPADO div.leaflet-marker-icon.parada-num.leaflet-zoom-animated.leaflet-inter «2» 44×44 por div#velo.velo
+   [28-menu-detalle-de-vuelta] TAPADO div.leaflet-marker-icon.bus-mapa.leaflet-zoom-animated.leaflet-interac «R11 · ESTIMADO» 44×44 por div#.trazo-fila
+   [28-menu-detalle-de-vuelta] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por div#velo.velo
+   [28-menu-detalle-de-vuelta] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por div#velo.velo
+   [28-menu-detalle-de-vuelta] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por div#velo.velo
+   [28-menu-detalle-de-vuelta] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por img#.
+   [28-menu-detalle-de-vuelta] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 262×52 por h1#.nombre
+   [28-menu-detalle-de-vuelta] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por div#velo.velo
+   vuelta: Tipo Urbana Paradas 48 paradas Duración del recorrido en este sentido 50 min EJEMPLO Horario de servicio 05:00 a 22:30 EJEMPLO TRAZO ESTIMADO ¿Cómo obtenemos el trazo? HIDALGO HIDALGO-C. MIGUEL HIDALG
+   [30-menu-detalle-fondo] TAPADO div.leaflet-marker-icon.parada-num.leaflet-zoom-animated.leaflet-inter «2» 44×44 por button#.parada-fila
+   [30-menu-detalle-fondo] TAPADO div.leaflet-marker-icon.bus-mapa.leaflet-zoom-animated.leaflet-interac «R11 · ESTIMADO» 44×44 por button#.parada-fila
+   [30-menu-detalle-fondo] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por div#velo.velo
+   [30-menu-detalle-fondo] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por div#velo.velo
+   [30-menu-detalle-fondo] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por div#velo.velo
+   [30-menu-detalle-fondo] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por img#.
+   [30-menu-detalle-fondo] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 262×52 por h1#.nombre
+   [30-menu-detalle-fondo] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por div#velo.velo
+   [31-menu-tarjetas] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por div#velo.velo
+   [31-menu-tarjetas] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por div#velo.velo
+   [31-menu-tarjetas] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por div#velo.velo
+   [31-menu-tarjetas] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por img#.
+   [31-menu-tarjetas] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 262×52 por h1#.nombre
+   [31-menu-tarjetas] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por div#velo.velo
+   [32-menu-tarjetas-acostado] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por div#velo.velo
+   [32-menu-tarjetas-acostado] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por div#velo.velo
+   [32-menu-tarjetas-acostado] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por div#velo.velo
+   [32-menu-tarjetas-acostado] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por img#.
+   [32-menu-tarjetas-acostado] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 541×52 por button#cerrar-menu.cerrar
+   [32-menu-tarjetas-acostado] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por div#velo.velo
+   [33-menu-tarjetas-de-vuelta] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por div#velo.velo
+   [33-menu-tarjetas-de-vuelta] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por div#velo.velo
+   [33-menu-tarjetas-de-vuelta] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por div#velo.velo
+   [33-menu-tarjetas-de-vuelta] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por img#.
+   [33-menu-tarjetas-de-vuelta] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 262×52 por h1#.nombre
+   [33-menu-tarjetas-de-vuelta] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por div#velo.velo
+-- Calcula: ejemplo → parada → ruta, con giro
+   [34-calcula-inicio] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por div#velo.velo
+   [34-calcula-inicio] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por div#velo.velo
+   [34-calcula-inicio] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por div#velo.velo
+   [34-calcula-inicio] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por img#.
+   [34-calcula-inicio] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 262×52 por h1#.nombre
+   [34-calcula-inicio] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por div#velo.velo
+   [35-calcula-inicio-acostado] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por div#velo.velo
+   [35-calcula-inicio-acostado] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por div#velo.velo
+   [35-calcula-inicio-acostado] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por div#velo.velo
+   [35-calcula-inicio-acostado] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por img#.
+   [35-calcula-inicio-acostado] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 541×52 por button#cerrar-menu.cerrar
+   [35-calcula-inicio-acostado] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por div#velo.velo
+   [36-calcula-inicio-de-vuelta] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por div#velo.velo
+   [36-calcula-inicio-de-vuelta] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por div#velo.velo
+   [36-calcula-inicio-de-vuelta] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por div#velo.velo
+   [36-calcula-inicio-de-vuelta] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por img#.
+   [36-calcula-inicio-de-vuelta] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 262×52 por h1#.nombre
+   [36-calcula-inicio-de-vuelta] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por div#velo.velo
+   [37-calcula-rutas] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por div#velo.velo
+   [37-calcula-rutas] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por div#velo.velo
+   [37-calcula-rutas] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por div#velo.velo
+   [37-calcula-rutas] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por img#.
+   [37-calcula-rutas] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 262×52 por h1#.nombre
+   [37-calcula-rutas] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por div#velo.velo
+   rutas: 1 RUTAS QUE PASAN POR ESTA PARADA R14 Granjas Banthí – Centro IDA · hacia 5 de Mayo-Prof. Mercedes Camacho Te deja a 120 m de tu destino
+   resultado: SALES DE Granjas Banthí UBICACIÓN DE EJEMPLO ¿A DÓNDE QUIERES IR? DESTINO Centro ESTIMADO TU PARADA Colón-la Tortuga a 290 m de Granjas Banthí, en línea recta · ESTIMADO INDICACIONES 1 Desde Granjas Banthí camina 290 m a tu parada · ≈ 4 min ESTIMADO 2 Toma la R14 3 Bájate en Calle Francisco Javier Mina-Emiliano Carranza · 23 paradas 4 Camina 120 m a Centro · ≈ 2 min ESTIMADO R14 Ida 30 paradas 410 m ESTIMADO ≈ 8 min ESTIMADO EJEMPLO ¿Cómo se calcula? Ver en el mapa Sentido IDA Paradas de este sentido 30 (LISTA OFICIAL) Duración del recorrido 25 min EJEMPLO Horario de servicio 06:00–21:00 EJEMPLO Unidades 3 EJEMPLO Vueltas al día 10 EJEMPLO Fuentes y por qué es ESTIMADO
+   [38-calcula-resultado] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por div#velo.velo
+   [38-calcula-resultado] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por div#velo.velo
+   [38-calcula-resultado] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por div#velo.velo
+   [38-calcula-resultado] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por img#.
+   [38-calcula-resultado] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 262×52 por h1#.nombre
+   [38-calcula-resultado] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por div#velo.velo
+   [38-calcula-resultado] TAPADO button.calc-redondo «Usar mi ubicación» 52×52 por button#pestana-calcula.activo
+   [38-calcula-resultado] TAPADO button.calc-redondo.borde «Salgo de otro lugar» 52×52 por button#pestana-calcula.activo
+   [39-calcula-resultado-acostado] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por div#velo.velo
+   [39-calcula-resultado-acostado] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por div#velo.velo
+   [39-calcula-resultado-acostado] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por div#velo.velo
+   [39-calcula-resultado-acostado] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por img#.
+   [39-calcula-resultado-acostado] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 541×52 por button#cerrar-menu.cerrar
+   [39-calcula-resultado-acostado] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por div#velo.velo
+   [39-calcula-resultado-acostado] TAPADO button.calc-redondo «Usar mi ubicación» 52×52 por button#pestana-calcula.activo
+   [39-calcula-resultado-acostado] TAPADO button.calc-redondo.borde «Salgo de otro lugar» 52×52 por button#pestana-calcula.activo
+   [40-calcula-resultado-de-vuelta] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por div#velo.velo
+   [40-calcula-resultado-de-vuelta] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por div#velo.velo
+   [40-calcula-resultado-de-vuelta] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por div#velo.velo
+   [40-calcula-resultado-de-vuelta] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por img#.
+   [40-calcula-resultado-de-vuelta] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 262×52 por h1#.nombre
+   [40-calcula-resultado-de-vuelta] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por div#velo.velo
+   [40-calcula-resultado-de-vuelta] TAPADO button.calc-redondo «Usar mi ubicación» 52×52 por button#pestana-calcula.activo
+   [40-calcula-resultado-de-vuelta] TAPADO button.calc-redondo.borde «Salgo de otro lugar» 52×52 por button#pestana-calcula.activo
+   acostado, tras tocar el campo: foco en calc-destino | placeholder: Escribe el lugar (Centro, Hospital General…) | readonly: 
+   [41-calcula-campo-acostado] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por div#velo.velo
+   [41-calcula-campo-acostado] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por div#velo.velo
+   [41-calcula-campo-acostado] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por div#velo.velo
+   [41-calcula-campo-acostado] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por img#.
+   [41-calcula-campo-acostado] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 541×52 por button#cerrar-menu.cerrar
+   [41-calcula-campo-acostado] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por div#velo.velo
+-- botón de paradas (OpenStreetMap)
+   aviso paradas: 49 paradas de OpenStreetMap · por verificar en campo | chip: 
+-- círculo «mi ubicación»
+   ERRORES DE CONSOLA (2): warning: Service Worker registration blocked by Playwright ## pageerror: ResizeObserver loop completed with undelivered notifications.

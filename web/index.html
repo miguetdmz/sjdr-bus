@@ -19,7 +19,7 @@
            a todo lo ancho, con el nombre. -->
       <header class="barra" id="barra">
         <button type="button" class="redondo boton-menu" id="boton-menu" aria-label="Menú de rutas" aria-expanded="false" aria-controls="hoja"></button>
-        <span class="marca-barra">SJDR Bus</span>
+        <span class="marca-barra"><img src="./iconos/icono-sjdr-bus.svg" alt="" width="32" height="32" />SJDR Bus</span>
         <button type="button" class="buscar" id="boton-destino" aria-controls="hoja"></button>
         <button type="button" class="redondo boton-paradas" id="boton-paradas" aria-label="Ver paradas de OpenStreetMap" aria-pressed="false"></button>
       </header>
@@ -28,13 +28,16 @@
       <!-- D-61: aviso del círculo «mi ubicación» (sin permiso o sin GPS); se va solo. -->
       <p class="aviso-mapa" id="aviso-ubicacion" role="status" hidden></p>
       <p class="aviso-mapa" id="aviso-paradas" hidden></p>
+      <!-- D-77 v0.9: ficha de la parada con el «próximo camión» (y, después, la del camión). Abajo, en el
+           lugar del aviso de la ruta. -->
+      <section class="ficha-est" id="ficha-est" aria-live="polite" aria-label="Estimado de la parada" hidden></section>
       <!-- D-53, ajustes 1 y 2: todo lo legal junto, abajo, chico, en verde y sin
            fondo, con la atribución de Leaflet y OpenStreetMap (regla 6). -->
-      <p class="pie" id="pie">Iniciativa ciudadana independiente · no oficial · datos en proceso de validación · <a href="https://leafletjs.com">Leaflet</a> | © <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a></p>
+      <p class="pie" id="pie">Iniciativa ciudadana independiente · no oficial · datos en proceso de validación · <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a> | © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a></p>
       <!-- D-55, 1 (maqueta aprobada por Miguel, 20 nov 2026: docs/maquetas/d55/):
            bienvenida «Así funciona», solo la primera vez (localStorage, sin cookies).
            La X y los dos botones la cierran. Sale oculta; main.ts la muestra. -->
-      <section class="bienvenida" id="bienvenida" role="dialog" aria-labelledby="bienvenida-titulo" hidden>
+      <section class="bienvenida" id="bienvenida" role="dialog" aria-modal="true" aria-labelledby="bienvenida-titulo" tabindex="-1" hidden>
         <div class="bienvenida-cabeza">
           <h2 id="bienvenida-titulo">Así funciona</h2>
           <button type="button" class="cerrar" id="bienvenida-cerrar" aria-label="Cerrar">
@@ -56,7 +59,7 @@
       <aside class="hoja cerrada" id="hoja" aria-label="Menú de SJDR Bus">
         <div class="hoja-cabeza">
           <div class="logo" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 21v-3M16 21v-3"/><circle cx="8" cy="14.5" r=".6" fill="#fff"/><circle cx="16" cy="14.5" r=".6" fill="#fff"/></svg>
+            <img src="./iconos/icono-sjdr-bus.svg" alt="" width="36" height="36" />
           </div>
           <div class="hoja-marca">
             <h1 class="nombre">SJDR Bus</h1>
@@ -103,65 +106,10 @@
               </section>
             </div>
           </div>
-          <section id="modo-calcula" class="modo calcula" aria-labelledby="destino-titulo" hidden>
-            <!-- D-57 (maqueta aprobada por Miguel, 20 nov 2026, 11:20 pm): la parada más
-                 cercana va ARRIBA y con poca letra. Antes de ubicarte, un botón; después,
-                 una línea tocable (la muestra en el mapa) y un botón de ícono que vuelve
-                 a buscar. Puros botones. -->
-            <!-- D-56 fase 2 (maqueta aprobada por Miguel, 22 nov 2026, docs/maquetas/d56f2/):
-                 «Salgo de otro lugar» es otro círculo de 52 px en el mismo renglón, con
-                 ícono (pin con lápiz). Opción C: el texto chico va debajo del renglón y
-                 el nombre de la parada a 10.5 px. -->
-            <section class="mi-parada" id="mi-parada" aria-label="Tu parada más cercana">
-              <h3 class="titulo-seccion f2" id="sales-de" hidden></h3>
-              <div class="fila-salida" id="fila-salida">
-                <button type="button" class="ubicacion" id="usar-ubicacion"></button>
-                <div class="parada-hallada f2" id="parada-hallada" hidden>
-                  <button type="button" class="ver-parada" id="ver-parada"></button>
-                  <button type="button" class="otra" id="otra-vez" aria-label="Volver a buscar tu parada más cercana"></button>
-                </div>
-                <button type="button" class="otra salida-otra" id="salgo-otro" aria-label="Salgo de otro lugar" title="Salgo de otro lugar"></button>
-              </div>
-              <p class="nota-parada" id="nota-parada" hidden></p>
-              <p class="nota" id="nota-ubicacion" aria-live="polite" hidden></p>
-            </section>
-            <!-- D-56 fase 2: «¿Desde dónde sales?», de la misma lista guardada (regla 7). -->
-            <section class="elegir-salida" id="elegir-salida" aria-labelledby="salida-titulo" hidden>
-              <h3 class="titulo-seccion f2" id="salida-titulo"><label for="salida">¿Desde dónde sales?</label></h3>
-              <div class="campo salida">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0d7a72" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-                <input type="search" id="salida" name="salida" autocomplete="off" enterkeyhint="search" placeholder="Escribe un lugar" />
-                <button type="button" class="quitar" id="cancelar-salida" aria-label="Cancelar"></button>
-              </div>
-              <div class="bloque resultados-f2" id="lista-salida"></div>
-              <button type="button" class="ubicacion" id="salida-ubicacion"></button>
-            </section>
-            <div id="bloque-destino">
-            <!-- D-53, 7: «¿A dónde quieres ir?», primera versión (6:29 pm). -->
-            <h2 class="titulo-seccion" id="destino-titulo"><label for="destino">¿A dónde quieres ir?</label></h2>
-            <div class="campo">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0d7a72" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-              <input type="search" id="destino" name="destino" autocomplete="off" enterkeyhint="search" placeholder="Escribe un lugar" />
-            </div>
-            <div class="bloque" id="bloque-lugares" hidden>
-              <!-- Ajuste «Resultados» (maqueta aprobada por Miguel, 22 nov 2026, 10:40 pm):
-                   antes «Lugares guardados», que se leía como historial del usuario. -->
-              <h3 class="titulo-seccion">Resultados</h3>
-              <div class="lista-lugares" id="lista-lugares"></div>
-            </div>
-            <!-- D-56 fase 2: la parada más cercana al destino (línea terracota, 14 px). -->
-            <div class="bloque" id="bloque-parada-destino" hidden>
-              <button type="button" class="ver-parada destino" id="ver-parada-destino"></button>
-            </div>
-            <div class="bloque" id="bloque-cerca" hidden>
-              <h3 class="titulo-seccion">Rutas que empiezan o terminan cerca</h3>
-              <div class="rejilla cerca" id="lista-cerca"></div>
-            </div>
-            </div>
-            <!-- D-53, ajuste 2.1: las leyendas juntas, hasta abajo. -->
-            <div class="leyendas" id="leyendas-destino">
-              <p>Tu ubicación no sale del teléfono.</p>
-            </div>
+          <!-- D-77 v0.9 parte 5 (maqueta aprobada, D-72): «Calcula tu ruta» (web/src/calcula.ts) llena este contenedor
+               cuando llegan los trazos, la configuración y los lugares guardados. -->
+          <section id="modo-calcula" class="modo calcula" aria-label="Calcula tu ruta" hidden>
+            <div id="calcula-contenedor"><p class="nota">Cargando rutas y lugares guardados…</p></div>
           </section>
         </div>
       </aside>

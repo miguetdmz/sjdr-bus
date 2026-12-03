@@ -1,0 +1,247 @@
+A trazo continuo (sin dashArray): compilación OK (código 0); antes del arreglo fallaban 1 de 12 en pruebas-navegador/v09-parte1.spec.mjs
+    pruebas-navegador/v09-parte1.spec.mjs:22:1 › p1-a: la ruta se dibuja con su trazo PUNTEADO
+B datos de un solo sentido (siempre IDA): compilación OK (código 0); antes del arreglo fallaban 2 de 12 en pruebas-navegador/v09-parte1.spec.mjs
+    pruebas-navegador/v09-parte1.spec.mjs:35:1 › p1-b: cambiar de sentido cambia trazo, parada
+    pruebas-navegador/v09-parte1.spec.mjs:97:1 › p1-f: las 42 rutas, en el orden de routes.txt
+C «N de M paradas con punto» en el mapa: compilación OK (código 0); antes del arreglo fallaban 0 de 12 en pruebas-navegador/v09-parte1.spec.mjs
+    
+F falta la palabra ESTIMADO en la pastilla del trazo: compilación OK (código 0); antes del arreglo fallaban 1 de 12 en pruebas-navegador/v09-parte1.spec.mjs
+    pruebas-navegador/v09-parte1.spec.mjs:52:1 › p1-c: «Trazo ESTIMADO» a la vista; «¿Cómo obt
+C «N de M paradas con punto» en el mapa: compilación OK (código 0); antes del arreglo fallaban 1 de 12 en pruebas-navegador/v09-parte1.spec.mjs
+    pruebas-navegador/v09-parte1.spec.mjs:52:1 › p1-c: «Trazo ESTIMADO» a la vista; «¿Cómo obt
+H la app consulta OSRM en vivo: compilación OK (código 0); antes del arreglo fallaban 1 de 12 en pruebas-navegador/v09-parte1.spec.mjs
+    pruebas-navegador/v09-parte1.spec.mjs:114:1 › p1-g: la app no consulta OSRM, Nominatim ni 
+I el detalle desborda a 320 px: compilación OK (código 0); antes del arreglo fallaban 2 de 12 en pruebas-navegador/v09-parte1.spec.mjs
+    pruebas-navegador/v09-parte1.spec.mjs:123:3 › p1-h
+    pruebas-navegador/v09-parte1.spec.mjs:123:3 › p1-h
+J el mapa se encuadra en otro lugar: compilación OK (código 0); antes del arreglo fallaban 3 de 12 en pruebas-navegador/v09-parte1.spec.mjs
+    pruebas-navegador/v09-parte1.spec.mjs:139:5 › p1-i parado 390 × 844 › el trazo y sus extre
+    pruebas-navegador/v09-parte1.spec.mjs:139:5 › p1-i acostado 844 × 280 › el trazo y sus ext
+    pruebas-navegador/v09-parte1.spec.mjs:139:5 › p1-i computadora 1280 × 800 › el trazo y sus
+N1 trazos-app: rutas en otro orden que routes.txt → ℹ tests 5 ℹ fail 1 
+N2 trazos-app: la vuelta copia el trazo de la ida → ℹ tests 5 ℹ fail 1 
+N3 estimador-app: un DATO sin fuente se acepta → ℹ tests 5 ℹ fail 1 
+N4 config: la unidad de la R1 deja de ser DATO → ℹ tests 5 ℹ fail 3 
+P2-A el número es el de la maqueta menos 1 (round → floor): compilación OK (código 0); antes del arreglo fallaban 3 de 12 en pruebas-navegador/v09-parte2.spec.mjs
+    pruebas-navegador/v09-parte2.spec.mjs:53:1 › p2-a: al tocar la parada 5 de la R1 sale «≈ 1
+    pruebas-navegador/v09-parte2.spec.mjs:72:1 › p2-b: cada sentido con su cálculo: la vuelta
+    pruebas-navegador/v09-parte2.spec.mjs:137:1 › p2-f: el número cambia con la hora
+P2-B el rango sale a la vista en la ficha: compilación OK (código 0); antes del arreglo fallaban 2 de 12 en pruebas-navegador/v09-parte2.spec.mjs
+    pruebas-navegador/v09-parte2.spec.mjs:86:1 › p2-c: el rango solo va dentro de «¿Cómo se ca
+    pruebas-navegador/v09-parte2.spec.mjs:172:5 › p2-i 320 × 658 › la ficha cabe en la pantall
+P2-C sin dato sale «≈ 0 min»: compilación OK (código 0); antes del arreglo fallaban 0 de 12 en pruebas-navegador/v09-parte2.spec.mjs
+    
+P2-D se ve el código de parada: compilación OK (código 0); antes del arreglo fallaban 2 de 12 en pruebas-navegador/v09-parte2.spec.mjs
+    pruebas-navegador/v09-parte2.spec.mjs:53:1 › p2-a: al tocar la parada 5 de la R1 sale «≈ 1
+    pruebas-navegador/v09-parte2.spec.mjs:172:5 › p2-i 320 × 658 › la ficha cabe en la pantall
+P2-E el sentido de la vuelta usa la duración de la ida: compilación OK (código 0); antes del arreglo fallaban 0 de 12 en pruebas-navegador/v09-parte2.spec.mjs
+    
+P2-C sin dato sale «≈ 0 min»: la compilación NO salió con código 0 (2); la corrida no cuenta
+P2-C sin dato sale «≈ 0 min»: compilación OK (código 0); antes del arreglo fallaban 2 de 12 en pruebas-navegador/v09-parte2.spec.mjs
+    pruebas-navegador/v09-parte2.spec.mjs:117:1 › p2-d: sin dato
+    pruebas-navegador/v09-parte2.spec.mjs:132:1 › p2-e: fuera del horario de servicio
+P2-E (rehecho) la vuelta usa la duración de la ida: compilación OK (código 0); antes del arreglo fallaban 1 de 12 en pruebas-navegador/v09-parte2.spec.mjs
+    pruebas-navegador/v09-parte2.spec.mjs:72:1 › p2-b: cada sentido con su cálculo: la vuelta
+N5 estimador.ts: el rango se redondea hacia arriba → ℹ tests 5 ℹ fail 2 
+N6 estimador.ts: a las 22:00 en punto ya no hay servicio → ℹ tests 5 ℹ fail 1 
+N7 estimador.ts: las posiciones usan la frecuencia con una unidad de más → ℹ tests 5 ℹ fail 1 
+P3-A el camión del mapa sin la palabra ESTIMADO: compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte3.spec.mjs
+    pruebas-navegador/v09-parte3.spec.mjs:49:1 › p3-a: el camión sale con su mosaico y «R1 · E
+P3-B la ficha del camión dice EN VIVO en vez de ESTIMADO: compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte3.spec.mjs
+    pruebas-navegador/v09-parte3.spec.mjs:65:1 › p3-b: al tocarlo sale la ficha compacta: cami
+P3-C el latido salta al reiniciar (el último cuadro no es el primero): compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte3.spec.mjs
+    pruebas-navegador/v09-parte3.spec.mjs:104:1 › p3-d: el latido no salta
+P3-D el latido con resorte (se pasa de su destino): compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte3.spec.mjs
+    pruebas-navegador/v09-parte3.spec.mjs:104:1 › p3-d: el latido no salta
+P3-F el camión ignora «reducir movimiento» (se mueve solo): compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte3.spec.mjs
+    pruebas-navegador/v09-parte3.spec.mjs:138:3 › con «reducir movimiento» › p3-f: el camión n
+P3-G la ficha del camión es más alta que la de parada: compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte3.spec.mjs
+    pruebas-navegador/v09-parte3.spec.mjs:90:1 › p3-c: la ficha del camión mide lo mismo o men
+P3-H los minutos de la próxima parada con el cálculo equivocado (×3): compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte3.spec.mjs
+    pruebas-navegador/v09-parte3.spec.mjs:65:1 › p3-b: al tocarlo sale la ficha compacta: cami
+P3-I el camión de la vuelta usa el sentido de la ida: compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte3.spec.mjs
+    pruebas-navegador/v09-parte3.spec.mjs:241:1 › p3-l: cambiar de sentido cambia el camión
+P3-K tocar el camión consulta la red: compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte3.spec.mjs
+    pruebas-navegador/v09-parte3.spec.mjs:257:1 › p3-m: tocar el camión no hace ninguna petici
+P3-L el detalle calla cuando falta el dato: compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte3.spec.mjs
+    pruebas-navegador/v09-parte3.spec.mjs:208:1 › p3-i: sin dato
+P3-M el camión que terminó no se desvanece (se queda en el mapa): compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte3.spec.mjs
+    pruebas-navegador/v09-parte3.spec.mjs:183:1 › p3-h: al llegar al final se queda en la últi
+P3-N el camión que termina salta al inicio del trazo: compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte3.spec.mjs
+    pruebas-navegador/v09-parte3.spec.mjs:183:1 › p3-h: al llegar al final se queda en la últi
+P4-A se ve el código de parada en cada fila: compilación OK (código 0); antes del arreglo fallaban 2 de 10 en pruebas-navegador/v09-parte4.spec.mjs
+    pruebas-navegador/v09-parte4.spec.mjs:22:1 › p4-a: la lista trae las paradas de ESTE senti
+    pruebas-navegador/v09-parte4.spec.mjs:99:1 › p4-e: en las 42 rutas y sus 2 sentidos la lis
+P4-B vuelve el encabezado «Paradas en orden · N»: compilación OK (código 0); antes del arreglo fallaban 1 de 10 en pruebas-navegador/v09-parte4.spec.mjs
+    pruebas-navegador/v09-parte4.spec.mjs:22:1 › p4-a: la lista trae las paradas de ESTE senti
+P4-C tocar una fila no abre la ficha: compilación OK (código 0); antes del arreglo fallaban 2 de 10 en pruebas-navegador/v09-parte4.spec.mjs
+    pruebas-navegador/v09-parte4.spec.mjs:76:1 › p4-d: tocar una parada de la lista abre su fi
+    pruebas-navegador/v09-parte4.spec.mjs:113:1 › p4-f: tocar una parada de la lista no hace n
+P4-D la vuelta lista las paradas de la ida: compilación OK (código 0); antes del arreglo fallaban 2 de 10 en pruebas-navegador/v09-parte4.spec.mjs
+    pruebas-navegador/v09-parte4.spec.mjs:22:1 › p4-a: la lista trae las paradas de ESTE senti
+    pruebas-navegador/v09-parte4.spec.mjs:99:1 › p4-e: en las 42 rutas y sus 2 sentidos la lis
+P4-E los nombres del medio sin achicar (13 px): compilación OK (código 0); antes del arreglo fallaban 1 de 10 en pruebas-navegador/v09-parte4.spec.mjs
+    pruebas-navegador/v09-parte4.spec.mjs:59:1 › p4-c: inicio y fin con iconos grandes; nombre
+P4-F el círculo del estado aproximado se dibuja como ubicado: compilación OK (código 0); antes del arreglo fallaban 1 de 10 en pruebas-navegador/v09-parte4.spec.mjs
+    pruebas-navegador/v09-parte4.spec.mjs:44:1 › p4-b: el círculo dice el estado de cada parad
+P4-G los nombres largos no se parten (se salen): compilación OK (código 0); antes del arreglo fallaban 4 de 10 en pruebas-navegador/v09-parte4.spec.mjs
+    pruebas-navegador/v09-parte4.spec.mjs:124:5 › p4-g 390 × 844 › la lista no desborda de lad
+    pruebas-navegador/v09-parte4.spec.mjs:124:5 › p4-g 320 × 658 › la lista no desborda de lad
+    pruebas-navegador/v09-parte4.spec.mjs:124:5 › p4-g acostado 844 × 280 › la lista no desbor
+    pruebas-navegador/v09-parte4.spec.mjs:124:5 › p4-g computadora 1280 × 800 › la lista no de
+P4-H tocar una fila consulta la red: compilación OK (código 0); antes del arreglo fallaban 1 de 10 en pruebas-navegador/v09-parte4.spec.mjs
+    pruebas-navegador/v09-parte4.spec.mjs:113:1 › p4-f: tocar una parada de la lista no hace n
+N8 selector.test: otra fila baja de 44 px (min-height 30 en .enlace) → ℹ tests 5 ℹ fail 1 
+N9 selector.test: la fila de la lista pasa a 30 px (la excepción es de 36 y no otra) → ℹ tests 5 ℹ fail 1 
+P0-B · abrir una parada quita el camión del mapa: compilación OK (código 0); antes del arreglo fallaban 1 de 2 en pruebas-navegador/v09-parte0.spec.mjs
+    pruebas-navegador/v09-parte0.spec.mjs:33:1 › p0-b: con la ficha de parada abierta el camió
+P0-A · la ficha de parada sin «¿Qué lo mueve?»: compilación OK (código 0); antes del arreglo fallaban 1 de 2 en pruebas-navegador/v09-parte0.spec.mjs
+    pruebas-navegador/v09-parte0.spec.mjs:22:1 › p0-a: la ficha de parada trae «¿Cómo se calcu
+P5-A · la salida arranca con una ubicación de EJEMPLO (Pedregoso): compilación OK (código 0); antes del arreglo fallaban 2 de 15 en pruebas-navegador/v09-parte5.spec.mjs
+    pruebas-navegador/v09-parte5.spec.mjs:106:1 › p5-d: sin salida no se inventa el punto de p
+    pruebas-navegador/v09-parte5.spec.mjs:183:1 › p5-i: tu ubicación
+P5-B · el siguiente camión usa los datos de la IDA aunque la ruta sea la vuelta: compilación OK (código 0); antes del arreglo fallaban 1 de 15 en pruebas-navegador/v09-parte5.spec.mjs
+    pruebas-navegador/v09-parte5.spec.mjs:161:1 › p5-h: «Ver en el mapa» abre la ruta en SU se
+P5-C · el siguiente camión es un texto propio y no el componente de la ficha de parada: compilación OK (código 0); antes del arreglo fallaban 4 de 15 en pruebas-navegador/v09-parte5.spec.mjs
+    pruebas-navegador/v09-parte5.spec.mjs:68:1 › p5-b: el siguiente camión es el MISMO compone
+    pruebas-navegador/v09-parte5.spec.mjs:116:1 › p5-e: casos sin número: dato por capturar, f
+    pruebas-navegador/v09-parte5.spec.mjs:139:1 › p5-f: fuera de horario
+    pruebas-navegador/v09-parte5.spec.mjs:161:1 › p5-h: «Ver en el mapa» abre la ruta en SU se
+P5-D · Calcula consulta Nominatim en vivo al calcular: compilación OK (código 0); antes del arreglo fallaban 1 de 15 en pruebas-navegador/v09-parte5.spec.mjs
+    pruebas-navegador/v09-parte5.spec.mjs:85:1 › p5-c: el destino se busca entre lugares ya gu
+P5-E · sin el ajuste de ≤ 340 px (pasos juntos) a 320 px: compilación OK (código 0); antes del arreglo fallaban 0 de 15 en pruebas-navegador/v09-parte5.spec.mjs
+    
+P5-F · «Ver en el mapa» manda siempre la IDA: compilación OK (código 0); antes del arreglo fallaban 1 de 15 en pruebas-navegador/v09-parte5.spec.mjs
+    pruebas-navegador/v09-parte5.spec.mjs:161:1 › p5-h: «Ver en el mapa» abre la ruta en SU se
+P5-G · la caminata sale sin la palabra ESTIMADO: compilación OK (código 0); antes del arreglo fallaban 1 de 15 en pruebas-navegador/v09-parte5.spec.mjs
+    pruebas-navegador/v09-parte5.spec.mjs:40:1 › p5-a: Granjas Banthí → Centro: UNA parada sug
+P5-H · la lista de lugares enseña 10 en vez de 5: compilación OK (código 0); antes del arreglo fallaban 1 de 15 en pruebas-navegador/v09-parte5.spec.mjs
+    pruebas-navegador/v09-parte5.spec.mjs:247:1 › p5-l: la lista de lugares enseña 5 y «Ver 5 
+N8 · se acepta bajarse a más de 1 km del destino: compilación OK (código 0); antes del arreglo fallaban 2 de 4 en scripts/pruebas/calcula-app.test.mjs
+    calcula: la app y la maqueta dan el mismo plan para todas las parejas de zonas y una muest
+    calcula
+    calcula: la app y la maqueta dan el mismo plan para todas las parejas de zonas y una muest
+    calcula
+N9 · se puede bajar ANTES de subir (la bajada puede ser una parada anterior): compilación OK (código 0); antes del arreglo fallaban 2 de 4 en scripts/pruebas/calcula-app.test.mjs
+    calcula: la app y la maqueta dan el mismo plan para todas las parejas de zonas y una muest
+    calcula
+    calcula: la app y la maqueta dan el mismo plan para todas las parejas de zonas y una muest
+    calcula
+P5-E · sin el ajuste de ≤ 340 px (pasos juntos) a 320 px: compilación OK (código 0); antes del arreglo fallaban 0 de 15 en pruebas-navegador/v09-parte5.spec.mjs
+    
+P5-E · sin el ajuste de ≤ 340 px (pasos juntos) a 320 px: compilación OK (código 0); antes del arreglo fallaban 2 de 19 en pruebas-navegador/v09-parte5.spec.mjs
+    pruebas-navegador/v09-parte5.spec.mjs:269:3 › p5-m: a 320 px los pasos de las indicaciones
+    pruebas-navegador/v09-parte5.spec.mjs:269:3 › p5-m: a 340 px los pasos de las indicaciones
+P6-A · la barra de computadora sigue verde: compilación OK (código 0); antes del arreglo fallaban 1 de 10 en pruebas-navegador/v09-parte6.spec.mjs
+    pruebas-navegador/v09-parte6.spec.mjs:28:3 › computadora 1280 × 800 › p6-a: sin barra verd
+P6-B · la búsqueda de computadora vuelve a 208 px: compilación OK (código 0); antes del arreglo fallaban 1 de 10 en pruebas-navegador/v09-parte6.spec.mjs
+    pruebas-navegador/v09-parte6.spec.mjs:28:3 › computadora 1280 × 800 › p6-a: sin barra verd
+P6-C · el botón de paradas encendido deja de ser mostaza: compilación OK (código 0); antes del arreglo fallaban 1 de 10 en pruebas-navegador/v09-parte6.spec.mjs
+    pruebas-navegador/v09-parte6.spec.mjs:28:3 › computadora 1280 × 800 › p6-a: sin barra verd
+P6-D · el menú de computadora mide 380 px en vez de 400: compilación OK (código 0); antes del arreglo fallaban 1 de 10 en pruebas-navegador/v09-parte6.spec.mjs
+    pruebas-navegador/v09-parte6.spec.mjs:60:3 › computadora 1280 × 800 › p6-b: el menú es una
+P6-E · el encuadre de la ruta no deja espacio para el menú flotante: compilación OK (código 0); antes del arreglo fallaban 1 de 10 en pruebas-navegador/v09-parte6.spec.mjs
+    pruebas-navegador/v09-parte6.spec.mjs:75:3 › computadora 1280 × 800 › p6-c: con una ruta y
+P6-F · los tres pasos de «Así funciona» con el mismo tono: compilación OK (código 0); antes del arreglo fallaban 1 de 10 en pruebas-navegador/v09-parte6.spec.mjs
+    pruebas-navegador/v09-parte6.spec.mjs:90:1 › p6-d: «Así funciona»: los pasos 1, 2 y 3 llev
+P6-G · sin la letra más chica en teléfonos angostos: compilación OK (código 0); antes del arreglo fallaban 3 de 10 en pruebas-navegador/v09-parte6.spec.mjs
+    pruebas-navegador/v09-parte6.spec.mjs:105:3 › p6-e: a 320 px la búsqueda «¿A dónde quieres
+    pruebas-navegador/v09-parte6.spec.mjs:105:3 › p6-e: a 360 px la búsqueda «¿A dónde quieres
+    pruebas-navegador/v09-parte6.spec.mjs:105:3 › p6-e: a 374 px la búsqueda «¿A dónde quieres
+P6-H · la letra chica se aplica también a 390 px (cambia la primera pantalla de D-53): compilación OK (código 0); antes del arreglo fallaban 2 de 10 en pruebas-navegador/v09-parte6.spec.mjs
+    pruebas-navegador/v09-parte6.spec.mjs:105:3 › p6-e: a 375 px la búsqueda «¿A dónde quieres
+    pruebas-navegador/v09-parte6.spec.mjs:105:3 › p6-e: a 390 px la búsqueda «¿A dónde quieres
+P6-I · el menú del teléfono sin el icono nuevo: compilación OK (código 0); antes del arreglo fallaban 1 de 10 en pruebas-navegador/v09-parte6.spec.mjs
+    pruebas-navegador/v09-parte6.spec.mjs:121:1 › p6-f: el icono nuevo de la app sale en el me
+P6-J · el icono de la cápsula apunta a un archivo que no existe: compilación OK (código 0); antes del arreglo fallaban 1 de 10 en pruebas-navegador/v09-parte6.spec.mjs
+    pruebas-navegador/v09-parte6.spec.mjs:28:3 › computadora 1280 × 800 › p6-a: sin barra verd
+P7-A · la app lee la posición al abrir aunque el permiso no esté concedido: compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte7.spec.mjs
+    pruebas-navegador/v09-parte7.spec.mjs:89:1 › p7-a: sin ubicación solo hay la pastilla «Act
+P7-B · la cápsula rotula el tiempo como «EN VIVO» en vez de ESTIMADO: compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte7.spec.mjs
+    pruebas-navegador/v09-parte7.spec.mjs:148:1 › p7-e: el tablero tiene 2 filas ordenadas por
+P7-C · menos de 1 minuto sale «≈ 0 min» en vez de «llegando»: compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte7.spec.mjs
+    pruebas-navegador/v09-parte7.spec.mjs:214:1 › p7-h: con menos de 1 minuto dice «llegando» 
+P7-D · las filas se ordenan de la más lejana a la más próxima: compilación OK (código 0); antes del arreglo fallaban 4 de 18 en pruebas-navegador/v09-parte7.spec.mjs
+    pruebas-navegador/v09-parte7.spec.mjs:148:1 › p7-e: el tablero tiene 2 filas ordenadas por
+    pruebas-navegador/v09-parte7.spec.mjs:214:1 › p7-h: con menos de 1 minuto dice «llegando» 
+    pruebas-navegador/v09-parte7.spec.mjs:234:1 › p7-i: se recalcula cada 15 s
+    pruebas-navegador/v09-parte7.spec.mjs:375:1 › p7-o: otra ubicación
+P7-E · tocar una fila abre siempre la IDA de la ruta: compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte7.spec.mjs
+    pruebas-navegador/v09-parte7.spec.mjs:375:1 › p7-o: otra ubicación
+P7-F · una curva con resorte en el CSS del tablero (se pasa de 1): compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte7.spec.mjs
+    pruebas-navegador/v09-parte7.spec.mjs:251:1 › p7-j: animación sin resorte y sin salto: eas
+P7-G · una curva con resorte en la animación de las filas (JS): compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte7.spec.mjs
+    pruebas-navegador/v09-parte7.spec.mjs:251:1 › p7-j: animación sin resorte y sin salto: eas
+P7-H · el último cuadro de la entrada de una fila no es el reposo (queda en opacidad .9): compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte7.spec.mjs
+    pruebas-navegador/v09-parte7.spec.mjs:251:1 › p7-j: animación sin resorte y sin salto: eas
+P7-I · el zoom y «mi ubicación» no bajan con la cápsula: compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte7.spec.mjs
+    pruebas-navegador/v09-parte7.spec.mjs:291:1 › p7-k: el zoom y «mi ubicación» bajan lo que 
+P7-J · la pastilla no hace nada: compilación OK (código 0); antes del arreglo fallaban 2 de 18 en pruebas-navegador/v09-parte7.spec.mjs
+    pruebas-navegador/v09-parte7.spec.mjs:104:1 › p7-b: tocar la pastilla pide la ubicación
+    pruebas-navegador/v09-parte7.spec.mjs:137:1 › p7-d: sin permiso, tocar la pastilla lo dice
+P7-K · en computadora la cápsula sigue visible con el menú abierto: compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte7.spec.mjs
+    pruebas-navegador/v09-parte7.spec.mjs:333:1 › p7-m: computadora
+P7-L · acostado, la tarjeta no se aparta con la ficha de una parada abierta: compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte7.spec.mjs
+    pruebas-navegador/v09-parte7.spec.mjs:306:1 › p7-l: teléfono acostado
+P7-M · el encuadre de la ruta ignora el tablero (teléfono parado): compilación OK (código 0); antes del arreglo fallaban 0 de 18 en pruebas-navegador/v09-parte7.spec.mjs
+    
+P7-N · el código de parada (P-xxxx) sale a la vista en la cápsula: compilación OK (código 0); antes del arreglo fallaban 2 de 18 en pruebas-navegador/v09-parte7.spec.mjs
+    pruebas-navegador/v09-parte7.spec.mjs:104:1 › p7-b: tocar la pastilla pide la ubicación
+    pruebas-navegador/v09-parte7.spec.mjs:148:1 › p7-e: el tablero tiene 2 filas ordenadas por
+P7-O · las filas usan el total de paradas de la IDA aunque sea la vuelta: compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte7.spec.mjs
+    pruebas-navegador/v09-parte7.spec.mjs:375:1 › p7-o: otra ubicación
+P7-M · el encuadre de la ruta ignora el tablero (teléfono parado): compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte7.spec.mjs
+    pruebas-navegador/v09-parte7.spec.mjs:398:1 › p7-p: con una ruta ALTA elegida
+P7-M · el encuadre de la ruta ignora el tablero (teléfono parado): compilación OK (código 0); antes del arreglo fallaban 1 de 18 en pruebas-navegador/v09-parte7.spec.mjs
+    pruebas-navegador/v09-parte7.spec.mjs:398:1 › p7-p: con una ruta ALTA elegida
+D81-1 · sin distancia: compilación OK (código 0); antes del arreglo fallaban 3 de 16 en pruebas-navegador/v09-d81.spec.mjs
+    pruebas-navegador/v09-d81.spec.mjs:91:5 › 390 px › d81-a: sin ubicación, los repetidos dic
+    pruebas-navegador/v09-d81.spec.mjs:91:5 › 320 px › d81-a: sin ubicación, los repetidos dic
+    pruebas-navegador/v09-d81.spec.mjs:202:3 › con tu ubicación
+D81-2 · orden sin distancia: compilación OK (código 0); antes del arreglo fallaban 3 de 16 en pruebas-navegador/v09-d81.spec.mjs
+    pruebas-navegador/v09-d81.spec.mjs:91:5 › 390 px › d81-a: sin ubicación, los repetidos dic
+    pruebas-navegador/v09-d81.spec.mjs:91:5 › 320 px › d81-a: sin ubicación, los repetidos dic
+    pruebas-navegador/v09-d81.spec.mjs:202:3 › con tu ubicación
+D81-3 · siempre del Centro: compilación OK (código 0); antes del arreglo fallaban 1 de 16 en pruebas-navegador/v09-d81.spec.mjs
+    pruebas-navegador/v09-d81.spec.mjs:202:3 › con tu ubicación
+D81-4 · de ti aunque la salida sea otro lugar: compilación OK (código 0); antes del arreglo fallaban 1 de 16 en pruebas-navegador/v09-d81.spec.mjs
+    pruebas-navegador/v09-d81.spec.mjs:202:3 › con tu ubicación
+D81-5 · Cancelar no regresa la salida: compilación OK (código 0); antes del arreglo fallaban 2 de 16 en pruebas-navegador/v09-d81.spec.mjs
+    pruebas-navegador/v09-d81.spec.mjs:101:5 › 390 px › d81-b: × cancela: regresan la salida y
+    pruebas-navegador/v09-d81.spec.mjs:101:5 › 320 px › d81-b: × cancela: regresan la salida y
+D81-6 · sin Ver 5 más en la salida: compilación OK (código 0); antes del arreglo fallaban 2 de 16 en pruebas-navegador/v09-d81.spec.mjs
+    pruebas-navegador/v09-d81.spec.mjs:121:5 › 390 px › d81-c: la salida enseña 5 y «Ver 5 más
+    pruebas-navegador/v09-d81.spec.mjs:121:5 › 320 px › d81-c: la salida enseña 5 y «Ver 5 más
+D81-7 · sin aviso sin resultados: compilación OK (código 0); antes del arreglo fallaban 2 de 16 en pruebas-navegador/v09-d81.spec.mjs
+    pruebas-navegador/v09-d81.spec.mjs:121:5 › 390 px › d81-c: la salida enseña 5 y «Ver 5 más
+    pruebas-navegador/v09-d81.spec.mjs:121:5 › 320 px › d81-c: la salida enseña 5 y «Ver 5 más
+D81-8 · sin Usar mi ubicación: compilación OK (código 0); antes del arreglo fallaban 2 de 16 en pruebas-navegador/v09-d81.spec.mjs
+    pruebas-navegador/v09-d81.spec.mjs:220:3 › con tu ubicación
+    pruebas-navegador/v09-d81.spec.mjs:243:1 › d81-i: sin permiso, «Usar mi ubicación» lo dice
+D81-9 · aviso nace abierto: compilación OK (código 0); antes del arreglo fallaban 2 de 16 en pruebas-navegador/v09-d81.spec.mjs
+    pruebas-navegador/v09-d81.spec.mjs:147:5 › 390 px › d81-d: sin ruta directa, el aviso nace
+    pruebas-navegador/v09-d81.spec.mjs:147:5 › 320 px › d81-d: sin ruta directa, el aviso nace
+D81-10 · Ver más choca con .ver: compilación OK (código 0); antes del arreglo fallaban 2 de 16 en pruebas-navegador/v09-d81.spec.mjs
+    pruebas-navegador/v09-d81.spec.mjs:147:5 › 390 px › d81-d: sin ruta directa, el aviso nace
+    pruebas-navegador/v09-d81.spec.mjs:147:5 › 320 px › d81-d: sin ruta directa, el aviso nace
+D81-11 · ficha sin recorrer el mapa: compilación OK (código 0); antes del arreglo fallaban 2 de 16 en pruebas-navegador/v09-d81.spec.mjs
+    pruebas-navegador/v09-d81.spec.mjs:177:5 › 320 px › d81-e: sin ruta directa, la parada del
+    pruebas-navegador/v09-d81.spec.mjs:256:5 › computadora 1024 px › d81-j: el menú se queda y
+D81-12 · el menú no se cierra: compilación OK (código 0); antes del arreglo fallaban 3 de 16 en pruebas-navegador/v09-d81.spec.mjs
+    pruebas-navegador/v09-d81.spec.mjs:177:5 › 390 px › d81-e: sin ruta directa, la parada del
+    pruebas-navegador/v09-d81.spec.mjs:177:5 › 320 px › d81-e: sin ruta directa, la parada del
+    pruebas-navegador/v09-d81.spec.mjs:231:3 › con tu ubicación
+D81-11b · ficha sin recorrer el mapa: compilación OK (código 0); antes del arreglo fallaban 2 de 20 en pruebas-navegador/v09-d81.spec.mjs
+    pruebas-navegador/v09-d81.spec.mjs:177:5 › 320 px › d81-e: sin ruta directa, la parada del
+    pruebas-navegador/v09-d81.spec.mjs:256:5 › computadora 1024 px › d81-j: el menú se queda y
+D81-12b · el menú no se cierra: compilación OK (código 0); antes del arreglo fallaban 4 de 20 en pruebas-navegador/v09-d81.spec.mjs
+    pruebas-navegador/v09-d81.spec.mjs:177:5 › 390 px › d81-e: sin ruta directa, la parada del
+    pruebas-navegador/v09-d81.spec.mjs:177:5 › 320 px › d81-e: sin ruta directa, la parada del
+    pruebas-navegador/v09-d81.spec.mjs:231:3 › con tu ubicación
+    pruebas-navegador/v09-d81.spec.mjs:279:1 › d81-l: si el mapa se mide mal un instante mient
+D81-13 · no espera al acercamiento: compilación OK (código 0); antes del arreglo fallaban 0 de 20 en pruebas-navegador/v09-d81.spec.mjs
+    
+D81-14 · no revisa después: compilación OK (código 0); antes del arreglo fallaban 1 de 20 en pruebas-navegador/v09-d81.spec.mjs
+    pruebas-navegador/v09-d81.spec.mjs:279:1 › d81-l: si el mapa se mide mal un instante mient
+D81-15 · el botón usa la clase de «Tu parada»: compilación OK (código 0); antes del arreglo fallaban 1 de 1 en pruebas-navegador/v09-parte5.spec.mjs (-g p5-g)
+    pruebas-navegador/v09-parte5.spec.mjs:149:1 › p5-g: sin ruta directa: se dice, se da la pa

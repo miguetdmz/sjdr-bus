@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Maqueta D-81 · Calcula tu ruta</title>
+<style>
+/* VOICE: reporte de planta para aprobar: claro, directo, sin adornos.
+   IDEA: la hoja de liberación de un lote: qué cambió, la evidencia y lo que falta firmar.
+   PICTURE: las capturas reales del teléfono, en fila, como piezas sobre la mesa de inspección.
+   COLOUR and TYPE: los colores de la app (verde azulado #0d7a72, tinta #12262d, ámbar EJEMPLO); letra del sistema, sin Google (regla 6).
+   LAYOUT: una columna; cada sección = título que dice su punto, capturas, y lo que le toca a Miguel. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#0f1a1d);--ink:light-dark(#12262d,#e6eef0);--suave:light-dark(#53666c,#9fb2b7);--verde:light-dark(#0d7a72,#4fc1b6);--ambar:light-dark(#8a5a00,#f0b44c);--ambar-bg:light-dark(#fdf1d8,#3a2c10);--linea:light-dark(#e2ded5,#24363b);--tarjeta:light-dark(#fff,#15252a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+header.band{padding-bottom:8px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 12px;text-wrap:balance}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.15;margin:0 0 10px;text-wrap:balance}
+p{max-width:70ch;margin:0 0 12px}
+.marca{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;border:1px dashed var(--ambar);color:var(--ambar);background:var(--ambar-bg);white-space:nowrap}
+.est{border-style:solid}
+.sub{color:var(--suave);font-size:15px}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);border-block:1px solid var(--linea);position:sticky;top:0;background:var(--bg);z-index:2}
+.nav a{flex:none;color:var(--verde);font-weight:600;text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid var(--linea);font-size:15px;min-height:40px;display:flex;align-items:center}
+.fila{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 0 14px}
+figure{margin:0;flex:none;width:min(240px,62vw);scroll-snap-align:start}
+figure.ancha{width:min(620px,86vw)}
+figure img{width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--linea);box-shadow:0 8px 24px rgb(0 0 0 / .08)}
+figcaption{font-size:14px;color:var(--suave);margin-top:6px}
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.cifra{background:var(--tarjeta);border:1px solid var(--linea);border-radius:16px;padding:12px 14px}
+.cifra b{display:block;font-size:clamp(24px,4vw,32px);line-height:1.1;color:var(--verde)}
+.cifra span{font-size:14px;color:var(--suave)}
+.toca{background:var(--tarjeta);border:1px solid var(--linea);border-left:0;border-radius:16px;padding:14px 16px;margin-top:10px}
+.toca h3{margin:0 0 6px;font-size:17px}
+.toca ol,.toca ul{margin:0;padding-left:20px}.toca li{margin:4px 0}
+code{font-size:14px;overflow-wrap:anywhere;background:var(--linea);padding:1px 5px;border-radius:6px}
+pre{overflow-x:auto;background:var(--tarjeta);border:1px solid var(--linea);border-radius:12px;padding:12px;font-size:14px}
+hr{border:0;border-top:1px solid var(--linea);margin:0}
+footer{font-size:14px;color:var(--suave)}
+@media (prefers-reduced-motion:no-preference){.fila{scroll-behavior:smooth}}
+</style></head><body>
+<header class="band"><p class="sub">SJDR Bus · B3 · D-81 maqueta · hacia v0.9 · 28 nov 2026</p>
+<h1>Calcula tu ruta: recuperar tres cosas que v0.9 perdió</h1>
+<p>Es la app v0.9 con solo estos cambios; ya construidos en web/, sin subir al PR. Lo demás de Calcula no se toca. Todo tiempo y distancia dice <span class="marca est">ESTIMADO</span>.</p></header>
+<section class="band"><h2>1 · Los lugares repetidos dicen a qué distancia están</h2><p>Sin tu ubicación se miden desde el Centro; con ella, desde ti. El más cercano va primero.</p>
+<div class="fila"><figure><img src="capturas/bodega-antes-390x844.jpg" alt="Búsqueda de bodega (v0.9 hoy)" width="780" height="1688" loading="lazy"><figcaption><b>v0.9 hoy</b></figcaption></figure><figure><img src="capturas/bodega-ahora-390x844.jpg" alt="Búsqueda de bodega (Propuesta)" width="780" height="1688" loading="lazy"><figcaption><b>Propuesta</b></figcaption></figure><figure><img src="capturas/bodega-yo-ahora-390x844.jpg" alt="Propuesta, con tu ubicación (de prueba)" width="780" height="1688" loading="lazy"><figcaption>Propuesta, con tu ubicación (de prueba)</figcaption></figure></div></section>
+<section class="band"><h2>2 · «Salgo de otro lugar» completo</h2><p>La × cancela y deja todo como estaba. Vuelven «Ver 5 más», «Usar mi ubicación» y el aviso cuando no hay resultados.</p>
+<div class="fila"><figure><img src="capturas/salida-antes-390x844.jpg" alt="Elegir de dónde sales (v0.9 hoy)" width="780" height="1688" loading="lazy"><figcaption><b>v0.9 hoy</b></figcaption></figure><figure><img src="capturas/salida-ahora-390x844.jpg" alt="Elegir de dónde sales (Propuesta)" width="780" height="1688" loading="lazy"><figcaption><b>Propuesta</b></figcaption></figure></div></section>
+<section class="band"><h2>3 · Sin ruta directa: la parada del destino tiene nombre y se toca</h2><p>Ajuste de Miguel: el aviso nace plegado con «Ver más». Al tocar la parada se cierra el menú y el mapa abre su ficha. La frase «La parada más cercana a tu destino queda a 330 m de él» pasa a ser este botón.</p>
+<div class="fila"><figure><img src="capturas/sin-directa-antes-390x844.jpg" alt="Sin ruta directa (v0.9 hoy)" width="780" height="1688" loading="lazy"><figcaption><b>v0.9 hoy</b></figcaption></figure><figure><img src="capturas/sin-directa-ahora-390x844.jpg" alt="Sin ruta directa (Propuesta)" width="780" height="1688" loading="lazy"><figcaption><b>Propuesta</b></figcaption></figure><figure><img src="capturas/sin-directa-desplegado-390x844.jpg" alt="Aviso desplegado" width="780" height="1688" loading="lazy"><figcaption>Propuesta, con «Ver más» abierto</figcaption></figure><figure><img src="capturas/ficha-ahora-390x844.jpg" alt="Propuesta, al tocar la parada" width="780" height="1688" loading="lazy"><figcaption>Propuesta, al tocar la parada</figcaption></figure></div></section>
+<section class="band"><h2>Evidencia</h2><p>Prueba de usuario, solo toques: 100 de 100 en los 6 teléfonos, 320 px, computadora (1024 y 1280 px) y teléfono acostado. Las mismas pruebas contra v0.9 fallan en 9 de 10 pasos por equipo; el paso que pasa es de guardia (los nombres no repetidos no llevan distancia).</p>
+</section>
+</body></html>

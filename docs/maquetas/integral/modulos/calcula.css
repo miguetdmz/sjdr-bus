@@ -1,0 +1,162 @@
+/* D-77 · «Calcula tu ruta» (B2). Mismos colores y píldoras que la maqueta aprobada de D-56 f2 / D-58.
+   Todo cuelga de .calc para no tocar el resto de la app. Las variables tienen valor por si la app no las define. */
+.calc {
+  --calc-tinta: var(--tinta, #12262d); --calc-pri: var(--primario, #0d7a72); --calc-pri-s: var(--primario-suave, #e3f2ef);
+  --calc-acento-s: var(--acento-suave, #fdf0dc); --calc-fondo: var(--fondo, #f4f2ec); --calc-suave: var(--suave, #566870);
+  --calc-borde: var(--borde, #e3e0d8); --calc-dest: #a8432a; --calc-dest-s: #fbece7;
+  color: var(--calc-tinta); font-size: 14px; line-height: 1.35; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: start;
+}
+.calc *, .calc *::before, .calc *::after { box-sizing: border-box; }
+.calc button { font: inherit; color: inherit; cursor: pointer; }
+.calc b, .calc strong { font-weight: 700; }
+.calc small { font-size: 11.5px; color: var(--calc-suave); }
+.calc p { margin: 0; }
+.calc-mini { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--calc-suave); }
+.calc-nota { font-size: 11.5px; line-height: 1.4; color: var(--calc-suave); }
+.calc-gris { color: var(--calc-suave); font-style: italic; }
+.calc-etq {
+  display: inline-block; max-width: 100%; padding: 1px 7px; font-size: 10px; font-weight: 800; letter-spacing: .04em; border-radius: 999px;
+  background: var(--calc-acento-s); color: #8a5300; border: 1px solid #f3cf95; white-space: nowrap; vertical-align: middle;
+}
+.calc-etq.ej { background: #fff; border-color: #8a5300; }
+.calc-etq.dato { background: var(--calc-pri-s); color: var(--calc-pri); border-color: var(--calc-pri); }
+
+/* Salida: «Sales de …» + círculos (GPS, otro lugar) */
+.calc-fila-salida { display: flex; align-items: center; gap: 8px; }
+.calc-salida-texto { flex: 1; min-width: 0; display: grid; gap: 2px; justify-items: start; }
+.calc-salida-texto .calc-etq { white-space: normal; }
+.calc-salida-texto b { font-size: 15px; overflow-wrap: anywhere; }
+.calc-redondo {
+  flex: none; width: 52px; height: 52px; border: 0; border-radius: 50%; background: var(--calc-pri); color: #fff;
+  display: grid; place-items: center;
+}
+.calc-redondo.borde { background: #fff; color: var(--calc-pri); box-shadow: inset 0 0 0 2px var(--calc-pri); }
+.calc-aviso { margin-top: 6px; font-size: 11.5px; color: var(--calc-suave); }
+
+/* Campo de destino */
+.calc-bloque { display: grid; gap: 6px; }
+.calc-campo {
+  display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 8px 0 14px; border-radius: 25px;
+  border: 2px solid var(--calc-pri); background: #fff; color: var(--calc-pri);
+}
+.calc-campo.salida { height: 44px; }
+.calc-campo svg { flex: none; }
+.calc-campo input {
+  flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; font: inherit; font-size: 16px; font-weight: 600; color: var(--calc-tinta);
+}
+.calc-campo input::placeholder { color: var(--calc-suave); font-weight: 500; }
+.calc-quitar { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--calc-fondo); color: var(--calc-suave); display: grid; place-items: center; }
+
+/* Lista de lugares */
+.calc-lugares, .calc-ejemplos { display: grid; gap: 6px; }
+.calc-lugar, .calc-ejemplo {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 6px 16px; border: 0; border-radius: 999px;
+  background: var(--calc-fondo); text-align: left;
+}
+.calc-lugar-ic { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--calc-pri); }
+.calc-lugar b, .calc-ejemplo b { display: block; font-size: 14px; overflow-wrap: anywhere; }
+.calc-lugar small, .calc-ejemplo small { display: block; }
+.calc-ejemplo { display: block; border-radius: 22px; padding: 8px 16px; box-shadow: inset 0 0 0 2px var(--calc-pri-s); background: #fff; }
+.calc-vermas { width: 100%; min-height: 44px; border: 0; border-radius: 999px; background: none; box-shadow: inset 0 0 0 2px var(--calc-pri-s); color: var(--calc-pri); font-size: 14px; font-weight: 700; }
+
+/* Resultado */
+.calc-resultado { display: grid; gap: 10px; min-width: 0; }
+.calc-destino-ok { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.calc-destino-ok b { overflow-wrap: anywhere; }
+.calc-tarjeta { display: grid; gap: 6px; padding: 12px 14px; border-radius: 16px; background: var(--calc-pri-s); }
+.calc-tarjeta.aviso { background: var(--calc-acento-s); }
+.calc-h { margin: 6px 0 0; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--calc-suave); }
+
+/* A) UNA parada recomendada: botón que se despliega */
+.calc-parada {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 8px 14px 8px 12px; border: 0; border-radius: 999px;
+  background: var(--calc-pri-s); box-shadow: inset 0 0 0 2px var(--calc-pri); text-align: left;
+}
+.calc-parada-ic { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--calc-pri); color: #fff; display: grid; place-items: center; }
+.calc-parada-txt { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.calc-parada-txt b { font-size: 14px; overflow-wrap: anywhere; line-height: 1.2; }
+.calc-chev { flex: none; color: var(--calc-pri); display: grid; transition: transform .2s; }
+.calc-parada.abierta .calc-chev { transform: rotate(180deg); }
+.calc-toca { padding-left: 6px; }
+.calc-rutas { display: grid; gap: 6px; padding: 10px; border-radius: 18px; background: var(--calc-fondo); }
+.calc-ruta {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 6px 12px 6px 8px; border: 0; border-radius: 999px;
+  background: #fff; text-align: left;
+}
+.calc-ruta.sel { box-shadow: inset 0 0 0 2px var(--calc-pri); background: var(--calc-pri-s); }
+.calc-ruta.no { opacity: .72; }
+.calc-camion {
+  flex: none; display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px 4px 7px; border-radius: 999px;
+  background: var(--c, var(--calc-pri)); color: var(--ct, #fff); font-size: 15px; font-weight: 800; line-height: 1.2; white-space: nowrap;
+}
+.calc-camion svg { width: 16px; height: 16px; }
+.calc-ruta-txt { flex: 1; min-width: 0; display: grid; gap: 0; }
+.calc-ruta-txt b { font-size: 13.5px; line-height: 1.2; overflow-wrap: anywhere; }
+.calc-ruta-txt small { line-height: 1.25; overflow-wrap: anywhere; }
+.calc-ruta-txt small.si { color: var(--calc-pri); font-weight: 700; }
+
+/* B) Indicaciones: compactas (ajuste 1, punto 1): número e icono chicos, una o dos líneas por paso */
+.calc-pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.calc-pasos li { display: grid; grid-template-columns: 20px 16px minmax(0, 1fr); gap: 6px; align-items: start; font-size: 13px; line-height: 1.25; }
+.calc-num { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 11px; background: var(--calc-pri-s); color: var(--calc-pri); }
+.calc-paso-ic { color: var(--calc-pri); display: grid; padding-top: 1px; }
+.calc-paso-ic svg { width: 16px; height: 16px; }
+.calc-paso { min-width: 0; overflow-wrap: anywhere; }
+.calc-paso small { display: block; }
+.calc-pend { opacity: .8; }
+.calc-etq.mini { padding: 0 5px; font-size: 9px; line-height: 1.5; }
+
+/* Información de la ruta elegida */
+.calc-ficha { margin: 0; display: grid; gap: 4px; padding: 10px 14px; border-radius: 16px; background: var(--calc-fondo); }
+.calc-ficha > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; }
+.calc-ficha dt { font-size: 12.5px; color: var(--calc-suave); }
+.calc-ficha dd { margin: 0; font-weight: 700; text-align: right; min-width: 0; overflow-wrap: anywhere; }
+
+/* La ruta recomendada: insignia grande + mini iconos (ajuste 1, punto 2) y el siguiente camión compartido (punto 3) */
+.calc-ruta-ficha { display: grid; gap: 6px; padding: 10px 12px; border-radius: 16px; background: var(--calc-pri-s); box-shadow: inset 0 0 0 2px var(--calc-pri); }
+.calc-ruta-cab { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; }
+.calc-insignia {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px 5px 8px; border-radius: 14px;
+  background: var(--c, var(--calc-pri)); color: var(--ct, #fff); font-size: 22px; font-weight: 800; line-height: 1.1; white-space: nowrap;
+}
+.calc-insignia-bus { display: grid; }
+.calc-insignia-bus svg { width: 24px; height: 24px; }
+.calc-iconos { list-style: none; margin: 0; padding: 0; flex: 1 1 150px; min-width: 0; display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 12.5px; font-weight: 700; }
+.calc-iconos li { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 4px; max-width: 100%; color: var(--calc-tinta); }
+.calc-iconos svg { color: var(--calc-pri); flex: none; }
+.calc-sig { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; min-width: 0; }
+.calc-sig > .proximo { flex: 1 1 100%; }
+.calc-sig > .calc-enlace[open] { flex: 1 1 100%; }
+.calc-enlace-mapa { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 2px; border: 0; background: none; font-size: 11.5px; font-weight: 600; color: var(--calc-suave); text-decoration: underline; }
+.calc-enlace-mapa svg { color: var(--calc-pri); }
+.calc-sig .proximo-fila { gap: 6px 10px; }
+.calc-sig .proximo-num b { font-size: 36px; }
+
+/* Explicaciones largas: enlaces de texto chicos y discretos (ajuste 1, punto 5). Zona táctil ≥ 44 px sin verse grande. */
+.calc-rango { color: var(--calc-suave); }
+.calc-enlace summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; font-size: 11.5px; font-weight: 600; color: var(--calc-suave); text-decoration: underline; list-style: none; }
+.calc-enlace summary::-webkit-details-marker { display: none; }
+.calc-enlace ul { margin: 0 0 4px; padding-left: 18px; font-size: 11.5px; color: var(--calc-suave); }
+.calc-enlace p { margin: 0 0 4px; font-size: 11.5px; line-height: 1.4; color: var(--calc-suave); }
+
+.calc-leyendas { display: grid; gap: 0; padding-top: 0; }
+
+/* Marcadores del mapa (los dibuja el módulo; la ruta la dibuja irARuta) */
+.calc-pin { background: none; border: 0; }
+.calc-pin span {
+  position: absolute; left: 0; bottom: 9px; transform: translateX(-50%); padding: 3px 9px; border-radius: 13px; background: var(--pc, #0d7a72); color: #fff;
+  font: 800 12px/1.2 system-ui, sans-serif; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(18, 38, 45, .3); white-space: nowrap;
+}
+.calc-pin i { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: var(--pc, #0d7a72); border: 2px solid #fff; box-shadow: 0 1px 4px rgba(18, 38, 45, .4); }
+.calc-yo { background: none; border: 0; }
+.calc-yo i { display: block; width: 16px; height: 16px; border-radius: 50%; background: #1d5b8f; border: 3px solid #fff; box-shadow: 0 0 0 6px rgba(29, 91, 143, .25); }
+
+/* Toda rejilla del módulo usa una sola columna que puede encogerse (un campo de texto no la ensancha). */
+.calc-bloque, .calc-lugares, .calc-ejemplos, .calc-resultado, .calc-rutas, .calc-pasos, .calc-ficha, .calc-sig, .calc-tarjeta,
+.calc-leyendas, .calc-ruta-ficha, .calc-salida-texto { grid-template-columns: minmax(0, 1fr); }
+.calc-campo input { width: 0; }
+
+.calc-pin.abajo span { bottom: auto; top: 9px; }
+
+/* D-78: en teléfonos de 320 px (p. ej. Galaxy S9+) faltaban 2 px para ver el siguiente camión sin scroll. */
+@media (max-width: 340px) { .calc-pasos { gap: 2px; } }

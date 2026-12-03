@@ -7,6 +7,7 @@
 // compararlas una a una (lección 3).
 import { test, expect } from '@playwright/test';
 import { abrirMenu, elegirRuta, leerDatos, sentido, sinTapar, vigilarRed } from './ayuda.mjs';
+import { conZonas } from './v09-ayuda.mjs';
 
 const CAPTURAS = process.env.CAPTURAS === '1';
 const { rutas } = leerDatos('rutas.json');
@@ -34,26 +35,6 @@ async function captura(page, nombre) {
   await page.evaluate(() => document.activeElement?.blur());
   const ancho = page.viewportSize().width;
   await page.screenshot({ path: `docs/evidencia/d53/${nombre}-${ancho}.jpg`, type: 'jpeg', quality: 82 });
-}
-
-// Defecto encontrado en la revisión (20 nov 2026): con la ubicación puesta, elegir
-// un destino dejaba el mapa en tu ubicación y la zona del destino fuera de la vista.
-async function destinoEnVista(page) {
-  // Se espera a que el mapa quede quieto (encuadre a los 330 ms + animación):
-  // el defecto aparecía después, cuando un encuadre viejo movía el mapa.
-  await page.waitForTimeout(1500);
-  await expect(async () => {
-    const e = await page.locator('.punto-zona.zona-destino').boundingBox();
-    const m = await page.locator('#mapa').boundingBox();
-    expect(e, 'etiqueta del destino').not.toBeNull();
-    // El centro de la etiqueta es el punto del destino (la etiqueta puede
-    // sobresalir del borde, como en la maqueta del teléfono).
-    const cx = e.x + e.width / 2;
-    const cy = e.y + e.height / 2;
-    expect(cx >= m.x && cx <= m.x + m.width && cy >= m.y && cy <= m.y + m.height, 'el destino queda dentro del mapa').toBe(true);
-    const yo = await page.locator('.yo').boundingBox();
-    expect(yo.x >= m.x && yo.x <= m.x + m.width && yo.y >= m.y && yo.y <= m.y + m.height, 'tu punto queda dentro del mapa').toBe(true);
-  }).toPass({ timeout: 1000 });
 }
 
 test.beforeEach(async ({ page }) => {
@@ -102,6 +83,7 @@ test('a4: pestañas arriba del cuerpo del menú, de al menos 44 px', async ({ pa
 });
 
 test('a5: tarjeta → detalle; al cerrar, aviso de la ruta con insignia y «Ver detalle»; zonas sin línea', async ({ page }) => {
+  await conZonas(page); // v0.9 (D-77): las zonas son del camino «sin trazo»
   const r = rutas.find((x) => x.route_id === 'U-001');
   // Para la captura, las 3 recientes de la maqueta.
   await page.evaluate(() => localStorage.setItem('sjdrbus.recientes', JSON.stringify(['U-001', 'U-012', 'I-062'])));
@@ -181,7 +163,8 @@ test('c4 y c5: insignia del aviso más grande que la de la tarjeta; mismo color 
 });
 
 // ── (d) ──────────────────────────────────────────────────────────────────────
-test('d1–d4: un solo pie legal, verde, chico y sin fondo; avisos discretos; «estimado» en minúscula', async ({ page }) => {
+test('d1–d4: un solo pie legal, verde, chico y sin fondo; avisos discretos; «estimado» en minúscula en el aviso de la ruta', async ({ page }) => {
+  await conZonas(page); // v0.9 (D-77): con trazo el aviso de la ruta dice «Ida · ESTIMADO» (maqueta aprobada)
   const pie = page.locator('#pie');
   for (const t of ['Iniciativa ciudadana independiente', 'no oficial', 'datos en proceso de validación', 'Leaflet', 'colaboradores de OpenStreetMap']) {
     await expect(pie).toContainText(t);
@@ -207,79 +190,41 @@ test('d1–d4: un solo pie legal, verde, chico y sin fondo; avisos discretos; «
   await elegirRuta(page, 'U-001');
   await page.keyboard.press('Escape');
   await expect(page.locator('#chip-ruta small')).toContainText('(estimado)');
-  await expect(page.locator('#leyendas-destino')).toContainText(/^estimado ·/);
   expect(await page.locator('body').innerText()).not.toContain('ESTIMADO');
 });
 
 // ── (e) ──────────────────────────────────────────────────────────────────────
-test('e1–e4: «¿A dónde quieres ir?» busca en el catálogo guardado, sin red, y lista rutas a ≤ 1 km', async ({ page }) => {
+// v0.9 parte 5 (D-72, maqueta aprobada): «Calcula tu ruta» (web/src/calcula.ts) reemplaza el flujo de D-56 fase 2. Lo que sigue
+// valiendo de (e): el botón abre la pestaña con el campo listo, busca solo entre lugares guardados y sin red (regla 7), no
+// inventa lugares, y la ubicación se usa solo si se da. Las pruebas del flujo nuevo están en v09-parte5.spec.mjs.
+test('e1–e3: «¿A dónde quieres ir?» abre «Calcula tu ruta» con el campo listo y busca en los lugares guardados, sin red', async ({ page }) => {
   const red = await vigilarRed(page);
   await page.locator('#boton-destino').click();
   await expect(page.locator('#hoja')).not.toHaveClass(/cerrada/);
   await expect(page.locator('#modo-calcula')).toBeVisible();
-  await expect(page.locator('#destino')).toBeFocused();
+  await expect(page.locator('#calc-destino')).toBeFocused();
   const lugar = rutas.find((r) => !r.extremos.destino.faltante).extremos.destino;
-  await page.locator('#destino').pressSequentially(lugar.lugar.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''));
-  const resultado = page.locator('#lista-lugares .resultado').filter({ hasText: lugar.lugar }).first();
+  await page.locator('#calc-destino').pressSequentially(lugar.lugar.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''));
+  const resultado = page.locator('.calc-lugar').filter({ hasText: lugar.lugar }).first();
   await expect(resultado).toBeVisible();
-  await resultado.click();
-  await expect(resultado).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('.leaflet-zonas-pane path.zona-destino')).toHaveCount(1);
-  // e3: tarjetas del mismo alto, de la más cercana a la más lejana, ≤ 1 km cada una.
-  const cerca = page.locator('#lista-cerca .tarjeta-ruta');
-  expect(await cerca.count()).toBeGreaterThan(0);
-  const altos = await cerca.evaluateAll((ts) => ts.map((t) => Math.round(t.getBoundingClientRect().height)));
-  expect(new Set(altos).size).toBe(1);
-  const dist = (await cerca.locator('.dist').allTextContents()).map(metros);
-  expect([...dist].sort((a, b) => a - b)).toEqual(dist);
-  for (const d of dist) expect(d).toBeLessThanOrEqual(1000);
-  // e4: toda ruta a ≤ 1 km del lugar está en la lista (regla, no conteo).
-  const esperadas = rutas.filter((r) => [r.extremos.origen, r.extremos.destino].some((z) => z.lat != null && distancia(lugar, z) <= 1000)).map((r) => r.route_id);
-  expect((await cerca.evaluateAll((ts) => ts.map((t) => t.dataset.ruta))).sort()).toEqual(esperadas.sort());
-  // e2: ninguna petición de red al buscar ni al elegir (solo teselas del mapa).
+  await expect(resultado).toContainText(/zona aproximada|OpenStreetMap/);
+  // e2: ninguna petición de red al buscar (solo teselas del mapa).
   expect(red).toEqual([]);
   // Sin resultados: lo dice, sin inventar.
-  await page.locator('#destino').fill('zzzz');
-  await expect(page.locator('#lista-lugares')).toContainText('No está entre los lugares guardados');
-  // Tocar una ruta cercana la abre.
-  await page.locator('#destino').fill(lugar.lugar);
-  await page.locator('#lista-lugares .resultado').first().click();
-  const primera = await cerca.first().getAttribute('data-ruta');
-  await cerca.first().click();
-  await expect(page.locator('#modo-rutas')).toBeVisible();
-  await expect(page.locator('#encabezado-ruta')).toContainText(rutas.find((r) => r.route_id === primera).nombre);
-  await expect(page.locator('.leaflet-zonas-pane path.zona-destino')).toHaveCount(0);
+  await page.locator('#calc-destino').fill('zzzz');
+  await expect(page.locator('.calc-lugares')).toContainText('No está entre los lugares guardados');
 });
 
 test.describe('con ubicación de PRUEBA (Plaza Independencia)', () => {
   test.use({ geolocation: PLAZA, permissions: ['geolocation'] });
 
-  test('e5 y e7: parada de OSM más cercana en línea recta, sin red; leyendas juntas al fondo', async ({ page }) => {
+  test('e5: el botón de ubicación de «Calcula tu ruta» toma tu ubicación, la pone una vez en el mapa y no pide nada a la red', async ({ page }) => {
     const red = await vigilarRed(page);
     await page.locator('#boton-destino').click();
-    // e7: con poco contenido, las leyendas quedan al fondo del menú.
-    const ley = await page.locator('#leyendas-destino').boundingBox();
-    const cuerpo = await page.locator('#cuerpo').boundingBox();
-    expect(ley.y + ley.height).toBeGreaterThanOrEqual(cuerpo.y + cuerpo.height - 2);
-    await page.locator('#usar-ubicacion').click();
-    // D-57: la nota larga pasó a una línea corta arriba (#ver-parada).
-    const nota = page.locator('#ver-parada');
-    await expect(nota).toContainText('en línea recta');
-    const yo = { lat: PLAZA.latitude, lon: PLAZA.longitude };
-    const m = Math.min(...paradas.map((p) => distancia(yo, p)));
-    await expect(nota).toContainText(m < 50 ? 'ahí' : m < 1000 ? `a ${Math.round(m / 10) * 10} m` : `a ${(m / 1000).toFixed(1)} km`);
-    await expect(nota).toContainText('por verificar');
-    await expect(page.locator('#leyendas-destino')).toContainText('Tu ubicación no sale del teléfono');
+    await page.locator('[data-acc="gps"]').click();
+    await expect(page.locator('.calc-salida-texto')).toContainText('Tu ubicación');
     await expect(page.locator('.yo')).toHaveCount(1);
-    await expect(page.locator('.parada-toque')).toHaveCount(1);
     expect(red).toEqual([]);
-    // Captura como la maqueta: «Hospital General» elegido, con la ubicación de prueba.
-    await page.locator('#destino').fill('Hospital General');
-    const hg = page.locator('#lista-lugares .resultado').first();
-    if (await hg.count()) {
-      await hg.click();
-      await destinoEnVista(page);
-    }
     await captura(page, '6-destino');
   });
 });
@@ -287,9 +232,9 @@ test.describe('con ubicación de PRUEBA (Plaza Independencia)', () => {
 test('e6: sin permiso de ubicación, la app lo dice y sigue funcionando', async ({ page, context }) => {
   await context.clearPermissions();
   await page.locator('#boton-destino').click();
-  await page.locator('#usar-ubicacion').click();
-  await expect(page.locator('#nota-ubicacion')).toContainText(/permiso|ubicación/);
-  await expect(page.locator('#usar-ubicacion')).toBeEnabled();
+  await page.locator('[data-acc="gps"]').click();
+  await expect(page.locator('[data-r="aviso-gps"]')).toContainText(/permiso|ubicación/);
+  await expect(page.locator('[data-acc="gps"]')).toBeEnabled();
   await page.locator('#pestana-rutas').click();
   await page.locator('#tarjetas .tarjeta-ruta').first().click();
   await expect(page.locator('#detalle')).toBeVisible();
@@ -310,7 +255,9 @@ test.describe('computadora 1280 × 800', () => {
     await expect(async () => {
       const hoja = await page.locator('#hoja').boundingBox();
       const mapa = await page.locator('#mapa').boundingBox();
-      expect(mapa.x).toBeGreaterThanOrEqual(hoja.x + hoja.width - 1);
+      // v0.9 parte 6 (maqueta aprobada): el menú es una tarjeta flotante; el mapa no se recorre.
+      expect(hoja.x).toBe(16);
+      expect(mapa.x).toBe(0);
     }).toPass();
     expect(await sinTapar(page, OSM_COPYRIGHT)).toBe(true);
     await captura(page, '2-menu');
@@ -325,14 +272,8 @@ test.describe('computadora 1280 × 800', () => {
     await captura(page, '5-paradas');
     await page.locator('#boton-paradas').click();
     await page.locator('#boton-destino').click();
-    await page.locator('#usar-ubicacion').click();
-    await expect(page.locator('#ver-parada')).toContainText('en línea recta'); // D-57
-    await page.locator('#destino').fill('Hospital General');
-    const hg = page.locator('#lista-lugares .resultado').first();
-    if (await hg.count()) {
-      await hg.click();
-      await destinoEnVista(page);
-    }
+    await page.locator('[data-acc="gps"]').click();
+    await expect(page.locator('.calc-salida-texto')).toContainText('Tu ubicación');
     await captura(page, '6-destino');
   });
 });

@@ -1,0 +1,13 @@
+# R2-15 · ¿ESTIMADO a la vista en la ficha?
+webkit 260×443 · sin ubicación, por la lista: ficha 236..399 de 443 · número 350..394 A LA VISTA · ESTIMADO 406..424 NO SE VE · EJEMPLO 406..424 NO SE VE · ✕ 272..316 A LA VISTA
+webkit 260×443 · con ubicación, por la lista: ficha 122..399 de 443 · número 236..280 A LA VISTA · ESTIMADO 292..310 A LA VISTA · EJEMPLO 292..310 A LA VISTA · ✕ 158..202 A LA VISTA
+webkit 260×443 · con ubicación, por el tablero: ficha 122..399 de 443 · número 236..280 A LA VISTA · ESTIMADO 292..310 A LA VISTA · EJEMPLO 292..310 A LA VISTA · ✕ 158..202 A LA VISTA
+chromium 260×443 · sin ubicación, por la lista: ficha 236..399 de 443 · número 350..394 A LA VISTA · ESTIMADO 406..424 NO SE VE · EJEMPLO 406..424 NO SE VE · ✕ 272..316 A LA VISTA
+chromium 260×443 · con ubicación, por la lista: ficha 122..399 de 443 · número 236..280 A LA VISTA · ESTIMADO 292..310 A LA VISTA · EJEMPLO 292..310 A LA VISTA · ✕ 158..202 A LA VISTA
+chromium 260×443 · con ubicación, por el tablero: ficha 122..399 de 443 · número 236..280 A LA VISTA · ESTIMADO 292..310 A LA VISTA · EJEMPLO 292..310 A LA VISTA · ✕ 158..202 A LA VISTA
+chromium 240×520 · sin ubicación, por la lista: ficha 236..476 de 520 · número 363..407 A LA VISTA · ESTIMADO 419..437 A LA VISTA · EJEMPLO 419..437 A LA VISTA · ✕ 278..322 A LA VISTA
+chromium 240×520 · con ubicación, por la lista: ficha 236..476 de 520 · número 363..407 A LA VISTA · ESTIMADO 419..437 A LA VISTA · EJEMPLO 419..437 A LA VISTA · ✕ 278..322 A LA VISTA
+chromium 240×520 · con ubicación, por el tablero: ficha 236..476 de 520 · número 363..407 A LA VISTA · ESTIMADO 419..437 A LA VISTA · EJEMPLO 419..437 A LA VISTA · ✕ 278..322 A LA VISTA
+webkit 320×460 · sin ubicación, por la lista: ficha 236..416 de 460 · número 316..360 A LA VISTA · ESTIMADO 372..390 A LA VISTA · EJEMPLO 372..390 A LA VISTA · ✕ 255..299 A LA VISTA
+webkit 320×460 · con ubicación, por la lista: ficha 208..416 de 460 · número 288..332 A LA VISTA · ESTIMADO 344..362 A LA VISTA · EJEMPLO 344..362 A LA VISTA · ✕ 227..271 A LA VISTA
+webkit 320×460 · con ubicación, por el tablero: ficha 208..416 de 460 · número 288..332 A LA VISTA · ESTIMADO 344..362 A LA VISTA · EJEMPLO 344..362 A LA VISTA · ✕ 227..271 A LA VISTA

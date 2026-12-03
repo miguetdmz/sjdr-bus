@@ -1,0 +1,5 @@
+Fri Nov 27 17:27:16 CST 2026
+SIN DEFECTO · píxeles distintos entre el cuadro 0 % y el 100 %: 0 · opacidad del camión a 2.2 s: 1
+PASA
+CON DEFECTO · píxeles distintos entre el cuadro 0 % y el 100 %: 5734 · opacidad del camión a 2.2 s: 1
+FALLA

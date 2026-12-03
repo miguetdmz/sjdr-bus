@@ -25,6 +25,12 @@
 // vuelta (hallazgo c): aquí no se asigna sentido (regla 10).
 import { readFileSync, writeFileSync } from 'node:fs';
 
+// R-03 fase 3 (D-77): scripts/secuencias.mjs importa este archivo para reutilizar sus funciones
+// (candidatos, ubicar, aproximarTodo…). Con SJDR_SOLO_FUNCIONES=1 no escribe ningún archivo,
+// así cruces.json y lugares-dudosos.json no cambian.
+const SOLO_FUNCIONES = process.env.SJDR_SOLO_FUNCIONES === '1';
+const escribir = (...a) => { if (!SOLO_FUNCIONES) writeFileSync(...a); };
+
 const raiz = new URL('..', import.meta.url).pathname;
 const leer = (r) => JSON.parse(readFileSync(`${raiz}${r}`, 'utf8'));
 const oficiales = leer('datos/investigacion/calles-oficiales.json');
@@ -645,13 +651,14 @@ function anclaDe(numero, pares) {
   const o = r && extremosFinales.find((x) => x.lugar === r.origen);
   return o?.lat != null ? [o.lat, o.lon] : null;
 }
-function elegir(pares, cor, ancla = null) {
+function elegir(pares, cor, ancla = null, fijos = null) {
   const enCorredor = (l) => l.filter((o) => !cor || dist(o.x.p, cor.centro) <= cor.radio);
   // Si el único cruce directo queda fuera del corredor (otro pueblo), se prueba
   // la continuación: Matamoros sigue 48 m como Calle Fundadores hasta la Av.
   // Hidalgo, y la Calle Miguel Hidalgo × Matamoros de otro pueblo, a 6 km, no
   // debe taparla (R-03, 20 nov 2026).
   const ops = pares.map(([A, B], i) => {
+    if (fijos?.[i]) return fijos[i]; // D-77: puntos ya hechos que se reutilizan tal cual
     if (!B || pares[i].dudoso) return [];
     const l = enCorredor(opcionesCruce(A, B));
     return (l.length ? l : enCorredor(opcionesContinuacion(A, B))).slice(0, 30);
@@ -689,9 +696,9 @@ function elegir(pares, cor, ancla = null) {
   while (cur) { elegido[cur[0]] = ops[cur[0]][cur[1]]; cur = mejor[cur[0]][cur[1]].prev; }
   return elegido;
 }
-function ubicar(pares, numero) {
+function ubicar(pares, numero, fijos = null) {
   const cor = corredor(numero, pares);
-  const elegido = elegir(pares, cor, anclaDe(numero, pares));
+  const elegido = elegir(pares, cor, anclaDe(numero, pares), fijos);
   const dentro = (p) => !cor || dist(p, cor.centro) <= cor.radio;
   return pares.map(([A, B], i) => {
     const base = { orden: i + 1, texto: B ? `${A}-${B}` : A, calle: A, cruce_con: B || null };
@@ -710,6 +717,7 @@ function ubicar(pares, numero) {
         nota: `no es cruce: «${lat.lateral}» es la lateral ${lat.lado} de «${lat.via}» (corre paralela a ~50 m; Miguel, D-43). Confirma la calle, sin punto propio` };
     }
     const par = elegido[i];
+    if (par?.fijo) return { ...par.fijo, ...base, reutilizado: true, orden_en_cruces: par.fijo.orden };
     if (par) {
       const correcciones = [par.a, par.b].filter((c) => c.tipo !== 'exacto').map((c) => (c.tipo === 'continuación'
         ? `continuación: «${c === par.a ? A : B}» (OSM «${c.de.calle.nombre}») sigue en línea recta como «${c.calle.nombre}»`
@@ -966,7 +974,7 @@ function hallazgoB(rutas) {
   const suma = (e) => lista.filter((x) => x.estado === e).reduce((n, x) => n + x.veces, 0);
   const resumen = { referencias_de_negocio: lista.reduce((n, x) => n + x.veces, 0), paradas_distintas: lista.length };
   for (const e of Object.keys(orden)) resumen[e] = { veces_en_listas: suma(e), paradas_distintas: lista.filter((x) => x.estado === e).length };
-  writeFileSync(`${raiz}datos/investigacion/lugares-dudosos.json`, JSON.stringify({
+  escribir(`${raiz}datos/investigacion/lugares-dudosos.json`, JSON.stringify({
     tarea: 'R-03 fase 1, hallazgo b (D-68, D-76)',
     fuente: {
       cruces: 'REFERENCIA de negocio de datos/investigacion/cruces.json (antes de D-76)',
@@ -1040,7 +1048,7 @@ const resumen = { rutas_con_lista_usable: usadas.length, cruces: total };
 for (const e of ESTADOS) resumen[e] = usadas.reduce((s, r) => s + r.conteo[e], 0);
 resumen.con_correccion = usadas.reduce((s, r) => s + r.cruces.filter((c) => c.correcciones?.length).length, 0);
 
-writeFileSync(`${raiz}datos/investigacion/cruces.json`, JSON.stringify({
+escribir(`${raiz}datos/investigacion/cruces.json`, JSON.stringify({
   tarea: 'R-03, hallazgo a (D-32, D-42)',
   fuente: {
     lista: oficiales.fuente,
@@ -1062,3 +1070,6 @@ writeFileSync(`${raiz}datos/investigacion/cruces.json`, JSON.stringify({
 }, null, 1) + '\n');
 console.log('cruces.json:', JSON.stringify(resumen));
 console.log('D-76 lugares-dudosos.json:', JSON.stringify(d76));
+
+// D-77: lo que usa scripts/secuencias.mjs (no cambia nada de lo anterior).
+export { calles, candidatosCalle, opcionesCruce, ubicar, aproximarTodo, clasificarD76, esLugar, dist, corredor, UNIDOS_MIGUEL, SALTO_MAX_M };

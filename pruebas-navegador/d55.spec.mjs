@@ -91,7 +91,7 @@ test('b2 y b3: «¿A dónde quieres ir?» la cierra y abre «Calcula tu ruta» c
   await page.locator('#bienvenida-destino').click();
   await expect(bienvenida(page)).toBeHidden();
   await expect(page.locator('#pestana-calcula')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('#destino')).toBeFocused();
+  await expect(page.locator('#calc-destino')).toBeFocused();
   await page.reload();
   await expect(bienvenida(page)).toBeHidden();
 });

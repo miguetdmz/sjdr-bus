@@ -19,6 +19,8 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { leerCSV } from './lib/csv.mjs';
+import { armarTrazosApp } from './trazos-app.mjs';
+import { armarEstimadorApp } from './estimador-app.mjs';
 
 const raiz = fileURLToPath(new URL('..', import.meta.url));
 
@@ -238,4 +240,14 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   writeFileSync(salidaCampo, JSON.stringify(campo) + '\n');
   const sc = campo.rutas.flatMap((r) => Object.values(r.sentidos));
   console.log(`DATOS DE LA APP: ${sc.filter((x) => x.paradas.length).length} ruta-sentidos con lista oficial para campo (${sc.reduce((n, x) => n + x.paradas.filter((p) => p.lat != null).length, 0)} paradas con punto) → ${salidaCampo.replace(raiz, '')}`);
+  // D-77 v0.9: trazos (solo desde la caché de OSRM, sin red) y configuración del estimador.
+  const salidaTrazos = join(dirname(salida), 'trazos.json');
+  const trazos = armarTrazosApp();
+  writeFileSync(salidaTrazos, JSON.stringify(trazos) + '\n');
+  const st = trazos.rutas.flatMap((r) => Object.values(r.sentidos));
+  console.log(`DATOS DE LA APP: ${trazos.rutas.length} rutas, ${st.filter((x) => x.estado === 'con trazo').length} sentidos con trazo y ${st.filter((x) => x.estado !== 'con trazo').length} sin trazo → ${salidaTrazos.replace(raiz, '')}`);
+  const salidaEstimador = join(dirname(salida), 'estimador.json');
+  const estimador = armarEstimadorApp();
+  writeFileSync(salidaEstimador, JSON.stringify(estimador) + '\n');
+  console.log(`DATOS DE LA APP: configuración del estimador de ${Object.keys(estimador.rutas).length} rutas → ${salidaEstimador.replace(raiz, '')}`);
 }

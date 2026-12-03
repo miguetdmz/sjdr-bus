@@ -1,0 +1,37 @@
+import { test } from '@playwright/test';
+import { elegirRuta } from './ayuda.mjs';
+import { fijarHora, mapaQuieto } from './v09-ayuda.mjs';
+const ORIGEN = 'http://localhost:4317';
+const SAL = process.env.SAL || '/tmp';
+async function abrir(browser, ancho, alto, ubic) {
+  const ctx = await browser.newContext({ viewport: { width: ancho, height: alto }, deviceScaleFactor: 1, hasTouch: true, isMobile: true, locale: 'es-MX', serviceWorkers: 'block',
+    ...(ubic ? { geolocation: { latitude: 20.38529, longitude: -99.96639 }, permissions: ['geolocation'] } : {}),
+    storageState: { cookies: [], origins: [{ origin: ORIGEN, localStorage: [{ name: 'sjdrbus.bienvenida', value: '1' }] }] } });
+  await ctx.route(/tile\.openstreetmap\.org/, (r) => r.abort());
+  const page = await ctx.newPage();
+  await fijarHora(page, '11:55', { corre: false });
+  await page.goto('/'); await page.waitForLoadState('networkidle');
+  return { ctx, page };
+}
+test('medir', async ({ browser }) => {
+  const out = {};
+  for (const w of [320, 360, 374, 375, 390]) {
+    const { ctx, page } = await abrir(browser, w, 812, false);
+    out['busca' + w] = await page.locator('#boton-destino').evaluate((x) => { const s = x.querySelector('span'); const cs = getComputedStyle(x); return { fuente: cs.fontFamily.slice(0, 20), letra: cs.fontSize, ancho: x.clientWidth, texto: Math.round(s.getBoundingClientRect().width * 10) / 10, sobra: x.clientWidth - x.scrollWidth, falta: x.scrollWidth - x.clientWidth }; });
+    if (w === 320 || w === 375) await page.screenshot({ path: `${SAL}/busca-${w}.png`, clip: { x: 0, y: 0, width: w, height: 90 } });
+    await ctx.close();
+  }
+  { const { ctx, page } = await abrir(browser, 240, 520, true);
+    await elegirRuta(page, 'U-011'); await page.locator('.parada-fila[data-orden="15"]').click(); await page.waitForTimeout(800);
+    out.fd01 = await page.evaluate(() => { const f = document.querySelector('#ficha-est'); const r = f.getBoundingClientRect(); const ch = [...f.querySelectorAll('.proximo-chips .px-chip')].map((c) => c.textContent + '@' + Math.round(c.getBoundingClientRect().bottom)); const fila = f.querySelector('.proximo-fila').getBoundingClientRect(); return { fichaArriba: Math.round(r.top), fichaAbajo: Math.round(r.bottom), alto: Math.round(r.height), scroll: f.scrollHeight - f.clientHeight, chips: ch, num: Math.round(f.querySelector('.proximo-num').getBoundingClientRect().bottom), filaAncho: Math.round(fila.width), anim: f.querySelector('.proximo-anim').getBoundingClientRect().width, maxH: getComputedStyle(f).maxHeight, titulo: Math.round(f.querySelector('.ficha-est-titulo')?.getBoundingClientRect().height || 0) }; });
+    await page.screenshot({ path: `${SAL}/fd01-240x520.png` });
+    await ctx.close(); }
+  { const { ctx, page } = await abrir(browser, 320, 658, false);
+    await elegirRuta(page, 'U-001'); await page.keyboard.press('Escape'); await mapaQuieto(page);
+    await page.locator('.leaflet-marker-icon.parada-num', { hasText: /^5$/ }).dispatchEvent('click');
+    await page.waitForTimeout(900); await mapaQuieto(page);
+    out.p2i = await page.evaluate(() => { const f = document.querySelector('#ficha-est').getBoundingClientRect(); const p = document.querySelector('.parada-num.elegida').getBoundingClientRect(); return { fichaArriba: Math.round(f.top), fichaAlto: Math.round(f.height), paradaArriba: Math.round(p.top), paradaAbajo: Math.round(p.bottom), traslape: Math.round(p.bottom - f.top) }; });
+    await page.screenshot({ path: `${SAL}/p2i-320x658.png` });
+    await ctx.close(); }
+  console.log('MEDIDA ' + JSON.stringify(out, null, 1));
+});

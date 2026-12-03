@@ -7,6 +7,7 @@
 // teselas del mapa (solo en esa corrida manual).
 import { test, expect } from '@playwright/test';
 import { abrirMenu, elegirRuta, insignia, leerDatos, sentido } from './ayuda.mjs';
+import { conZonas } from './v09-ayuda.mjs';
 
 const CAPTURAS = process.env.CAPTURAS === '1';
 const { rutas } = leerDatos('rutas.json');
@@ -106,7 +107,9 @@ test('criterio 5: «Tus rutas recientes» no sale la primera vez, guarda hasta 3
   expect(await page.evaluate(() => localStorage.getItem('sjdrbus.recientes'))).toBeNull();
 });
 
+// v0.9 (D-77): las zonas se dibujan en los sentidos sin trazo; «conZonas» sirve todos los sentidos sin trazo.
 test('criterio 6: inicio y fin como zona, con leyenda estimado; sin línea de trayectoria', async ({ page }) => {
+  await conZonas(page);
   const r = rutas.find((x) => !x.extremos.origen.faltante && !x.extremos.destino.faltante);
   await elegirRuta(page, r.route_id);
   await expect(page.locator('.leaflet-zonas-pane path.zona')).toHaveCount(2);
@@ -136,6 +139,7 @@ test('criterio 6: inicio y fin como zona, con leyenda estimado; sin línea de tr
 test('criterio 6: un extremo FALTANTE no se dibuja y se dice', async ({ page }) => {
   const r = rutas.find((x) => x.extremos.origen.faltante || x.extremos.destino.faltante);
   test.skip(!r, 'hoy ningún extremo es FALTANTE');
+  await conZonas(page);
   await elegirRuta(page, r.route_id);
   await expect(page.locator('.leaflet-zonas-pane path.zona')).toHaveCount(1);
   await expect(page.locator('#detalle .detalle-pie')).toContainText('FALTANTE');
@@ -144,14 +148,18 @@ test('criterio 6: un extremo FALTANTE no se dibuja y se dice', async ({ page }) 
 test.describe('computadora 1280 × 800', () => {
   test.use({ viewport: { width: 1280, height: 800 }, isMobile: false, hasTouch: false });
 
-  test('criterio 2: al menos 12 tarjetas a la vista; el mapa sigue completo junto al menú', async ({ page }) => {
+  test('criterio 2: al menos 12 tarjetas a la vista; el mapa sigue completo bajo el menú flotante', async ({ page }) => {
+    await conZonas(page);
     await abrirMenu(page);
     await expect(page.locator('#hoja')).not.toHaveClass(/cerrada/);
     expect(await tarjetasVisibles(page)).toBeGreaterThanOrEqual(12);
     await expect(async () => {
       const hoja = await page.locator('#hoja').boundingBox();
       const mapa = await page.locator('#mapa').boundingBox();
-      expect(mapa.x).toBeGreaterThanOrEqual(hoja.x + hoja.width - 1);
+      // v0.9 parte 6 (maqueta aprobada): el menú flota sobre el mapa; el mapa sigue completo.
+      expect(hoja.x).toBe(16);
+      expect(mapa.x).toBe(0);
+      expect(mapa.width).toBe(1280);
     }).toPass();
     await captura(page, '5-tarjetas-1280');
     await page.locator(`#tarjetas .tarjeta-ruta[data-ruta="${rutas[0].route_id}"]`).click();

@@ -1,0 +1,16 @@
+capturas .jpg en la matriz: 120; cambiadas entre d6f93a0 y HEAD: 70; con píxeles distintos (umbral 24): 39; nuevas o de otro tamaño: 0
+galaxy-s9-/02-b-detalle.jpg: 3007 px en 320×658 · zonas: [x 0..312, y 624..672: 3007]
+galaxy-s9-/09-h-calcula.jpg: 3007 px en 320×658 · zonas: [x 0..312, y 624..672: 3007]
+galaxy-s24/19-w320-h-calcula.jpg: 3004 px en 320×640 · zonas: [x 0..312, y 600..648: 2887] [x 24..72, y 336..384: 117]
+pixel-7/19-w320-h-calcula.jpg: 3004 px en 320×640 · zonas: [x 0..312, y 600..648: 2887] [x 24..72, y 336..384: 117]
+pixel-7/02-b-detalle.jpg: 2926 px en 412×839 · zonas: [x 0..408, y 792..840: 2926]
+pixel-7/09-h-calcula.jpg: 2926 px en 412×839 · zonas: [x 0..408, y 792..840: 2926]
+galaxy-s24/12-w320-b-detalle.jpg: 2887 px en 320×640 · zonas: [x 0..312, y 600..648: 2887]
+galaxy-s9-/12-w320-b-detalle.jpg: 2887 px en 320×640 · zonas: [x 0..312, y 600..648: 2887]
+galaxy-s9-/19-w320-h-calcula.jpg: 2887 px en 320×640 · zonas: [x 0..312, y 600..648: 2887]
+pixel-7/12-w320-b-detalle.jpg: 2887 px en 320×640 · zonas: [x 0..312, y 600..648: 2887]
+iphone-17/09-h-calcula.jpg: 2878 px en 402×681 · zonas: [x 24..384, y 648..696: 2760] [x 24..72, y 360..408: 118]
+galaxy-s24/02-b-detalle.jpg: 2873 px en 360×780 · zonas: [x 24..336, y 744..792: 2873]
+  → capturas/R2-equipo-1-galaxy-s9-_02-b-detalle.png (antes | ahora | diferencia en rojo)
+  → capturas/R2-equipo-2-galaxy-s9-_09-h-calcula.png (antes | ahora | diferencia en rojo)
+  → capturas/R2-equipo-3-galaxy-s24_19-w320-h-calcula.png (antes | ahora | diferencia en rojo)

@@ -1,0 +1,32 @@
+# 01 · horas límite · iPhone 13
+
+== 22:15
+  cápsula: AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ COBARUBIAS 150 m · 2 min ESTIMADO R11 ≈ 4 min ESTIMADO EJEMPLO
+  tablero: AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ COBARUBIAS 150 m · 2 min ESTIMADO R11 Loma Alta – Central de Autobuses → Central de Autobuses ≈ 4 min ESTIMADO EJEMPLO R1 Pedregoso – Centro → Centro Fuera del horario (05:30–22:00) EJEMPLO +10 rutas más A pie ≈ 80 m/min · ESTIMADO
+  detalle (pie): to ESTIMADO Datos en proceso de validación Paradas oficiales por sentido; el punto en el mapa es ESTIMADO (OpenStreetMap). Las de círculo hueco gris (sin punto) no se dibujan. 1 autobús ESTIMADO en este sentido a las 22:15 (con valores EJEMPLO). ¿Qué lo mueve?
+  ficha parada: 25 AV. BENITO JUÁREZ ORIENTE-GENERAL VICENTE GUERRERO 25/29 R1 ≈ 2 min ESTIMADO EJEMPLO ¿Cómo se calcula? ¿Qué lo mueve?
+  camiones en el mapa: 1
+  toque al camión cae en: el camión
+  ficha camión: Próxima parada PLAZA MORELOS ORIENTE-ARTICULO 3° llegando ESTIMADO EJEMPLO parada 21 de 29 · R1 → Centro ¿Qué lo mueve? | aria: Autobús R1, Ida, va en la parada 21 de 29, ESTIMADO, con valores de EJEMPLO
+  calcula (ejemplo): SALES DE Pedregoso UBICACIÓN DE EJEMPLO ¿A DÓNDE QUIERES IR? DESTINO Centro ESTIMADO TU PARADA Pedregoso-Cirón a 120 m de Pedregoso, en línea recta · ESTIMADO Toca la parada para ver qué rutas pasan. INDICACIONES 1 Desde Pedregoso camina 120 m a tu parada · ≈ 1 min ESTIMADO 2 Ahí puedes tomar: R4 · R1 · R31 · R5 3 Elige una ruta para ver dónde bajarte y cuánto caminar. Fuentes y por qué es ESTIMADO
+   ERRORES DE CONSOLA (1): warning: Service Worker registration blocked by Playwright
+
+== 22:19
+  cápsula: AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ COBARUBIAS 150 m · 2 min ESTIMADO R11 llegando ESTIMADO EJEMPLO
+  tablero: AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ COBARUBIAS 150 m · 2 min ESTIMADO R11 Loma Alta – Central de Autobuses → Central de Autobuses llegando ESTIMADO EJEMPLO R1 Pedregoso – Centro → Centro Fuera del horario (05:30–22:00) EJEMPLO +10 rutas más A pie ≈ 80 m/min · ESTIMADO
+  detalle (pie): to ESTIMADO Datos en proceso de validación Paradas oficiales por sentido; el punto en el mapa es ESTIMADO (OpenStreetMap). Las de círculo hueco gris (sin punto) no se dibujan. 1 autobús ESTIMADO en este sentido a las 22:19 (con valores EJEMPLO). ¿Qué lo mueve?
+  ficha parada: 25 AV. BENITO JUÁREZ ORIENTE-GENERAL VICENTE GUERRERO 25/29 R1 Fuera del horario de servicio (05:30–22:00) EJEMPLO ¿Cómo se calcula? ¿Qué lo mueve?
+  camiones en el mapa: 1
+  toque al camión cae en: el camión
+  ficha camión: Próxima parada CALLE FRANCISCO JAVIER MINA llegando ESTIMADO EJEMPLO parada 27 de 29 · R1 → Centro ¿Qué lo mueve? | aria: Autobús R1, Ida, va en la parada 27 de 29, ESTIMADO, con valores de EJEMPLO
+  calcula (ejemplo): SALES DE Pedregoso UBICACIÓN DE EJEMPLO ¿A DÓNDE QUIERES IR? DESTINO Centro ESTIMADO TU PARADA Pedregoso-Cirón a 120 m de Pedregoso, en línea recta · ESTIMADO Toca la parada para ver qué rutas pasan. INDICACIONES 1 Desde Pedregoso camina 120 m a tu parada · ≈ 1 min ESTIMADO 2 Ahí puedes tomar: R4 · R1 · R31 · R5 3 Elige una ruta para ver dónde bajarte y cuánto caminar. Fuentes y por qué es ESTIMADO
+   ERRORES DE CONSOLA (1): warning: Service Worker registration blocked by Playwright
+
+== 22:21
+  cápsula: AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ COBARUBIAS 150 m · 2 min ESTIMADO R11 ≈ 28 min ESTIMADO EJEMPLO
+  tablero: AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ COBARUBIAS 150 m · 2 min ESTIMADO R11 Loma Alta – Central de Autobuses → Central de Autobuses ≈ 28 min ESTIMADO EJEMPLO R1 Pedregoso – Centro → Centro Fuera del horario (05:30–22:00) EJEMPLO +10 rutas más A pie ≈ 80 m/min · ESTIMADO
+  detalle (pie): MADO Datos en proceso de validación Paradas oficiales por sentido; el punto en el mapa es ESTIMADO (OpenStreetMap). Las de círculo hueco gris (sin punto) no se dibujan. Ningún autobús ESTIMADO en este momento (fuera del horario o entre salidas). ¿Qué lo mueve?
+  ficha parada: 25 AV. BENITO JUÁREZ ORIENTE-GENERAL VICENTE GUERRERO 25/29 R1 Fuera del horario de servicio (05:30–22:00) EJEMPLO ¿Cómo se calcula? ¿Qué lo mueve?
+  camiones en el mapa: 0
+  calcula (ejemplo): SALES DE Pedregoso UBICACIÓN DE EJEMPLO ¿A DÓNDE QUIERES IR? DESTINO Centro ESTIMADO TU PARADA Pedregoso-Cirón a 120 m de Pedregoso, en línea recta · ESTIMADO Toca la parada para ver qué rutas pasan. INDICACIONES 1 Desde Pedregoso camina 120 m a tu parada · ≈ 1 min ESTIMADO 2 Ahí puedes tomar: R4 · R1 · R31 · R5 3 Elige una ruta para ver dónde bajarte y cuánto caminar. Fuentes y por qué es ESTIMADO
+   ERRORES DE CONSOLA (1): warning: Service Worker registration blocked by Playwright

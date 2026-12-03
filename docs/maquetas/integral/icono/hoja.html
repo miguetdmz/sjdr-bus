@@ -1,0 +1,18 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Icono SJDR Bus</title>
+<style>
+body{margin:0;font:14px system-ui,sans-serif;color:#12262d}
+.f{padding:16px}.claro{background:#fff}.mapa{background:#f3efe6}.osc{background:#12262d;color:#fff}
+.fila{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px}
+figure{margin:0;text-align:center;font-size:11px}
+.cap{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#12262d;border-radius:999px;padding:6px 14px 6px 8px;box-shadow:0 2px 8px #0003;font-weight:700;font-size:16px}
+.cap img{width:34px;height:34px}
+h2{margin:0 0 8px;font-size:13px}
+</style>
+<body>
+<script>
+const t=[16,32,40,64,180,512];
+for(const [c,n] of [['claro','Fondo claro'],['mapa','Mapa claro #f3efe6'],['osc','Fondo oscuro']]){
+ document.body.insertAdjacentHTML('beforeend',`<section class="f ${c}"><h2>${n}</h2><div class="fila">${t.map(s=>`<figure><img src="../comun/icono-sjdr-bus.svg" width="${s}" height="${s}" alt=""><br>${s} px</figure>`).join('')}<span class="cap"><img src="../comun/icono-sjdr-bus.svg" alt="">SJDR Bus</span></div></section>`);
+}
+</script></body></html>

@@ -1,0 +1,219 @@
+# 05 · matriz · iPhone 13 · 11:55
+vista 260×443 · motor webkit
+-- bienvenida (primera visita) y giro
+   [01-bienvenida] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por span#.
+   [01-bienvenida] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por span#.
+   [01-bienvenida] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por span#.
+   [01-bienvenida] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por section#bienvenida.bienvenida
+   [01-bienvenida] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 120×52 por section#bienvenida.bienvenida
+   [01-bienvenida] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por section#bienvenida.bienvenida
+   [01-bienvenida] TAPADO button#cercana-pill.cn-pill «Activa tu ubicación» 171×40 por strong#.
+   [02-bienvenida-acostado] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por p#.recuerda
+   [02-bienvenida-acostado] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por button#bienvenida-destino.borde
+   [02-bienvenida-acostado] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por p#.recuerda
+   [02-bienvenida-acostado] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por ol#.pasos
+   [02-bienvenida-acostado] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 303×52 por ol#.pasos
+   [02-bienvenida-acostado] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por ol#.pasos
+   [02-bienvenida-acostado] TAPADO button#cercana-pill.cn-pill «Activa tu ubicación» 171×40 por ol#.pasos
+   [02-bienvenida-acostado] FUERA DE PANTALLA #bienvenida: x 10..433, y -58..230 en 443×260
+   [03-bienvenida-de-vuelta] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por span#.
+   [03-bienvenida-de-vuelta] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por span#.
+   [03-bienvenida-de-vuelta] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por span#.
+   [03-bienvenida-de-vuelta] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por section#bienvenida.bienvenida
+   [03-bienvenida-de-vuelta] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 120×52 por section#bienvenida.bienvenida
+   [03-bienvenida-de-vuelta] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por section#bienvenida.bienvenida
+   [03-bienvenida-de-vuelta] TAPADO button#cercana-pill.cn-pill «Activa tu ubicación» 171×40 por strong#.
+-- primera pantalla
+   [04-primera] CHICO button#cercana-pill.cn-pill «Activa tu ubicación» 171×40
+   [05-primera-acostado] CHICO button#cercana-pill.cn-pill «Activa tu ubicación» 171×40
+   [06-primera-de-vuelta] CHICO button#cercana-pill.cn-pill «Activa tu ubicación» 171×40
+-- pastilla → cápsula → tablero
+   cápsula: AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ COBARUBIAS 2 min ESTIMADO R11 ≈ 12 min ESTIMADO EJEMPLO
+   tablero: AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ COBARUBIAS 150 m · 2 min ESTIMADO R11 Loma Alta – Central de Autobuses → Central de Autobuses ≈ 12 min ESTIMADO EJEMPLO R14 Granjas Banthí – Centro → Centro ≈ 13 min ESTIMADO EJEMPLO +10 rutas más A pie ≈ 80 m/min · ESTIMADO
+   [10-tablero] ENCIMADO #cercana .cn-caja ∩ .leaflet-control-zoom: 46×8 px
+   [11-tablero-acostado] ENCIMADO #cercana .cn-caja ∩ .leaflet-control-zoom: 27×92 px
+   [11-tablero-acostado] ENCIMADO #cercana .cn-caja ∩ #ubicame: 46×46 px
+   [11-tablero-acostado] PIE LEGAL tapado por #cercana .cn-caja
+   [12-tablero-de-vuelta] ENCIMADO #cercana .cn-caja ∩ .leaflet-control-zoom: 46×8 px
+-- fila del tablero → ruta + ficha de parada
+   ficha: 15 AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ COBARUBIAS 15/35 R11 ≈ 12 min ESTIMADO EJEMPLO ¿Cómo se calcula? ¿Qué lo mueve? | chip: R11Loma Alta – Central de AutobusesIda · ESTIMADOVer detalle
+   [13-tablero-ficha-parada] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por div#.ficha-est-cab
+   [13-tablero-ficha-parada] TAPADO button#boton-formula.enlace «¿Cómo se calcula?» 125×44 por main#mapa.mapa leaflet-container leaflet-touch leaflet-retin
+   [13-tablero-ficha-parada] ENCIMADO #ubicame ∩ #ficha-est: 46×38 px
+   [14-tablero-ficha-parada-acostado] TAPADO div.leaflet-marker-icon.parada-num.leaflet-zoom-animated.leaflet-inter «14» 44×44 por button#boton-destino.buscar
+   [14-tablero-ficha-parada-acostado] TAPADO button#boton-formula.enlace «¿Cómo se calcula?» 125×44 por main#mapa.mapa leaflet-container leaflet-touch leaflet-retin
+   [14-tablero-ficha-parada-acostado] TAPADO button#boton-mueve.enlace «¿Qué lo mueve?» 107×44 por main#mapa.mapa leaflet-container leaflet-touch leaflet-retin
+   [14-tablero-ficha-parada-acostado] ENCIMADO #ubicame ∩ #ficha-est: 3×46 px
+   [15-tablero-ficha-parada-de-vuelta] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por div#.ficha-est-cab
+   [15-tablero-ficha-parada-de-vuelta] TAPADO button#boton-formula.enlace «¿Cómo se calcula?» 125×44 por main#mapa.mapa leaflet-container leaflet-touch leaflet-retin
+   [15-tablero-ficha-parada-de-vuelta] ENCIMADO #ubicame ∩ #ficha-est: 46×38 px
+   tras girar, ficha: 15 AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ COBARUBIAS 15/35 R11 ≈ 12 min ESTIMA | tablero abierto: 2
+   [16-ficha-formula] ENCIMADO .leaflet-control-zoom ∩ #ficha-est: 46×92 px
+   [16-ficha-formula] ENCIMADO #ubicame ∩ #ficha-est: 46×46 px
+   [17-ficha-formula-acostado] ENCIMADO #ubicame ∩ #ficha-est: 3×46 px
+   [18-ficha-formula-de-vuelta] ENCIMADO .leaflet-control-zoom ∩ #ficha-est: 46×92 px
+   [18-ficha-formula-de-vuelta] ENCIMADO #ubicame ∩ #ficha-est: 46×46 px
+   [19-ficha-formula-mueve] ENCIMADO .leaflet-control-zoom ∩ #ficha-est: 46×92 px
+   [19-ficha-formula-mueve] ENCIMADO #ubicame ∩ #ficha-est: 46×46 px
+   [20-ficha-formula-mueve-acostado] ENCIMADO #ubicame ∩ #ficha-est: 3×46 px
+   [21-ficha-formula-mueve-de-vuelta] ENCIMADO .leaflet-control-zoom ∩ #ficha-est: 46×92 px
+   [21-ficha-formula-mueve-de-vuelta] ENCIMADO #ubicame ∩ #ficha-est: 46×46 px
+   ✕ de la ficha a la vista: {"#cerrar-ficha-est":{"x":190,"y":158,"w":44,"h":44,"r":234,"b":202}}
+-- camión del mapa
+   [22-ruta-sin-ficha] TAPADO div.leaflet-marker-icon.parada-num.leaflet-zoom-animated.leaflet-inter «12» 44×44 por button#.cn-fila
+   [22-ruta-sin-ficha] ENCIMADO #cercana .cn-caja ∩ .leaflet-control-zoom: 46×8 px
+   [22-ruta-sin-ficha] ENCIMADO #cercana .cn-caja ∩ #chip-ruta: 236×54 px
+   [22-ruta-sin-ficha] ENCIMADO .leaflet-control-zoom ∩ #chip-ruta: 46×92 px
+   [22-ruta-sin-ficha] ENCIMADO #ubicame ∩ #chip-ruta: 46×12 px
+   toque al camión cae en: OTRA COSA: nada | ficha: 
+   [23-ficha-camion] TAPADO div.leaflet-marker-icon.parada-num.leaflet-zoom-animated.leaflet-inter «12» 44×44 por button#.cn-fila
+   [23-ficha-camion] ENCIMADO #cercana .cn-caja ∩ .leaflet-control-zoom: 46×8 px
+   [23-ficha-camion] ENCIMADO #cercana .cn-caja ∩ #chip-ruta: 236×54 px
+   [23-ficha-camion] ENCIMADO .leaflet-control-zoom ∩ #chip-ruta: 46×92 px
+   [23-ficha-camion] ENCIMADO #ubicame ∩ #chip-ruta: 46×12 px
+   [24-ficha-camion-acostado] TAPADO div.leaflet-marker-icon.parada-num.leaflet-zoom-animated.leaflet-inter «11» 44×44 por a#.leaflet-control-zoom-out
+   [24-ficha-camion-acostado] TAPADO button#ver-detalle.ver «Ver detalle» 75×44 por button#.cn-fila
+   [24-ficha-camion-acostado] ENCIMADO #cercana .cn-caja ∩ .leaflet-control-zoom: 27×92 px
+   [24-ficha-camion-acostado] ENCIMADO #cercana .cn-caja ∩ #ubicame: 46×46 px
+   [24-ficha-camion-acostado] ENCIMADO #cercana .cn-caja ∩ #chip-ruta: 188×95 px
+   [24-ficha-camion-acostado] PIE LEGAL tapado por #cercana .cn-caja
+   [25-ficha-camion-de-vuelta] TAPADO div.leaflet-marker-icon.parada-num.leaflet-zoom-animated.leaflet-inter «12» 44×44 por button#.cn-fila
+   [25-ficha-camion-de-vuelta] ENCIMADO #cercana .cn-caja ∩ .leaflet-control-zoom: 46×8 px
+   [25-ficha-camion-de-vuelta] ENCIMADO #cercana .cn-caja ∩ #chip-ruta: 236×54 px
+   [25-ficha-camion-de-vuelta] ENCIMADO .leaflet-control-zoom ∩ #chip-ruta: 46×92 px
+   [25-ficha-camion-de-vuelta] ENCIMADO #ubicame ∩ #chip-ruta: 46×12 px
+-- menú → detalle de la ruta, vuelta, lista
+   [26-menu-detalle] TAPADO div.leaflet-marker-icon.parada-num.leaflet-zoom-animated.leaflet-inter «12» 44×44 por span#.enc-nombre
+   [26-menu-detalle] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por aside#hoja.hoja
+   [26-menu-detalle] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por aside#hoja.hoja
+   [26-menu-detalle] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por aside#hoja.hoja
+   [26-menu-detalle] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por img#.
+   [26-menu-detalle] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 120×52 por p#.leyenda
+   [26-menu-detalle] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por aside#hoja.hoja
+   [26-menu-detalle] TAPADO button.cn-fila «R11, Loma Alta – Central de Autobuses, h» 224×54 por button#cambiar-ruta.borrar
+   [27-menu-detalle-acostado] TAPADO div.leaflet-marker-icon.parada-num.leaflet-zoom-animated.leaflet-inter «11» 44×44 por div#velo.velo
+   [27-menu-detalle-acostado] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por div#encabezado-ruta.enc-ruta
+   [27-menu-detalle-acostado] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por div#velo.velo
+   [27-menu-detalle-acostado] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por div#velo.velo
+   [27-menu-detalle-acostado] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por img#.
+   [27-menu-detalle-acostado] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 303×52 por p#.leyenda
+   [27-menu-detalle-acostado] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por div#velo.velo
+   [27-menu-detalle-acostado] TAPADO button.cn-fila «R11, Loma Alta – Central de Autobuses, h» 384×48 por div#ruta-elegida.ruta-elegida
+   [28-menu-detalle-de-vuelta] TAPADO div.leaflet-marker-icon.parada-num.leaflet-zoom-animated.leaflet-inter «12» 44×44 por span#.enc-nombre
+   [28-menu-detalle-de-vuelta] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por aside#hoja.hoja
+   [28-menu-detalle-de-vuelta] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por aside#hoja.hoja
+   [28-menu-detalle-de-vuelta] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por aside#hoja.hoja
+   [28-menu-detalle-de-vuelta] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por img#.
+   [28-menu-detalle-de-vuelta] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 120×52 por p#.leyenda
+   [28-menu-detalle-de-vuelta] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por aside#hoja.hoja
+   [28-menu-detalle-de-vuelta] TAPADO button.cn-fila «R11, Loma Alta – Central de Autobuses, h» 224×54 por button#cambiar-ruta.borrar
+   vuelta: Tipo Urbana Paradas 48 paradas Duración del recorrido en este sentido 50 min EJEMPLO Horario de servicio 05:00 a 22:30 EJEMPLO TRAZO ESTIMADO ¿Cómo obtenemos el trazo? HIDALGO HIDALGO-C. MIGUEL HIDALG
+   [30-menu-detalle-fondo] TAPADO div.leaflet-marker-icon.parada-num.leaflet-zoom-animated.leaflet-inter «2» 44×44 por span#.
+   [30-menu-detalle-fondo] TAPADO div.leaflet-marker-icon.bus-mapa.leaflet-zoom-animated.leaflet-interac «R11 · ESTIMADO» 44×44 por span#.
+   [30-menu-detalle-fondo] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por aside#hoja.hoja
+   [30-menu-detalle-fondo] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por aside#hoja.hoja
+   [30-menu-detalle-fondo] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por aside#hoja.hoja
+   [30-menu-detalle-fondo] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por img#.
+   [30-menu-detalle-fondo] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 120×52 por p#.leyenda
+   [30-menu-detalle-fondo] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por aside#hoja.hoja
+   [30-menu-detalle-fondo] TAPADO button.cn-fila «R11, Loma Alta – Central de Autobuses, h» 224×54 por div#.detalle-pie
+   [31-menu-tarjetas] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por aside#hoja.hoja
+   [31-menu-tarjetas] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por aside#hoja.hoja
+   [31-menu-tarjetas] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por aside#hoja.hoja
+   [31-menu-tarjetas] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por img#.
+   [31-menu-tarjetas] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 120×52 por p#.leyenda
+   [31-menu-tarjetas] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por aside#hoja.hoja
+   [31-menu-tarjetas] TAPADO button.cn-fila «R11, Loma Alta – Central de Autobuses, h» 224×54 por h3#recientes-titulo.titulo-seccion
+   [32-menu-tarjetas-acostado] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por div#lista-recientes.rejilla
+   [32-menu-tarjetas-acostado] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por div#velo.velo
+   [32-menu-tarjetas-acostado] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por div#velo.velo
+   [32-menu-tarjetas-acostado] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por img#.
+   [32-menu-tarjetas-acostado] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 303×52 por p#.leyenda
+   [32-menu-tarjetas-acostado] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por div#velo.velo
+   [32-menu-tarjetas-acostado] TAPADO button.cn-fila «R11, Loma Alta – Central de Autobuses, h» 384×48 por section#recientes.recientes
+   [33-menu-tarjetas-de-vuelta] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por aside#hoja.hoja
+   [33-menu-tarjetas-de-vuelta] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por aside#hoja.hoja
+   [33-menu-tarjetas-de-vuelta] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por aside#hoja.hoja
+   [33-menu-tarjetas-de-vuelta] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por img#.
+   [33-menu-tarjetas-de-vuelta] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 120×52 por p#.leyenda
+   [33-menu-tarjetas-de-vuelta] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por aside#hoja.hoja
+   [33-menu-tarjetas-de-vuelta] TAPADO button.cn-fila «R11, Loma Alta – Central de Autobuses, h» 224×54 por h3#recientes-titulo.titulo-seccion
+-- Calcula: ejemplo → parada → ruta, con giro
+   [34-calcula-inicio] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por aside#hoja.hoja
+   [34-calcula-inicio] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por aside#hoja.hoja
+   [34-calcula-inicio] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por aside#hoja.hoja
+   [34-calcula-inicio] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por img#.
+   [34-calcula-inicio] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 120×52 por p#.leyenda
+   [34-calcula-inicio] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por aside#hoja.hoja
+   [34-calcula-inicio] TAPADO button.cn-fila «R11, Loma Alta – Central de Autobuses, h» 224×54 por button#.calc-redondo
+   [35-calcula-inicio-acostado] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por input#calc-destino.
+   [35-calcula-inicio-acostado] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por div#velo.velo
+   [35-calcula-inicio-acostado] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por div#velo.velo
+   [35-calcula-inicio-acostado] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por img#.
+   [35-calcula-inicio-acostado] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 303×52 por p#.leyenda
+   [35-calcula-inicio-acostado] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por div#velo.velo
+   [35-calcula-inicio-acostado] TAPADO button.cn-fila «R11, Loma Alta – Central de Autobuses, h» 384×48 por div#.calc-salida-texto
+   [36-calcula-inicio-de-vuelta] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por aside#hoja.hoja
+   [36-calcula-inicio-de-vuelta] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por aside#hoja.hoja
+   [36-calcula-inicio-de-vuelta] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por aside#hoja.hoja
+   [36-calcula-inicio-de-vuelta] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por img#.
+   [36-calcula-inicio-de-vuelta] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 120×52 por p#.leyenda
+   [36-calcula-inicio-de-vuelta] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por aside#hoja.hoja
+   [36-calcula-inicio-de-vuelta] TAPADO button.cn-fila «R11, Loma Alta – Central de Autobuses, h» 224×54 por button#.calc-redondo
+   [37-calcula-rutas] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por aside#hoja.hoja
+   [37-calcula-rutas] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por aside#hoja.hoja
+   [37-calcula-rutas] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por aside#hoja.hoja
+   [37-calcula-rutas] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por img#.
+   [37-calcula-rutas] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 120×52 por p#.leyenda
+   [37-calcula-rutas] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por aside#hoja.hoja
+   [37-calcula-rutas] TAPADO button.calc-redondo «Usar mi ubicación» 52×52 por h1#.nombre
+   [37-calcula-rutas] TAPADO button.calc-redondo.borde «Salgo de otro lugar» 52×52 por button#cerrar-menu.cerrar
+   [37-calcula-rutas] TAPADO button.cn-fila «R11, Loma Alta – Central de Autobuses, h» 224×54 por div#calcula-contenedor.calc
+   rutas: 1 RUTAS QUE PASAN POR ESTA PARADA R14 Granjas Banthí – Centro IDA · hacia 5 de Mayo-Prof. Mercedes Camacho Te deja a 120 m de tu destino
+   resultado: SALES DE Granjas Banthí UBICACIÓN DE EJEMPLO ¿A DÓNDE QUIERES IR? DESTINO Centro ESTIMADO TU PARADA Colón-la Tortuga a 290 m de Granjas Banthí, en línea recta · ESTIMADO INDICACIONES 1 Desde Granjas Banthí camina 290 m a tu parada · ≈ 4 minESTIMADO 2 Toma la R14 3 Bájate en Calle Francisco Javier Mina-Emiliano Carranza · 23 paradas 4 Camina 120 m a Centro · ≈ 2 min ESTIMADO R14 Ida 30 paradas 410 m ESTIMADO ≈ 8 min ESTIMADO EJEMPLO ¿Cómo se calcula? Ver en el mapa Sentido IDA Paradas de este sentido 30 (LISTA OFICIAL) Duración del recorrido 25 min EJEMPLO Horario de servicio 06:00–21:00 EJEMPLO Unidades 3 EJEMPLO Vueltas al día 10 EJEMPLO Fuentes y por qué es ESTIMADO
+   [38-calcula-resultado] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por aside#hoja.hoja
+   [38-calcula-resultado] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por aside#hoja.hoja
+   [38-calcula-resultado] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por aside#hoja.hoja
+   [38-calcula-resultado] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por img#.
+   [38-calcula-resultado] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 120×52 por p#.leyenda
+   [38-calcula-resultado] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por aside#hoja.hoja
+   [38-calcula-resultado] TAPADO button.cn-fila «R11, Loma Alta – Central de Autobuses, h» 224×54 por b#.
+   [39-calcula-resultado-acostado] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por div#.calc-ruta-ficha
+   [39-calcula-resultado-acostado] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por div#velo.velo
+   [39-calcula-resultado-acostado] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por div#velo.velo
+   [39-calcula-resultado-acostado] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por img#.
+   [39-calcula-resultado-acostado] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 303×52 por p#.leyenda
+   [39-calcula-resultado-acostado] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por div#velo.velo
+   [39-calcula-resultado-acostado] TAPADO button.cn-fila «R11, Loma Alta – Central de Autobuses, h» 384×48 por span#.calc-paso
+   [40-calcula-resultado-de-vuelta] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por aside#hoja.hoja
+   [40-calcula-resultado-de-vuelta] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por aside#hoja.hoja
+   [40-calcula-resultado-de-vuelta] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por aside#hoja.hoja
+   [40-calcula-resultado-de-vuelta] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por img#.
+   [40-calcula-resultado-de-vuelta] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 120×52 por p#.leyenda
+   [40-calcula-resultado-de-vuelta] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por aside#hoja.hoja
+   [40-calcula-resultado-de-vuelta] TAPADO button.cn-fila «R11, Loma Alta – Central de Autobuses, h» 224×54 por b#.
+   acostado, tras tocar el campo: foco en calc-destino | placeholder: Escribe el lugar (Centro, Hospital General…) | readonly: 
+   [41-calcula-campo-acostado] TAPADO button#ubicame.ubicame.leaflet-control «Mostrar mi ubicación en el mapa» 46×46 por p#.calc-mini
+   [41-calcula-campo-acostado] TAPADO a.leaflet-control-zoom-in «Acercar» 46×46 por div#velo.velo
+   [41-calcula-campo-acostado] TAPADO a.leaflet-control-zoom-out «Alejar» 46×46 por div#velo.velo
+   [41-calcula-campo-acostado] TAPADO button#boton-menu.redondo.boton-menu «Menú de rutas» 52×52 por img#.
+   [41-calcula-campo-acostado] TAPADO button#boton-destino.buscar «¿A dónde quieres ir?» 303×52 por p#.leyenda
+   [41-calcula-campo-acostado] TAPADO button#boton-paradas.redondo.boton-paradas «Ver paradas de OpenStreetMap» 52×52 por div#velo.velo
+   [41-calcula-campo-acostado] TAPADO button.calc-redondo «Usar mi ubicación» 52×52 por button#pestana-calcula.activo
+   [41-calcula-campo-acostado] TAPADO button.calc-redondo.borde «Salgo de otro lugar» 52×52 por button#pestana-calcula.activo
+   [41-calcula-campo-acostado] TAPADO button.calc-ejemplo «Granjas Banthí → Centro Calculado con la» 348×50 por a#.
+   [41-calcula-campo-acostado] TAPADO button.cn-fila «R11, Loma Alta – Central de Autobuses, h» 384×48 por div#.calc-campo
+-- botón de paradas (OpenStreetMap)
+   aviso paradas: 49 paradas de OpenStreetMap · por verificar en campo | chip: 
+   [42-paradas-osm] ENCIMADO #cercana .cn-caja ∩ .leaflet-control-zoom: 46×8 px
+   [42-paradas-osm] ENCIMADO #ubicame ∩ #aviso-paradas: 46×15 px
+   [43-paradas-osm-acostado] ENCIMADO #cercana .cn-caja ∩ .leaflet-control-zoom: 27×92 px
+   [43-paradas-osm-acostado] ENCIMADO #cercana .cn-caja ∩ #ubicame: 46×46 px
+   [43-paradas-osm-acostado] ENCIMADO #cercana .cn-caja ∩ #aviso-paradas: 309×15 px
+   [43-paradas-osm-acostado] ENCIMADO #ubicame ∩ #aviso-paradas: 46×10 px
+   [43-paradas-osm-acostado] PIE LEGAL tapado por #cercana .cn-caja
+   [44-paradas-osm-de-vuelta] ENCIMADO #cercana .cn-caja ∩ .leaflet-control-zoom: 46×8 px
+   [44-paradas-osm-de-vuelta] ENCIMADO #ubicame ∩ #aviso-paradas: 46×15 px
+-- círculo «mi ubicación»
+   [45-mi-ubicacion] ENCIMADO #cercana .cn-caja ∩ .leaflet-control-zoom: 46×8 px
+   ERRORES DE CONSOLA (2): warning: Service Worker registration blocked by Playwright ## pageerror: ResizeObserver loop completed with undelivered notifications.

@@ -1,0 +1,15 @@
+# 12 · consistencia
+B · lugares: Central de Autobuses Inicio o fin de ruta · zona aproximada · POR VERIFICAR central Camionera Terminal · OpenStreetMap 5 de Mayo central Terminal · OpenStreetMap
+B · paso 2: 1 Desde Tu ubicación camina 150 m a tu parada · ~2 min ESTIMADO 2 Ahí puedes tomar: R38 3 Elige una ruta para ver dónde bajarte y cuánto caminar.
+B · rutas directas: RUTAS QUE PASAN POR ESTA PARADA R38 La Peña – Central de Autobuses IDA · hacia Hidalgo Te deja a 330 m de tu destino Ver 11 rutas que pasan aquí sin acercarte a tu destino
+B · con las demás: RUTAS QUE PASAN POR ESTA PARADA R38 La Peña – Central de Autobuses IDA · hacia Hidalgo Te deja a 330 m de tu destino R1 Pedregoso – Centro IDA · hacia 5 de Mayo-Prof. Mercedes Camacho Pasa aquí, pero no te acerca a tu destino R2 Pedregoso – Universidad Tecnológica (UTSJR) IDA · hacia Mandarina-la Palma Pasa aquí, pero no te acerca a tu destino R4 Col. Industrial Nuevo San Juan – Centro IDA · hacia 5 de Mayo-Prof. Mercedes Camacho Pasa aquí, pero no te acerca a tu destino R5 Pedregoso 2ª Sección – Central de Autobuses IDA · hacia Hidalgo Pasa aquí, pero no te acerca a tu destino R11 Loma Alta – Central de Autobuses IDA · hacia Hidalgo Pasa aquí, pero no te acerca a tu destino R12 Hospital General – Centro IDA · hacia 5 de Mayo-Prof. Mercedes Camacho Pasa aquí, pero no te acerca a tu destino R14 Granjas Banthí – Centro IDA · hacia 5 de Mayo-Prof. Mercedes Camacho Pasa aquí, pero no te acerca a tu destino R19 Pedregoso – Valle Real IDA · hacia Benito Juárez-Vicente Suárez Pasa aquí, pero no te acerca a tu destino R25 Las Águilas – Centro IDA · hacia 5 de Mayo-Prof. Mercedes Camacho Pasa aquí, pero no te acerca a tu destino R28 Rancho de Enmedio – Central de Autobuses IDA · hacia Hidalgo Pasa aquí, pero no te acerca a tu destino R31 Pedregoso – PITSA IDA · hacia 5 de Mayo-Prof. Mercedes Camacho Pasa aquí, pero no te acerca a tu destino Ocultar 11 rutas que pasan aquí sin acercarte a tu destino
+A · Calcula, R38 La Peña – Central de Autob: siguiente camión data-proximo=sin-dato · «R38 Ida 27 paradas 480 m ESTIMADO Dato por capturar: unidades, vueltas al día, horario de servicio, duración de IDA, duración de REGRESO Ver en el mapa»
+A · ficha tras «Ver en el mapa»: data-proximo=sin-dato · «16 AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ COBARUBIAS 16/27 R38 Dato por capturar: unidades, vueltas al día, horario de» · chip «R38La Peña – Central de AutobusesIda · ESTIMADOVer detalle»
+C · 05:45: ERROR DEL GUION locator.waitFor: Timeout 5000ms exceeded.
+C · 06:46: ERROR DEL GUION locator.waitFor: Timeout 5000ms exceeded.
+C · 08:10: ERROR DEL GUION locator.waitFor: Timeout 5000ms exceeded.
+C · 10:02: ERROR DEL GUION locator.waitFor: Timeout 5000ms exceeded.
+C · 13:20: ERROR DEL GUION locator.waitFor: Timeout 5000ms exceeded.
+C · 17:33: ERROR DEL GUION locator.waitFor: Timeout 5000ms exceeded.
+C · 20:58: ERROR DEL GUION locator.waitFor: Timeout 5000ms exceeded.
+C · 21:40: ERROR DEL GUION locator.waitFor: Timeout 5000ms exceeded.

@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="description" content="SJDR Bus (maqueta integral D-77): tiempos estimados de autobús para San Juan del Río, Qro. Iniciativa ciudadana independiente." />
+    <meta name="theme-color" content="#0d7a72" />
+    <title>SJDR Bus · maqueta integral</title>
+    <!-- D-77 · maqueta integral (D-54), B1 interfaz de ruta. Parte de la app publicada (v0.8: web/index.html y
+         web/src/estilos.css, copiados tal cual en app.css) y cambia SOLO lo que pide D-77: el trazo punteado
+         de las 3 rutas piloto, el estimador por parada con su fórmula, las casillas de configuración y el
+         autobús ESTIMADO. La primera pantalla y el menú de tarjetas no cambian (lección 14).
+         Mapa real: Leaflet + OpenStreetMap con atribución (regla 6). Sin Google ni consultas en vivo (regla 7).
+         Vistas para capturas: ?vista=inicio | bienvenida | menu | ruta | ruta-mapa | ruta-regreso |
+         regreso-mapa | parada | formula | config | autobus | autobus-mueve | ruta-trazo | calcula | verificacion | sin-dato |
+         cercana-sin | cercana | cercana-tablero | cercana-sin-dato (D-79; con &ruta=U-001 la ruta queda elegida) · alternativas D-79: ?alt=abierto | sin-pill | hoja
+         Reloj de la demostración: ?hora=HH:MM (sin ?vista= corre en tiempo real; con ?vista= queda fijo). -->
+    <link rel="stylesheet" href="../../../node_modules/leaflet/dist/leaflet.css" />
+    <link rel="stylesheet" href="comun/proximo.css" />
+    <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="modulos/cercana.css" />
+  </head>
+  <body>
+    <div class="app">
+      <main id="mapa" class="mapa" aria-label="Mapa de San Juan del Río"></main>
+      <header class="barra" id="barra">
+        <button type="button" class="redondo boton-menu" id="boton-menu" aria-label="Menú de rutas" aria-expanded="false" aria-controls="hoja"></button>
+        <span class="marca-barra"><img src="comun/icono-sjdr-bus.svg" alt="" width="32" height="32" />SJDR Bus</span>
+        <button type="button" class="buscar" id="boton-destino" aria-controls="hoja"></button>
+        <button type="button" class="redondo boton-paradas" id="boton-paradas" aria-label="Ver paradas de la ruta elegida" aria-pressed="false"></button>
+      </header>
+      <div class="chip-ruta" id="chip-ruta" hidden></div>
+      <p class="aviso-mapa" id="aviso-ubicacion" role="status" hidden></p>
+      <p class="aviso-mapa" id="aviso-paradas" hidden></p>
+      <!-- Ficha del estimador (parada) y del autobús: abajo, sobre el mapa, en el lugar del chip. -->
+      <section class="ficha-est" id="ficha-est" aria-live="polite" aria-label="Estimado de la parada" hidden></section>
+      <p class="pie" id="pie">Iniciativa ciudadana independiente · no oficial · datos en proceso de validación · <a href="https://leafletjs.com">Leaflet</a> | © <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a></p>
+      <section class="bienvenida" id="bienvenida" role="dialog" aria-labelledby="bienvenida-titulo" hidden>
+        <div class="bienvenida-cabeza">
+          <h2 id="bienvenida-titulo">Así funciona</h2>
+          <button type="button" class="cerrar" id="bienvenida-cerrar" aria-label="Cerrar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#12262d" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <ol class="pasos">
+          <li><span class="num" aria-hidden="true">1</span><span><strong>Elige tu ruta</strong> en el menú ☰ y mira dónde empieza y dónde termina.</span></li>
+          <li><span class="num" aria-hidden="true">2</span><span><strong>Escribe a dónde quieres ir</strong> y ve qué rutas empiezan o terminan cerca.</span></li>
+          <li><span class="num" aria-hidden="true">3</span><span><strong>Toca el camión</strong> de arriba para ver las paradas en el mapa.</span></li>
+        </ol>
+        <div class="acciones">
+          <button type="button" class="lleno" id="bienvenida-rutas">Elegir ruta</button>
+          <button type="button" class="borde" id="bienvenida-destino">¿A dónde quieres ir?</button>
+        </div>
+        <p class="recuerda">Sale solo la primera vez. Se recuerda en este dispositivo, sin cookies.</p>
+      </section>
+      <div class="velo" id="velo" hidden></div>
+      <aside class="hoja cerrada" id="hoja" aria-label="Menú de SJDR Bus">
+        <div class="hoja-cabeza">
+          <div class="logo" aria-hidden="true">
+            <img src="comun/icono-sjdr-bus.svg" alt="" width="36" height="36" />
+          </div>
+          <div class="hoja-marca">
+            <h1 class="nombre">SJDR Bus</h1>
+            <p class="leyenda">Iniciativa ciudadana independiente</p>
+          </div>
+          <button type="button" class="cerrar" id="cerrar-menu" aria-label="Cerrar el menú"></button>
+        </div>
+        <nav class="pestanas" id="pestanas" aria-label="Modo de la app">
+          <button type="button" id="pestana-rutas" class="activo" aria-pressed="true" aria-controls="modo-rutas">Rutas</button>
+          <button type="button" id="pestana-calcula" aria-pressed="false" aria-controls="modo-calcula">Calcula tu ruta</button>
+        </nav>
+        <div class="hoja-cuerpo" id="cuerpo">
+          <div id="modo-rutas" class="modo">
+            <div class="selector-visual" id="selector-visual">
+              <section class="recientes" id="recientes" aria-labelledby="recientes-titulo" hidden>
+                <div class="fila-titulo">
+                  <h3 class="titulo-seccion" id="recientes-titulo">Tus rutas recientes</h3>
+                  <button type="button" class="borrar" id="borrar-recientes">Borrar</button>
+                </div>
+                <div class="rejilla" id="lista-recientes"></div>
+              </section>
+              <h2 class="titulo-seccion" id="hoja-titulo">Elige tu ruta</h2>
+              <p class="aviso-colores" id="aviso-colores"></p>
+              <div class="rejilla" id="tarjetas" aria-label="Las rutas"></div>
+            </div>
+            <div class="ruta-elegida" id="ruta-elegida" hidden>
+              <div class="fila-titulo">
+                <h2 class="titulo-seccion">Tu ruta</h2>
+                <button type="button" class="borrar" id="cambiar-ruta" aria-label="Cambiar de ruta: volver a las tarjetas">Cambiar ruta</button>
+              </div>
+              <div class="enc-ruta" id="encabezado-ruta"></div>
+              <section id="detalle" class="detalle" aria-live="polite" aria-label="Detalle de la ruta">
+                <fieldset class="sentido" id="sentido">
+                  <legend>Sentido</legend>
+                  <div class="segmento" id="segmento">
+                    <label><input type="radio" name="sentido" value="ida" checked /><span>Ida<small id="sub-ida"></small></span></label>
+                    <label><input type="radio" name="sentido" value="vuelta" /><span>Vuelta<small id="sub-vuelta"></small></span></label>
+                  </div>
+                </fieldset>
+                <div id="detalle-datos"></div>
+              </section>
+              <section class="config" id="config-cont" aria-label="Datos del estimador"></section>
+            </div>
+          </div>
+          <!-- «Calcula tu ruta» (D-72) lo llena B2: window.montarCalcula(contenedor, { mapa, rutas, config, est, irARuta }). -->
+          <section id="modo-calcula" class="modo calcula" aria-label="Calcula tu ruta" hidden>
+            <div id="calcula-contenedor"></div>
+          </section>
+        </div>
+      </aside>
+    </div>
+
+    <script src="../../../node_modules/leaflet/dist/leaflet.js"></script>
+    <script>
+      // ── Arranque de la maqueta (la app v0.8 portada tal cual en lo que no cambia) ──────────────────────
+      function arrancar() {
+        'use strict';
+        const $ = (s) => document.querySelector(s);
+        const L = window.L;
+        const RUTAS = () => window.SJDR_RUTAS;
+        const EST = window.SJDR_EST;
+        const CONFIG = window.SJDR_CONFIG;
+        const RELOJ = window.SJDR_AUTOBUS.reloj;
+        const params = new URLSearchParams(location.search);
+        const vistaParam = params.get('vista');
+
+        // Reloj de la demostración: con ?vista= queda fijo (capturas); sin ella corre en tiempo real.
+        if (params.get('hora')) RELOJ.fijar(params.get('hora'));
+        else if (vistaParam) RELOJ.fijar('11:55');
+        if (vistaParam) RELOJ.congelar(true);
+
+        // D-59, 2: computadora = 768 px o más de ancho Y más de 500 px de alto (igual que app.css).
+        const escritorio = () => window.matchMedia('(min-width: 768px) and (min-height: 501px)').matches;
+        const VISTA_CIUDAD = [20.389, -99.975];
+
+        for (const ev of ['gesturestart', 'gesturechange']) document.addEventListener(ev, (e) => e.preventDefault(), { passive: false });
+
+        const mapa = L.map('mapa', { zoomControl: false, attributionControl: false }).setView(VISTA_CIUDAD, escritorio() ? 14 : 13);
+        const controlZoom = L.control.zoom({ position: 'bottomright', zoomInTitle: 'Acercar', zoomOutTitle: 'Alejar' }).addTo(mapa);
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(mapa);
+
+        const claseZoom = () => $('#mapa').classList.toggle('zoom-lejos', mapa.getZoom() < 15);
+        mapa.on('zoomend', claseZoom); claseZoom();
+        const app = $('.app'), barra = $('#barra'), hoja = $('#hoja'), chip = $('#chip-ruta'), ficha = $('#ficha-est');
+        new ResizeObserver(() => {
+          document.documentElement.style.setProperty('--chip-alto', `${Math.max(chip.hidden ? 0 : chip.offsetHeight, 60)}px`);
+        }).observe(chip);
+
+        // ── Iconos (los de web/src/iconos.ts) ───────────────────────────────────────
+        const ICONO_CERRAR = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#12262d" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+        const ICONO_MENU = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+        const ICONO_RUTAS = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5" stroke-dasharray="3 3"/></svg>';
+        const ICONO_CALCULA = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+        const ICONO_LUPA = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0d7a72" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>';
+        const ICONO_MI_UBICACION = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>';
+        function camioncito(texto) {
+          const seguro = texto.replace(/[^A-Z0-9]/g, '');
+          return '<span class="camion"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M8 20v-3M16 20v-3"/></svg><strong>' + seguro + '</strong></span>';
+        }
+        function iconoBus(ventana = '#fff') {
+          return '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="2.5" width="15" height="15" rx="3" fill="currentColor"/>' +
+            `<rect x="6.5" y="4.6" width="11" height="5.6" rx="1" fill="${ventana}"/><circle cx="8.3" cy="13.8" r="1.2" fill="${ventana}"/><circle cx="15.7" cy="13.8" r="1.2" fill="${ventana}"/>` +
+            '<rect x="6" y="17.5" width="3" height="3" rx=".7" fill="currentColor"/><rect x="15" y="17.5" width="3" height="3" rx=".7" fill="currentColor"/></svg>';
+        }
+
+        // ── Las 42 rutas, en el orden de routes.txt (regla 9) ─────────────────────────
+        const MENU = window.SJDR_MENU && window.SJDR_MENU.length
+          ? window.SJDR_MENU
+          : RUTAS().rutas.map((r) => ({ route_id: r.route_id, numero: r.numero, insignia: r.insignia, nombre: r.nombre, tipo: /^I-/.test(r.route_id) ? 'intermunicipal' : 'urbana' }));
+        const porId = new Map(MENU.map((r) => [r.route_id, r]));
+
+        // Colores y letra: web/src/tarjetas.ts, tal cual (D-53, D-55).
+        const OSCURO = '#12262d';
+        const FONDOS = ['#0d7a72', '#b5462c', '#1d5b8f', '#f0a032', '#12262d', '#2e7d32', '#9c3d6e', '#8a5a00', '#0f6e8c', '#c2410c', '#3d5a40', '#e8b84a', '#7a3b2e', '#1b7f5a', '#a33b3b', '#5b6b2f', '#9ad1c8', '#2f4a6d', '#f2c6a0', '#6d4c41'];
+        const CLAROS = new Set(['#f0a032', '#e8b84a', '#9ad1c8', '#f2c6a0']);
+        const ROTACION = FONDOS.map((fondo) => (CLAROS.has(fondo) ? { fondo, texto: OSCURO, insignia: OSCURO } : { fondo, texto: '#ffffff', insignia: fondo }));
+        const COLOR_INTERMUNICIPAL = { fondo: '#4b3f8f', texto: '#ffffff', insignia: '#4b3f8f' };
+        const colores = new Map();
+        MENU.forEach((r, i) => {
+          if (r.tipo === 'intermunicipal') colores.set(r.route_id, COLOR_INTERMUNICIPAL);
+          else colores.set(r.route_id, ROTACION[MENU.slice(0, i).filter((x) => x.tipo === 'urbana').length % ROTACION.length]);
+        });
+        function gruposNombre(nombre) {
+          const pal = nombre.split(' ').map((texto) => ({ texto, pegado: false }));
+          for (let k = 1; k < pal.length - 1; k++) {
+            if (pal[k].texto !== '–') continue;
+            if (pal[k - 1].texto.length <= pal[k + 1].texto.length) pal[k - 1] = { texto: `${pal[k - 1].texto} –`, pegado: true };
+            else pal[k + 1] = { texto: `– ${pal[k + 1].texto}`, pegado: true };
+            pal[k] = { texto: '', pegado: false };
+          }
+          return pal.filter((g) => g.texto !== '');
+        }
+        function elegirLetra(cabe) { let f = 11; for (; f > 7.5; f -= 0.25) if (cabe(f)) return f; return 7.5; }
+        const pesoLetra = (px) => (px < 9 ? 300 : 400);
+        $('#aviso-colores').textContent = 'Los colores solo ayudan a distinguir las tarjetas; no indican nada de la ruta.';
+
+        function ponerColor(el, c) { el.style.setProperty('--c', c.fondo); el.style.setProperty('--ct', c.texto); el.style.setProperty('--ci', c.insignia); }
+        const nombreAccesible = (r) => `${r.insignia}: ${r.nombre}${r.tipo === 'intermunicipal' ? ' · Intermunicipal' : ''}`;
+        function ajustarLetra(n) {
+          const s = n.firstElementChild;
+          if (!s || n.clientWidth === 0) return;
+          const f = elegirLetra((px) => {
+            s.style.fontSize = `${px}px`; s.style.fontWeight = String(pesoLetra(px));
+            return s.scrollWidth <= n.clientWidth && s.getBoundingClientRect().height <= n.clientHeight - 4;
+          });
+          s.style.fontSize = `${f}px`; s.style.fontWeight = String(pesoLetra(f)); n.dataset.letra = String(f);
+        }
+        const vigiaLetra = new ResizeObserver((cambios) => { for (const c of cambios) if (c.contentRect.width > 0) ajustarLetra(c.target); });
+
+        function tarjeta(r) {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'tarjeta-ruta partida'; b.dataset.ruta = r.route_id;
+          const color = colores.get(r.route_id);
+          ponerColor(b, color);
+          b.setAttribute('aria-label', nombreAccesible(r));
+          const nombre = document.createElement('span'); nombre.className = 'tarjeta-nombre';
+          const lado = document.createElement('span'); lado.className = 'lado'; lado.innerHTML = iconoBus(color.fondo);
+          const ins = document.createElement('span'); ins.className = 'insignia'; ins.textContent = r.insignia;
+          lado.append(ins); b.append(lado);
+          const linea = document.createElement('span');
+          gruposNombre(r.nombre).forEach((g, k) => {
+            if (k > 0) linea.append(' ');
+            if (g.pegado) { const p = document.createElement('b'); p.textContent = g.texto; linea.append(p); } else linea.append(g.texto);
+          });
+          nombre.append(linea); vigiaLetra.observe(nombre);
+          b.append(nombre);
+          b.addEventListener('click', () => elegirRuta(r.route_id));
+          return b;
+        }
+
+        // «Tus rutas recientes»: solo en este navegador (en la maqueta con su propia llave).
+        const CLAVE_RECIENTES = 'sjdrbus.maqueta.recientes';
+        const seccionRecientes = $('#recientes'), listaRecientes = $('#lista-recientes');
+        function recientes() {
+          try { const l = JSON.parse(localStorage.getItem(CLAVE_RECIENTES) || '[]'); return Array.isArray(l) ? l.filter((x) => porId.has(x)).slice(0, 3) : []; } catch (e) { return []; }
+        }
+        function guardarRecientes(l) { try { localStorage.setItem(CLAVE_RECIENTES, JSON.stringify(l)); } catch (e) { /* sin almacenamiento */ } }
+        function pintarRecientes() {
+          const lista = recientes();
+          seccionRecientes.hidden = lista.length === 0;
+          listaRecientes.querySelectorAll('.tarjeta-nombre').forEach((n) => vigiaLetra.unobserve(n));
+          listaRecientes.replaceChildren(...lista.map((id) => tarjeta(porId.get(id))));
+        }
+        $('#borrar-recientes').addEventListener('click', () => { guardarRecientes([]); pintarRecientes(); });
+        $('#tarjetas').replaceChildren(...MENU.map(tarjeta));
+
+        // ── Módulos de la maqueta ────────────────────────────────────────────────
+        const estado = { entrada: null, sentido: 'ida' };
+        const KEY = () => (estado.sentido === 'ida' ? 'IDA' : 'REGRESO');
+        let rutasUI, estUI, bus, cercana = null;
+        const fichaAbierta = () => !ficha.hidden;
+
+        rutasUI = window.SJDR_RUTAS_UI.montar({ mapa, L, config: CONFIG, alParada: (orden) => abrirParada(orden) });
+        bus = window.SJDR_AUTOBUS.montar({
+          mapa, L, config: CONFIG, est: EST,
+          alToque: (info) => { const d = rutasUI.sentido(info.route_id, info.sentido); if (!d) return; quitarPanelEnTelefono(); chip.hidden = true; estUI.abrirBus(estado.entrada, KEY(), d, info); },
+        });
+        estUI = window.SJDR_EST_UI.montar({
+          cont: ficha, config: CONFIG, est: EST, reloj: RELOJ, colorRuta: (id) => colores.get(id),
+          alCerrar: () => { rutasUI.resaltar(null); chip.hidden = !estado.entrada || panelAbierto(); },
+          alCambiar: () => cambioConfig(),
+        });
+
+        // ── Menú lateral ─────────────────────────────────────────────────────────
+        const botonMenu = $('#boton-menu'), cerrarMenu = $('#cerrar-menu'), velo = $('#velo');
+        botonMenu.innerHTML = ICONO_MENU; cerrarMenu.innerHTML = ICONO_CERRAR;
+        const panelAbierto = () => !hoja.classList.contains('cerrada');
+        function ponerPanel(abierto, enfocar = true) {
+          hoja.classList.toggle('cerrada', !abierto);
+          app.classList.toggle('menu-abierto', abierto);
+          window.setTimeout(() => mapa.invalidateSize(), 320);
+          hoja.toggleAttribute('inert', !abierto);
+          velo.hidden = !abierto;
+          chip.hidden = abierto || !estado.entrada || fichaAbierta();
+          botonMenu.setAttribute('aria-expanded', String(abierto));
+          // Computadora: el panel es una tarjeta flotante sobre el mapa (no lo recorre): se reencuadra la ruta.
+          if (escritorio() && ultimaCaja && estado.entrada) encuadrar(ultimaCaja);
+          if (abierto && enfocar) cerrarMenu.focus({ preventScroll: true });
+        }
+        function quitarPanelEnTelefono() { if (panelAbierto() && !escritorio()) ponerPanel(false, false); }
+        hoja.toggleAttribute('inert', true);
+        botonMenu.addEventListener('click', () => ponerPanel(!panelAbierto()));
+        cerrarMenu.addEventListener('click', () => { ponerPanel(false); botonMenu.focus(); });
+        velo.addEventListener('click', () => ponerPanel(false));
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && panelAbierto()) { ponerPanel(false); botonMenu.focus(); }
+          else if (e.key === 'Escape' && !$('#bienvenida').hidden) cerrarBienvenida();
+        });
+
+        // ── Pestañas «Rutas» / «Calcula tu ruta» ───────────────────────────────────
+        const modoRutas = $('#modo-rutas'), modoCalcula = $('#modo-calcula');
+        const pestanaRutas = $('#pestana-rutas'), pestanaCalcula = $('#pestana-calcula');
+        pestanaRutas.insertAdjacentHTML('afterbegin', ICONO_RUTAS);
+        pestanaCalcula.insertAdjacentHTML('afterbegin', ICONO_CALCULA);
+        let calculaMontado = false;
+        function montarCalcula() {
+          if (calculaMontado) return;
+          calculaMontado = true;
+          const c = $('#calcula-contenedor');
+          if (typeof window.montarCalcula === 'function') {
+            try { window.montarCalcula(c, { mapa, rutas: RUTAS(), config: CONFIG, est: EST, irARuta, lugares: window.SJDR_LUGARES || window.LUGARES, zonas: window.SJDR_ZONAS, ahora: () => RELOJ.ahora() }); }
+            catch (e) { console.error(e); c.innerHTML = '<p class="nota">Calcula tu ruta no pudo cargar.</p>'; }
+          } else {
+            c.innerHTML = '<div class="en-construccion"><h2 class="titulo-seccion">Calcula tu ruta</h2><p><b>En construcción.</b></p><p class="nota">Aquí irá el cálculo de tu viaje (D-72). Todo tiempo saldrá marcado ESTIMADO.</p></div>';
+          }
+        }
+        function ponerModo(modo) {
+          const calcula = modo === 'calcula';
+          modoRutas.hidden = calcula; modoCalcula.hidden = !calcula;
+          pestanaRutas.classList.toggle('activo', !calcula); pestanaCalcula.classList.toggle('activo', calcula);
+          pestanaRutas.setAttribute('aria-pressed', String(!calcula)); pestanaCalcula.setAttribute('aria-pressed', String(calcula));
+          if (calcula) montarCalcula();
+        }
+        pestanaRutas.addEventListener('click', () => ponerModo('rutas'));
+        pestanaCalcula.addEventListener('click', () => ponerModo('calcula'));
+
+        // ── Bienvenida «Así funciona» (D-55) ──────────────────────────────────────
+        const bienvenida = $('#bienvenida');
+        const CLAVE_BIENVENIDA = 'sjdrbus.maqueta.bienvenida';
+        const bienvenidaVista = () => { try { return localStorage.getItem(CLAVE_BIENVENIDA) === '1'; } catch (e) { return false; } };
+        function cerrarBienvenida(recordar = true) {
+          bienvenida.hidden = true;
+          if (recordar) { try { localStorage.setItem(CLAVE_BIENVENIDA, '1'); } catch (e) { /* sin almacenamiento */ } }
+        }
+        bienvenida.hidden = bienvenidaVista();
+        $('#bienvenida-cerrar').addEventListener('click', () => { cerrarBienvenida(); botonMenu.focus({ preventScroll: true }); });
+        $('#bienvenida-rutas').addEventListener('click', () => { cerrarBienvenida(); ponerModo('rutas'); ponerPanel(true); });
+        $('#bienvenida-destino').addEventListener('click', () => { cerrarBienvenida(); $('#boton-destino').click(); });
+
+        // ── Barra de arriba ──────────────────────────────────────────────────────
+        const botonDestino = $('#boton-destino');
+        botonDestino.innerHTML = `${ICONO_LUPA}<span>¿A dónde quieres ir?</span>`;
+        botonDestino.addEventListener('click', () => { ponerModo('calcula'); ponerPanel(true, false); });
+
+        const botonParadas = $('#boton-paradas'), avisoParadas = $('#aviso-paradas');
+        let finAvisoParadas;
+        function pintarBotonParadas() {
+          const d = estado.entrada && rutasUI.sentido(estado.entrada.route_id, KEY());
+          const activo = !!d && rutasUI.paradasVisibles();
+          botonParadas.setAttribute('aria-pressed', String(activo));
+          botonParadas.innerHTML = iconoBus(escritorio() ? '#f0a032' : activo ? '#0d7a72' : '#fff');
+          // Ajuste 3: ya no se escribe «N de M paradas con punto» en el mapa (pasó a «¿Cómo obtenemos el trazo?»).
+          if (!finAvisoParadas) avisoParadas.hidden = true;
+        }
+        botonParadas.addEventListener('click', () => {
+          const d = estado.entrada && rutasUI.sentido(estado.entrada.route_id, KEY());
+          if (!d) {
+            avisoParadas.textContent = estado.entrada ? 'Esta ruta está en verificación: aún no hay paradas' : 'Elige una ruta para ver sus paradas';
+            avisoParadas.hidden = false;
+            window.clearTimeout(finAvisoParadas);
+            finAvisoParadas = window.setTimeout(() => { finAvisoParadas = 0; avisoParadas.hidden = true; }, 4000);
+            return;
+          }
+          rutasUI.alternarParadas();
+          pintarBotonParadas();
+        });
+
+        // Círculo «mi ubicación» (D-61, D-62). En la maqueta no se pide la ubicación del teléfono.
+        const acostado = window.matchMedia('(max-height: 500px)');
+        const botonUbicame = document.createElement('button');
+        botonUbicame.type = 'button'; botonUbicame.id = 'ubicame'; botonUbicame.className = 'ubicame';
+        botonUbicame.title = 'Mi ubicación'; botonUbicame.setAttribute('aria-label', 'Mostrar mi ubicación en el mapa');
+        botonUbicame.innerHTML = ICONO_MI_UBICACION;
+        L.DomEvent.disableClickPropagation(botonUbicame);
+        const controlUbicame = new (L.Control.extend({ onAdd: () => botonUbicame }))({ position: 'topright' });
+        const avisoUbicacion = $('#aviso-ubicacion');
+        let finAviso;
+        botonUbicame.addEventListener('click', () => {
+          // D-79: en la maqueta no hay GPS; el círculo da una ubicación de EJEMPLO (la misma de la pill «Activa tu ubicación»).
+          if (cercana) cercana.pedirUbicacion();
+          avisoUbicacion.textContent = cercana ? 'Ubicación de EJEMPLO: la maqueta no usa tu GPS' : 'En la maqueta no se pide tu ubicación';
+          avisoUbicacion.hidden = false;
+          window.clearTimeout(finAviso);
+          finAviso = window.setTimeout(() => { avisoUbicacion.hidden = true; }, 4000);
+        });
+        function acomodarControles() {
+          const lugar = acostado.matches ? 'bottomright' : 'topright';
+          controlUbicame.remove(); controlZoom.setPosition(lugar); controlUbicame.setPosition(lugar); controlUbicame.addTo(mapa);
+        }
+        acomodarControles();
+        acostado.addEventListener('change', acomodarControles);
+
+        // ── Ruta elegida y su detalle (D-53: el sentido vive dentro del menú) ────────
+        const selectorVisual = $('#selector-visual'), rutaElegida = $('#ruta-elegida'), encabezado = $('#encabezado-ruta');
+        const datosDetalle = $('#detalle-datos'), configCont = $('#config-cont'), segmento = $('#segmento');
+        const subIda = $('#sub-ida'), subVuelta = $('#sub-vuelta');
+        let estadoBus;
+
+        function elegirRuta(id, key) {
+          const anterior = estado.entrada;
+          estado.entrada = id ? porId.get(id) || null : null;
+          if (estado.entrada && estado.entrada !== anterior) {
+            estado.sentido = 'ida';
+            guardarRecientes([id, ...recientes().filter((x) => x !== id)].slice(0, 3));
+          }
+          if (estado.entrada && key) estado.sentido = key === 'REGRESO' ? 'vuelta' : 'ida';
+          segmento.querySelector(`input[value="${estado.sentido}"]`).checked = true;
+          mostrarRuta();
+          if (estado.entrada && estado.entrada !== anterior) {
+            ponerModo('rutas'); ponerPanel(true, false);
+            hoja.querySelector('.hoja-cuerpo').scrollTop = 0;
+          }
+        }
+        segmento.addEventListener('change', () => {
+          const m = segmento.querySelector('input[name="sentido"]:checked');
+          estado.sentido = m && m.value === 'vuelta' ? 'vuelta' : 'ida';
+          mostrarRuta();
+        });
+        $('#cambiar-ruta').addEventListener('click', () => elegirRuta(null));
+
+        function extremos(nombre) {
+          const p = nombre.split(' – ');
+          return p.length === 2 ? p : null;
+        }
+
+        function textoEstadoBus() {
+          if (!estado.entrada) return '';
+          const d = rutasUI.sentido(estado.entrada.route_id, KEY());
+          if (!d || d.estado !== 'con trazo') return '';
+          const n = EST.posicionesBuses({ config: CONFIG, route_id: estado.entrada.route_id, sentido: KEY(), ahora: RELOJ.ahora() }).length;
+          const ins = EST.insumos(CONFIG, estado.entrada.route_id, KEY());
+          if (ins.falta && ins.falta.length) return 'Sin autobús ESTIMADO: dato por capturar (' + ins.falta.join(', ') + ').';
+          if (n === 0) return 'Ningún autobús ESTIMADO en este momento (fuera del horario o entre salidas).';
+          return (n === 1 ? '1 autobús ESTIMADO' : n + ' autobuses ESTIMADOS') + ' en este sentido a las ' + RELOJ.hhmm() + (ins.tipo === 'EJEMPLO' ? ' (con valores EJEMPLO)' : '') + '.';
+        }
+        function pintarEstadoBus() {
+          if (!estadoBus) return;
+          const t = textoEstadoBus();
+          estadoBus.hidden = !t;
+          const span = estadoBus.querySelector('span');
+          if (span.textContent !== t) span.textContent = t;
+        }
+        setInterval(pintarEstadoBus, 1000);
+        // La barra de la ficha del camión toma su porcentaje del mismo camión del mapa (lección 3).
+        setInterval(() => estUI.actualizarBus(bus.infos()), 500);
+
+        function ponerChip() {
+          chip.replaceChildren();
+          const m = estado.entrada;
+          if (!m) return;
+          const placa = document.createElement('span'); placa.className = 'placa';
+          ponerColor(placa, colores.get(m.route_id));
+          placa.innerHTML = camioncito(m.insignia);
+          const nombre = document.createElement('span'); nombre.className = 'nombre-chip'; nombre.textContent = m.nombre;
+          const sub = document.createElement('small');
+          const d = rutasUI.sentido(m.route_id, KEY());
+          const sen = estado.sentido === 'ida' ? 'Ida' : 'Vuelta';
+          sub.textContent = d ? `${sen} · ESTIMADO` : `${sen} · recorrido en verificación`;
+          nombre.append(sub);
+          const ver = document.createElement('button'); ver.type = 'button'; ver.className = 'ver'; ver.id = 'ver-detalle';
+          ver.textContent = 'Ver detalle'; ver.setAttribute('aria-controls', 'hoja');
+          ver.addEventListener('click', () => { ponerModo('rutas'); ponerPanel(true); });
+          chip.append(placa, nombre, ver);
+        }
+
+        function margenes() {
+          const m = $('#mapa').getBoundingClientRect();
+          const b = barra.getBoundingClientRect();
+          let arriba = b.bottom > m.top ? b.bottom - m.top : 0;
+          // D-79: la ruta no queda bajo la cápsula o el tablero de «tu parada más cercana» (teléfono parado y computadora).
+          const oc = cercana && cercana.ocupa();
+          if (oc && !acostado.matches) arriba = Math.max(arriba, oc.abajo + 8);
+          const abajo = !ficha.hidden ? m.bottom - ficha.getBoundingClientRect().top : chip.hidden ? 40 : m.bottom - chip.getBoundingClientRect().top;
+          return { arriba, abajo };
+        }
+        let encuadrePendiente, ultimaCaja = null;
+        const PANEL_ANCHO = 416; // tarjeta flotante de computadora: 16 px de margen + 400 px
+        function encuadrar(limites) {
+          if (!limites || !limites.length) return;
+          ultimaCaja = limites;
+          const caja = L.latLngBounds(limites);
+          const aplicar = () => {
+            mapa.invalidateSize();
+            const m = margenes();
+            const op = vistaParam ? { animate: false } : {};
+            if (acostado.matches) mapa.fitBounds(caja, { ...op, paddingTopLeft: L.point(Math.max((parseFloat(getComputedStyle(chip).maxWidth) || 190) + 24, (() => { const oc = cercana && cercana.ocupa(); return oc && oc.abierto ? oc.derecha + 12 : 0; })()), Math.max(m.arriba + 4, (() => { const oc = cercana && cercana.ocupa(); return oc && !oc.abierto ? oc.abajo + 8 : 0; })())), paddingBottomRight: L.point(70, 34), maxZoom: 16 });
+            else mapa.fitBounds(caja, { ...op, paddingTopLeft: L.point(44 + (escritorio() && panelAbierto() ? PANEL_ANCHO : 0), m.arriba + 30), paddingBottomRight: L.point(44, Math.max(m.abajo, 100) + 20), maxZoom: 16 });
+          };
+          window.clearTimeout(encuadrePendiente);
+          if (vistaParam) aplicar(); else encuadrePendiente = window.setTimeout(aplicar, 330);
+        }
+        // La parada elegida nunca queda bajo la barra, el menú o la ficha.
+        function asegurarVisible(latlng) {
+          mapa.invalidateSize();
+          const m = $('#mapa').getBoundingClientRect();
+          const p = mapa.latLngToContainerPoint(latlng);
+          const arriba = (barra.getBoundingClientRect().bottom - m.top) + 24;
+          const abajo = (ficha.hidden ? m.bottom : ficha.getBoundingClientRect().top) - m.top - 28;
+          const izq = panelAbierto() ? hoja.getBoundingClientRect().right - m.left + 20 : 24;
+          const dx = p.x < izq ? p.x - izq : p.x > m.width - 70 ? p.x - (m.width - 70) : 0;
+          const dy = p.y < arriba ? p.y - arriba : p.y > abajo ? p.y - abajo : 0;
+          if (dx || dy) mapa.panBy([dx, dy], { animate: !vistaParam });
+        }
+
+        function cambioConfig() {
+          const m = estado.entrada;
+          if (!m) return;
+          rutasUI.pintarDetalle(datosDetalle, m, KEY());
+          datosDetalle.append(bloqueBus());
+          const s = estUI.sesion();
+          if (s && s.orden) rutasUI.resaltar(s.orden);
+          estUI.refrescar();
+          bus.refrescar();
+          pintarEstadoBus();
+        }
+
+        function bloqueBus() {
+          const d = rutasUI.sentido(estado.entrada.route_id, KEY());
+          estadoBus = document.createElement('div');
+          estadoBus.className = 'bus-estado'; estadoBus.id = 'bus-estado';
+          estadoBus.append(document.createElement('span'));
+          if (d && d.estado === 'con trazo') {
+            const b = document.createElement('button'); b.type = 'button'; b.className = 'enlace'; b.id = 'detalle-mueve';
+            b.textContent = '¿Qué lo mueve?';
+            b.addEventListener('click', () => { quitarPanelEnTelefono(); chip.hidden = true; estUI.abrirBus(estado.entrada, KEY(), d, null); });
+            estadoBus.append(b);
+          }
+          estadoBus.hidden = true;
+          return estadoBus;
+        }
+
+        // Cambiar de ruta o de sentido reemplaza TODO: trazo, paradas, conteo, duración y camión (regla 10).
+        function mostrarRuta() {
+          const m = estado.entrada;
+          estUI.cerrarSinAviso();
+          ultimaCaja = null;
+          rutasUI.limpiar(); bus.detener();
+          ponerChip();
+          chip.hidden = !m || panelAbierto();
+          selectorVisual.hidden = !!m; rutaElegida.hidden = !m;
+          if (!m) { encabezado.replaceChildren(); datosDetalle.replaceChildren(); configCont.replaceChildren(); pintarRecientes(); pintarBotonParadas(); return; }
+          ponerColor(encabezado, colores.get(m.route_id));
+          encabezado.innerHTML = camioncito(m.insignia);
+          const n = document.createElement('span'); n.className = 'enc-nombre'; n.textContent = m.nombre;
+          encabezado.append(n);
+          encabezado.setAttribute('aria-label', nombreAccesible(m));
+          const ex = extremos(m.nombre);
+          subIda.textContent = ex ? `${ex[0]} → ${ex[1]}` : '';
+          subVuelta.textContent = ex ? `${ex[1]} → ${ex[0]}` : '';
+          const dib = rutasUI.dibujar(m.route_id, KEY());
+          rutasUI.pintarDetalle(datosDetalle, m, KEY());
+          datosDetalle.append(bloqueBus());
+          estUI.pintarConfig(configCont, m, KEY());
+          if (dib) {
+            const d = rutasUI.sentido(m.route_id, KEY());
+            encuadrar(dib.limites);
+            if (d.estado === 'con trazo') bus.mostrar({ route_id: m.route_id, sentido: KEY(), insignia: m.insignia, trazo: d.trazo, paradas: d.paradas });
+          }
+          pintarBotonParadas();
+          pintarEstadoBus();
+        }
+
+        // Tocar una parada (en el mapa o en la lista): ficha del estimador.
+        function abrirParada(orden) {
+          const m = estado.entrada;
+          if (!m) return;
+          const d = rutasUI.sentido(m.route_id, KEY());
+          if (!d) return;
+          quitarPanelEnTelefono();
+          chip.hidden = true;
+          estUI.abrirParada(m, KEY(), d, orden);
+          rutasUI.resaltar(orden);
+          const pt = rutasUI.puntoParada(orden);
+          window.requestAnimationFrame(() => { if (pt) asegurarVisible(pt); });
+        }
+
+        // Para «Calcula tu ruta» (B2): ir a una ruta, sentido y parada.
+        function irARuta(route_id, sentido, orden) {
+          if (!porId.has(route_id)) return;
+          const key = sentido === 'REGRESO' || sentido === 'vuelta' ? 'REGRESO' : 'IDA';
+          estado.entrada = null;
+          elegirRuta(route_id, key);
+          ponerModo('rutas');
+          if (orden) abrirParada(orden); else ponerPanel(true, false);
+        }
+
+        // ── D-79 «Tu parada más cercana» (modulos/cercana.js): la cápsula bajo la búsqueda y su tablero ──────────
+        cercana = window.SJDR_CERCANA.montar({
+          mapa, L, app, config: CONFIG, est: EST, reloj: RELOJ, menu: porId, ficha, acostado,
+          colorRuta: (id) => colores.get(id), irARuta, escritorio, hayRuta: () => !!estado.entrada,
+          cerrarPanel: () => ponerPanel(false, false),
+          // Al abrir o plegar el tablero, la ruta elegida se vuelve a encuadrar fuera de él.
+          alCambiar: () => { if (ultimaCaja && estado.entrada) encuadrar(ultimaCaja); },
+        });
+
+        // ── Vistas para capturas ───────────────────────────────────────────────────
+        function conRuta() { const id = params.get('ruta'); if (id && porId.has(id)) { elegirRuta(id, 'IDA'); ponerPanel(false, false); } }
+        const VISTAS = {
+          inicio: () => cerrarBienvenida(false),
+          bienvenida: () => { bienvenida.hidden = false; },
+          // El menú se abre después de que el mapa se asienta, como cuando se toca ☰ (mismo recorrido del mapa).
+          menu: () => { cerrarBienvenida(false); window.setTimeout(() => ponerPanel(true, false), 300); },
+          ruta: () => { cerrarBienvenida(false); elegirRuta('U-001', 'IDA'); },
+          'ruta-mapa': () => { cerrarBienvenida(false); elegirRuta('U-001', 'IDA'); ponerPanel(false, false); },
+          'ruta-regreso': () => { cerrarBienvenida(false); elegirRuta('U-001', 'REGRESO'); },
+          'regreso-mapa': () => { cerrarBienvenida(false); elegirRuta('U-001', 'REGRESO'); ponerPanel(false, false); },
+          parada: () => { cerrarBienvenida(false); elegirRuta('U-001', 'IDA'); ponerPanel(false, false); abrirParada(5); },
+          formula: () => { cerrarBienvenida(false); elegirRuta('U-001', 'IDA'); ponerPanel(false, false); abrirParada(5); estUI.verFormula(true); },
+          config: () => { cerrarBienvenida(false); elegirRuta('U-001', 'IDA'); const c = hoja.querySelector('.hoja-cuerpo'); c.scrollTop = configCont.offsetTop - 8; },
+          autobus: () => {
+            cerrarBienvenida(false); elegirRuta('U-001', 'IDA'); ponerPanel(false, false);
+            window.setTimeout(() => { const i = bus.infos()[0]; if (i) { chip.hidden = true; estUI.abrirBus(estado.entrada, KEY(), rutasUI.sentido('U-001', 'IDA'), i); } }, 500);
+          },
+          // Ajuste 1: la ficha del camión con «¿Qué lo mueve?» abierto, y la ruta con «¿Cómo obtenemos el trazo?» abierto.
+          'autobus-mueve': () => {
+            cerrarBienvenida(false); elegirRuta('U-001', 'IDA'); ponerPanel(false, false);
+            window.setTimeout(() => { const i = bus.infos()[0]; if (i) { chip.hidden = true; estUI.abrirBus(estado.entrada, KEY(), rutasUI.sentido('U-001', 'IDA'), i); estUI.verMueve(true); } }, 500);
+          },
+          'ruta-trazo': () => { cerrarBienvenida(false); elegirRuta('U-001', 'IDA'); const b = $('#boton-trazo'); if (b) b.click(); },
+          calcula: () => { cerrarBienvenida(false); ponerModo('calcula'); ponerPanel(true, false); },
+          verificacion: () => { cerrarBienvenida(false); elegirRuta('U-002', 'IDA'); },
+          // Un sentido «sin trazo» de los datos reales (hoy las dos intermunicipales: sin ningún punto).
+          'sin-trazo': () => {
+            cerrarBienvenida(false);
+            const r = RUTAS().rutas.find((x) => ['IDA', 'REGRESO'].some((k) => x.sentidos[k] && x.sentidos[k].estado !== 'con trazo'));
+            elegirRuta(r ? r.route_id : 'I-062', 'IDA');
+          },
+          // D-79 (con &ruta=U-001 la ruta queda elegida y el menú cerrado, para ver que el tablero no la tapa).
+          'cercana-sin': () => { cerrarBienvenida(false); cercana.quitarUbicacion(); conRuta(); },
+          cercana: () => { cerrarBienvenida(false); conRuta(); cercana.darUbicacion({ persistir: false, animar: false }); },
+          'cercana-tablero': () => { cerrarBienvenida(false); conRuta(); cercana.darUbicacion({ persistir: false, animar: false }); cercana.abrir(); },
+          'cercana-sin-dato': () => {
+            cerrarBienvenida(false);
+            for (const id of ['U-001', 'U-011', 'U-014']) CONFIG[id].unidades = { valor: null, tipo: 'POR CAPTURAR' }; // solo en memoria
+            conRuta(); cercana.darUbicacion({ persistir: false, animar: false }); cercana.abrir();
+          },
+          'sin-dato': () => {
+            cerrarBienvenida(false);
+            CONFIG['U-001'].unidades = { valor: null, tipo: 'POR CAPTURAR' }; // solo en memoria: no se guarda
+            elegirRuta('U-001', 'IDA'); ponerPanel(false, false); abrirParada(5);
+          },
+        };
+
+        // Arranque: nada más que mapa, ☰, «¿A dónde quieres ir?» y paradas (D-53).
+        pintarRecientes();
+        pintarBotonParadas();
+        if (vistaParam && VISTAS[vistaParam]) VISTAS[vistaParam]();
+        else if (vistaParam) console.error('Vista desconocida: ' + vistaParam);
+
+        window.SJDR_APP = { mapa, estado, elegirRuta, irARuta, abrirParada, ponerPanel, ponerModo, estUI, rutasUI, bus, cambioConfig, RELOJ, cercana };
+        window.setTimeout(() => { document.body.dataset.listo = '1'; }, 150);
+      }
+    </script>
+    <script>
+      // Carga en orden. Los archivos de otros subagentes pueden no existir todavía: si faltan, se sigue sin ellos.
+      // Datos: piloto.js siempre (trae también la lista de las 42 rutas); si existe datos/rutas-trazos.js
+      // (las 84 ruta-sentidos), reemplaza SJDR_RUTAS con la misma forma.
+      function cargar(src) {
+        return new Promise((ok) => {
+          const s = document.createElement('script');
+          s.src = src; s.onload = () => ok(true); s.onerror = () => { s.remove(); ok(false); };
+          document.head.appendChild(s);
+        });
+      }
+      function cargarCss(href) {
+        return new Promise((ok) => {
+          const l = document.createElement('link');
+          l.rel = 'stylesheet'; l.href = href; l.onload = () => ok(true); l.onerror = () => { l.remove(); ok(false); };
+          document.head.appendChild(l);
+        });
+      }
+      (async () => {
+        await cargar('datos/piloto.js');
+        // ?datos=piloto (y la vista «verificacion») usan solo las 3 rutas piloto, para ver las otras «en verificación».
+        const q = new URLSearchParams(location.search);
+        const soloPiloto = q.get('datos') === 'piloto' || q.get('vista') === 'verificacion';
+        window.SJDR_FUENTE_DATOS = !soloPiloto && (await cargar('datos/rutas-trazos.js')) ? 'rutas-trazos.js' : 'piloto.js';
+        for (const f of ['datos/config.js', 'comun/estimador.js', 'comun/proximo.js', 'modulos/autobus.js', 'modulos/rutas.js', 'modulos/estimador-ui.js', 'modulos/cercana.js']) {
+          if (!(await cargar(f))) throw new Error('Falta ' + f);
+        }
+        // Lo que «Calcula tu ruta» necesita: la lista de lugares de OSM (copia guardada) y las zonas (B2).
+        await cargar('../d56f2-resultados/lugares-maqueta.js');
+        await cargar('datos/zonas.js');
+        await cargarCss('modulos/calcula.css');
+        window.SJDR_HAY_CALCULA = await cargar('modulos/calcula.js');
+        arrancar();
+      })().catch((e) => { document.title = 'ERROR ' + e.message; console.error(e); throw e; });
+    </script>
+  </body>
+</html>

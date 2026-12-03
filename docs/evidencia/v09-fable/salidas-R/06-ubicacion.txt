@@ -1,0 +1,40 @@
+# 06 · ubicación · Galaxy S24
+-- A · niega: pastilla, luego círculo «mi ubicación», luego Calcula
+   aviso: Sin permiso de ubicación; la app sigue igual | pastilla sigue: true
+   cajas: {"#barra":{"x":10,"y":10,"w":340,"h":52,"r":350,"b":62},"#cercana-pill":{"x":10,"y":70,"w":171,"h":40,"r":181,"b":110},".leaflet-control-zoom":{"x":302,"y":74,"w":46,"h":92,"r":348,"b":166},"#ubicame":{"x":302,"y":176,"w":46,"h":46,"r":348,"b":222},"#aviso-ubicacion":{"x":55,"y":740,"w":250,"h":15,"r":305,"b":755}}
+   6 s después, aviso: "Sin permiso de ubicación; la app sigue igual" visible: false
+   círculo → aviso: Sin permiso de ubicación; la app sigue igual
+   con ficha, aviso: Sin permiso de ubicación; la app sigue igual
+   ERRORES DE CONSOLA (1): warning: Service Worker registration blocked by Playwright
+-- C · lejos: Querétaro capital (~50 km)
+   cápsula: a pieESTIMADO | pastilla: false
+   círculo «mi ubicación» → aviso: "" | marcadores en el mapa a la vista: 1
+   Calcula desde ahí: SALES DE Tu ubicación TU UBICACIÓN ¿A DÓNDE QUIERES IR? No hay una parada ubicada cerca de ti ninguna parada con punto a 1500 m o menos de ti. Hay 40 de 42 rutas con paradas ubicadas; el resto sigue por ubicar. Fuentes y por qué es ESTIMADO
+   ERRORES DE CONSOLA (1): warning: Service Worker registration blocked by Playwright
+-- C · lejos: Ciudad de México (~130 km)
+   cápsula: a pieESTIMADO | pastilla: false
+   círculo «mi ubicación» → aviso: "" | marcadores en el mapa a la vista: 1
+   Calcula desde ahí: SALES DE Tu ubicación TU UBICACIÓN ¿A DÓNDE QUIERES IR? No hay una parada ubicada cerca de ti ninguna parada con punto a 1500 m o menos de ti. Hay 40 de 42 rutas con paradas ubicadas; el resto sigue por ubicar. Fuentes y por qué es ESTIMADO
+   ERRORES DE CONSOLA (1): warning: Service Worker registration blocked by Playwright
+-- C · lejos: Tequisquiapan (~18 km)
+   cápsula: a pieESTIMADO | pastilla: false
+   círculo «mi ubicación» → aviso: "" | marcadores en el mapa a la vista: 1
+   Calcula desde ahí: SALES DE Tu ubicación TU UBICACIÓN ¿A DÓNDE QUIERES IR? No hay una parada ubicada cerca de ti ninguna parada con punto a 1500 m o menos de ti. Hay 40 de 42 rutas con paradas ubicadas; el resto sigue por ubicar. Fuentes y por qué es ESTIMADO
+   ERRORES DE CONSOLA (1): warning: Service Worker registration blocked by Playwright
+-- C · lejos: coordenada 0,0
+   cápsula: a pieESTIMADO | pastilla: false
+   círculo «mi ubicación» → aviso: "" | marcadores en el mapa a la vista: 1
+   Calcula desde ahí: SALES DE Tu ubicación TU UBICACIÓN ¿A DÓNDE QUIERES IR? No hay una parada ubicada cerca de ti ninguna parada con punto a 1500 m o menos de ti. Hay 40 de 42 rutas con paradas ubicadas; el resto sigue por ubicar. Fuentes y por qué es ESTIMADO
+   ERRORES DE CONSOLA (1): warning: Service Worker registration blocked by Playwright
+-- C · lejos: orilla: Palmillas (~12 km)
+   cápsula: a pieESTIMADO | pastilla: false
+   círculo «mi ubicación» → aviso: "" | marcadores en el mapa a la vista: 1
+   Calcula desde ahí: SALES DE Tu ubicación TU UBICACIÓN ¿A DÓNDE QUIERES IR? No hay una parada ubicada cerca de ti ninguna parada con punto a 1500 m o menos de ti. Hay 40 de 42 rutas con paradas ubicadas; el resto sigue por ubicar. Fuentes y por qué es ESTIMADO
+   ERRORES DE CONSOLA (1): warning: Service Worker registration blocked by Playwright
+-- D · se mueve 1,5 km con el tablero abierto
+   antes: AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ COBARUBIAS 150 m · 2 min ESTIMADO R11 Loma Alta – Central de Autobuses → Central de Autobuses ≈ 12 min ESTIMADO EJEMPLO R14 Granjas Banthí – Centro → Centro ≈ 13 min ESTIMADO EJEMPLO +10 rutas más A pie ≈ 80 m/min · ESTIMADO
+   +3 s: AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ COBARUBIAS 150 m · 2 min ESTIMADO R11 Loma Alta – Central de Autobuses → Central de Autobuses ≈ 12 min ESTIMADO EJEMPLO R14 Granj
+   +8 s: AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ COBARUBIAS 150 m · 2 min ESTIMADO R11 Loma Alta – Central de Autobuses → Central de Autobuses ≈ 12 min ESTIMADO EJEMPLO R14 Granj
+   +17 s: AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ COBARUBIAS 150 m · 2 min ESTIMADO R11 Loma Alta – Central de Autobuses → Central de Autobuses ≈ 12 min ESTIMADO EJEMPLO R14 Granj
+   tras tocar «mi ubicación»: CALLE FRANCISCO JAVIER MINA-EMILIANO CARRANZA 80 m · 1 min ESTIMADO R1 Pedregoso – Centro → Centro ≈ 4 min ESTIMADO EJEMPLO R11 Loma Alta – Central de Autobuses → Loma Al
+   ERRORES DE CONSOLA (1): warning: Service Worker registration blocked by Playwright

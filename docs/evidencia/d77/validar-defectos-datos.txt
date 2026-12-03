@@ -1,0 +1,90 @@
+D-77 · validación con defectos (datos) · Thu Nov 26 15:53:45 CST 2026
+Cada corrida: defecto → regenerar (código 0) → defecto presente → pruebas (deben fallar) → restaurar en orden inverso.
+
+── 0: control inicial: sin defecto
+   generación: código 0 (OK)
+   defecto presente en lo que se prueba: sí
+   pruebas: 23 pasan, 0 fallan
+
+── a: un sentido copiado del otro (la vuelta de U-001 con las paradas de la ida)
+   generación: código 0 (OK)
+   defecto presente en lo que se prueba: sí
+   pruebas: 19 pasan, 4 fallan
+     ✖ cada sentido sale de SU lista oficial: mismas paradas, mismo orden y número P- (regla 10)
+     ✖ ningún sentido es copia del otro: ni las paradas ni los puntos (regla 10)
+     ✖ los conteos del archivo son los de sus paradas (cada sentido y el resumen)
+     ✖ cada caché: su secuencia es la de secuencias.json, su huella cuadra y no trae llaves (lección 8)
+   restaurado en orden inverso (1 archivo(s)); regeneración limpia: código 0
+
+── b: una parada sin estado ni motivo (U-001 IDA, la parada 3)
+   generación: código 0 (OK)
+   defecto presente en lo que se prueba: sí
+   pruebas: 20 pasan, 3 fallan
+     ✖ toda parada tiene uno de tres estados y su motivo; el punto concuerda con el estado
+     ✖ los conteos del archivo son los de sus paradas (cada sentido y el resumen)
+     ✖ rutas-trazos.js: forma de CONTRATO.md, etiqueta ESTIMADO y insignia como la app (nunca «Ruta 001»)
+   restaurado en orden inverso (1 archivo(s)); regeneración limpia: código 0
+
+── c: un salto de 5 km sin marca de dudoso (una parada de U-001 IDA movida 0.045° al norte)
+   generación: código 0 (OK)
+   defecto presente en lo que se prueba: sí
+   pruebas: 20 pasan, 3 fallan
+     ✖ ningún salto de más de 3 km entre paradas seguidas con punto sin marca de dudoso (D-77, criterio 1)
+     ✖ la misma parada (mismo texto) no queda en dos sectores distintos sin que se diga
+     ✖ cada caché: su secuencia es la de secuencias.json, su huella cuadra y no trae llaves (lección 8)
+   restaurado en orden inverso (1 archivo(s)); regeneración limpia: código 0
+
+── d: una ruta quitada (U-005 sale de secuencias.json)
+   generación: código 0 (OK)
+   defecto presente en lo que se prueba: sí
+   pruebas: 19 pasan, 4 fallan
+     ✖ 84 ruta-sentidos exactos, en el orden de routes.txt (D-70: 42 rutas × 2 sentidos)
+     ✖ los conteos del archivo son los de sus paradas (cada sentido y el resumen)
+     ✖ rutas-trazos.js: 84 ruta-sentidos exactos en el orden de routes.txt (D-70: 42 × 2)
+     ✖ cada caché: su secuencia es la de secuencias.json, su huella cuadra y no trae llaves (lección 8)
+   restaurado en orden inverso (1 archivo(s)); regeneración limpia: código 0
+
+── e: una consulta OSRM repetida con la caché existente (el programa ignora su caché)
+   generación: código 0 (OK)
+   defecto presente en lo que se prueba: sí
+   pruebas: 22 pasan, 1 fallan
+     ✖ la caché no se repite: con la misma secuencia ya guardada, cero consultas (D-77, criterio 2)
+   restaurado en orden inverso (1 archivo(s)); regeneración limpia: código 0
+
+── f: el trazo de la vuelta es el de la ida (caché de U-001 REGRESO con la respuesta de la ida)
+   generación: código 0 (OK)
+   defecto presente en lo que se prueba: sí
+   pruebas: 21 pasan, 2 fallan
+     ✖ un sentido con trazo trae un trazo OSRM de verdad; uno sin trazo dice por qué y no lo inventa
+     ✖ ningún sentido tiene el trazo del otro: ni igual ni al revés (regla 10)
+   restaurado en orden inverso (1 archivo(s)); regeneración limpia: código 0
+
+── 0b: control final: sin defecto (todo restaurado)
+   generación: código 0 (OK)
+   defecto presente en lo que se prueba: sí
+   pruebas: 23 pasan, 0 fallan
+
+── huellas sha256 de lo tocado, antes y después
+   igual  2ea34135e261…  datos/investigacion/secuencias.json
+   igual  77ea567d6bc8…  docs/maquetas/integral/datos/rutas-trazos.js
+   igual  e75af0f6d3ea…  scripts/trazos-osrm.mjs
+   igual  8a446d2b04bd…  datos/cache/osrm/U-001-IDA.json
+   igual  723c83a3cfcb…  datos/cache/osrm/U-001-REGRESO.json
+   igual  29936bbd2067…  scripts/secuencias.mjs
+   igual  eaf02c0e7fad…  scripts/cruces.mjs
+   igual  d4b5fe4db56f…  datos/investigacion/cruces.json
+   igual  7a0a9cb66f71…  datos/investigacion/paradas-cruce.json
+   igual  f413f2fbca2b…  datos/investigacion/lugares-dudosos.json
+
+── resumen
+   0: OK: control, 23 pasan, 0 fallan
+   a: OK: falla 4 (incluida «ningún sentido es copia del otro»)
+   b: OK: falla 3 (incluida «toda parada tiene uno de tres estados»)
+   c: OK: falla 3 (incluida «ningún salto de más de 3 km»)
+   d: OK: falla 4 (incluida «84 ruta-sentidos exactos»)
+   e: OK: falla 1 (incluida «la caché no se repite»)
+   f: OK: falla 2 (incluida «ningún sentido tiene el trazo del otro»)
+   0b: OK: control, 23 pasan, 0 fallan
+   defectos que hicieron fallar la prueba esperada: 6 de 6
+   corridas inválidas: 0 · sin fallar: 0 · esperada no cayó: 0 · huellas iguales: sí
+RESULTADO: TODO EN ORDEN

@@ -127,7 +127,9 @@ test('z1–z4 (390 px): zoom en píldora, funciona y no se encima con el chip de
 test('k1–k3 (390 px): píldoras en el detalle, las tarjetas y «Calcula tu ruta»', async ({ page }) => {
   await cerrarBienvenida(page);
   await page.locator('#boton-menu').click();
-  await esCirculo(page, '.hoja-cabeza .logo');
+  // v0.9 parte 6 (ajuste 1 de la maqueta aprobada): el logo del menú es el icono nuevo (36 px), ya no el círculo verde.
+  const logo = await page.locator('.hoja-cabeza .logo img').boundingBox();
+  expect([Math.round(logo.width), Math.round(logo.height)], 'icono nuevo en el menú').toEqual([36, 36]);
   await esPildora(page, '#tarjetas .tarjeta-ruta.partida .insignia');
   await tarjetasSuaves(page, 70);
   await captura(page, '4-tarjetas');
@@ -137,19 +139,18 @@ test('k1–k3 (390 px): píldoras en el detalle, las tarjetas y «Calcula tu rut
   await esPildora(page, '.detalle .etiqueta');
   expect((await forma(page, '.detalle')).crudo, 'el bloque del detalle no cambia').toBe(16);
   await captura(page, '5-detalle');
-  // «Calcula tu ruta»: lugar guardado, parada más cercana y botón de volver a buscar.
+  // «Calcula tu ruta» (v0.9 parte 5, maqueta aprobada): lugar guardado, tu parada y el círculo de ubicación.
   await page.keyboard.press('Escape'); // en teléfono el menú abierto tapa la barra
   await page.locator('#boton-destino').click();
-  await page.locator('#destino').fill('Hospital General');
-  await esPildora(page, '#lista-lugares .resultado');
-  await page.locator('#lista-lugares .resultado').first().click();
-  expect((await forma(page, '.rejilla.cerca .tarjeta-ruta')).crudo, 'las tarjetas de «cerca» no cambian').toBe(10);
-  await page.locator('#usar-ubicacion').click();
-  await expect(page.locator('#ver-parada')).toBeVisible();
-  await esPildora(page, '#ver-parada');
-  await esCirculo(page, '#otra-vez');
-  const otra = await page.locator('#otra-vez').boundingBox();
-  expect(otra.width, 'botón de volver a buscar de al menos 44 px').toBeGreaterThanOrEqual(44);
+  await page.locator('#calc-destino').fill('Hospital General');
+  await esPildora(page, '.calc-lugar');
+  await page.locator('#calc-destino').fill('');
+  await page.locator('[data-ej="0"]').click();
+  await expect(page.locator('.calc-parada')).toBeVisible();
+  await esPildora(page, '.calc-parada');
+  await esCirculo(page, '[data-acc="gps"]');
+  const otra = await page.locator('[data-acc="gps"]').boundingBox();
+  expect(otra.width, 'botón de ubicación de al menos 44 px').toBeGreaterThanOrEqual(44);
   await captura(page, '6-ubicado');
 });
 

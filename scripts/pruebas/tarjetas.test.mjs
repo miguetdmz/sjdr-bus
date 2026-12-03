@@ -71,15 +71,17 @@ test('colores: el aviso de que no significan nada está en la app', () => {
 });
 
 test('regla 9 (D-53, 6): la ruta se elige solo en tarjetas; sin desplegable', () => {
-  assert.doesNotMatch(html + main, /<select|createElement\('select'\)/);
+  const calcula = readFileSync(new URL('../../web/src/calcula.ts', import.meta.url), 'utf8');
+  assert.doesNotMatch(html + main + calcula, /<select|createElement\('select'\)/);
   assert.match(html, /id="tarjetas"/);
-  // Los únicos campos de texto son «¿A dónde quieres ir?» (D-53, 7) y «¿Desde dónde
-  // sales?» (D-56 fase 2, maqueta aprobada el 22 nov 2026); los dos buscan en el
-  // catálogo guardado de lugares. Ninguno elige ruta; no hay otro texto libre.
-  assert.equal((html.match(/<input[^>]+type="(text|search)"/g) ?? []).length, 2);
-  assert.match(html, /<input type="search" id="destino"/);
-  assert.match(html, /<input type="search" id="salida"/);
-  assert.doesNotMatch(html, /<datalist/);
+  // Los únicos campos de texto son «¿A dónde quieres ir?» (D-53, 7) y «¿Desde dónde sales?» (D-56 fase 2); desde v0.9
+  // (parte 5, D-72, maqueta aprobada) los arma «Calcula tu ruta» (calcula.ts); los dos buscan en el catálogo guardado de
+  // lugares. Ninguno elige ruta; no hay otro texto libre.
+  assert.equal((html.match(/<input[^>]+type="(text|search)"/g) ?? []).length, 0);
+  assert.equal((calcula.match(/<input[^>]+type="(text|search)"/g) ?? []).length, 2);
+  assert.match(calcula, /<input id="calc-destino" type="text"/);
+  assert.match(calcula, /<input id="calc-origen" type="text"/);
+  assert.doesNotMatch(html + calcula, /<datalist/);
 });
 
 test('«Ruta 001» nunca en pantalla (D-53, 6:23 pm): ni tarjeta, ni encabezado, ni lector de pantalla', () => {
