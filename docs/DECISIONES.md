@@ -2949,3 +2949,6 @@ Miguel).
   (F-1 a F-23). Claude los revisó contra su captura: tabla única de 21 renglones por gravedad en
   `docs/evidencia/d84/tabla-hallazgos.md` (3 ALTA, 12 MEDIA, 6 BAJA; F-16 descartado por falta de captura). **Pendiente: Miguel
   elige qué renglones entran a la maqueta de v0.10.**
+- **Elección de Miguel (2 dic, 11:45 pm): «ALTA y MEDIA».** Entran a la maqueta de v0.10 los renglones 1 a 15 de
+  `docs/evidencia/d84/tabla-hallazgos.md` (3 ALTA y 12 MEDIA). Los 6 BAJA (16 a 21) quedan fuera por ahora. Siguiente: maqueta en
+  `docs/maquetas/d84/` con capturas a 390 y 1280 px (D-54); nada se construye en `web/` sin su sí.
