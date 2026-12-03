@@ -229,7 +229,12 @@ puede, convertir la regla en una prueba automática.
    Cualquier otra hora sale de `date` en un paso aparte. Prueba:
    `scripts/pruebas/reloj.test.mjs` (el caso «3:38 pm» contra 3:52 pm).
    Si vuelve a ocurrir con el reloj puesto, se cambia el aviso por bloqueo.
-   Ocurrencias: 5 · Estado: **PROMOVIDA → hook `reloj` (prevención, 20 nov 2026) + hook `hora-real` (detección)** (hora-real: 20 nov 2026,
+   - 2026-12-03 (6.ª vez, ya con el reloj puesto): al anotar en D-84 las respuestas de Miguel, Claude escribió «5:46 pm» en el mismo
+     comando en que corrió `date` (que dio 5:55 pm); el hook avisó 9 min y se corrigió con `--amend` antes del push (commit f335605).
+     Misma causa que la 5.ª: `date` y la escritura en un solo paso. La regla dice que si vuelve a ocurrir con el reloj puesto, el aviso
+     pasa a bloqueo: **PROPUESTA DE CONTROL** (con el sí de Miguel): `hora-real` bloquea (no solo avisa) cuando la hora escrita no
+     coincide con la real ± 2 min y no viene de un registro.
+   Ocurrencias: 6 · Estado: **PROMOVIDA → hook `reloj` (prevención, 20 nov 2026) + hook `hora-real` (detección)** (hora-real: 20 nov 2026,
    con el sí de Miguel): `.claude/hooks/hora-real.mjs`, conectado en
    `.claude/settings.json` (PostToolUse de Edit, Write, MultiEdit y Bash). Si
    el texto nuevo trae una hora («2:13 am», «1:28 y 1:43 am») que no estaba
