@@ -1,0 +1,43 @@
+# probar-a.mjs (regresión de la parte A) contra la maqueta final (Mac). Misma compilación que prueba-b-maqueta.txt (index.html 099c83821c1d), código 0.
+App: /Users/miguetdmz/Proyectos/SJDRbus-sjr/web/dist (index.html 099c83821c1d)
+  PASA  [iphone] R1 viniendo de la R1 en Rutas, Galerías + R2: el trazo es el de la R2, nada de la R1, y tu parada, Bájate y Destino se ven sin tocar el mapa
+  PASA  [iphone] R1b Pedregoso → Loma Alta, R11 en vuelta: se dibujan las paradas de la vuelta de la R11 y la ficha de tu parada dice Vuelta
+  PASA  [iphone] R2 Galerías + R2: el nombre de tu parada es el mismo en la tarjeta, la indicación 1, la etiqueta del mapa y la ficha
+  PASA  [iphone] R3a Calcula: el botón con icono borra destino, ruta, tu parada, Bájate y Destino del mapa; la salida se queda
+  PASA  [iphone] R3b Rutas: después de Galerías + R2, al elegir la R1 en Rutas no hay Bájate ni Destino (ni tu parada)
+  PASA  [iphone] R3c Rutas: junto a la ruta elegida hay un botón con icono que la quita del mapa y regresa a las tarjetas; «Cambiar ruta» se queda
+  PASA  [iphone] R4 «Ver en el mapa»: la pestaña sigue en Calcula y Bájate se ve; en teléfono la barra de abajo regresa a las indicaciones
+  PASA  [iphone] R5a Galerías + R2 en Calcula: tu parada y Bájate dicen el nombre y su papel; 0 traslapes
+  PASA  [iphone] R5b Pedregoso → Centro + R1 en Calcula: 0 traslapes; la ficha de tu parada da el mismo próximo camión (lección 3)
+  PASA  [iphone] R5c R1 ida en Rutas (después de una consulta): 0 traslapes de etiquetas con paradas
+  PASA  [iphone] R8a Galerías: las rutas de tu parada se ven sin tocar «Tu parada»
+  PASA  [iphone] R8b Galerías + R2: en computadora las 4 indicaciones y la tarjeta de la R2 completas sin desplazar; en teléfono primero las indicaciones
+  PASA  [iphone] R9 las tarjetas de Calcula usan el mismo componente y estilo base que las de Rutas, en grupos de 3, con «te deja a N m» y la recomendada
+  PASA  [pc] R1 viniendo de la R1 en Rutas, Galerías + R2: el trazo es el de la R2, nada de la R1, y tu parada, Bájate y Destino se ven sin tocar el mapa
+  PASA  [pc] R1b Pedregoso → Loma Alta, R11 en vuelta: se dibujan las paradas de la vuelta de la R11 y la ficha de tu parada dice Vuelta
+  PASA  [pc] R2 Galerías + R2: el nombre de tu parada es el mismo en la tarjeta, la indicación 1, la etiqueta del mapa y la ficha
+  PASA  [pc] R3a Calcula: el botón con icono borra destino, ruta, tu parada, Bájate y Destino del mapa; la salida se queda
+  PASA  [pc] R3b Rutas: después de Galerías + R2, al elegir la R1 en Rutas no hay Bájate ni Destino (ni tu parada)
+  PASA  [pc] R3c Rutas: junto a la ruta elegida hay un botón con icono que la quita del mapa y regresa a las tarjetas; «Cambiar ruta» se queda
+  PASA  [pc] R4 «Ver en el mapa»: la pestaña sigue en Calcula y Bájate se ve; en teléfono la barra de abajo regresa a las indicaciones
+  PASA  [pc] R5a Galerías + R2 en Calcula: tu parada y Bájate dicen el nombre y su papel; 0 traslapes
+  PASA  [pc] R5b Pedregoso → Centro + R1 en Calcula: 0 traslapes; la ficha de tu parada da el mismo próximo camión (lección 3)
+  PASA  [pc] R5c R1 ida en Rutas (después de una consulta): 0 traslapes de etiquetas con paradas
+  PASA  [pc] R8a Galerías: las rutas de tu parada se ven sin tocar «Tu parada»
+  PASA  [pc] R8b Galerías + R2: en computadora las 4 indicaciones y la tarjeta de la R2 completas sin desplazar; en teléfono primero las indicaciones
+  PASA  [pc] R9 las tarjetas de Calcula usan el mismo componente y estilo base que las de Rutas, en grupos de 3, con «te deja a N m» y la recomendada
+  PASA  [320] R1 viniendo de la R1 en Rutas, Galerías + R2: el trazo es el de la R2, nada de la R1, y tu parada, Bájate y Destino se ven sin tocar el mapa
+  PASA  [320] R1b Pedregoso → Loma Alta, R11 en vuelta: se dibujan las paradas de la vuelta de la R11 y la ficha de tu parada dice Vuelta
+  PASA  [320] R2 Galerías + R2: el nombre de tu parada es el mismo en la tarjeta, la indicación 1, la etiqueta del mapa y la ficha
+  PASA  [320] R3a Calcula: el botón con icono borra destino, ruta, tu parada, Bájate y Destino del mapa; la salida se queda
+  PASA  [320] R3b Rutas: después de Galerías + R2, al elegir la R1 en Rutas no hay Bájate ni Destino (ni tu parada)
+  PASA  [320] R3c Rutas: junto a la ruta elegida hay un botón con icono que la quita del mapa y regresa a las tarjetas; «Cambiar ruta» se queda
+  PASA  [320] R4 «Ver en el mapa»: la pestaña sigue en Calcula y Bájate se ve; en teléfono la barra de abajo regresa a las indicaciones
+  PASA  [320] R5a Galerías + R2 en Calcula: tu parada y Bájate dicen el nombre y su papel; 0 traslapes
+  PASA  [320] R5b Pedregoso → Centro + R1 en Calcula: 0 traslapes; la ficha de tu parada da el mismo próximo camión (lección 3)
+  PASA  [320] R5c R1 ida en Rutas (después de una consulta): 0 traslapes de etiquetas con paradas
+  PASA  [320] R8a Galerías: las rutas de tu parada se ven sin tocar «Tu parada»
+  PASA  [320] R8b Galerías + R2: en computadora las 4 indicaciones y la tarjeta de la R2 completas sin desplazar; en teléfono primero las indicaciones
+  PASA  [320] R9 las tarjetas de Calcula usan el mismo componente y estilo base que las de Rutas, en grupos de 3, con «te deja a N m» y la recomendada
+
+Resultado: 39 de 39 pasan · 0 fallan

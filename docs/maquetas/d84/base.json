@@ -1,0 +1,10 @@
+{
+  "nota": "Huella sha256 de cada archivo de web/src/ del que salió una copia en src/ (base: v0.9, commit 4b5e42d). Si web/src cambia, la compilación se niega: hay que revisar la copia.",
+  "base": {
+    "main.ts": "2fcdd00f51e81268983a4d42ecdb8a11b29d2a93d4800e85f5c1da22d1e31fab",
+    "calcula.ts": "a23467b806bd66e51cafd779419ccc472f5651e20b7ec535cdb2763ada325f56",
+    "rutas-mapa.ts": "0449ee5622e8fbcf6ceecd24b596bb180882df96b475eecfe9b61f4849dc5a5c",
+    "proximo.ts": "ca1ee0d3f0893ebf83c642b02f15ed1828e732057380ce6e0252f8532a8f1085",
+    "ficha-est.ts": "a5b4e7125cfd8f717895a8872932a5226928ef30b0e392daba048da9f01e3672"
+  }
+}

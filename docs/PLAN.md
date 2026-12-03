@@ -4,7 +4,23 @@ Estado: v2 · 17 nov 2026
 Referencias: `docs/HANDOFF.md` (contrato de origen) y `docs/DECISIONES.md`
 (manda sobre el HANDOFF).
 
-## Estado actual (2 dic 2026, 11:04 pm)
+## Estado actual (3 dic 2026, 4:36 am)
+
+**B4 · D-84 maqueta de v0.10 lista · publicada sigue v0.9** (rama `b4/d84-recorrido`, sin subir). Miguel eligió los renglones 1 a 15
+(ALTA y MEDIA, 2 dic, 11:45 pm). La maqueta (app real compilada con cambios desde `docs/maquetas/d84/`, `web/` sin tocar) cumple los
+15 criterios: prueba A 39 de 39 y prueba B 31 de 31 (Mac y Linux), contra v0.9 0 de 39 y 0 de 31. Entrega para Miguel:
+`docs/maquetas/d84/ENTREGA.md` (capturas por renglón y 15 preguntas con recomendación).
+- **Siguiente:** el sí de Miguel a la maqueta y sus respuestas a las 15 preguntas; con eso se construye v0.10 en `web/` (D-54).
+- **En espera:** D-82 R24 (respuestas del chofer); decisiones pendientes de D-80 (v0.9.1).
+
+### Relevo para la siguiente sesión (3 dic 2026, 4:36 am)
+0. Fase 0: `TZ=America/Mexico_City date`, `git status -sb`, leer D-84 y compararla con el arranque; si no cuadra, parar.
+1. Si Miguel no ha respondido: presentarle `docs/maquetas/d84/ENTREGA.md` y esperar su sí. Nada en `web/` sin él.
+2. Con su sí: construir en `web/` los renglones 1 a 15 con sus respuestas (partir de `docs/maquetas/d84/src/` y `d84.css`); las 38
+   pruebas de la lista plegada se ajustan solo como diga la pregunta 14 (lección 20); `probar-a.mjs` y `probar-b.mjs` pasan a ser
+   pruebas de la app; correr `docs/evidencia/v09-github/correr-en-linux.sh` antes de subir.
+
+## Estado anterior (2 dic 2026, 11:04 pm)
 
 **B3 · v0.9 integrada · publicada v0.9** (`e461e42`, Miguel integró el PR 12 el 2 dic a las 10:39 pm; «verificar» en verde en
 el PR y en `main`; https://sjdrbus-sjr.vercel.app responde). Rama `b3/d77-integral` ya integrada.
@@ -13,12 +29,6 @@ el PR y en `main`; https://sjdrbus-sjr.vercel.app responde). Rama `b3/d77-integr
   Calcula, todo de un vistazo en computadora, botón borrar con icono, recorrido de la ruta elegida en Calcula, «Tu parada» que tapa el número). Pide una prueba
   de usuario con un agente Fable que tome su experiencia como referencia. Chat nuevo, Opus orquesta y Fable recorre.
 - **En espera:** D-82 R24 (respuestas del chofer); decisiones pendientes de D-80 (v0.9.1).
-
-### Relevo para la siguiente sesión (2 dic 2026, 11:04 pm)
-0. Fase 0: `TZ=America/Mexico_City date`, `git status -sb`, leer D-84 y compararla con el arranque; si no cuadra, parar.
-1. Antes de crear la rama del día, `git branch --no-merged origin/main` (lección 19): si salen ramas viejas, pedirle a Miguel una
-   sola vez el sí para borrarlas (diciendo cuáles tienen commits que no están en `main`).
-2. Recorrido de Fable (D-84) HECHO: tabla en `docs/evidencia/d84/tabla-hallazgos.md`. Falta que Miguel elija renglones; luego maqueta (D-54) y v0.10.
 
 ## Estado anterior (2 dic 2026, 8:10 pm)
 

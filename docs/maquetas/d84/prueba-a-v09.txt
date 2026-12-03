@@ -1,0 +1,83 @@
+Compilación v0.9 (npm run build, copiada de web/dist antes de compilar la maqueta): código 0
+App: /private/tmp/claude-501/-Users-miguetdmz--claude-spares-spare-hIRekl/6976baa4-e83e-4f95-b0f1-53b85710b3f9/scratchpad/v09-dist-a (index.html 0d77d51e1032)
+  FALLA [iphone] R1 viniendo de la R1 en Rutas, Galerías + R2: el trazo es el de la R2, nada de la R1, y tu parada, Bájate y Destino se ven sin tocar el mapa
+        → 20 paradas que no son de la R2 ida (p. ej. Parada 3: PEDREGOSO-CIRÓN)
+  FALLA [iphone] R1b Pedregoso → Loma Alta, R11 en vuelta: se dibujan las paradas de la vuelta de la R11 y la ficha de tu parada dice Vuelta
+        → paradas dibujadas 0 (vuelta con punto: 36); ajenas: 0
+  FALLA [iphone] R2 Galerías + R2: el nombre de tu parada es el mismo en la tarjeta, la indicación 1, la etiqueta del mapa y la ficha
+        → la indicación 1 no dice «Av. Lomas del Pedregoso-Pedregoso»: {"tarjeta":"Av. Lomas del Pedregoso-Pedregoso","indicacion":"1\nDesde Pedregoso camina 260 m a tu parada · ≈ 3 min ESTIMADO","etiqueta":"Tu parada","ficha":"CALLE CUARZO-PEDREGOSO"}
+  FALLA [iphone] R3a Calcula: el botón con icono borra destino, ruta, tu parada, Bájate y Destino del mapa; la salida se queda
+        → después de borrar quedan 0 etiquetas, 21 paradas y 2 trazos
+  FALLA [iphone] R3b Rutas: después de Galerías + R2, al elegir la R1 en Rutas no hay Bájate ni Destino (ni tu parada)
+        → en Rutas con la R1 quedan etiquetas de la consulta: Destino | Tu parada | Bájate
+  FALLA [iphone] R3c Rutas: junto a la ruta elegida hay un botón con icono que la quita del mapa y regresa a las tarjetas; «Cambiar ruta» se queda
+        → no hay botón con icono junto a la ruta elegida
+  FALLA [iphone] R4 «Ver en el mapa»: la pestaña sigue en Calcula y Bájate se ve; en teléfono la barra de abajo regresa a las indicaciones
+        → la pestaña activa ya no es Calcula
+  FALLA [iphone] R5a Galerías + R2 en Calcula: tu parada y Bájate dicen el nombre y su papel; 0 traslapes
+        → la etiqueta de tu parada no dice «Av. Lomas del Pedregoso-Pedregoso»: Tu parada
+  FALLA [iphone] R5b Pedregoso → Centro + R1 en Calcula: 0 traslapes; la ficha de tu parada da el mismo próximo camión (lección 3)
+        → tocar tu parada en el mapa no abre su ficha
+  FALLA [iphone] R5c R1 ida en Rutas (después de una consulta): 0 traslapes de etiquetas con paradas
+        → 5 traslapes: «Destino» tapa Parada 24: INDEPENDENCIA-VICENTE RIVAPALACIO; «Destino» tapa Parada 25: AV. BENITO JUÁREZ ORIENTE-GENERAL VICENTE GUERRERO; «Tu parada» tapa Parada 4: PEDREGOSO-CUARZO
+  FALLA [iphone] R8a Galerías: las rutas de tu parada se ven sin tocar «Tu parada»
+        → no se ve ninguna ruta sin tocar «Tu parada»
+  FALLA [iphone] R8b Galerías + R2: en computadora las 4 indicaciones y la tarjeta de la R2 completas sin desplazar; en teléfono primero las indicaciones
+        → en teléfono las indicaciones no van antes que las opciones
+  FALLA [iphone] R9 las tarjetas de Calcula usan el mismo componente y estilo base que las de Rutas, en grupos de 3, con «te deja a N m» y la recomendada
+        → la R2 de Calcula no es la tarjeta de Rutas: «calc-ruta»
+  FALLA [pc] R1 viniendo de la R1 en Rutas, Galerías + R2: el trazo es el de la R2, nada de la R1, y tu parada, Bájate y Destino se ven sin tocar el mapa
+        → 20 paradas que no son de la R2 ida (p. ej. Parada 3: PEDREGOSO-CIRÓN)
+  FALLA [pc] R1b Pedregoso → Loma Alta, R11 en vuelta: se dibujan las paradas de la vuelta de la R11 y la ficha de tu parada dice Vuelta
+        → paradas dibujadas 0 (vuelta con punto: 36); ajenas: 0
+  FALLA [pc] R2 Galerías + R2: el nombre de tu parada es el mismo en la tarjeta, la indicación 1, la etiqueta del mapa y la ficha
+        → la indicación 1 no dice «Av. Lomas del Pedregoso-Pedregoso»: {"tarjeta":"Av. Lomas del Pedregoso-Pedregoso","indicacion":"1\nDesde Pedregoso camina 260 m a tu parada · ≈ 3 min ESTIMADO","etiqueta":"Tu parada","ficha":"CALLE CUARZO-PEDREGOSO"}
+  FALLA [pc] R3a Calcula: el botón con icono borra destino, ruta, tu parada, Bájate y Destino del mapa; la salida se queda
+        → después de borrar quedan 0 etiquetas, 21 paradas y 2 trazos
+  FALLA [pc] R3b Rutas: después de Galerías + R2, al elegir la R1 en Rutas no hay Bájate ni Destino (ni tu parada)
+        → en Rutas con la R1 quedan etiquetas de la consulta: Destino | Tu parada | Bájate
+  FALLA [pc] R3c Rutas: junto a la ruta elegida hay un botón con icono que la quita del mapa y regresa a las tarjetas; «Cambiar ruta» se queda
+        → no hay botón con icono junto a la ruta elegida
+  FALLA [pc] R4 «Ver en el mapa»: la pestaña sigue en Calcula y Bájate se ve; en teléfono la barra de abajo regresa a las indicaciones
+        → la pestaña activa ya no es Calcula
+  FALLA [pc] R5a Galerías + R2 en Calcula: tu parada y Bájate dicen el nombre y su papel; 0 traslapes
+        → la etiqueta de tu parada no dice «Av. Lomas del Pedregoso-Pedregoso»: Tu parada
+  FALLA [pc] R5b Pedregoso → Centro + R1 en Calcula: 0 traslapes; la ficha de tu parada da el mismo próximo camión (lección 3)
+        → tocar tu parada en el mapa no abre su ficha
+  FALLA [pc] R5c R1 ida en Rutas (después de una consulta): 0 traslapes de etiquetas con paradas
+        → 4 traslapes: «Tu parada» tapa Parada 3: PEDREGOSO-CIRÓN; «Tu parada» tapa Parada 4: PEDREGOSO-CUARZO; «Bájate» tapa Parada 26: CALLE FRANCISCO JAVIER MINA-EMILIANO CARRANZA
+  FALLA [pc] R8a Galerías: las rutas de tu parada se ven sin tocar «Tu parada»
+        → no se ve ninguna ruta sin tocar «Tu parada»
+  FALLA [pc] R8b Galerías + R2: en computadora las 4 indicaciones y la tarjeta de la R2 completas sin desplazar; en teléfono primero las indicaciones
+        → la tarjeta de la R2 (opción elegida) no está completa a la vista
+  FALLA [pc] R9 las tarjetas de Calcula usan el mismo componente y estilo base que las de Rutas, en grupos de 3, con «te deja a N m» y la recomendada
+        → la R2 de Calcula no es la tarjeta de Rutas: «calc-ruta»
+  FALLA [320] R1 viniendo de la R1 en Rutas, Galerías + R2: el trazo es el de la R2, nada de la R1, y tu parada, Bájate y Destino se ven sin tocar el mapa
+        → 20 paradas que no son de la R2 ida (p. ej. Parada 3: PEDREGOSO-CIRÓN)
+  FALLA [320] R1b Pedregoso → Loma Alta, R11 en vuelta: se dibujan las paradas de la vuelta de la R11 y la ficha de tu parada dice Vuelta
+        → paradas dibujadas 0 (vuelta con punto: 36); ajenas: 0
+  FALLA [320] R2 Galerías + R2: el nombre de tu parada es el mismo en la tarjeta, la indicación 1, la etiqueta del mapa y la ficha
+        → la indicación 1 no dice «Av. Lomas del Pedregoso-Pedregoso»: {"tarjeta":"Av. Lomas del Pedregoso-Pedregoso","indicacion":"1\nDesde Pedregoso camina 260 m a tu parada · ≈ 3 min ESTIMADO","etiqueta":"Tu parada","ficha":"CALLE CUARZO-PEDREGOSO"}
+  FALLA [320] R3a Calcula: el botón con icono borra destino, ruta, tu parada, Bájate y Destino del mapa; la salida se queda
+        → después de borrar quedan 0 etiquetas, 21 paradas y 2 trazos
+  FALLA [320] R3b Rutas: después de Galerías + R2, al elegir la R1 en Rutas no hay Bájate ni Destino (ni tu parada)
+        → en Rutas con la R1 quedan etiquetas de la consulta: Destino | Tu parada | Bájate
+  FALLA [320] R3c Rutas: junto a la ruta elegida hay un botón con icono que la quita del mapa y regresa a las tarjetas; «Cambiar ruta» se queda
+        → no hay botón con icono junto a la ruta elegida
+  FALLA [320] R4 «Ver en el mapa»: la pestaña sigue en Calcula y Bájate se ve; en teléfono la barra de abajo regresa a las indicaciones
+        → la pestaña activa ya no es Calcula
+  FALLA [320] R5a Galerías + R2 en Calcula: tu parada y Bájate dicen el nombre y su papel; 0 traslapes
+        → la etiqueta de tu parada no dice «Av. Lomas del Pedregoso-Pedregoso»: Tu parada
+  FALLA [320] R5b Pedregoso → Centro + R1 en Calcula: 0 traslapes; la ficha de tu parada da el mismo próximo camión (lección 3)
+        → tocar tu parada en el mapa no abre su ficha
+  FALLA [320] R5c R1 ida en Rutas (después de una consulta): 0 traslapes de etiquetas con paradas
+        → 5 traslapes: «Destino» tapa Parada 24: INDEPENDENCIA-VICENTE RIVAPALACIO; «Destino» tapa Parada 25: AV. BENITO JUÁREZ ORIENTE-GENERAL VICENTE GUERRERO; «Tu parada» tapa Parada 4: PEDREGOSO-CUARZO
+  FALLA [320] R8a Galerías: las rutas de tu parada se ven sin tocar «Tu parada»
+        → no se ve ninguna ruta sin tocar «Tu parada»
+  FALLA [320] R8b Galerías + R2: en computadora las 4 indicaciones y la tarjeta de la R2 completas sin desplazar; en teléfono primero las indicaciones
+        → en teléfono las indicaciones no van antes que las opciones
+  FALLA [320] R9 las tarjetas de Calcula usan el mismo componente y estilo base que las de Rutas, en grupos de 3, con «te deja a N m» y la recomendada
+        → la R2 de Calcula no es la tarjeta de Rutas: «calc-ruta»
+
+Resultado: 0 de 39 pasan · 39 fallan
+código de salida de probar-a: 1

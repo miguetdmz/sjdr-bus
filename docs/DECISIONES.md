@@ -2952,3 +2952,7 @@ Miguel).
 - **Elección de Miguel (2 dic, 11:45 pm): «ALTA y MEDIA».** Entran a la maqueta de v0.10 los renglones 1 a 15 de
   `docs/evidencia/d84/tabla-hallazgos.md` (3 ALTA y 12 MEDIA). Los 6 BAJA (16 a 21) quedan fuera por ahora. Siguiente: maqueta en
   `docs/maquetas/d84/` con capturas a 390 y 1280 px (D-54); nada se construye en `web/` sin su sí.
+- **Maqueta lista (3 dic, 4:36 am), sin construir:** `docs/maquetas/d84/` (parte A Calcula, parte B Rutas), entrega en
+  `docs/maquetas/d84/ENTREGA.md`. Los 15 criterios de `ESPEC.md` pasan (A 39 de 39, B 31 de 31, Mac y Linux; contra v0.9, 0). Pruebas
+  existentes 257 de 298: las 41 que fallan esperan lo que se pidió cambiar (renglones 4 y 13); ninguna se tocó. **Pendiente: sí de
+  Miguel y sus respuestas a las preguntas 1 a 15** (`diferencias.md`).
