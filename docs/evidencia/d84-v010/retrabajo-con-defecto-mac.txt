@@ -1,0 +1,199 @@
+# Retrabajo H-1, H-4, H-5 · pruebas nuevas CON el defecto puesto (código antes del arreglo) · Mac
+# Thu Dec  3 16:24:18 CST 2026
+# compilación: npm run build → código 0 (lección 17)
+
+Running 9 tests using 1 worker
+
+  ✘  1 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › H1 (renglón 3 y respuesta 6) salida «Tu ubicación» + Galerías, luego la R1 en Rutas: tocar «mi ubicación» no quita la R1 ni pone marcas de la consulta; al volver a Calcula la consulta sigue (17.9s)
+  ✘  2 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › H4 (respuesta de Miguel a H-4) Galerías sin ruta elegida: la indicación 2 dice «Ahí o muy cerca puedes tomar: …» (11.9s)
+  ✘  3 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › H5 (renglón 13 y respuesta 13) R24 con la lista abierta: cambiar de sentido la deja abierta; «Cambiar ruta» y la misma R24 otra vez la dejan plegada (14.8s)
+  ✘  4 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › H1 (renglón 3 y respuesta 6) salida «Tu ubicación» + Galerías, luego la R1 en Rutas: tocar «mi ubicación» no quita la R1 ni pone marcas de la consulta; al volver a Calcula la consulta sigue (14.0s)
+  ✘  5 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › H4 (respuesta de Miguel a H-4) Galerías sin ruta elegida: la indicación 2 dice «Ahí o muy cerca puedes tomar: …» (9.5s)
+  ✘  6 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › H5 (renglón 13 y respuesta 13) R24 con la lista abierta: cambiar de sentido la deja abierta; «Cambiar ruta» y la misma R24 otra vez la dejan plegada (12.1s)
+  ✘  7 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › H1 (renglón 3 y respuesta 6) salida «Tu ubicación» + Galerías, luego la R1 en Rutas: tocar «mi ubicación» no quita la R1 ni pone marcas de la consulta; al volver a Calcula la consulta sigue (14.6s)
+  ✘  8 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › H4 (respuesta de Miguel a H-4) Galerías sin ruta elegida: la indicación 2 dice «Ahí o muy cerca puedes tomar: …» (9.6s)
+  ✘  9 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › H5 (renglón 13 y respuesta 13) R24 con la lista abierta: cambiar de sentido la deja abierta; «Cambiar ruta» y la misma R24 otra vez la dejan plegada (12.0s)
+
+
+  1) pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › H1 (renglón 3 y respuesta 6) salida «Tu ubicación» + Galerías, luego la R1 en Rutas: tocar «mi ubicación» no quita la R1 ni pone marcas de la consulta; al volver a Calcula la consulta sigue 
+
+    Error: tocar «mi ubicación» quitó la R1 del mapa: quedan 0 de 21 paradas de la R1 y 0 ajenas
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at H1 (renglón 3 y respuesta 6) salida «Tu ubicación» + Galerías, luego la R1 en Rutas: tocar «mi ubicación» no quita la R1 ni pone marcas de la consulta; al volver a Calcula la consulta sigue (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:1133:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-iphone.spec.mjs:14:7
+
+    Error Context: test-results/d84-iphone-d84-·-iPhone-13-072dc-a-Calcula-la-consulta-sigue/error-context.md
+
+  2) pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › H4 (respuesta de Miguel a H-4) Galerías sin ruta elegida: la indicación 2 dice «Ahí o muy cerca puedes tomar: …» 
+
+    Error: la indicación 2 no dice «Ahí o muy cerca puedes tomar: …»: «2 Ahí puedes tomar: R2»
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at H4 (respuesta de Miguel a H-4) Galerías sin ruta elegida: la indicación 2 dice «Ahí o muy cerca puedes tomar: …» (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:1153:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-iphone.spec.mjs:14:7
+
+    Error Context: test-results/d84-iphone-d84-·-iPhone-13-b4179-o-muy-cerca-puedes-tomar-…»/error-context.md
+
+  3) pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › H5 (renglón 13 y respuesta 13) R24 con la lista abierta: cambiar de sentido la deja abierta; «Cambiar ruta» y la misma R24 otra vez la dejan plegada 
+
+    Error: al volver a elegir la misma ruta la lista de paradas quedó abierta (renglón 13: nace plegada)
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at H5 (renglón 13 y respuesta 13) R24 con la lista abierta: cambiar de sentido la deja abierta; «Cambiar ruta» y la misma R24 otra vez la dejan plegada (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:1163:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-iphone.spec.mjs:14:7
+
+    Error Context: test-results/d84-iphone-d84-·-iPhone-13-d0981-4-otra-vez-la-dejan-plegada/error-context.md
+
+  4) pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › H1 (renglón 3 y respuesta 6) salida «Tu ubicación» + Galerías, luego la R1 en Rutas: tocar «mi ubicación» no quita la R1 ni pone marcas de la consulta; al volver a Calcula la consulta sigue 
+
+    Error: tocar «mi ubicación» quitó la R1 del mapa: quedan 0 de 21 paradas de la R1 y 0 ajenas
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at H1 (renglón 3 y respuesta 6) salida «Tu ubicación» + Galerías, luego la R1 en Rutas: tocar «mi ubicación» no quita la R1 ni pone marcas de la consulta; al volver a Calcula la consulta sigue (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:1133:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-computadora-1280-418c2-a-Calcula-la-consulta-sigue/error-context.md
+
+  5) pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › H4 (respuesta de Miguel a H-4) Galerías sin ruta elegida: la indicación 2 dice «Ahí o muy cerca puedes tomar: …» 
+
+    Error: la indicación 2 no dice «Ahí o muy cerca puedes tomar: …»: «2 Ahí puedes tomar: R2»
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at H4 (respuesta de Miguel a H-4) Galerías sin ruta elegida: la indicación 2 dice «Ahí o muy cerca puedes tomar: …» (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:1153:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-computadora-1280-4714b-o-muy-cerca-puedes-tomar-…»/error-context.md
+
+  6) pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › H5 (renglón 13 y respuesta 13) R24 con la lista abierta: cambiar de sentido la deja abierta; «Cambiar ruta» y la misma R24 otra vez la dejan plegada 
+
+    Error: al volver a elegir la misma ruta la lista de paradas quedó abierta (renglón 13: nace plegada)
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at H5 (renglón 13 y respuesta 13) R24 con la lista abierta: cambiar de sentido la deja abierta; «Cambiar ruta» y la misma R24 otra vez la dejan plegada (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:1163:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-computadora-1280-84204-4-otra-vez-la-dejan-plegada/error-context.md
+
+  7) pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › H1 (renglón 3 y respuesta 6) salida «Tu ubicación» + Galerías, luego la R1 en Rutas: tocar «mi ubicación» no quita la R1 ni pone marcas de la consulta; al volver a Calcula la consulta sigue 
+
+    Error: tocar «mi ubicación» quitó la R1 del mapa: quedan 0 de 21 paradas de la R1 y 0 ajenas
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at H1 (renglón 3 y respuesta 6) salida «Tu ubicación» + Galerías, luego la R1 en Rutas: tocar «mi ubicación» no quita la R1 ni pone marcas de la consulta; al volver a Calcula la consulta sigue (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:1133:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-teléfono-320-×-6-956e2-a-Calcula-la-consulta-sigue/error-context.md
+
+  8) pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › H4 (respuesta de Miguel a H-4) Galerías sin ruta elegida: la indicación 2 dice «Ahí o muy cerca puedes tomar: …» 
+
+    Error: la indicación 2 no dice «Ahí o muy cerca puedes tomar: …»: «2 Ahí puedes tomar: R2»
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at H4 (respuesta de Miguel a H-4) Galerías sin ruta elegida: la indicación 2 dice «Ahí o muy cerca puedes tomar: …» (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:1153:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-teléfono-320-×-6-88280-o-muy-cerca-puedes-tomar-…»/error-context.md
+
+  9) pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › H5 (renglón 13 y respuesta 13) R24 con la lista abierta: cambiar de sentido la deja abierta; «Cambiar ruta» y la misma R24 otra vez la dejan plegada 
+
+    Error: al volver a elegir la misma ruta la lista de paradas quedó abierta (renglón 13: nace plegada)
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at H5 (renglón 13 y respuesta 13) R24 con la lista abierta: cambiar de sentido la deja abierta; «Cambiar ruta» y la misma R24 otra vez la dejan plegada (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:1163:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-teléfono-320-×-6-f76ab-4-otra-vez-la-dejan-plegada/error-context.md
+
+  9 failed
+    pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › H1 (renglón 3 y respuesta 6) salida «Tu ubicación» + Galerías, luego la R1 en Rutas: tocar «mi ubicación» no quita la R1 ni pone marcas de la consulta; al volver a Calcula la consulta sigue 
+    pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › H4 (respuesta de Miguel a H-4) Galerías sin ruta elegida: la indicación 2 dice «Ahí o muy cerca puedes tomar: …» 
+    pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › H5 (renglón 13 y respuesta 13) R24 con la lista abierta: cambiar de sentido la deja abierta; «Cambiar ruta» y la misma R24 otra vez la dejan plegada 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › H1 (renglón 3 y respuesta 6) salida «Tu ubicación» + Galerías, luego la R1 en Rutas: tocar «mi ubicación» no quita la R1 ni pone marcas de la consulta; al volver a Calcula la consulta sigue 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › H4 (respuesta de Miguel a H-4) Galerías sin ruta elegida: la indicación 2 dice «Ahí o muy cerca puedes tomar: …» 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › H5 (renglón 13 y respuesta 13) R24 con la lista abierta: cambiar de sentido la deja abierta; «Cambiar ruta» y la misma R24 otra vez la dejan plegada 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › H1 (renglón 3 y respuesta 6) salida «Tu ubicación» + Galerías, luego la R1 en Rutas: tocar «mi ubicación» no quita la R1 ni pone marcas de la consulta; al volver a Calcula la consulta sigue 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › H4 (respuesta de Miguel a H-4) Galerías sin ruta elegida: la indicación 2 dice «Ahí o muy cerca puedes tomar: …» 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › H5 (renglón 13 y respuesta 13) R24 con la lista abierta: cambiar de sentido la deja abierta; «Cambiar ruta» y la misma R24 otra vez la dejan plegada 
+exit=1

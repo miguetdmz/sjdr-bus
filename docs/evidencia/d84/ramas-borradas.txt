@@ -1,0 +1,14 @@
+# Ramas locales borradas con el sí de Miguel (D-84, fase 1). Para recuperar una: git branch <nombre> <hash>
+Wed Dec  2 23:15:15 CST 2026
+archivo-main b2cab09e7f7fd5458b0f8aec986cc4eb07032eea
+b3/d66-campo f8cb0ad97a437b84af0ba232df715105bab6dbc2
+b3/r03-cruces b8b954a0ef9d65d95dd503adc332ccbbec50914b
+b3/r03-paradas-oficiales 6d96553b2bc6bb30bea39d3491af82d0d19f6661
+cierre/2026-11-17 bddb0fc850ac782378f05afe245471dae89a2254
+cierre/2026-11-18 97f3691340b8a818372d36f9257061ddde4050e7
+cierre/2026-11-19 0d8f9ddac527f949c4e6c0a982e3e779bb036fd8
+cierre/2026-11-19-b 7de0bac68728ecb5890bf5e5a5467b0cf7e56da5
+cierre/2026-11-19-c d95ce6769e630d1e95c325374fe89ac8e1f9d16a
+cierre/2026-11-19-dia e9ca35e49e0d6a127a44f6950b56efe6bacf4dee
+cierre/2026-11-19-r 720586f9c2e369ac88480e9c70aa51e86c0d18f3
+noche/2026-11-19 e689cc784881e44f545954e8dc530a96f36a3670

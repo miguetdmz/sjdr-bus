@@ -9,6 +9,10 @@ import type { Config, Valor } from './config';
 import { sentidoDe, type DatosTrazos, type NombreSentidoDatos, type ParadaTrazo, type SentidoTrazo } from './trazos';
 import { ICONO_BUS_CHICO, ICONO_PARADAS_DETALLE, ICONO_RELOJ } from './iconos';
 
+// D-84 renglón 14: el aviso de datos de las paradas (antes, suelto al fondo del detalle). Lo usan el detalle (tras ESTIMADO) y
+// «¿Qué lo mueve?» (ficha-est.ts).
+export const AVISO_PARADAS = 'Paradas oficiales por sentido; el punto en el mapa es ESTIMADO (OpenStreetMap). Las de círculo hueco gris (sin punto) no se dibujan.';
+
 export interface EntradaRuta {
   route_id: string;
   tipo: 'urbana' | 'intermunicipal';
@@ -48,6 +52,121 @@ const ESTADO_CLASE = { UBICADO: 'ubicado', APROXIMADO: 'aprox', 'SIN PUNTO': 'si
 const ESTADO_TXT = { UBICADO: 'en el mapa', APROXIMADO: 'ubicación aproximada', 'SIN PUNTO': 'sin punto en el mapa' } as const;
 const conValor = <T>(v: Valor<T> | undefined): v is Valor<T> & { valor: T } => !!v && v.tipo !== 'POR CAPTURAR' && v.valor != null;
 
+// D-84: el icono de parada sale de aquí para Rutas y para Calcula (el mismo dibujo en los dos, lección 3). `extra` agrega clases
+// (Calcula: «sube», «baja», «tenue»).
+// D-84 renglón 6: cada parada es el pin de la app (círculo levantado con el camión de frente, D-53) con el número chiquito dentro.
+// La caja de toque sigue de 44 × 44 centrada en el punto de la parada (como v0.9); la cabeza del pin queda arriba y una guía de
+// puntitos baja a la punta, que es el punto exacto. Alejado (zoom < 16 desde la respuesta 9; clase .zoom-lejos del mapa) el pin es más chico y sin
+// número (salvo inicio, fin, la elegida y las de tu viaje, que ya lo llevaban en v0.9).
+// D-84 renglón 15: `k` abre en abanico las paradas que comparten (casi) el mismo punto: la punta sigue en su punto real y solo la
+// cabeza se aparta a un lado, para que ninguna quede debajo de otra al acercar (si tiene punto, se ve).
+const BUS_PIN =
+  '<svg class="pin84-bus" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="2.5" width="15" height="15" rx="3" fill="currentColor"/>' +
+  '<rect class="v" x="6.5" y="4.6" width="11" height="5.6" rx="1"/><circle class="v" cx="8.3" cy="13.8" r="1.2"/><circle class="v" cx="15.7" cy="13.8" r="1.2"/>' +
+  '<rect x="6" y="17.5" width="3" height="3" rx=".7" fill="currentColor"/><rect x="15" y="17.5" width="3" height="3" rx=".7" fill="currentColor"/></svg>';
+export const ABANICO_PX = 32; // separación entre cabezas encimadas (acercado): 30 px de cabeza + 2 de aire
+export function iconoParada(p: ParadaTrazo, n: number, extra = '', k = 0): L.DivIcon {
+  const extremo = p.orden === 1 ? ' inicio' : p.orden === n ? ' fin' : '';
+  const dx = k * ABANICO_PX;
+  const guia =
+    `<svg class="pin84-guia" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">` +
+    `<line class="g-c" x1="22" y1="22" x2="${22 + dx}" y2="14"/><line class="g-l" x1="22" y1="22" x2="22" y2="18"/><circle cx="22" cy="22" r="2.3"/>` +
+    `<circle class="toque" cx="22" cy="22" r="8"/></svg>`;
+  const html = `<i class="pin84" style="--k:${k}">${BUS_PIN}<b>${p.orden}</b></i>${guia}`;
+  return L.divIcon({ className: `parada-num${extremo}${extra}${k ? ' abanico' : ''}`, html, iconSize: [44, 44], iconAnchor: [22, 22] });
+}
+// Grupos de paradas a 20 m o menos (encadenados): en cada grupo, la cabeza de cada una va a un lado (k = −0.5, +0.5; −1, 0, +1…).
+export const MISMO_PUNTO_M = 20;
+export function abanico(paradas: { orden: number; lat: number | null; lon: number | null }[]): Map<number, number> {
+  const con = paradas.filter((p): p is { orden: number; lat: number; lon: number } => p.lat != null && p.lon != null);
+  const grupo = new Map<number, number>();
+  const raiz = (i: number): number => (grupo.get(i) === i || grupo.get(i) == null ? i : raiz(grupo.get(i)!));
+  con.forEach((_, i) => grupo.set(i, i));
+  for (let i = 0; i < con.length; i++)
+    for (let j = i + 1; j < con.length; j++)
+      if (metros([con[i].lat, con[i].lon], con[j]) <= MISMO_PUNTO_M) grupo.set(raiz(j), raiz(i));
+  const miembros = new Map<number, number[]>();
+  con.forEach((p, i) => miembros.set(raiz(i), [...(miembros.get(raiz(i)) ?? []), p.orden]));
+  const k = new Map<number, number>();
+  for (const lista of miembros.values()) {
+    if (lista.length < 2) continue;
+    lista.sort((a, b) => a - b).forEach((o, i) => k.set(o, i - (lista.length - 1) / 2));
+  }
+  return k;
+}
+// Inicio y fin van encima de sus vecinas (la «1» de la ida de la R24 quedaba debajo de la 14, a 7 m); la elegida, encima de todo (CSS).
+const capaDe = (p: ParadaTrazo, n: number, base: number): number => (p.orden === 1 || p.orden === n ? base + 150 : base);
+
+// D-84 renglón 1: el viaje de Calcula. Se dibuja el sentido que se toma con sus paradas; el tramo que recorres (de tu parada a la
+// bajada) resaltado y el resto del sentido tenue (para ver qué otras paradas quedan cerca del destino). Siempre PUNTEADO (regla 8).
+const rad = Math.PI / 180;
+const metros = (a: [number, number], b: { lat: number; lon: number }): number => {
+  const x = (b.lon - a[1]) * rad * Math.cos(((a[0] + b.lat) / 2) * rad);
+  const y = (b.lat - a[0]) * rad;
+  return Math.sqrt(x * x + y * y) * 6371000;
+};
+// Índice del trazo más cercano a cada parada, en orden y sin regresar (la ruta puede pasar dos veces cerca del mismo punto):
+// se cobra un poco por avanzar (5 cm por metro de trazo) para que gane el paso que toca y no uno de más adelante.
+function indicesEnTrazo(trazo: [number, number][], paradas: { orden: number; lat: number; lon: number }[]): Map<number, number> {
+  const largo: number[] = [0];
+  for (let k = 1; k < trazo.length; k++) largo.push(largo[k - 1] + metros(trazo[k - 1], { lat: trazo[k][0], lon: trazo[k][1] }));
+  const r = new Map<number, number>();
+  let desde = 0;
+  for (const p of paradas) {
+    let mejor = desde;
+    let costo = Infinity;
+    for (let k = desde; k < trazo.length; k++) {
+      const c = metros(trazo[k], p) + 0.05 * (largo[k] - largo[desde]);
+      if (c < costo) {
+        costo = c;
+        mejor = k;
+      }
+    }
+    r.set(p.orden, mejor);
+    desde = mejor;
+  }
+  return r;
+}
+
+export interface Viaje {
+  marcadores: Map<number, L.Marker>;
+  limites: [number, number][];
+}
+export function dibujarViaje(capa: L.LayerGroup, s: SentidoTrazo, desde: number, hasta: number, alParada?: (orden: number) => void): Viaje {
+  const marcadores = new Map<number, L.Marker>();
+  const limites: [number, number][] = [];
+  const conPunto = s.paradas.filter((p): p is ParadaTrazo & { lat: number; lon: number } => p.lat != null && p.lon != null);
+  if (s.estado === 'con trazo' && s.trazo && s.trazo.length > 1) {
+    const idx = indicesEnTrazo(s.trazo, conPunto);
+    const i = idx.get(desde) ?? 0;
+    const j = Math.max(i, idx.get(hasta) ?? s.trazo.length - 1);
+    const linea = (puntos: [number, number][], tenue: boolean) => {
+      L.polyline(puntos, { color: '#ffffff', weight: tenue ? 7 : 10, opacity: tenue ? 0.6 : 1, dashArray: '10 9', lineCap: 'butt', interactive: false, className: `trazo-borde ${tenue ? 'viaje-tenue' : 'viaje-tramo'}` }).addTo(capa);
+      L.polyline(puntos, { color: '#0d7a72', weight: tenue ? 4 : 6, opacity: tenue ? 0.38 : 1, dashArray: '10 9', lineCap: 'butt', interactive: false, className: `trazo-punteado ${tenue ? 'viaje-tenue' : 'viaje-tramo'}` }).addTo(capa);
+    };
+    linea(s.trazo, true);
+    linea(s.trazo.slice(i, j + 1), false);
+    s.trazo.forEach((p) => limites.push(p));
+  }
+  const n = s.paradas.length;
+  const ab = abanico(conPunto);
+  for (const p of conPunto) {
+    const papel = p.orden === desde ? ' sube' : p.orden === hasta ? ' baja' : p.orden < desde || p.orden > hasta ? ' tenue' : ' en-tramo';
+    const m = L.marker([p.lat, p.lon], {
+      icon: iconoParada(p, n, papel, ab.get(p.orden) ?? 0),
+      keyboard: true,
+      zIndexOffset: papel === ' sube' || papel === ' baja' ? 600 : capaDe(p, n, 400),
+      title: `Parada ${p.orden}: ${p.nombre}`,
+      alt: `Parada ${p.orden}: ${p.nombre}`,
+    });
+    m.on('click', () => alParada?.(p.orden));
+    m.addTo(capa);
+    marcadores.set(p.orden, m);
+    if (s.estado !== 'con trazo') limites.push([p.lat, p.lon]);
+  }
+  return { marcadores, limites };
+}
+
 interface Montaje {
   mapa: L.Map;
   config: Config;
@@ -62,13 +181,11 @@ export function montarRutas({ mapa, config, trazos, alParada }: Montaje) {
   let actual: { route_id: string; key: NombreSentidoDatos; datos: SentidoTrazo | null } | null = null;
   let paradasVisibles = true;
   let trazoAbierto = false; // «¿Cómo obtenemos el trazo?»: se cierra al cambiar de ruta o sentido
+  // D-84 renglón 13: la lista de paradas nace plegada al elegir una ruta (también si vuelves a elegir la misma: retrabajo H-5, la
+  // pliega plegarLista() desde elegirRuta); si la abres, se queda abierta al cambiar de sentido (respuesta 13).
+  let listaAbierta = false;
 
   const sentido = (route_id: string, key: NombreSentidoDatos) => sentidoDe(trazos(), route_id, key);
-
-  function iconoParada(p: ParadaTrazo, n: number): L.DivIcon {
-    const extremo = p.orden === 1 ? ' inicio' : p.orden === n ? ' fin' : '';
-    return L.divIcon({ className: `parada-num${extremo}`, html: `<span>${p.orden}</span>`, iconSize: [44, 44], iconAnchor: [22, 22] });
-  }
 
   function limpiar(): void {
     capaTrazo.clearLayers();
@@ -92,12 +209,13 @@ export function montarRutas({ mapa, config, trazos, alParada }: Montaje) {
       d.trazo.forEach((p) => limites.push(p));
     }
     const n = d.paradas.length;
+    const ab = abanico(d.paradas);
     for (const p of d.paradas) {
       if (p.lat == null || p.lon == null) continue;
       const m = L.marker([p.lat, p.lon], {
-        icon: iconoParada(p, n),
+        icon: iconoParada(p, n, '', ab.get(p.orden) ?? 0),
         keyboard: true,
-        zIndexOffset: 400,
+        zIndexOffset: capaDe(p, n, 400),
         title: `Parada ${p.orden}: ${p.nombre}`,
         alt: `Parada ${p.orden}: ${p.nombre}`,
       });
@@ -137,7 +255,8 @@ export function montarRutas({ mapa, config, trazos, alParada }: Montaje) {
     const d = sentido(entrada.route_id, key);
     const fila1 = el('div', 'fila-doble');
     fila1.append(filaDetalle('fila-tipo', 'Tipo', [el('span', 'chip-tipo', TIPOS[entrada.tipo])]));
-    if (d) fila1.append(filaDetalle('fila-paradas', 'Paradas', [icono(ICONO_PARADAS_DETALLE), el('span', 'valor', String(d.paradas.length)), ' paradas']));
+    // D-84 renglón 15: junto al número de paradas, cuántas están en el mapa (las que tienen punto: las mismas que se dibujan).
+    if (d) fila1.append(filaDetalle('fila-paradas', 'Paradas', [icono(ICONO_PARADAS_DETALLE), el('span', 'valor', String(d.paradas.length)), ' paradas', el('span', 'en-mapa84', `· ${d.paradas.filter((p) => p.lat != null && p.lon != null).length} en el mapa`)]));
     lista.append(fila1);
 
     const c = config[entrada.route_id];
@@ -225,22 +344,80 @@ export function montarRutas({ mapa, config, trazos, alParada }: Montaje) {
       li.append(b);
       ol.append(li);
     }
-    cont.append(ol);
     const ley = el('p', 'lp-leyenda');
     for (const [clase, txt2] of [['ubicado', 'En el mapa'], ['aprox', 'Aproximado'], ['sinpunto', 'Sin punto']]) {
       const it = el('span', 'lp-ley-item');
       it.append(el('span', `pf-nodo ${clase}`), txt2);
       ley.append(it);
     }
-    cont.append(ley);
+    // D-84 renglón 13: la lista (con su leyenda) va plegada bajo «Paradas (N)» con flecha; un toque la abre y otro la cierra.
+    const caja = el('div', 'lista84');
+    caja.id = 'lista-paradas';
+    caja.hidden = !listaAbierta;
+    caja.append(ol, ley);
+    const bl = el('button', 'lista84-boton');
+    bl.type = 'button';
+    bl.setAttribute('aria-controls', 'lista-paradas');
+    bl.setAttribute('aria-expanded', String(listaAbierta));
+    bl.append(el('span', undefined, `Paradas (${n})`));
+    bl.insertAdjacentHTML('beforeend', '<svg class="lista84-flecha" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>');
+    bl.addEventListener('click', () => {
+      listaAbierta = !listaAbierta;
+      caja.hidden = !listaAbierta;
+      bl.setAttribute('aria-expanded', String(listaAbierta));
+    });
+    cont.append(bl, caja);
     cont.append(pie(d));
   }
 
+  // D-84 renglón 14: el aviso de datos ya no va suelto al fondo: pasa a «¿Qué lo mueve?» (ficha-est.ts). Aquí se queda la etiqueta
+  // ESTIMADO a la vista; su detalle aparece al pasar el cursor (computadora) o al tocarla (teléfono). La leyenda general «datos en
+  // proceso de validación» del pie de la app sigue igual (D-52).
   function pie(d: SentidoTrazo | null): HTMLElement {
     const p = el('div', 'detalle-pie');
-    p.append(el('span', 'etiqueta', 'ESTIMADO'));
-    p.append(el('p', 'detalle-aviso', 'Datos en proceso de validación'));
-    if (d) p.append(el('p', 'detalle-aviso', 'Paradas oficiales por sentido; el punto en el mapa es ESTIMADO (OpenStreetMap). Las de círculo hueco gris (sin punto) no se dibujan.'));
+    const b = el('button', 'etiqueta est84', 'ESTIMADO');
+    b.type = 'button';
+    b.setAttribute('aria-expanded', 'false');
+    b.setAttribute('aria-controls', 'est84-detalle');
+    const det = el('span', 'est84-detalle');
+    det.id = 'est84-detalle';
+    det.setAttribute('role', 'note');
+    det.hidden = true;
+    det.append(el('b', undefined, 'Datos en proceso de validación'));
+    if (d) det.append(el('span', undefined, AVISO_PARADAS));
+    let fijo = false;
+    let encima = false;
+    const ver = () => {
+      det.hidden = !(fijo || encima);
+      b.setAttribute('aria-expanded', String(!det.hidden));
+    };
+    // Tocar fija o quita el detalle; si ya se ve por el cursor, el clic lo deja fijo.
+    b.addEventListener('click', () => {
+      fijo = encima && !fijo ? true : !fijo;
+      ver();
+    });
+    b.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse') {
+        encima = true;
+        ver();
+      }
+    });
+    b.addEventListener('pointerleave', (e) => {
+      if (e.pointerType === 'mouse') {
+        encima = false;
+        ver();
+      }
+    });
+    b.addEventListener('focus', () => {
+      if (!b.matches(':focus-visible')) return; // con teclado (Tab) se ve como con el cursor; un toque no cuenta como «encima»
+      encima = true;
+      ver();
+    });
+    b.addEventListener('blur', () => {
+      encima = false;
+      ver();
+    });
+    p.append(b, det);
     return p;
   }
 
@@ -252,6 +429,9 @@ export function montarRutas({ mapa, config, trazos, alParada }: Montaje) {
     alternarParadas,
     puntoParada,
     pintarDetalle,
+    plegarLista: () => {
+      listaAbierta = false;
+    },
     actual: () => actual,
     paradasVisibles: () => paradasVisibles,
   };

@@ -1,0 +1,1851 @@
+compilación de v0.9 OK (código 0), index.html 0d77d51e1032
+
+Running 87 tests using 2 workers
+
+  ✘   2 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R1 viniendo de la R1 en Rutas, Galerías + R2: el trazo es el de la R2, nada de la R1, y tu parada, Bájate y Destino se ven sin tocar el mapa (16.0s)
+  ✘   1 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R1 viniendo de la R1 en Rutas, Galerías + R2: el trazo es el de la R2, nada de la R1, y tu parada, Bájate y Destino se ven sin tocar el mapa (18.9s)
+  ✘   3 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R1b Pedregoso → Loma Alta, R11 en vuelta: se dibujan las paradas de la vuelta de la R11 y la ficha de tu parada dice Vuelta (11.0s)
+  ✘   4 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R1b Pedregoso → Loma Alta, R11 en vuelta: se dibujan las paradas de la vuelta de la R11 y la ficha de tu parada dice Vuelta (12.4s)
+  ✘   5 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R2 Galerías + R2: el nombre de tu parada es el mismo en la tarjeta, la indicación 1, la etiqueta del mapa y la ficha (16.3s)
+  ✘   6 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R2 Galerías + R2: el nombre de tu parada es el mismo en la tarjeta, la indicación 1, la etiqueta del mapa y la ficha (18.8s)
+  ✘   7 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R3a Calcula: el botón con icono borra destino, ruta, tu parada, Bájate y Destino del mapa; la salida se queda (17.9s)
+  ✘   8 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R3a Calcula: el botón con icono borra destino, ruta, tu parada, Bájate y Destino del mapa; la salida se queda (21.9s)
+  ✘   9 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R3b Rutas: después de Galerías + R2, al elegir la R1 en Rutas no hay Bájate ni Destino (ni tu parada) (18.9s)
+  ✘  11 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R3c Rutas: junto a la ruta elegida hay un botón con icono que la quita del mapa y regresa a las tarjetas; «Cambiar ruta» se queda (4.9s)
+  ✘  10 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R3b Rutas: después de Galerías + R2, al elegir la R1 en Rutas no hay Bájate ni Destino (ni tu parada) (21.9s)
+  ✘  12 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R4 «Ver en el mapa»: la pestaña sigue en Calcula y Bájate se ve; en teléfono la barra de abajo regresa a las indicaciones (16.2s)
+  ✘  13 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R3c Rutas: junto a la ruta elegida hay un botón con icono que la quita del mapa y regresa a las tarjetas; «Cambiar ruta» se queda (5.7s)
+  ✘  14 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R5a Galerías + R2 en Calcula: tu parada y Bájate dicen el nombre y su papel; 0 traslapes (15.6s)
+  ✘  15 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R4 «Ver en el mapa»: la pestaña sigue en Calcula y Bájate se ve; en teléfono la barra de abajo regresa a las indicaciones (17.9s)
+  ✘  16 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R5b Pedregoso → Centro + R1 en Calcula: 0 traslapes; la ficha de tu parada da el mismo próximo camión (lección 3) (9.8s)
+  ✘  17 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R5a Galerías + R2 en Calcula: tu parada y Bájate dicen el nombre y su papel; 0 traslapes (18.3s)
+  ✘  18 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R5c R1 ida en Rutas (después de una consulta): 0 traslapes de etiquetas con paradas (10.8s)
+  ✘  19 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R5b Pedregoso → Centro + R1 en Calcula: 0 traslapes; la ficha de tu parada da el mismo próximo camión (lección 3) (11.1s)
+  ✘  20 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R8a Galerías: las rutas de tu parada se ven sin tocar «Tu parada» (11.9s)
+  ✘  21 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R5c R1 ida en Rutas (después de una consulta): 0 traslapes de etiquetas con paradas (12.1s)
+  ✘  22 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R8b Galerías + R2: en computadora las 4 indicaciones y la tarjeta de la R2 completas sin desplazar; en teléfono primero las indicaciones (14.3s)
+  ✘  23 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R8a Galerías: las rutas de tu parada se ven sin tocar «Tu parada» (13.9s)
+  ✘  24 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R9 las tarjetas de Calcula usan el mismo componente y estilo base que las de Rutas, en grupos de 3, con «te deja a N m» y la recomendada (12.3s)
+  ✘  26 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R6a R24 ida en Rutas, alejado y acercado: cada parada dibujada es un icono de camión; acercado, todas llevan número (se ve) (11.3s)
+  ✘  25 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R8b Galerías + R2: en computadora las 4 indicaciones y la tarjeta de la R2 completas sin desplazar; en teléfono primero las indicaciones (16.6s)
+  ✘  27 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R6b Calcula, Galerías + R2: cada parada del viaje es el mismo icono de camión (11.7s)
+  ✘  28 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R9 las tarjetas de Calcula usan el mismo componente y estilo base que las de Rutas, en grupos de 3, con «te deja a N m» y la recomendada (13.2s)
+  ✘  29 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R7a R24 vuelta con la lista abierta y el panel bajado hasta el fondo: «Cambiar ruta» está a la vista y se puede tocar (7.2s)
+  ✘  31 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R10a ficha de una parada de la R24: ningún «Dato por capturar…» con letra de más de 14 px, y el detalle de lo que falta sigue (6.5s)
+  ✘  30 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R6a R24 ida en Rutas, alejado y acercado: cada parada dibujada es un icono de camión; acercado, todas llevan número (se ve) (12.6s)
+  ✘  32 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R10b Calcula, Galerías + R2: la tarjeta de la ruta no tiene «Dato por capturar…» con letra de más de 14 px (10.6s)
+  ✘  34 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R11 R24: «¿Qué lo mueve?» no dice «El camión del mapa se mueve» y dice que falta el dato; la R11 (con camión) sigue igual y la R1 (sin camión a esa hora) lo dice (6.3s)
+  ✘  33 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R6b Calcula, Galerías + R2: cada parada del viaje es el mismo icono de camión (12.8s)
+  ✘  35 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R13 recién elegida la R24, la lista de paradas está plegada y dice «Paradas (34)»; un toque la abre y otro la cierra (4.5s)
+  ✘  36 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R7a R24 vuelta con la lista abierta y el panel bajado hasta el fondo: «Cambiar ruta» está a la vista y se puede tocar (7.6s)
+  ✘  37 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R14 R24: el aviso de datos ya no está suelto al fondo del detalle y sí en «¿Qué lo mueve?»; ESTIMADO sigue a la vista con su detalle (7.0s)
+  ✘  38 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R7b (solo teléfono) con la ficha de una parada abierta hay cómo volver al detalle de la ruta, en un toque (7.7s)
+  ✘  40 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R10a ficha de una parada de la R24: ningún «Dato por capturar…» con letra de más de 14 px, y el detalle de lo que falta sigue (7.8s)
+  ✘  39 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R15 R24: junto al número de paradas dice cuántas están en el mapa y cuadra con lo dibujado; el «1» de la ida se ve; la 12 de la vuelta (encimada con la 13) se ve al elegirla (12.4s)
+  ✘  42 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › P1 (respuesta 1) Galerías, antes de elegir ruta: «Tu parada» ya es la parada de la ruta recomendada, con su distancia, y no cambia al elegirla; al elegir otra ruta es la de esa ruta (renglón 2) (7.9s)
+  ✘  41 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R10b Calcula, Galerías + R2: la tarjeta de la ruta no tiene «Dato por capturar…» con letra de más de 14 px (11.3s)
+  ✘  44 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R11 R24: «¿Qué lo mueve?» no dice «El camión del mapa se mueve» y dice que falta el dato; la R11 (con camión) sigue igual y la R1 (sin camión a esa hora) lo dice (7.1s)
+  ✘  43 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › P3 (respuesta 3) Galerías + R2: la etiqueta del destino dice el nombre del lugar y abajo, más chico, «destino»; 0 traslapes (15.6s)
+  ✘  45 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R12 (solo teléfono) recién elegida la R24 hay un control a la vista que lleva al mapa en un toque y deja «R24 · Ver detalle» (5.0s)
+  ✘  47 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R13 recién elegida la R24, la lista de paradas está plegada y dice «Paradas (34)»; un toque la abre y otro la cierra (5.2s)
+  ✘  46 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › P5 (respuesta 5) Galerías + R2 (ida) y Pedregoso → Loma Alta + R11 (vuelta): junto al sentido dice «hacia» y el final de ESE sentido, sin salirse (10.2s)
+  ✘  48 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R14 R24: el aviso de datos ya no está suelto al fondo del detalle y sí en «¿Qué lo mueve?»; ESTIMADO sigue a la vista con su detalle (7.5s)
+  ✘  49 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › P9 (respuesta 9) R24 ida en Rutas: a zoom 15 las paradas van sin número y desde zoom 16 todas lo llevan (zoom medido en la pantalla) (11.2s)
+  ✘  51 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › P15 (respuesta 15) R24 en Rutas: el fondo del detalle dice «Sin tiempo estimado todavía» de titular, como la ficha, y qué dato falta en letra chica (4.8s)
+  ✘  50 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R15 R24: junto al número de paradas dice cuántas están en el mapa y cuadra con lo dibujado; el «1» de la ida se ve; la 12 de la vuelta (encimada con la 13) se ve al elegirla (15.7s)
+  ✘  53 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › P1 (respuesta 1) Galerías, antes de elegir ruta: «Tu parada» ya es la parada de la ruta recomendada, con su distancia, y no cambia al elegirla; al elegir otra ruta es la de esa ruta (renglón 2) (8.7s)
+  ✘  52 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R1 viniendo de la R1 en Rutas, Galerías + R2: el trazo es el de la R2, nada de la R1, y tu parada, Bájate y Destino se ven sin tocar el mapa (17.3s)
+  ✘  55 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R1b Pedregoso → Loma Alta, R11 en vuelta: se dibujan las paradas de la vuelta de la R11 y la ficha de tu parada dice Vuelta (11.5s)
+  ✘  54 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › P3 (respuesta 3) Galerías + R2: la etiqueta del destino dice el nombre del lugar y abajo, más chico, «destino»; 0 traslapes (18.0s)
+  ✘  57 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › P5 (respuesta 5) Galerías + R2 (ida) y Pedregoso → Loma Alta + R11 (vuelta): junto al sentido dice «hacia» y el final de ESE sentido, sin salirse (11.1s)
+  ✘  56 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R2 Galerías + R2: el nombre de tu parada es el mismo en la tarjeta, la indicación 1, la etiqueta del mapa y la ficha (17.2s)
+  ✘  58 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › P9 (respuesta 9) R24 ida en Rutas: a zoom 15 las paradas van sin número y desde zoom 16 todas lo llevan (zoom medido en la pantalla) (12.6s)
+  ✘  59 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R3a Calcula: el botón con icono borra destino, ruta, tu parada, Bájate y Destino del mapa; la salida se queda (20.5s)
+  ✘  60 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › P10 (respuesta 10, solo teléfono) Galerías + R2: la ficha de tu parada abierta desde el mapa lleva «Ver indicaciones», que regresa a Calcula (19.7s)
+  ✘  62 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › P15 (respuesta 15) R24 en Rutas: el fondo del detalle dice «Sin tiempo estimado todavía» de titular, como la ficha, y qué dato falta en letra chica (5.6s)
+  ✘  61 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R3b Rutas: después de Galerías + R2, al elegir la R1 en Rutas no hay Bájate ni Destino (ni tu parada) (20.5s)
+  ✘  63 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R3c Rutas: junto a la ruta elegida hay un botón con icono que la quita del mapa y regresa a las tarjetas; «Cambiar ruta» se queda (4.8s)
+  ✘  64 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R4 «Ver en el mapa»: la pestaña sigue en Calcula y Bájate se ve; en teléfono la barra de abajo regresa a las indicaciones (17.4s)
+  ✘  65 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R5a Galerías + R2 en Calcula: tu parada y Bájate dicen el nombre y su papel; 0 traslapes (17.4s)
+  ✘  66 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R5b Pedregoso → Centro + R1 en Calcula: 0 traslapes; la ficha de tu parada da el mismo próximo camión (lección 3) (10.3s)
+  ✘  67 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R5c R1 ida en Rutas (después de una consulta): 0 traslapes de etiquetas con paradas (11.5s)
+  ✘  68 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R8a Galerías: las rutas de tu parada se ven sin tocar «Tu parada» (13.0s)
+  ✘  69 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R8b Galerías + R2: en computadora las 4 indicaciones y la tarjeta de la R2 completas sin desplazar; en teléfono primero las indicaciones (15.5s)
+  ✘  70 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R9 las tarjetas de Calcula usan el mismo componente y estilo base que las de Rutas, en grupos de 3, con «te deja a N m» y la recomendada (12.4s)
+  ✘  71 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R6a R24 ida en Rutas, alejado y acercado: cada parada dibujada es un icono de camión; acercado, todas llevan número (se ve) (11.8s)
+  ✘  72 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R6b Calcula, Galerías + R2: cada parada del viaje es el mismo icono de camión (12.2s)
+  ✘  73 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R7a R24 vuelta con la lista abierta y el panel bajado hasta el fondo: «Cambiar ruta» está a la vista y se puede tocar (6.9s)
+  ✘  74 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R7b (solo teléfono) con la ficha de una parada abierta hay cómo volver al detalle de la ruta, en un toque (7.1s)
+  ✘  75 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R10a ficha de una parada de la R24: ningún «Dato por capturar…» con letra de más de 14 px, y el detalle de lo que falta sigue (7.1s)
+  ✘  76 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R10b Calcula, Galerías + R2: la tarjeta de la ruta no tiene «Dato por capturar…» con letra de más de 14 px (10.7s)
+  ✘  77 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R11 R24: «¿Qué lo mueve?» no dice «El camión del mapa se mueve» y dice que falta el dato; la R11 (con camión) sigue igual y la R1 (sin camión a esa hora) lo dice (6.4s)
+  ✘  78 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R12 (solo teléfono) recién elegida la R24 hay un control a la vista que lleva al mapa en un toque y deja «R24 · Ver detalle» (4.5s)
+  ✘  79 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R13 recién elegida la R24, la lista de paradas está plegada y dice «Paradas (34)»; un toque la abre y otro la cierra (4.5s)
+  ✘  80 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R14 R24: el aviso de datos ya no está suelto al fondo del detalle y sí en «¿Qué lo mueve?»; ESTIMADO sigue a la vista con su detalle (7.0s)
+  ✘  81 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R15 R24: junto al número de paradas dice cuántas están en el mapa y cuadra con lo dibujado; el «1» de la ida se ve; la 12 de la vuelta (encimada con la 13) se ve al elegirla (15.0s)
+  ✘  82 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › P1 (respuesta 1) Galerías, antes de elegir ruta: «Tu parada» ya es la parada de la ruta recomendada, con su distancia, y no cambia al elegirla; al elegir otra ruta es la de esa ruta (renglón 2) (8.0s)
+  ✘  83 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › P3 (respuesta 3) Galerías + R2: la etiqueta del destino dice el nombre del lugar y abajo, más chico, «destino»; 0 traslapes (17.3s)
+  ✘  84 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › P5 (respuesta 5) Galerías + R2 (ida) y Pedregoso → Loma Alta + R11 (vuelta): junto al sentido dice «hacia» y el final de ESE sentido, sin salirse (10.4s)
+  ✘  85 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › P9 (respuesta 9) R24 ida en Rutas: a zoom 15 las paradas van sin número y desde zoom 16 todas lo llevan (zoom medido en la pantalla) (11.8s)
+  ✘  86 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › P10 (respuesta 10, solo teléfono) Galerías + R2: la ficha de tu parada abierta desde el mapa lleva «Ver indicaciones», que regresa a Calcula (19.1s)
+  ✘  87 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › P15 (respuesta 15) R24 en Rutas: el fondo del detalle dice «Sin tiempo estimado todavía» de titular, como la ficha, y qué dato falta en letra chica (4.8s)
+
+
+  1) pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R1 viniendo de la R1 en Rutas, Galerías + R2: el trazo es el de la R2, nada de la R1, y tu parada, Bájate y Destino se ven sin tocar el mapa 
+
+    Error: 20 paradas que no son de la R2 ida (p. ej. Parada 3: PEDREGOSO-CIRÓN)
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R1 viniendo de la R1 en Rutas, Galerías + R2: el trazo es el de la R2, nada de la R1, y tu parada, Bájate y Destino se ven sin tocar el mapa (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:429:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-iphone.spec.mjs:14:7
+
+    Error Context: test-results/d84-iphone-d84-·-iPhone-13-4f816-no-se-ven-sin-tocar-el-mapa/error-context.md
+
+  2) pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R1b Pedregoso → Loma Alta, R11 en vuelta: se dibujan las paradas de la vuelta de la R11 y la ficha de tu parada dice Vuelta 
+
+    Error: paradas dibujadas 0 (vuelta con punto: 36); ajenas: 0
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R1b Pedregoso → Loma Alta, R11 en vuelta: se dibujan las paradas de la vuelta de la R11 y la ficha de tu parada dice Vuelta (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:446:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-iphone.spec.mjs:14:7
+
+    Error Context: test-results/d84-iphone-d84-·-iPhone-13-12a7f-ha-de-tu-parada-dice-Vuelta/error-context.md
+
+  3) pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R2 Galerías + R2: el nombre de tu parada es el mismo en la tarjeta, la indicación 1, la etiqueta del mapa y la ficha 
+
+    Error: la indicación 1 no dice «Av. Lomas del Pedregoso-Pedregoso»: {"tarjeta":"Av. Lomas del Pedregoso-Pedregoso","indicacion":"1\nDesde Pedregoso camina 260 m a tu parada · ≈ 3 min ESTIMADO","etiqueta":"Tu parada","ficha":"CALLE CUARZO-PEDREGOSO"}
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R2 Galerías + R2: el nombre de tu parada es el mismo en la tarjeta, la indicación 1, la etiqueta del mapa y la ficha (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:470:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-iphone.spec.mjs:14:7
+
+    Error Context: test-results/d84-iphone-d84-·-iPhone-13-78c5f-tiqueta-del-mapa-y-la-ficha/error-context.md
+
+  4) pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R3a Calcula: el botón con icono borra destino, ruta, tu parada, Bájate y Destino del mapa; la salida se queda 
+
+    Error: después de borrar quedan 0 etiquetas, 21 paradas y 2 trazos
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R3a Calcula: el botón con icono borra destino, ruta, tu parada, Bájate y Destino del mapa; la salida se queda (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:491:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-iphone.spec.mjs:14:7
+
+    Error Context: test-results/d84-iphone-d84-·-iPhone-13-f2a99-del-mapa-la-salida-se-queda/error-context.md
+
+  5) pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R3b Rutas: después de Galerías + R2, al elegir la R1 en Rutas no hay Bájate ni Destino (ni tu parada) 
+
+    Error: en Rutas con la R1 quedan etiquetas de la consulta: Destino | Tu parada | Bájate
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R3b Rutas: después de Galerías + R2, al elegir la R1 en Rutas no hay Bájate ni Destino (ni tu parada) (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:501:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-iphone.spec.mjs:14:7
+
+    Error Context: test-results/d84-iphone-d84-·-iPhone-13-a6a71-te-ni-Destino-ni-tu-parada-/error-context.md
+
+  6) pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R3c Rutas: junto a la ruta elegida hay un botón con icono que la quita del mapa y regresa a las tarjetas; «Cambiar ruta» se queda 
+
+    Error: no hay botón con icono junto a la ruta elegida
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R3c Rutas: junto a la ruta elegida hay un botón con icono que la quita del mapa y regresa a las tarjetas; «Cambiar ruta» se queda (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:509:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-iphone.spec.mjs:14:7
+
+    Error Context: test-results/d84-iphone-d84-·-iPhone-13-2ce6b-tas-«Cambiar-ruta»-se-queda/error-context.md
+
+  7) pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R4 «Ver en el mapa»: la pestaña sigue en Calcula y Bájate se ve; en teléfono la barra de abajo regresa a las indicaciones 
+
+    Error: la pestaña activa ya no es Calcula
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R4 «Ver en el mapa»: la pestaña sigue en Calcula y Bájate se ve; en teléfono la barra de abajo regresa a las indicaciones (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:520:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-iphone.spec.mjs:14:7
+
+    Error Context: test-results/d84-iphone-d84-·-iPhone-13-44b90--regresa-a-las-indicaciones/error-context.md
+
+  8) pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R5a Galerías + R2 en Calcula: tu parada y Bájate dicen el nombre y su papel; 0 traslapes 
+
+    Error: la etiqueta de tu parada no dice «Av. Lomas del Pedregoso-Pedregoso»: Tu parada
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R5a Galerías + R2 en Calcula: tu parada y Bájate dicen el nombre y su papel; 0 traslapes (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:543:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-iphone.spec.mjs:14:7
+
+    Error Context: test-results/d84-iphone-d84-·-iPhone-13-c0ad1-mbre-y-su-papel-0-traslapes/error-context.md
+
+  9) pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R5b Pedregoso → Centro + R1 en Calcula: 0 traslapes; la ficha de tu parada da el mismo próximo camión (lección 3) 
+
+    Error: tocar tu parada en el mapa no abre su ficha
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R5b Pedregoso → Centro + R1 en Calcula: 0 traslapes; la ficha de tu parada da el mismo próximo camión (lección 3) (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:558:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-iphone.spec.mjs:14:7
+
+    Error Context: test-results/d84-iphone-d84-·-iPhone-13-f7e6e-o-próximo-camión-lección-3-/error-context.md
+
+  10) pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R5c R1 ida en Rutas (después de una consulta): 0 traslapes de etiquetas con paradas 
+
+    Error: 5 traslapes: «Destino» tapa Parada 24: INDEPENDENCIA-VICENTE RIVAPALACIO; «Destino» tapa Parada 25: AV. BENITO JUÁREZ ORIENTE-GENERAL VICENTE GUERRERO; «Tu parada» tapa Parada 4: PEDREGOSO-CUARZO
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R5c R1 ida en Rutas (después de una consulta): 0 traslapes de etiquetas con paradas (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:571:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-iphone.spec.mjs:14:7
+
+    Error Context: test-results/d84-iphone-d84-·-iPhone-13-34cc3-es-de-etiquetas-con-paradas/error-context.md
+
+  11) pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R8a Galerías: las rutas de tu parada se ven sin tocar «Tu parada» 
+
+    Error: no se ve ninguna ruta sin tocar «Tu parada»
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R8a Galerías: las rutas de tu parada se ven sin tocar «Tu parada» (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:579:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-iphone.spec.mjs:14:7
+
+    Error Context: test-results/d84-iphone-d84-·-iPhone-13-62f6d-e-ven-sin-tocar-«Tu-parada»/error-context.md
+
+  12) pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R8b Galerías + R2: en computadora las 4 indicaciones y la tarjeta de la R2 completas sin desplazar; en teléfono primero las indicaciones 
+
+    Error: en teléfono las indicaciones no van antes que las opciones
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R8b Galerías + R2: en computadora las 4 indicaciones y la tarjeta de la R2 completas sin desplazar; en teléfono primero las indicaciones (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:606:12)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-iphone.spec.mjs:14:7
+
+    Error Context: test-results/d84-iphone-d84-·-iPhone-13-35e40-no-primero-las-indicaciones/error-context.md
+
+  13) pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R9 las tarjetas de Calcula usan el mismo componente y estilo base que las de Rutas, en grupos de 3, con «te deja a N m» y la recomendada 
+
+    Error: la R2 de Calcula no es la tarjeta de Rutas: «calc-ruta»
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R9 las tarjetas de Calcula usan el mismo componente y estilo base que las de Rutas, en grupos de 3, con «te deja a N m» y la recomendada (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:640:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-iphone.spec.mjs:14:7
+
+    Error Context: test-results/d84-iphone-d84-·-iPhone-13-5aa59-eja-a-N-m»-y-la-recomendada/error-context.md
+
+  14) pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R6a R24 ida en Rutas, alejado y acercado: cada parada dibujada es un icono de camión; acercado, todas llevan número (se ve) 
+
+    Error: alejado: 28 de 28 paradas sin icono de camión (p. ej. Parada 1: PROF. MERCEDES CAMACHO-AVENIDA UNIVERSIDAD) (y 1 criterio(s) más)
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at Object.fin (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:28:68)
+        at R6a R24 ida en Rutas, alejado y acercado: cada parada dibujada es un icono de camión; acercado, todas llevan número (se ve) (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:686:7)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-iphone.spec.mjs:14:7
+
+    Error Context: test-results/d84-iphone-d84-·-iPhone-13-03f58--todas-llevan-número-se-ve-/error-context.md
+
+  15) pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R6b Calcula, Galerías + R2: cada parada del viaje es el mismo icono de camión 
+
+    Error: 0 paradas de la R2 dibujadas
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R6b Calcula, Galerías + R2: cada parada del viaje es el mismo icono de camión (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:693:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-iphone.spec.mjs:14:7
+
+    Error Context: test-results/d84-iphone-d84-·-iPhone-13-a7ff3-es-el-mismo-icono-de-camión/error-context.md
+
+  16) pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R7a R24 vuelta con la lista abierta y el panel bajado hasta el fondo: «Cambiar ruta» está a la vista y se puede tocar 
+
+    Error: «Cambiar ruta» no está a la vista con el panel al fondo
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R7a R24 vuelta con la lista abierta y el panel bajado hasta el fondo: «Cambiar ruta» está a la vista y se puede tocar (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:723:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-iphone.spec.mjs:14:7
+
+    Error Context: test-results/d84-iphone-d84-·-iPhone-13-cf89c-a-la-vista-y-se-puede-tocar/error-context.md
+
+  17) pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R7b (solo teléfono) con la ficha de una parada abierta hay cómo volver al detalle de la ruta, en un toque 
+
+    Error: con la ficha abierta no hay ningún control a la vista para volver al detalle de la ruta
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R7b (solo teléfono) con la ficha de una parada abierta hay cómo volver al detalle de la ruta, en un toque (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:735:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-iphone.spec.mjs:14:7
+
+    Error Context: test-results/d84-iphone-d84-·-iPhone-13-e433b-alle-de-la-ruta-en-un-toque/error-context.md
+
+  18) pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R10a ficha de una parada de la R24: ningún «Dato por capturar…» con letra de más de 14 px, y el detalle de lo que falta sigue 
+
+    Error: «Dato por capturar: unidades, vueltas al día, horario de serv» con letra de 15 px
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R10a ficha de una parada de la R24: ningún «Dato por capturar…» con letra de más de 14 px, y el detalle de lo que falta sigue (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:750:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-iphone.spec.mjs:14:7
+
+    Error Context: test-results/d84-iphone-d84-·-iPhone-13-f1f2d-talle-de-lo-que-falta-sigue/error-context.md
+
+  19) pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R10b Calcula, Galerías + R2: la tarjeta de la ruta no tiene «Dato por capturar…» con letra de más de 14 px 
+
+    Error: «Dato por capturar: unidades, vueltas al día, horario de serv» con letra de 15 px
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R10b Calcula, Galerías + R2: la tarjeta de la ruta no tiene «Dato por capturar…» con letra de más de 14 px (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:761:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-iphone.spec.mjs:14:7
+
+    Error Context: test-results/d84-iphone-d84-·-iPhone-13-c37b2-»-con-letra-de-más-de-14-px/error-context.md
+
+  20) pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R11 R24: «¿Qué lo mueve?» no dice «El camión del mapa se mueve» y dice que falta el dato; la R11 (con camión) sigue igual y la R1 (sin camión a esa hora) lo dice 
+
+    Error: la R24 dice «El camión del mapa se mueve»: ¿Qué lo mueve? Es una posición calculada, no medida: no hay GPS en el camión. El camión del mapa se mueve con la configu
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R11 R24: «¿Qué lo mueve?» no dice «El camión del mapa se mueve» y dice que falta el dato; la R11 (con camión) sigue igual y la R1 (sin camión a esa hora) lo dice (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:770:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-iphone.spec.mjs:14:7
+
+    Error Context: test-results/d84-iphone-d84-·-iPhone-13-7fade-n-camión-a-esa-hora-lo-dice/error-context.md
+
+  21) pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R12 (solo teléfono) recién elegida la R24 hay un control a la vista que lleva al mapa en un toque y deja «R24 · Ver detalle» 
+
+    Error: recién elegida la R24 no hay ningún control a la vista que lleve al mapa
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R12 (solo teléfono) recién elegida la R24 hay un control a la vista que lleva al mapa en un toque y deja «R24 · Ver detalle» (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:790:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-iphone.spec.mjs:14:7
+
+    Error Context: test-results/d84-iphone-d84-·-iPhone-13-1cf73--y-deja-«R24-·-Ver-detalle»/error-context.md
+
+  22) pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R13 recién elegida la R24, la lista de paradas está plegada y dice «Paradas (34)»; un toque la abre y otro la cierra 
+
+    Error: la lista de paradas nace abierta
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R13 recién elegida la R24, la lista de paradas está plegada y dice «Paradas (34)»; un toque la abre y otro la cierra (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:815:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-iphone.spec.mjs:14:7
+
+    Error Context: test-results/d84-iphone-d84-·-iPhone-13-e86e6-ue-la-abre-y-otro-la-cierra/error-context.md
+
+  23) pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R14 R24: el aviso de datos ya no está suelto al fondo del detalle y sí en «¿Qué lo mueve?»; ESTIMADO sigue a la vista con su detalle 
+
+    Error: el aviso «Paradas oficiales por sentido…» sigue suelto en el detalle (y 1 criterio(s) más)
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at Object.fin (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:28:68)
+        at R14 R24: el aviso de datos ya no está suelto al fondo del detalle y sí en «¿Qué lo mueve?»; ESTIMADO sigue a la vista con su detalle (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:863:7)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-iphone.spec.mjs:14:7
+
+    Error Context: test-results/d84-iphone-d84-·-iPhone-13-5c6c8-e-a-la-vista-con-su-detalle/error-context.md
+
+  24) pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R15 R24: junto al número de paradas dice cuántas están en el mapa y cuadra con lo dibujado; el «1» de la ida se ve; la 12 de la vuelta (encimada con la 13) se ve al elegirla 
+
+    Error: ida: el detalle dice «Paradas 34 paradas», no «34 paradas · 28 en el mapa» (y 5 criterio(s) más)
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at Object.fin (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:28:68)
+        at R15 R24: junto al número de paradas dice cuántas están en el mapa y cuadra con lo dibujado; el «1» de la ida se ve; la 12 de la vuelta (encimada con la 13) se ve al elegirla (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:905:7)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-iphone.spec.mjs:14:7
+
+    Error Context: test-results/d84-iphone-d84-·-iPhone-13-a8970-con-la-13-se-ve-al-elegirla/error-context.md
+
+  25) pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › P1 (respuesta 1) Galerías, antes de elegir ruta: «Tu parada» ya es la parada de la ruta recomendada, con su distancia, y no cambia al elegirla; al elegir otra ruta es la de esa ruta (renglón 2) 
+
+    Error: antes de elegir, la indicación 1 no dice «Av. Lomas del Pedregoso-Pedregoso»: 1
+    Desde Pedregoso camina 260 m a tu parada · ≈ 3 min ESTIMADO
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at P1 (respuesta 1) Galerías, antes de elegir ruta: «Tu parada» ya es la parada de la ruta recomendada, con su distancia, y no cambia al elegirla; al elegir otra ruta es la de esa ruta (renglón 2) (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:920:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-iphone.spec.mjs:14:7
+
+    Error Context: test-results/d84-iphone-d84-·-iPhone-13-5ce2f-s-la-de-esa-ruta-renglón-2-/error-context.md
+
+  26) pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › P3 (respuesta 3) Galerías + R2: la etiqueta del destino dice el nombre del lugar y abajo, más chico, «destino»; 0 traslapes 
+
+    Error: no hay etiqueta del destino en el mapa
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at P3 (respuesta 3) Galerías + R2: la etiqueta del destino dice el nombre del lugar y abajo, más chico, «destino»; 0 traslapes (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:963:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-iphone.spec.mjs:14:7
+
+    Error Context: test-results/d84-iphone-d84-·-iPhone-13-74e4a-chico-«destino»-0-traslapes/error-context.md
+
+  27) pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › P5 (respuesta 5) Galerías + R2 (ida) y Pedregoso → Loma Alta + R11 (vuelta): junto al sentido dice «hacia» y el final de ESE sentido, sin salirse 
+
+    Error: la R2 (Ida) no dice «hacia MANDARINA-LA PALMA»: «Ida»
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at revisar (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:979:7)
+        at P5 (respuesta 5) Galerías + R2 (ida) y Pedregoso → Loma Alta + R11 (vuelta): junto al sentido dice «hacia» y el final de ESE sentido, sin salirse (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:990:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-iphone.spec.mjs:14:7
+
+    Error Context: test-results/d84-iphone-d84-·-iPhone-13-acf62--de-ESE-sentido-sin-salirse/error-context.md
+
+  28) pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › P9 (respuesta 9) R24 ida en Rutas: a zoom 15 las paradas van sin número y desde zoom 16 todas lo llevan (zoom medido en la pantalla) 
+
+    Error: a zoom 15 ya salen números en las paradas (8 de 10): [{"z":13.01,"lejos":true,"normales":26,"conNumero":0},{"z":14,"lejos":true,"normales":26,"conNumero":0},{"z":15,"lejos":false,"normales":10,"conNumero":8},{"z":16,"lejos":false,"normales":1,"conNumero":1}]
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at P9 (respuesta 9) R24 ida en Rutas: a zoom 15 las paradas van sin número y desde zoom 16 todas lo llevan (zoom medido en la pantalla) (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:1022:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-iphone.spec.mjs:14:7
+
+    Error Context: test-results/d84-iphone-d84-·-iPhone-13-43ff8-zoom-medido-en-la-pantalla-/error-context.md
+
+  29) pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › P10 (respuesta 10, solo teléfono) Galerías + R2: la ficha de tu parada abierta desde el mapa lleva «Ver indicaciones», que regresa a Calcula 
+
+    Error: la ficha abierta desde Calcula no tiene «Ver indicaciones» a la vista
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at P10 (respuesta 10, solo teléfono) Galerías + R2: la ficha de tu parada abierta desde el mapa lleva «Ver indicaciones», que regresa a Calcula (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:1038:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-iphone.spec.mjs:14:7
+
+    Error Context: test-results/d84-iphone-d84-·-iPhone-13-69c30-ones»-que-regresa-a-Calcula/error-context.md
+
+  30) pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › P15 (respuesta 15) R24 en Rutas: el fondo del detalle dice «Sin tiempo estimado todavía» de titular, como la ficha, y qué dato falta en letra chica 
+
+    Error: el fondo del detalle no dice «Sin tiempo estimado todavía»: «Sin autobús ESTIMADO: dato por capturar (unidades, vueltas al día, horario de servicio, duración de IDA, duración de REGRESO). ¿Qué lo mueve?»
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at P15 (respuesta 15) R24 en Rutas: el fondo del detalle dice «Sin tiempo estimado todavía» de titular, como la ficha, y qué dato falta en letra chica (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:1066:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-iphone.spec.mjs:14:7
+
+    Error Context: test-results/d84-iphone-d84-·-iPhone-13-74542-é-dato-falta-en-letra-chica/error-context.md
+
+  31) pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R1 viniendo de la R1 en Rutas, Galerías + R2: el trazo es el de la R2, nada de la R1, y tu parada, Bájate y Destino se ven sin tocar el mapa 
+
+    Error: 20 paradas que no son de la R2 ida (p. ej. Parada 3: PEDREGOSO-CIRÓN)
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R1 viniendo de la R1 en Rutas, Galerías + R2: el trazo es el de la R2, nada de la R1, y tu parada, Bájate y Destino se ven sin tocar el mapa (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:429:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-computadora-1280-4999c-no-se-ven-sin-tocar-el-mapa/error-context.md
+
+  32) pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R1b Pedregoso → Loma Alta, R11 en vuelta: se dibujan las paradas de la vuelta de la R11 y la ficha de tu parada dice Vuelta 
+
+    Error: paradas dibujadas 0 (vuelta con punto: 36); ajenas: 0
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R1b Pedregoso → Loma Alta, R11 en vuelta: se dibujan las paradas de la vuelta de la R11 y la ficha de tu parada dice Vuelta (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:446:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-computadora-1280-1e736-ha-de-tu-parada-dice-Vuelta/error-context.md
+
+  33) pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R2 Galerías + R2: el nombre de tu parada es el mismo en la tarjeta, la indicación 1, la etiqueta del mapa y la ficha 
+
+    Error: la indicación 1 no dice «Av. Lomas del Pedregoso-Pedregoso»: {"tarjeta":"Av. Lomas del Pedregoso-Pedregoso","indicacion":"1\nDesde Pedregoso camina 260 m a tu parada · ≈ 3 min ESTIMADO","etiqueta":"Tu parada","ficha":"CALLE CUARZO-PEDREGOSO"}
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R2 Galerías + R2: el nombre de tu parada es el mismo en la tarjeta, la indicación 1, la etiqueta del mapa y la ficha (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:470:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-computadora-1280-6e258-tiqueta-del-mapa-y-la-ficha/error-context.md
+
+  34) pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R3a Calcula: el botón con icono borra destino, ruta, tu parada, Bájate y Destino del mapa; la salida se queda 
+
+    Error: después de borrar quedan 0 etiquetas, 21 paradas y 2 trazos
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R3a Calcula: el botón con icono borra destino, ruta, tu parada, Bájate y Destino del mapa; la salida se queda (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:491:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-computadora-1280-2686b-del-mapa-la-salida-se-queda/error-context.md
+
+  35) pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R3b Rutas: después de Galerías + R2, al elegir la R1 en Rutas no hay Bájate ni Destino (ni tu parada) 
+
+    Error: en Rutas con la R1 quedan etiquetas de la consulta: Destino | Tu parada | Bájate
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R3b Rutas: después de Galerías + R2, al elegir la R1 en Rutas no hay Bájate ni Destino (ni tu parada) (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:501:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-computadora-1280-0453b-te-ni-Destino-ni-tu-parada-/error-context.md
+
+  36) pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R3c Rutas: junto a la ruta elegida hay un botón con icono que la quita del mapa y regresa a las tarjetas; «Cambiar ruta» se queda 
+
+    Error: no hay botón con icono junto a la ruta elegida
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R3c Rutas: junto a la ruta elegida hay un botón con icono que la quita del mapa y regresa a las tarjetas; «Cambiar ruta» se queda (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:509:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-computadora-1280-c5f54-tas-«Cambiar-ruta»-se-queda/error-context.md
+
+  37) pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R4 «Ver en el mapa»: la pestaña sigue en Calcula y Bájate se ve; en teléfono la barra de abajo regresa a las indicaciones 
+
+    Error: la pestaña activa ya no es Calcula
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R4 «Ver en el mapa»: la pestaña sigue en Calcula y Bájate se ve; en teléfono la barra de abajo regresa a las indicaciones (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:520:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-computadora-1280-bc521--regresa-a-las-indicaciones/error-context.md
+
+  38) pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R5a Galerías + R2 en Calcula: tu parada y Bájate dicen el nombre y su papel; 0 traslapes 
+
+    Error: la etiqueta de tu parada no dice «Av. Lomas del Pedregoso-Pedregoso»: Tu parada
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R5a Galerías + R2 en Calcula: tu parada y Bájate dicen el nombre y su papel; 0 traslapes (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:543:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-computadora-1280-be212-mbre-y-su-papel-0-traslapes/error-context.md
+
+  39) pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R5b Pedregoso → Centro + R1 en Calcula: 0 traslapes; la ficha de tu parada da el mismo próximo camión (lección 3) 
+
+    Error: tocar tu parada en el mapa no abre su ficha
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R5b Pedregoso → Centro + R1 en Calcula: 0 traslapes; la ficha de tu parada da el mismo próximo camión (lección 3) (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:558:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-computadora-1280-5064a-o-próximo-camión-lección-3-/error-context.md
+
+  40) pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R5c R1 ida en Rutas (después de una consulta): 0 traslapes de etiquetas con paradas 
+
+    Error: 4 traslapes: «Tu parada» tapa Parada 3: PEDREGOSO-CIRÓN; «Tu parada» tapa Parada 4: PEDREGOSO-CUARZO; «Bájate» tapa Parada 26: CALLE FRANCISCO JAVIER MINA-EMILIANO CARRANZA
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R5c R1 ida en Rutas (después de una consulta): 0 traslapes de etiquetas con paradas (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:571:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-computadora-1280-32f2e-es-de-etiquetas-con-paradas/error-context.md
+
+  41) pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R8a Galerías: las rutas de tu parada se ven sin tocar «Tu parada» 
+
+    Error: no se ve ninguna ruta sin tocar «Tu parada»
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R8a Galerías: las rutas de tu parada se ven sin tocar «Tu parada» (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:579:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-computadora-1280-7ac45-e-ven-sin-tocar-«Tu-parada»/error-context.md
+
+  42) pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R8b Galerías + R2: en computadora las 4 indicaciones y la tarjeta de la R2 completas sin desplazar; en teléfono primero las indicaciones 
+
+    Error: la tarjeta de la R2 (opción elegida) no está completa a la vista
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R8b Galerías + R2: en computadora las 4 indicaciones y la tarjeta de la R2 completas sin desplazar; en teléfono primero las indicaciones (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:604:7)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-computadora-1280-b4b69-no-primero-las-indicaciones/error-context.md
+
+  43) pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R9 las tarjetas de Calcula usan el mismo componente y estilo base que las de Rutas, en grupos de 3, con «te deja a N m» y la recomendada 
+
+    Error: la R2 de Calcula no es la tarjeta de Rutas: «calc-ruta»
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R9 las tarjetas de Calcula usan el mismo componente y estilo base que las de Rutas, en grupos de 3, con «te deja a N m» y la recomendada (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:640:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-computadora-1280-35f42-eja-a-N-m»-y-la-recomendada/error-context.md
+
+  44) pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R6a R24 ida en Rutas, alejado y acercado: cada parada dibujada es un icono de camión; acercado, todas llevan número (se ve) 
+
+    Error: alejado: 28 de 28 paradas sin icono de camión (p. ej. Parada 1: PROF. MERCEDES CAMACHO-AVENIDA UNIVERSIDAD) (y 1 criterio(s) más)
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at Object.fin (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:28:68)
+        at R6a R24 ida en Rutas, alejado y acercado: cada parada dibujada es un icono de camión; acercado, todas llevan número (se ve) (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:686:7)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-computadora-1280-69788--todas-llevan-número-se-ve-/error-context.md
+
+  45) pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R6b Calcula, Galerías + R2: cada parada del viaje es el mismo icono de camión 
+
+    Error: 0 paradas de la R2 dibujadas
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R6b Calcula, Galerías + R2: cada parada del viaje es el mismo icono de camión (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:693:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-computadora-1280-a1b9c-es-el-mismo-icono-de-camión/error-context.md
+
+  46) pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R7a R24 vuelta con la lista abierta y el panel bajado hasta el fondo: «Cambiar ruta» está a la vista y se puede tocar 
+
+    Error: «Cambiar ruta» no está a la vista con el panel al fondo
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R7a R24 vuelta con la lista abierta y el panel bajado hasta el fondo: «Cambiar ruta» está a la vista y se puede tocar (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:723:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-computadora-1280-c1071-a-la-vista-y-se-puede-tocar/error-context.md
+
+  47) pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R10a ficha de una parada de la R24: ningún «Dato por capturar…» con letra de más de 14 px, y el detalle de lo que falta sigue 
+
+    Error: «Dato por capturar: unidades, vueltas al día, horario de serv» con letra de 15 px
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R10a ficha de una parada de la R24: ningún «Dato por capturar…» con letra de más de 14 px, y el detalle de lo que falta sigue (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:750:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-computadora-1280-214a0-talle-de-lo-que-falta-sigue/error-context.md
+
+  48) pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R10b Calcula, Galerías + R2: la tarjeta de la ruta no tiene «Dato por capturar…» con letra de más de 14 px 
+
+    Error: «Dato por capturar: unidades, vueltas al día, horario de serv» con letra de 15 px
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R10b Calcula, Galerías + R2: la tarjeta de la ruta no tiene «Dato por capturar…» con letra de más de 14 px (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:761:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-computadora-1280-697fc-»-con-letra-de-más-de-14-px/error-context.md
+
+  49) pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R11 R24: «¿Qué lo mueve?» no dice «El camión del mapa se mueve» y dice que falta el dato; la R11 (con camión) sigue igual y la R1 (sin camión a esa hora) lo dice 
+
+    Error: la R24 dice «El camión del mapa se mueve»: ¿Qué lo mueve? Es una posición calculada, no medida: no hay GPS en el camión. El camión del mapa se mueve con la configu
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R11 R24: «¿Qué lo mueve?» no dice «El camión del mapa se mueve» y dice que falta el dato; la R11 (con camión) sigue igual y la R1 (sin camión a esa hora) lo dice (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:770:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-computadora-1280-9b02f-n-camión-a-esa-hora-lo-dice/error-context.md
+
+  50) pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R13 recién elegida la R24, la lista de paradas está plegada y dice «Paradas (34)»; un toque la abre y otro la cierra 
+
+    Error: la lista de paradas nace abierta
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R13 recién elegida la R24, la lista de paradas está plegada y dice «Paradas (34)»; un toque la abre y otro la cierra (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:815:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-computadora-1280-378ea-ue-la-abre-y-otro-la-cierra/error-context.md
+
+  51) pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R14 R24: el aviso de datos ya no está suelto al fondo del detalle y sí en «¿Qué lo mueve?»; ESTIMADO sigue a la vista con su detalle 
+
+    Error: el aviso «Paradas oficiales por sentido…» sigue suelto en el detalle (y 1 criterio(s) más)
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at Object.fin (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:28:68)
+        at R14 R24: el aviso de datos ya no está suelto al fondo del detalle y sí en «¿Qué lo mueve?»; ESTIMADO sigue a la vista con su detalle (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:863:7)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-computadora-1280-b3370-e-a-la-vista-con-su-detalle/error-context.md
+
+  52) pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R15 R24: junto al número de paradas dice cuántas están en el mapa y cuadra con lo dibujado; el «1» de la ida se ve; la 12 de la vuelta (encimada con la 13) se ve al elegirla 
+
+    Error: ida: el detalle dice «Paradas 34 paradas», no «34 paradas · 28 en el mapa» (y 5 criterio(s) más)
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at Object.fin (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:28:68)
+        at R15 R24: junto al número de paradas dice cuántas están en el mapa y cuadra con lo dibujado; el «1» de la ida se ve; la 12 de la vuelta (encimada con la 13) se ve al elegirla (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:905:7)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-computadora-1280-34c15-con-la-13-se-ve-al-elegirla/error-context.md
+
+  53) pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › P1 (respuesta 1) Galerías, antes de elegir ruta: «Tu parada» ya es la parada de la ruta recomendada, con su distancia, y no cambia al elegirla; al elegir otra ruta es la de esa ruta (renglón 2) 
+
+    Error: antes de elegir, la indicación 1 no dice «Av. Lomas del Pedregoso-Pedregoso»: 1
+    Desde Pedregoso camina 260 m a tu parada · ≈ 3 min ESTIMADO
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at P1 (respuesta 1) Galerías, antes de elegir ruta: «Tu parada» ya es la parada de la ruta recomendada, con su distancia, y no cambia al elegirla; al elegir otra ruta es la de esa ruta (renglón 2) (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:920:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-computadora-1280-df835-s-la-de-esa-ruta-renglón-2-/error-context.md
+
+  54) pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › P3 (respuesta 3) Galerías + R2: la etiqueta del destino dice el nombre del lugar y abajo, más chico, «destino»; 0 traslapes 
+
+    Error: no hay etiqueta del destino en el mapa
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at P3 (respuesta 3) Galerías + R2: la etiqueta del destino dice el nombre del lugar y abajo, más chico, «destino»; 0 traslapes (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:963:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-computadora-1280-8b8db-chico-«destino»-0-traslapes/error-context.md
+
+  55) pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › P5 (respuesta 5) Galerías + R2 (ida) y Pedregoso → Loma Alta + R11 (vuelta): junto al sentido dice «hacia» y el final de ESE sentido, sin salirse 
+
+    Error: la R2 (Ida) no dice «hacia MANDARINA-LA PALMA»: «Ida»
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at revisar (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:979:7)
+        at P5 (respuesta 5) Galerías + R2 (ida) y Pedregoso → Loma Alta + R11 (vuelta): junto al sentido dice «hacia» y el final de ESE sentido, sin salirse (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:990:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-computadora-1280-99e30--de-ESE-sentido-sin-salirse/error-context.md
+
+  56) pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › P9 (respuesta 9) R24 ida en Rutas: a zoom 15 las paradas van sin número y desde zoom 16 todas lo llevan (zoom medido en la pantalla) 
+
+    Error: a zoom 15 ya salen números en las paradas (21 de 26): [{"z":14,"lejos":true,"normales":26,"conNumero":0},{"z":15,"lejos":false,"normales":26,"conNumero":21},{"z":16,"lejos":false,"normales":10,"conNumero":10}]
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at P9 (respuesta 9) R24 ida en Rutas: a zoom 15 las paradas van sin número y desde zoom 16 todas lo llevan (zoom medido en la pantalla) (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:1022:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-computadora-1280-92210-zoom-medido-en-la-pantalla-/error-context.md
+
+  57) pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › P15 (respuesta 15) R24 en Rutas: el fondo del detalle dice «Sin tiempo estimado todavía» de titular, como la ficha, y qué dato falta en letra chica 
+
+    Error: el fondo del detalle no dice «Sin tiempo estimado todavía»: «Sin autobús ESTIMADO: dato por capturar (unidades, vueltas al día, horario de servicio, duración de IDA, duración de REGRESO). ¿Qué lo mueve?»
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at P15 (respuesta 15) R24 en Rutas: el fondo del detalle dice «Sin tiempo estimado todavía» de titular, como la ficha, y qué dato falta en letra chica (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:1066:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-computadora-1280-40476-é-dato-falta-en-letra-chica/error-context.md
+
+  58) pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R1 viniendo de la R1 en Rutas, Galerías + R2: el trazo es el de la R2, nada de la R1, y tu parada, Bájate y Destino se ven sin tocar el mapa 
+
+    Error: 20 paradas que no son de la R2 ida (p. ej. Parada 3: PEDREGOSO-CIRÓN)
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R1 viniendo de la R1 en Rutas, Galerías + R2: el trazo es el de la R2, nada de la R1, y tu parada, Bájate y Destino se ven sin tocar el mapa (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:429:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-teléfono-320-×-6-2591a-no-se-ven-sin-tocar-el-mapa/error-context.md
+
+  59) pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R1b Pedregoso → Loma Alta, R11 en vuelta: se dibujan las paradas de la vuelta de la R11 y la ficha de tu parada dice Vuelta 
+
+    Error: paradas dibujadas 0 (vuelta con punto: 36); ajenas: 0
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R1b Pedregoso → Loma Alta, R11 en vuelta: se dibujan las paradas de la vuelta de la R11 y la ficha de tu parada dice Vuelta (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:446:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-teléfono-320-×-6-52850-ha-de-tu-parada-dice-Vuelta/error-context.md
+
+  60) pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R2 Galerías + R2: el nombre de tu parada es el mismo en la tarjeta, la indicación 1, la etiqueta del mapa y la ficha 
+
+    Error: la indicación 1 no dice «Av. Lomas del Pedregoso-Pedregoso»: {"tarjeta":"Av. Lomas del Pedregoso-Pedregoso","indicacion":"1\nDesde Pedregoso camina 260 m a tu parada · ≈ 3 min ESTIMADO","etiqueta":"Tu parada","ficha":"CALLE CUARZO-PEDREGOSO"}
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R2 Galerías + R2: el nombre de tu parada es el mismo en la tarjeta, la indicación 1, la etiqueta del mapa y la ficha (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:470:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-teléfono-320-×-6-6d417-tiqueta-del-mapa-y-la-ficha/error-context.md
+
+  61) pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R3a Calcula: el botón con icono borra destino, ruta, tu parada, Bájate y Destino del mapa; la salida se queda 
+
+    Error: después de borrar quedan 0 etiquetas, 21 paradas y 2 trazos
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R3a Calcula: el botón con icono borra destino, ruta, tu parada, Bájate y Destino del mapa; la salida se queda (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:491:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-teléfono-320-×-6-3fe00-del-mapa-la-salida-se-queda/error-context.md
+
+  62) pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R3b Rutas: después de Galerías + R2, al elegir la R1 en Rutas no hay Bájate ni Destino (ni tu parada) 
+
+    Error: en Rutas con la R1 quedan etiquetas de la consulta: Destino | Tu parada | Bájate
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R3b Rutas: después de Galerías + R2, al elegir la R1 en Rutas no hay Bájate ni Destino (ni tu parada) (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:501:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-teléfono-320-×-6-385ef-te-ni-Destino-ni-tu-parada-/error-context.md
+
+  63) pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R3c Rutas: junto a la ruta elegida hay un botón con icono que la quita del mapa y regresa a las tarjetas; «Cambiar ruta» se queda 
+
+    Error: no hay botón con icono junto a la ruta elegida
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R3c Rutas: junto a la ruta elegida hay un botón con icono que la quita del mapa y regresa a las tarjetas; «Cambiar ruta» se queda (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:509:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-teléfono-320-×-6-b22bc-tas-«Cambiar-ruta»-se-queda/error-context.md
+
+  64) pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R4 «Ver en el mapa»: la pestaña sigue en Calcula y Bájate se ve; en teléfono la barra de abajo regresa a las indicaciones 
+
+    Error: la pestaña activa ya no es Calcula
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R4 «Ver en el mapa»: la pestaña sigue en Calcula y Bájate se ve; en teléfono la barra de abajo regresa a las indicaciones (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:520:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-teléfono-320-×-6-c1d8f--regresa-a-las-indicaciones/error-context.md
+
+  65) pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R5a Galerías + R2 en Calcula: tu parada y Bájate dicen el nombre y su papel; 0 traslapes 
+
+    Error: la etiqueta de tu parada no dice «Av. Lomas del Pedregoso-Pedregoso»: Tu parada
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R5a Galerías + R2 en Calcula: tu parada y Bájate dicen el nombre y su papel; 0 traslapes (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:543:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-teléfono-320-×-6-308aa-mbre-y-su-papel-0-traslapes/error-context.md
+
+  66) pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R5b Pedregoso → Centro + R1 en Calcula: 0 traslapes; la ficha de tu parada da el mismo próximo camión (lección 3) 
+
+    Error: tocar tu parada en el mapa no abre su ficha
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R5b Pedregoso → Centro + R1 en Calcula: 0 traslapes; la ficha de tu parada da el mismo próximo camión (lección 3) (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:558:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-teléfono-320-×-6-80744-o-próximo-camión-lección-3-/error-context.md
+
+  67) pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R5c R1 ida en Rutas (después de una consulta): 0 traslapes de etiquetas con paradas 
+
+    Error: 5 traslapes: «Destino» tapa Parada 24: INDEPENDENCIA-VICENTE RIVAPALACIO; «Destino» tapa Parada 25: AV. BENITO JUÁREZ ORIENTE-GENERAL VICENTE GUERRERO; «Tu parada» tapa Parada 4: PEDREGOSO-CUARZO
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R5c R1 ida en Rutas (después de una consulta): 0 traslapes de etiquetas con paradas (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:571:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-teléfono-320-×-6-c0fa3-es-de-etiquetas-con-paradas/error-context.md
+
+  68) pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R8a Galerías: las rutas de tu parada se ven sin tocar «Tu parada» 
+
+    Error: no se ve ninguna ruta sin tocar «Tu parada»
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R8a Galerías: las rutas de tu parada se ven sin tocar «Tu parada» (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:579:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-teléfono-320-×-6-c96d7-e-ven-sin-tocar-«Tu-parada»/error-context.md
+
+  69) pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R8b Galerías + R2: en computadora las 4 indicaciones y la tarjeta de la R2 completas sin desplazar; en teléfono primero las indicaciones 
+
+    Error: en teléfono las indicaciones no van antes que las opciones
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R8b Galerías + R2: en computadora las 4 indicaciones y la tarjeta de la R2 completas sin desplazar; en teléfono primero las indicaciones (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:606:12)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-teléfono-320-×-6-018e7-no-primero-las-indicaciones/error-context.md
+
+  70) pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R9 las tarjetas de Calcula usan el mismo componente y estilo base que las de Rutas, en grupos de 3, con «te deja a N m» y la recomendada 
+
+    Error: la R2 de Calcula no es la tarjeta de Rutas: «calc-ruta»
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R9 las tarjetas de Calcula usan el mismo componente y estilo base que las de Rutas, en grupos de 3, con «te deja a N m» y la recomendada (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:640:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-teléfono-320-×-6-75e28-eja-a-N-m»-y-la-recomendada/error-context.md
+
+  71) pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R6a R24 ida en Rutas, alejado y acercado: cada parada dibujada es un icono de camión; acercado, todas llevan número (se ve) 
+
+    Error: alejado: 28 de 28 paradas sin icono de camión (p. ej. Parada 1: PROF. MERCEDES CAMACHO-AVENIDA UNIVERSIDAD) (y 1 criterio(s) más)
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at Object.fin (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:28:68)
+        at R6a R24 ida en Rutas, alejado y acercado: cada parada dibujada es un icono de camión; acercado, todas llevan número (se ve) (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:686:7)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-teléfono-320-×-6-d718a--todas-llevan-número-se-ve-/error-context.md
+
+  72) pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R6b Calcula, Galerías + R2: cada parada del viaje es el mismo icono de camión 
+
+    Error: 0 paradas de la R2 dibujadas
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R6b Calcula, Galerías + R2: cada parada del viaje es el mismo icono de camión (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:693:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-teléfono-320-×-6-5788a-es-el-mismo-icono-de-camión/error-context.md
+
+  73) pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R7a R24 vuelta con la lista abierta y el panel bajado hasta el fondo: «Cambiar ruta» está a la vista y se puede tocar 
+
+    Error: «Cambiar ruta» no está a la vista con el panel al fondo
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R7a R24 vuelta con la lista abierta y el panel bajado hasta el fondo: «Cambiar ruta» está a la vista y se puede tocar (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:723:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-teléfono-320-×-6-dd240-a-la-vista-y-se-puede-tocar/error-context.md
+
+  74) pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R7b (solo teléfono) con la ficha de una parada abierta hay cómo volver al detalle de la ruta, en un toque 
+
+    Error: con la ficha abierta no hay ningún control a la vista para volver al detalle de la ruta
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R7b (solo teléfono) con la ficha de una parada abierta hay cómo volver al detalle de la ruta, en un toque (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:735:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-teléfono-320-×-6-568a4-alle-de-la-ruta-en-un-toque/error-context.md
+
+  75) pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R10a ficha de una parada de la R24: ningún «Dato por capturar…» con letra de más de 14 px, y el detalle de lo que falta sigue 
+
+    Error: «Dato por capturar: unidades, vueltas al día, horario de serv» con letra de 15 px
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R10a ficha de una parada de la R24: ningún «Dato por capturar…» con letra de más de 14 px, y el detalle de lo que falta sigue (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:750:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-teléfono-320-×-6-8665a-talle-de-lo-que-falta-sigue/error-context.md
+
+  76) pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R10b Calcula, Galerías + R2: la tarjeta de la ruta no tiene «Dato por capturar…» con letra de más de 14 px 
+
+    Error: «Dato por capturar: unidades, vueltas al día, horario de serv» con letra de 15 px
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R10b Calcula, Galerías + R2: la tarjeta de la ruta no tiene «Dato por capturar…» con letra de más de 14 px (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:761:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-teléfono-320-×-6-b4be1-»-con-letra-de-más-de-14-px/error-context.md
+
+  77) pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R11 R24: «¿Qué lo mueve?» no dice «El camión del mapa se mueve» y dice que falta el dato; la R11 (con camión) sigue igual y la R1 (sin camión a esa hora) lo dice 
+
+    Error: la R24 dice «El camión del mapa se mueve»: ¿Qué lo mueve? Es una posición calculada, no medida: no hay GPS en el camión. El camión del mapa se mueve con la configu
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R11 R24: «¿Qué lo mueve?» no dice «El camión del mapa se mueve» y dice que falta el dato; la R11 (con camión) sigue igual y la R1 (sin camión a esa hora) lo dice (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:770:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-teléfono-320-×-6-35496-n-camión-a-esa-hora-lo-dice/error-context.md
+
+  78) pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R12 (solo teléfono) recién elegida la R24 hay un control a la vista que lleva al mapa en un toque y deja «R24 · Ver detalle» 
+
+    Error: recién elegida la R24 no hay ningún control a la vista que lleve al mapa
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R12 (solo teléfono) recién elegida la R24 hay un control a la vista que lleva al mapa en un toque y deja «R24 · Ver detalle» (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:790:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-teléfono-320-×-6-8be58--y-deja-«R24-·-Ver-detalle»/error-context.md
+
+  79) pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R13 recién elegida la R24, la lista de paradas está plegada y dice «Paradas (34)»; un toque la abre y otro la cierra 
+
+    Error: la lista de paradas nace abierta
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at R13 recién elegida la R24, la lista de paradas está plegada y dice «Paradas (34)»; un toque la abre y otro la cierra (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:815:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-teléfono-320-×-6-dac44-ue-la-abre-y-otro-la-cierra/error-context.md
+
+  80) pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R14 R24: el aviso de datos ya no está suelto al fondo del detalle y sí en «¿Qué lo mueve?»; ESTIMADO sigue a la vista con su detalle 
+
+    Error: el aviso «Paradas oficiales por sentido…» sigue suelto en el detalle (y 1 criterio(s) más)
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at Object.fin (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:28:68)
+        at R14 R24: el aviso de datos ya no está suelto al fondo del detalle y sí en «¿Qué lo mueve?»; ESTIMADO sigue a la vista con su detalle (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:863:7)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-teléfono-320-×-6-fd180-e-a-la-vista-con-su-detalle/error-context.md
+
+  81) pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R15 R24: junto al número de paradas dice cuántas están en el mapa y cuadra con lo dibujado; el «1» de la ida se ve; la 12 de la vuelta (encimada con la 13) se ve al elegirla 
+
+    Error: ida: el detalle dice «Paradas 34 paradas», no «34 paradas · 28 en el mapa» (y 5 criterio(s) más)
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at Object.fin (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:28:68)
+        at R15 R24: junto al número de paradas dice cuántas están en el mapa y cuadra con lo dibujado; el «1» de la ida se ve; la 12 de la vuelta (encimada con la 13) se ve al elegirla (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:905:7)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-teléfono-320-×-6-6bdf4-con-la-13-se-ve-al-elegirla/error-context.md
+
+  82) pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › P1 (respuesta 1) Galerías, antes de elegir ruta: «Tu parada» ya es la parada de la ruta recomendada, con su distancia, y no cambia al elegirla; al elegir otra ruta es la de esa ruta (renglón 2) 
+
+    Error: antes de elegir, la indicación 1 no dice «Av. Lomas del Pedregoso-Pedregoso»: 1
+    Desde Pedregoso camina 260 m a tu parada · ≈ 3 min ESTIMADO
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at P1 (respuesta 1) Galerías, antes de elegir ruta: «Tu parada» ya es la parada de la ruta recomendada, con su distancia, y no cambia al elegirla; al elegir otra ruta es la de esa ruta (renglón 2) (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:920:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-teléfono-320-×-6-b5000-s-la-de-esa-ruta-renglón-2-/error-context.md
+
+  83) pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › P3 (respuesta 3) Galerías + R2: la etiqueta del destino dice el nombre del lugar y abajo, más chico, «destino»; 0 traslapes 
+
+    Error: no hay etiqueta del destino en el mapa
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at P3 (respuesta 3) Galerías + R2: la etiqueta del destino dice el nombre del lugar y abajo, más chico, «destino»; 0 traslapes (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:963:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-teléfono-320-×-6-2ad18-chico-«destino»-0-traslapes/error-context.md
+
+  84) pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › P5 (respuesta 5) Galerías + R2 (ida) y Pedregoso → Loma Alta + R11 (vuelta): junto al sentido dice «hacia» y el final de ESE sentido, sin salirse 
+
+    Error: la R2 (Ida) no dice «hacia MANDARINA-LA PALMA»: «Ida»
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at revisar (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:979:7)
+        at P5 (respuesta 5) Galerías + R2 (ida) y Pedregoso → Loma Alta + R11 (vuelta): junto al sentido dice «hacia» y el final de ESE sentido, sin salirse (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:990:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-teléfono-320-×-6-36863--de-ESE-sentido-sin-salirse/error-context.md
+
+  85) pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › P9 (respuesta 9) R24 ida en Rutas: a zoom 15 las paradas van sin número y desde zoom 16 todas lo llevan (zoom medido en la pantalla) 
+
+    Error: a zoom 15 ya salen números en las paradas (4 de 6): [{"z":13.01,"lejos":true,"normales":26,"conNumero":0},{"z":14,"lejos":true,"normales":22,"conNumero":0},{"z":15,"lejos":false,"normales":6,"conNumero":4},{"z":16,"lejos":false,"normales":1,"conNumero":1}]
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at P9 (respuesta 9) R24 ida en Rutas: a zoom 15 las paradas van sin número y desde zoom 16 todas lo llevan (zoom medido en la pantalla) (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:1022:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-teléfono-320-×-6-cd0b0-zoom-medido-en-la-pantalla-/error-context.md
+
+  86) pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › P10 (respuesta 10, solo teléfono) Galerías + R2: la ficha de tu parada abierta desde el mapa lleva «Ver indicaciones», que regresa a Calcula 
+
+    Error: la ficha abierta desde Calcula no tiene «Ver indicaciones» a la vista
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at P10 (respuesta 10, solo teléfono) Galerías + R2: la ficha de tu parada abierta desde el mapa lleva «Ver indicaciones», que regresa a Calcula (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:1038:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-teléfono-320-×-6-2b29c-ones»-que-regresa-a-Calcula/error-context.md
+
+  87) pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › P15 (respuesta 15) R24 en Rutas: el fondo del detalle dice «Sin tiempo estimado todavía» de titular, como la ficha, y qué dato falta en letra chica 
+
+    Error: el fondo del detalle no dice «Sin tiempo estimado todavía»: «Sin autobús ESTIMADO: dato por capturar (unidades, vueltas al día, horario de servicio, duración de IDA, duración de REGRESO). ¿Qué lo mueve?»
+
+       at d84-pasos.mjs:23
+
+      21 | export class NoAplica extends Error {}
+      22 | const exige = (c, m) => {
+    > 23 |   if (!c) throw new Error(m);
+         |                 ^
+      24 | };
+      25 | // Algunos pasos anotan cada criterio y fallan al final con el primero que no se cumplió (y cuántos más).
+      26 | const junta = () => {
+        at exige (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:23:17)
+        at P15 (respuesta 15) R24 en Rutas: el fondo del detalle dice «Sin tiempo estimado todavía» de titular, como la ficha, y qué dato falta en letra chica (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84-pasos.mjs:1066:5)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d84.spec.mjs:21:9
+
+    Error Context: test-results/d84-d84-·-teléfono-320-×-6-ee03d-é-dato-falta-en-letra-chica/error-context.md
+
+  87 failed
+    pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R1 viniendo de la R1 en Rutas, Galerías + R2: el trazo es el de la R2, nada de la R1, y tu parada, Bájate y Destino se ven sin tocar el mapa 
+    pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R1b Pedregoso → Loma Alta, R11 en vuelta: se dibujan las paradas de la vuelta de la R11 y la ficha de tu parada dice Vuelta 
+    pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R2 Galerías + R2: el nombre de tu parada es el mismo en la tarjeta, la indicación 1, la etiqueta del mapa y la ficha 
+    pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R3a Calcula: el botón con icono borra destino, ruta, tu parada, Bájate y Destino del mapa; la salida se queda 
+    pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R3b Rutas: después de Galerías + R2, al elegir la R1 en Rutas no hay Bájate ni Destino (ni tu parada) 
+    pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R3c Rutas: junto a la ruta elegida hay un botón con icono que la quita del mapa y regresa a las tarjetas; «Cambiar ruta» se queda 
+    pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R4 «Ver en el mapa»: la pestaña sigue en Calcula y Bájate se ve; en teléfono la barra de abajo regresa a las indicaciones 
+    pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R5a Galerías + R2 en Calcula: tu parada y Bájate dicen el nombre y su papel; 0 traslapes 
+    pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R5b Pedregoso → Centro + R1 en Calcula: 0 traslapes; la ficha de tu parada da el mismo próximo camión (lección 3) 
+    pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R5c R1 ida en Rutas (después de una consulta): 0 traslapes de etiquetas con paradas 
+    pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R8a Galerías: las rutas de tu parada se ven sin tocar «Tu parada» 
+    pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R8b Galerías + R2: en computadora las 4 indicaciones y la tarjeta de la R2 completas sin desplazar; en teléfono primero las indicaciones 
+    pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R9 las tarjetas de Calcula usan el mismo componente y estilo base que las de Rutas, en grupos de 3, con «te deja a N m» y la recomendada 
+    pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R6a R24 ida en Rutas, alejado y acercado: cada parada dibujada es un icono de camión; acercado, todas llevan número (se ve) 
+    pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R6b Calcula, Galerías + R2: cada parada del viaje es el mismo icono de camión 
+    pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R7a R24 vuelta con la lista abierta y el panel bajado hasta el fondo: «Cambiar ruta» está a la vista y se puede tocar 
+    pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R7b (solo teléfono) con la ficha de una parada abierta hay cómo volver al detalle de la ruta, en un toque 
+    pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R10a ficha de una parada de la R24: ningún «Dato por capturar…» con letra de más de 14 px, y el detalle de lo que falta sigue 
+    pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R10b Calcula, Galerías + R2: la tarjeta de la ruta no tiene «Dato por capturar…» con letra de más de 14 px 
+    pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R11 R24: «¿Qué lo mueve?» no dice «El camión del mapa se mueve» y dice que falta el dato; la R11 (con camión) sigue igual y la R1 (sin camión a esa hora) lo dice 
+    pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R12 (solo teléfono) recién elegida la R24 hay un control a la vista que lleva al mapa en un toque y deja «R24 · Ver detalle» 
+    pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R13 recién elegida la R24, la lista de paradas está plegada y dice «Paradas (34)»; un toque la abre y otro la cierra 
+    pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R14 R24: el aviso de datos ya no está suelto al fondo del detalle y sí en «¿Qué lo mueve?»; ESTIMADO sigue a la vista con su detalle 
+    pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R15 R24: junto al número de paradas dice cuántas están en el mapa y cuadra con lo dibujado; el «1» de la ida se ve; la 12 de la vuelta (encimada con la 13) se ve al elegirla 
+    pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › P1 (respuesta 1) Galerías, antes de elegir ruta: «Tu parada» ya es la parada de la ruta recomendada, con su distancia, y no cambia al elegirla; al elegir otra ruta es la de esa ruta (renglón 2) 
+    pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › P3 (respuesta 3) Galerías + R2: la etiqueta del destino dice el nombre del lugar y abajo, más chico, «destino»; 0 traslapes 
+    pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › P5 (respuesta 5) Galerías + R2 (ida) y Pedregoso → Loma Alta + R11 (vuelta): junto al sentido dice «hacia» y el final de ESE sentido, sin salirse 
+    pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › P9 (respuesta 9) R24 ida en Rutas: a zoom 15 las paradas van sin número y desde zoom 16 todas lo llevan (zoom medido en la pantalla) 
+    pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › P10 (respuesta 10, solo teléfono) Galerías + R2: la ficha de tu parada abierta desde el mapa lleva «Ver indicaciones», que regresa a Calcula 
+    pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › P15 (respuesta 15) R24 en Rutas: el fondo del detalle dice «Sin tiempo estimado todavía» de titular, como la ficha, y qué dato falta en letra chica 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R1 viniendo de la R1 en Rutas, Galerías + R2: el trazo es el de la R2, nada de la R1, y tu parada, Bájate y Destino se ven sin tocar el mapa 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R1b Pedregoso → Loma Alta, R11 en vuelta: se dibujan las paradas de la vuelta de la R11 y la ficha de tu parada dice Vuelta 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R2 Galerías + R2: el nombre de tu parada es el mismo en la tarjeta, la indicación 1, la etiqueta del mapa y la ficha 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R3a Calcula: el botón con icono borra destino, ruta, tu parada, Bájate y Destino del mapa; la salida se queda 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R3b Rutas: después de Galerías + R2, al elegir la R1 en Rutas no hay Bájate ni Destino (ni tu parada) 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R3c Rutas: junto a la ruta elegida hay un botón con icono que la quita del mapa y regresa a las tarjetas; «Cambiar ruta» se queda 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R4 «Ver en el mapa»: la pestaña sigue en Calcula y Bájate se ve; en teléfono la barra de abajo regresa a las indicaciones 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R5a Galerías + R2 en Calcula: tu parada y Bájate dicen el nombre y su papel; 0 traslapes 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R5b Pedregoso → Centro + R1 en Calcula: 0 traslapes; la ficha de tu parada da el mismo próximo camión (lección 3) 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R5c R1 ida en Rutas (después de una consulta): 0 traslapes de etiquetas con paradas 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R8a Galerías: las rutas de tu parada se ven sin tocar «Tu parada» 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R8b Galerías + R2: en computadora las 4 indicaciones y la tarjeta de la R2 completas sin desplazar; en teléfono primero las indicaciones 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R9 las tarjetas de Calcula usan el mismo componente y estilo base que las de Rutas, en grupos de 3, con «te deja a N m» y la recomendada 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R6a R24 ida en Rutas, alejado y acercado: cada parada dibujada es un icono de camión; acercado, todas llevan número (se ve) 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R6b Calcula, Galerías + R2: cada parada del viaje es el mismo icono de camión 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R7a R24 vuelta con la lista abierta y el panel bajado hasta el fondo: «Cambiar ruta» está a la vista y se puede tocar 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R10a ficha de una parada de la R24: ningún «Dato por capturar…» con letra de más de 14 px, y el detalle de lo que falta sigue 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R10b Calcula, Galerías + R2: la tarjeta de la ruta no tiene «Dato por capturar…» con letra de más de 14 px 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R11 R24: «¿Qué lo mueve?» no dice «El camión del mapa se mueve» y dice que falta el dato; la R11 (con camión) sigue igual y la R1 (sin camión a esa hora) lo dice 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R13 recién elegida la R24, la lista de paradas está plegada y dice «Paradas (34)»; un toque la abre y otro la cierra 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R14 R24: el aviso de datos ya no está suelto al fondo del detalle y sí en «¿Qué lo mueve?»; ESTIMADO sigue a la vista con su detalle 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R15 R24: junto al número de paradas dice cuántas están en el mapa y cuadra con lo dibujado; el «1» de la ida se ve; la 12 de la vuelta (encimada con la 13) se ve al elegirla 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › P1 (respuesta 1) Galerías, antes de elegir ruta: «Tu parada» ya es la parada de la ruta recomendada, con su distancia, y no cambia al elegirla; al elegir otra ruta es la de esa ruta (renglón 2) 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › P3 (respuesta 3) Galerías + R2: la etiqueta del destino dice el nombre del lugar y abajo, más chico, «destino»; 0 traslapes 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › P5 (respuesta 5) Galerías + R2 (ida) y Pedregoso → Loma Alta + R11 (vuelta): junto al sentido dice «hacia» y el final de ESE sentido, sin salirse 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › P9 (respuesta 9) R24 ida en Rutas: a zoom 15 las paradas van sin número y desde zoom 16 todas lo llevan (zoom medido en la pantalla) 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › P15 (respuesta 15) R24 en Rutas: el fondo del detalle dice «Sin tiempo estimado todavía» de titular, como la ficha, y qué dato falta en letra chica 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R1 viniendo de la R1 en Rutas, Galerías + R2: el trazo es el de la R2, nada de la R1, y tu parada, Bájate y Destino se ven sin tocar el mapa 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R1b Pedregoso → Loma Alta, R11 en vuelta: se dibujan las paradas de la vuelta de la R11 y la ficha de tu parada dice Vuelta 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R2 Galerías + R2: el nombre de tu parada es el mismo en la tarjeta, la indicación 1, la etiqueta del mapa y la ficha 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R3a Calcula: el botón con icono borra destino, ruta, tu parada, Bájate y Destino del mapa; la salida se queda 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R3b Rutas: después de Galerías + R2, al elegir la R1 en Rutas no hay Bájate ni Destino (ni tu parada) 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R3c Rutas: junto a la ruta elegida hay un botón con icono que la quita del mapa y regresa a las tarjetas; «Cambiar ruta» se queda 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R4 «Ver en el mapa»: la pestaña sigue en Calcula y Bájate se ve; en teléfono la barra de abajo regresa a las indicaciones 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R5a Galerías + R2 en Calcula: tu parada y Bájate dicen el nombre y su papel; 0 traslapes 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R5b Pedregoso → Centro + R1 en Calcula: 0 traslapes; la ficha de tu parada da el mismo próximo camión (lección 3) 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R5c R1 ida en Rutas (después de una consulta): 0 traslapes de etiquetas con paradas 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R8a Galerías: las rutas de tu parada se ven sin tocar «Tu parada» 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R8b Galerías + R2: en computadora las 4 indicaciones y la tarjeta de la R2 completas sin desplazar; en teléfono primero las indicaciones 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R9 las tarjetas de Calcula usan el mismo componente y estilo base que las de Rutas, en grupos de 3, con «te deja a N m» y la recomendada 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R6a R24 ida en Rutas, alejado y acercado: cada parada dibujada es un icono de camión; acercado, todas llevan número (se ve) 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R6b Calcula, Galerías + R2: cada parada del viaje es el mismo icono de camión 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R7a R24 vuelta con la lista abierta y el panel bajado hasta el fondo: «Cambiar ruta» está a la vista y se puede tocar 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R7b (solo teléfono) con la ficha de una parada abierta hay cómo volver al detalle de la ruta, en un toque 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R10a ficha de una parada de la R24: ningún «Dato por capturar…» con letra de más de 14 px, y el detalle de lo que falta sigue 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R10b Calcula, Galerías + R2: la tarjeta de la ruta no tiene «Dato por capturar…» con letra de más de 14 px 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R11 R24: «¿Qué lo mueve?» no dice «El camión del mapa se mueve» y dice que falta el dato; la R11 (con camión) sigue igual y la R1 (sin camión a esa hora) lo dice 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R12 (solo teléfono) recién elegida la R24 hay un control a la vista que lleva al mapa en un toque y deja «R24 · Ver detalle» 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R13 recién elegida la R24, la lista de paradas está plegada y dice «Paradas (34)»; un toque la abre y otro la cierra 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R14 R24: el aviso de datos ya no está suelto al fondo del detalle y sí en «¿Qué lo mueve?»; ESTIMADO sigue a la vista con su detalle 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R15 R24: junto al número de paradas dice cuántas están en el mapa y cuadra con lo dibujado; el «1» de la ida se ve; la 12 de la vuelta (encimada con la 13) se ve al elegirla 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › P1 (respuesta 1) Galerías, antes de elegir ruta: «Tu parada» ya es la parada de la ruta recomendada, con su distancia, y no cambia al elegirla; al elegir otra ruta es la de esa ruta (renglón 2) 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › P3 (respuesta 3) Galerías + R2: la etiqueta del destino dice el nombre del lugar y abajo, más chico, «destino»; 0 traslapes 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › P5 (respuesta 5) Galerías + R2 (ida) y Pedregoso → Loma Alta + R11 (vuelta): junto al sentido dice «hacia» y el final de ESE sentido, sin salirse 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › P9 (respuesta 9) R24 ida en Rutas: a zoom 15 las paradas van sin número y desde zoom 16 todas lo llevan (zoom medido en la pantalla) 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › P10 (respuesta 10, solo teléfono) Galerías + R2: la ficha de tu parada abierta desde el mapa lleva «Ver indicaciones», que regresa a Calcula 
+    pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › P15 (respuesta 15) R24 en Rutas: el fondo del detalle dice «Sin tiempo estimado todavía» de titular, como la ficha, y qué dato falta en letra chica 
+playwright código 1
+v0.10 recompilada: código 0

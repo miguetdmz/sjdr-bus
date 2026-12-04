@@ -1,0 +1,70 @@
+# probar-b.mjs contra v0.9 (npm run build → código 0, index.html 0d77d51e1032): cada caso debe FALLAR (lección 15).
+App: /Users/miguetdmz/Proyectos/SJDRbus-sjr/web/dist (index.html 0d77d51e1032)
+  FALLA [iphone] R6a R24 ida en Rutas, alejado y acercado: cada parada dibujada es un icono de camión; acercado, todas llevan número (se ve)
+        → alejado: 28 de 28 paradas sin icono de camión (p. ej. Parada 1: PROF. MERCEDES CAMACHO-AVENIDA UNIVERSIDAD) (y 1 criterio(s) más)
+  FALLA [iphone] R6b Calcula, Galerías + R2: cada parada del viaje es el mismo icono de camión
+        → 0 paradas de la R2 dibujadas
+  FALLA [iphone] R7a R24 vuelta con la lista abierta y el panel bajado hasta el fondo: «Cambiar ruta» está a la vista y se puede tocar
+        → «Cambiar ruta» no está a la vista con el panel al fondo
+  FALLA [iphone] R7b (solo teléfono) con la ficha de una parada abierta hay cómo volver al detalle de la ruta, en un toque
+        → con la ficha abierta no hay ningún control a la vista para volver al detalle de la ruta
+  FALLA [iphone] R10a ficha de una parada de la R24: ningún «Dato por capturar…» con letra de más de 14 px, y el detalle de lo que falta sigue
+        → «Dato por capturar: unidades, vueltas al día, horario de serv» con letra de 15 px
+  FALLA [iphone] R10b Calcula, Galerías + R2: la tarjeta de la ruta no tiene «Dato por capturar…» con letra de más de 14 px
+        → «Dato por capturar: unidades, vueltas al día, horario de serv» con letra de 15 px
+  FALLA [iphone] R11 R24: «¿Qué lo mueve?» no dice «El camión del mapa se mueve» y dice que falta el dato; la R11 (con camión) sigue igual y la R1 (sin camión a esa hora) lo dice
+        → la R24 dice «El camión del mapa se mueve»: ¿Qué lo mueve? Es una posición calculada, no medida: no hay GPS en el camión. El camión del mapa se mueve con la configu
+  FALLA [iphone] R12 (solo teléfono) recién elegida la R24 hay un control a la vista que lleva al mapa en un toque y deja «R24 · Ver detalle»
+        → recién elegida la R24 no hay ningún control a la vista que lleve al mapa
+  FALLA [iphone] R13 recién elegida la R24, la lista de paradas está plegada y dice «Paradas (34)»; un toque la abre y otro la cierra
+        → la lista de paradas nace abierta
+  FALLA [iphone] R14 R24: el aviso de datos ya no está suelto al fondo del detalle y sí en «¿Qué lo mueve?»; ESTIMADO sigue a la vista con su detalle
+        → el aviso «Paradas oficiales por sentido…» sigue suelto en el detalle (y 1 criterio(s) más)
+  FALLA [iphone] R15 R24: junto al número de paradas dice cuántas están en el mapa y cuadra con lo dibujado; el «1» de la ida se ve; la 12 de la vuelta (encimada con la 13) se ve al elegirla
+        → ida: el detalle dice «Paradas 34 paradas», no «34 paradas · 28 en el mapa» (y 5 criterio(s) más)
+  FALLA [pc] R6a R24 ida en Rutas, alejado y acercado: cada parada dibujada es un icono de camión; acercado, todas llevan número (se ve)
+        → alejado: 28 de 28 paradas sin icono de camión (p. ej. Parada 1: PROF. MERCEDES CAMACHO-AVENIDA UNIVERSIDAD) (y 1 criterio(s) más)
+  FALLA [pc] R6b Calcula, Galerías + R2: cada parada del viaje es el mismo icono de camión
+        → 0 paradas de la R2 dibujadas
+  FALLA [pc] R7a R24 vuelta con la lista abierta y el panel bajado hasta el fondo: «Cambiar ruta» está a la vista y se puede tocar
+        → «Cambiar ruta» no está a la vista con el panel al fondo
+  NO APLICA [pc] R7b (solo teléfono) con la ficha de una parada abierta hay cómo volver al detalle de la ruta, en un toque
+        → en computadora el detalle sigue abierto junto a la ficha
+  FALLA [pc] R10a ficha de una parada de la R24: ningún «Dato por capturar…» con letra de más de 14 px, y el detalle de lo que falta sigue
+        → «Dato por capturar: unidades, vueltas al día, horario de serv» con letra de 15 px
+  FALLA [pc] R10b Calcula, Galerías + R2: la tarjeta de la ruta no tiene «Dato por capturar…» con letra de más de 14 px
+        → «Dato por capturar: unidades, vueltas al día, horario de serv» con letra de 15 px
+  FALLA [pc] R11 R24: «¿Qué lo mueve?» no dice «El camión del mapa se mueve» y dice que falta el dato; la R11 (con camión) sigue igual y la R1 (sin camión a esa hora) lo dice
+        → la R24 dice «El camión del mapa se mueve»: ¿Qué lo mueve? Es una posición calculada, no medida: no hay GPS en el camión. El camión del mapa se mueve con la configu
+  NO APLICA [pc] R12 (solo teléfono) recién elegida la R24 hay un control a la vista que lleva al mapa en un toque y deja «R24 · Ver detalle»
+        → en computadora el mapa se ve junto al menú
+  FALLA [pc] R13 recién elegida la R24, la lista de paradas está plegada y dice «Paradas (34)»; un toque la abre y otro la cierra
+        → la lista de paradas nace abierta
+  FALLA [pc] R14 R24: el aviso de datos ya no está suelto al fondo del detalle y sí en «¿Qué lo mueve?»; ESTIMADO sigue a la vista con su detalle
+        → el aviso «Paradas oficiales por sentido…» sigue suelto en el detalle (y 1 criterio(s) más)
+  FALLA [pc] R15 R24: junto al número de paradas dice cuántas están en el mapa y cuadra con lo dibujado; el «1» de la ida se ve; la 12 de la vuelta (encimada con la 13) se ve al elegirla
+        → ida: el detalle dice «Paradas 34 paradas», no «34 paradas · 28 en el mapa» (y 5 criterio(s) más)
+  FALLA [320] R6a R24 ida en Rutas, alejado y acercado: cada parada dibujada es un icono de camión; acercado, todas llevan número (se ve)
+        → alejado: 28 de 28 paradas sin icono de camión (p. ej. Parada 1: PROF. MERCEDES CAMACHO-AVENIDA UNIVERSIDAD) (y 1 criterio(s) más)
+  FALLA [320] R6b Calcula, Galerías + R2: cada parada del viaje es el mismo icono de camión
+        → 0 paradas de la R2 dibujadas
+  FALLA [320] R7a R24 vuelta con la lista abierta y el panel bajado hasta el fondo: «Cambiar ruta» está a la vista y se puede tocar
+        → «Cambiar ruta» no está a la vista con el panel al fondo
+  FALLA [320] R7b (solo teléfono) con la ficha de una parada abierta hay cómo volver al detalle de la ruta, en un toque
+        → con la ficha abierta no hay ningún control a la vista para volver al detalle de la ruta
+  FALLA [320] R10a ficha de una parada de la R24: ningún «Dato por capturar…» con letra de más de 14 px, y el detalle de lo que falta sigue
+        → «Dato por capturar: unidades, vueltas al día, horario de serv» con letra de 15 px
+  FALLA [320] R10b Calcula, Galerías + R2: la tarjeta de la ruta no tiene «Dato por capturar…» con letra de más de 14 px
+        → «Dato por capturar: unidades, vueltas al día, horario de serv» con letra de 15 px
+  FALLA [320] R11 R24: «¿Qué lo mueve?» no dice «El camión del mapa se mueve» y dice que falta el dato; la R11 (con camión) sigue igual y la R1 (sin camión a esa hora) lo dice
+        → la R24 dice «El camión del mapa se mueve»: ¿Qué lo mueve? Es una posición calculada, no medida: no hay GPS en el camión. El camión del mapa se mueve con la configu
+  FALLA [320] R12 (solo teléfono) recién elegida la R24 hay un control a la vista que lleva al mapa en un toque y deja «R24 · Ver detalle»
+        → recién elegida la R24 no hay ningún control a la vista que lleve al mapa
+  FALLA [320] R13 recién elegida la R24, la lista de paradas está plegada y dice «Paradas (34)»; un toque la abre y otro la cierra
+        → la lista de paradas nace abierta
+  FALLA [320] R14 R24: el aviso de datos ya no está suelto al fondo del detalle y sí en «¿Qué lo mueve?»; ESTIMADO sigue a la vista con su detalle
+        → el aviso «Paradas oficiales por sentido…» sigue suelto en el detalle (y 1 criterio(s) más)
+  FALLA [320] R15 R24: junto al número de paradas dice cuántas están en el mapa y cuadra con lo dibujado; el «1» de la ida se ve; la 12 de la vuelta (encimada con la 13) se ve al elegirla
+        → ida: el detalle dice «Paradas 34 paradas», no «34 paradas · 28 en el mapa» (y 5 criterio(s) más)
+
+Resultado: 0 de 31 pasan · 31 fallan · 2 no aplican (solo teléfono)

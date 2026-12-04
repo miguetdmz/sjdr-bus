@@ -1,12 +1,14 @@
+// D-84 · v0.10 (maqueta aprobada, docs/maquetas/d84/): renglones 7 (volver al detalle), 11 («¿Qué lo mueve?» dice la verdad de
+// cada ruta) y 14 (el aviso de datos de las paradas va dentro de «¿Qué lo mueve?»).
 // D-77 v0.9 parte 2 (maqueta aprobada: docs/maquetas/integral/modulos/estimador-ui.js): ficha de parada con el
 // «próximo camión». Abajo, sobre el mapa, en el lugar del aviso de la ruta. Sin código de parada a la vista (solo en
 // data-codigo para las pruebas). «¿Cómo se calcula?» es un texto de enlace chico y discreto, no un botón.
 // Si falta un dato (POR CAPTURAR) o es fuera de horario no hay número y se dice el motivo (nunca «≈ 0 min»).
 import type { Config } from './config';
-import { esFueraDeHorario, esLlegando, estimar, horarioDeMotivo, insumos, TEXTO_LLEGANDO, type Estimado, type Sentido } from './estimador';
+import { esFueraDeHorario, esLlegando, estimar, horarioDeMotivo, insumos, posicionesBuses, TEXTO_LLEGANDO, type Estimado, type Sentido } from './estimador';
 import type { InfoBus } from './autobus';
 import { crearProximo, ICONO_BUS_PROXIMO } from './proximo';
-import { etiquetaTipo } from './rutas-mapa';
+import { AVISO_PARADAS, etiquetaTipo } from './rutas-mapa';
 import type { ParadaTrazo, SentidoTrazo } from './trazos';
 
 const NOMBRE_SENTIDO = { IDA: 'Ida', REGRESO: 'Vuelta' } as const;
@@ -58,9 +60,11 @@ interface Montaje {
   ahora: () => Date;
   colorRuta?: (route_id: string) => { fondo: string; texto: string } | undefined;
   alCerrar?: () => void;
+  // D-84 renglón 7: en teléfono, con la ficha abierta, un enlace para volver al detalle de la ruta (null = no se muestra).
+  volver?: () => { texto: string; etiqueta: string; ir: () => void } | null;
 }
 
-export function montarFicha({ cont, config, ahora, colorRuta, alCerrar }: Montaje) {
+export function montarFicha({ cont, config, ahora, colorRuta, alCerrar, volver }: Montaje) {
   let sesion: Sesion | null = null;
   let verFormula = false;
   let verMueve = false;
@@ -143,12 +147,28 @@ export function montarFicha({ cont, config, ahora, colorRuta, alCerrar }: Montaj
     return m;
   }
 
+  // D-84 renglón 11: la explicación dice la verdad de ESTA ruta y sentido. Si le falta un dato, no hay camión en el mapa y se dice
+  // por qué (qué falta); si tiene sus datos pero a esta hora no hay ninguno, también se dice. Con camión, el texto de v0.9.
+  // D-84 renglón 14: al final, el aviso de datos de las paradas que antes iba suelto al fondo del detalle.
   function bloqueMueve(): HTMLElement {
     const d = el('div', 'mueve');
     d.id = 'mueve-texto';
     d.append(el('b', undefined, '¿Qué lo mueve?'));
-    d.append(el('p', undefined, 'Es una posición calculada, no medida: no hay GPS en el camión.'));
-    d.append(el('p', undefined, 'El camión del mapa se mueve con la configuración de esta ruta (unidades, vueltas al día, horario y duración del recorrido), no con un GPS. Sin GPS no se sabe dónde va el camión de verdad: esta posición es ESTIMADA y coincide con el número de «Próximo camión». Cuando haya un GPS real se dirá aparte.'));
+    const s = sesion!;
+    const ins = insumos(config, s.entrada.route_id, s.key);
+    if (ins.falta && ins.falta.length) {
+      d.append(el('p', undefined, `Esta ruta todavía no tiene camión en el mapa: falta el dato de ${ins.falta.join(', ')}. Sin ese dato no se calcula dónde va el camión, y no se inventa.`));
+      d.append(el('p', undefined, 'Cuando se capture, el camión se moverá con la configuración de esta ruta (unidades, vueltas al día, horario y duración del recorrido), no con un GPS: será una posición calculada, no medida (ESTIMADA).'));
+    } else {
+      d.append(el('p', undefined, 'Es una posición calculada, no medida: no hay GPS en el camión.'));
+      if (!posicionesBuses({ config, route_id: s.entrada.route_id, sentido: s.key, ahora: ahora() }).length)
+        d.append(el('p', undefined, 'A esta hora no hay camión de esta ruta en el mapa (fuera del horario de servicio o entre salidas). Cuando lo haya, se moverá con la configuración de esta ruta (unidades, vueltas al día, horario y duración del recorrido), no con un GPS: su posición será ESTIMADA y coincidirá con el número de «Próximo camión».'));
+      else
+        d.append(el('p', undefined, 'El camión del mapa se mueve con la configuración de esta ruta (unidades, vueltas al día, horario y duración del recorrido), no con un GPS. Sin GPS no se sabe dónde va el camión de verdad: esta posición es ESTIMADA y coincide con el número de «Próximo camión». Cuando haya un GPS real se dirá aparte.'));
+    }
+    const aviso = el('p', 'mueve-aviso84');
+    aviso.append(el('b', undefined, 'Datos en proceso de validación'), ` · ${AVISO_PARADAS.charAt(0).toLowerCase()}${AVISO_PARADAS.slice(1)}`);
+    d.append(aviso);
     return d;
   }
 
@@ -166,6 +186,16 @@ export function montarFicha({ cont, config, ahora, colorRuta, alCerrar }: Montaj
     const fila = el('div', 'ficha-enlaces');
     if (conFormula) fila.append(enlace('boton-formula', '¿Cómo se calcula?', verFormula, () => { verFormula = !verFormula; ultimoAbierto = 'formula'; render(); }));
     fila.append(enlace('boton-mueve', '¿Qué lo mueve?', verMueve, () => { verMueve = !verMueve; ultimoAbierto = 'mueve'; render(); }));
+    const v = volver?.();
+    if (v) {
+      const b = el('button', 'enlace volver84');
+      b.type = 'button';
+      b.id = 'ficha-volver';
+      b.textContent = v.texto;
+      b.setAttribute('aria-label', v.etiqueta);
+      b.addEventListener('click', v.ir);
+      fila.append(b);
+    }
     return fila;
   }
 

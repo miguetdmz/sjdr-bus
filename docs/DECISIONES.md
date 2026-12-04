@@ -2898,4 +2898,94 @@ Miguel).
   de la pausa pedida. Validada con el defecto puesto: sin guarda, guarda de 10 ms y de 40 ms, 3 de 3 fallan cada una. Detalle en
   `docs/evidencia/v09-github/diagnostico.md`.
 - **Puerta completa (2 dic, 8:10 pm):** Mac 298 de 298 y Linux con la letra de GitHub 298 de 298 (`docs/evidencia/v09-github/`
-  `verificar-mac-final.txt` y `linux-final.txt`). **Falta:** push con el permiso de Miguel y GitHub en verde.
+  `verificar-mac-final.txt` y `linux-final.txt`). Subido con el sí de Miguel (2 dic, 10:10 pm); «verificar» en verde en el PR y en `main`.
+  **Miguel integró el PR 12 el 2 dic a las 10:39 pm (`e461e42`): v0.9 publicada.**
+
+## D-84 · 2 dic 2026 · Recorrido de Miguel como usuario sanjuanense (v0.9 publicada) y prueba de usuario con Fable · PROPUESTA (sin construir)
+- **Origen (Miguel, 2 dic, 11:03 pm), antes de seguir con la R24:** contó cómo usa la app hoy y qué se le dificultó. Pide que un
+  agente Fable repita el uso como usuario sanjuanense, con su experiencia de referencia (y capturas que adjuntará), y que proponga
+  más mejoras, sobre todo en la pestaña Rutas. Prueba manual primero (en Second Brain esto iba a ser «el MVP»).
+- **Lo que observó Miguel (POR CONFIRMAR con maqueta, D-54; nada se construye sin su sí):**
+  - **Rutas**
+    - M-1. Al elegir la R24 y ver sus paradas: alejado solo se ven puntos y acercado solo números; ya no se ve el icono del camión,
+      que era la ayuda visual de «aquí hay parada». Pide el icono del camión en cada parada, con el número de parada chiquito
+      dentro, en Rutas y en Calcula.
+    - M-2. Al bajar en el menú para ver las paradas y el detalle, se pierde «Cambiar ruta». Debe estar a la vista siempre.
+    - M-3. La lista de todas las paradas no dice nada abierta: que sea un desplegable que se abre al tocarlo.
+    - M-4. «Datos en proceso de validación · paradas oficiales por sentido · sin autobús estimado» va dentro de «¿Qué lo mueve?».
+      La leyenda ESTIMADO se queda; su detalle se ve al pasar el cursor (computadora) o al desplegar.
+  - **Calcula tu ruta (la que más le costó entender)**
+    - M-5. En el mapa la parada sale como «Tu parada»: debe salir el nombre de la parada que tengamos (p. ej. «Pedregoso Cirón»);
+      «tu parada» puede ir abajo del nombre, como detalle.
+    - M-6. Las rutas que pasan por la parada salen en píldoras horizontales de tamaño distinto: que salgan como en Rutas (tarjetas en
+      grupos de 3, la misma información más chica), para que el ojo aprenda una sola forma de reconocer una ruta.
+    - M-7. En computadora, opciones e indicaciones en la misma pantalla, sin bajar (en el teléfono puede ser distinto): al tocar su
+      parada, el usuario ve sus opciones y lo que tiene que hacer de un vistazo.
+    - M-8. Falta un botón para borrar la consulta, como icono intuitivo (no una píldora con la palabra «Borrar»), también en Rutas:
+      sin él la ruta sigue cargada y confunde.
+    - M-9. Con destino Galerías San Juan del Río, al elegir la R2 recomendada (desde Lomas del Pedregoso, deja a ~1 km) no se dibuja
+      el recorrido de la R2. Debe dibujarse también en Calcula, no solo en Rutas.
+  - Le funcionó: indicaciones a pie hasta la parada, qué ruta tomar y en qué parada bajarse; la leyenda ESTIMADO.
+- **Capturas de Miguel (2 dic, 11:08 pm), en `referencias/recorrido-miguel-2026-12-02/` (fuera de git), computadora:**
+  - 1 y 2 (Calcula, Pedregoso → Galerías, R2 elegida): el mapa muestra los iconos de camión de muchas paradas, pero **no el trazo
+    de la R2** ni dónde bajarse (Av. Ayuntamiento-Av. Juárez Poniente, a 30 paradas). Para qué lo quiere Miguel: ver el recorrido
+    sirve de referencia para saber qué parada lo deja más cerca de su destino (M-9). Se ven además: la etiqueta «Tu parada» en vez
+    del nombre (M-5), las rutas en tarjetas distintas a las de Rutas (M-6), indicaciones que obligan a bajar (M-7) y el titular
+    «Dato por capturar: unidades, vueltas al día…» en letra grande dentro de la tarjeta de la R2 (H-13 de D-80).
+  - 3 (Rutas, R1 ida): el trazo punteado sí sale, con las paradas como números y sin icono de camión (M-1). La etiqueta
+    «Tu parada» tapa el número de la parada 5 («Tu pa5a»): hallazgo nuevo, M-10.
+- **Propuesta de Claude (forma de hacerlo, espera el sí de Miguel):** chat nuevo (v0.9 ya se integró: disparador 1), Opus como
+  orquestador y un subagente **Fable** como usuario sanjuanense sobre el sitio publicado, con solo toques, sin leer el código (lección
+  5, 6.ª: usar la app como si fuera Miguel, desde cero), en iPhone (WebKit, 390 px) y computadora (1280 px). Fable no toca código.
+  Después: una sola tabla con M-1 a M-10 más lo de Fable, ordenada por gravedad (Pareto); Miguel elige; maqueta a 390 y 1280 px;
+  con su sí, se construye como v0.10. La R24 (D-82) sigue esperando las respuestas del chofer.
+
+- **Arranque (Miguel, 2 dic, 11:13 pm):** Miguel aprobó la forma de hacerlo con el prompt de arranque de este chat (B4 · D-84,
+  rama `b4/d84-recorrido`). Con su sí se borraron 12 ramas locales viejas sin trabajo pendiente (respaldadas en GitHub o ya
+  contenidas en `main`); sus hashes para recuperarlas están en `docs/evidencia/d84/ramas-borradas.txt`.
+- **Recorrido de Fable (2 dic, de 11:16 pm a 11:38 pm):** sitio publicado, iPhone (WebKit, 390 px) y computadora (1280 px), solo
+  toques; 73 capturas y reporte en `docs/evidencia/d84/recorrido-fable.md`. Confirmó M-1 a M-7 y M-10; M-8 y M-9 parciales (la ✕
+  borra el texto pero no la ruta; la R2 sí se dibuja, pero solo con «Ver en el mapa», que saca de Calcula). 23 hallazgos nuevos
+  (F-1 a F-23). Claude los revisó contra su captura: tabla única de 21 renglones por gravedad en
+  `docs/evidencia/d84/tabla-hallazgos.md` (3 ALTA, 12 MEDIA, 6 BAJA; F-16 descartado por falta de captura). **Pendiente: Miguel
+  elige qué renglones entran a la maqueta de v0.10.**
+- **Elección de Miguel (2 dic, 11:45 pm): «ALTA y MEDIA».** Entran a la maqueta de v0.10 los renglones 1 a 15 de
+  `docs/evidencia/d84/tabla-hallazgos.md` (3 ALTA y 12 MEDIA). Los 6 BAJA (16 a 21) quedan fuera por ahora. Siguiente: maqueta en
+  `docs/maquetas/d84/` con capturas a 390 y 1280 px (D-54); nada se construye en `web/` sin su sí.
+- **Maqueta lista (3 dic, 4:36 am), sin construir:** `docs/maquetas/d84/` (parte A Calcula, parte B Rutas), entrega en
+  `docs/maquetas/d84/ENTREGA.md`. Los 15 criterios de `ESPEC.md` pasan (A 39 de 39, B 31 de 31, Mac y Linux; contra v0.9, 0). Pruebas
+  existentes 257 de 298: las 41 que fallan esperan lo que se pidió cambiar (renglones 4 y 13); ninguna se tocó. **Pendiente: sí de
+  Miguel y sus respuestas a las preguntas 1 a 15** (`diferencias.md`).
+- **Sí de Miguel (3 dic, 1:31 pm): «Sí, apruebo todo».** Aprueba la maqueta (renglones 1 a 15) y las 15 recomendaciones de
+  `docs/maquetas/d84/ENTREGA.md`: 1) «Tu parada» muestra desde el inicio la parada de la ruta recomendada; 2) basta la × de la caja;
+  3) «Destino» con el nombre del lugar y abajo «destino»; 4) se quita plegar la lista de rutas tocando «Tu parada» (lección 20, con su sí);
+  5) «hacia …» vuelve junto a «Ida» en la ruta elegida; 6) escribir un destino quita la ruta abierta en Rutas; 7) alejado, inicio, fin,
+  la elegida, tu parada y la bajada conservan número; 8) pines blancos con borde verde; 9) números de parada desde zoom 16;
+  10) «Ver indicaciones» también en la ficha abierta desde Calcula; 11) se queda «A esta hora no hay camión…»; 12) a 360 px o menos
+  «Ver mapa» solo con icono; 13) la lista se queda abierta al cambiar de sentido; 14) las 38 pruebas que tocan la lista abren antes
+  «Paradas (N)» y siguen midiendo lo mismo, ninguna se borra (lección 20, con su sí); 15) el detalle de Rutas también dice «Sin tiempo
+  estimado todavía» con el detalle en letra chica. Siguiente: construir v0.10 en `web/`.
+- **v0.10 construida en `web/` (3 dic), sin commit:** evidencia en `docs/evidencia/d84-v010/`. Mac: 384 de 385 pruebas de navegador;
+  Linux con la letra de GitHub: las 87 pruebas d84 pasan (con el dedo corregido) y fuera de ellas solo falla p5-h. Ninguna prueba borrada
+  ni `expect` quitado; 38 pruebas con el paso «abrir Paradas (N)» (respuesta 14) y p5-b, p5-k con el toque a tu parada en el mapa.
+  **Pendiente de Miguel (sin commit hasta resolverlo, lección 10):**
+  (A) p5-h revisaba que «Ver en el mapa» llevara a Rutas con Vuelta marcada; con el renglón 4 ya no va a Rutas. Opciones: cambiar esa
+  línea por la misma regla en el camino nuevo (la ficha dice Vuelta y el mapa muestra la vuelta) o que «Ver en el mapa» también marque
+  Vuelta en Rutas. (B) El detalle chico del fondo de Rutas sigue diciendo «Sin autobús ESTIMADO: dato por capturar (…)» y la ficha
+  «Dato por capturar: …» (mismo dato, dos textos; cambiarlo toca la aserción de p3-i). (C) «Rutas que pasan por esta parada» lista las
+  rutas de la esquina agrupada (R5, R39, R43) aunque «Tu parada» ahora dice Calle Cuarzo-Pedregoso (`P1-1280`, `P3-1280`).
+- **Respuestas de Miguel (3 dic, recibidas a las 4:09 pm), las tres recomendadas:** (A) p5-h mide lo mismo por el camino nuevo: la ficha dice Vuelta
+  y el mapa muestra las paradas de la vuelta (lección 20, con su sí: cambia una línea, no se quita lo que medía). (B) Se unifica: el
+  detalle chico del fondo de Rutas dice «Dato por capturar: …» como la ficha; p3-i solo cambia el texto esperado (con su sí). (C) El
+  título pasa a «Rutas que pasan cerca de tu parada»; la lista se queda igual.
+- **Revisión independiente (revisor-spec con Fable, 3 dic, recibida a las 4:17 pm): DEVUELTO** por H-1 a H-7
+  (`docs/evidencia/d84-v010/retrabajo.md`). Nota: con A y B, p5-h y p3-i sí cambiaron una línea cada una (con el sí de Miguel); lo que
+  arriba dice «ningún `expect` cambió» y «p5-h falla» quedó viejo.
+- **Respuestas de Miguel a H-3 y H-4 (anotadas a las 4:21 pm):** H-3: sí, la prueba de usuario en iPhone (WebKit) queda fija en
+  `npm run verificar` y en GitHub Actions (control de la lección 5, $0). H-4: la indicación 2 dice «Ahí o muy cerca puedes tomar: …»,
+  igual que el título «Rutas que pasan cerca de tu parada».
+- **Retrabajo cerrado (3 dic, 5:43 pm):** H-1 a H-7 resueltos (`docs/evidencia/d84-v010/retrabajo.md`). Puerta completa en verde: Mac
+  394 de 394 y Linux con la letra de GitHub 394 de 394; pruebas de node 245 pasan, 0 fallan; gitleaks sin fugas. **Pendiente de Miguel:**
+  caminos A y B de H-1 (cambiar la salida dentro de Calcula quita la ruta de Rutas) y el permiso de push.
+- **Respuestas de Miguel (anotadas a las 5:55 pm):** caminos A y B de H-1: se dejan así (lo que se hace dentro de Calcula dibuja el viaje y
+  reemplaza la ruta de Rutas). Da permiso de subir `b4/d84-recorrido` y abrir el PR de v0.10 hacia `main`; Miguel integra.

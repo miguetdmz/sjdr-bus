@@ -69,3 +69,11 @@ export async function mapaQuieto(page, selector = '.leaflet-marker-pane > *') {
     { timeout: 10_000 },
   );
 }
+
+// D-84 renglón 13 (v0.10): la lista de paradas del detalle nace plegada bajo «Paradas (N)». Las pruebas que tocan la lista la abren
+// antes con su botón, como la persona (respuesta 14 de Miguel, 3 dic 2026: solo se agrega este paso; lo que miden sigue igual).
+export async function abrirListaParadas(page) {
+  const b = page.locator('#detalle-datos button[aria-controls="lista-paradas"]');
+  if ((await b.getAttribute('aria-expanded')) !== 'true') await b.click();
+  await page.locator('.linea-paradas').waitFor({ state: 'visible' });
+}

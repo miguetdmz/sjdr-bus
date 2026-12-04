@@ -3,7 +3,7 @@
 // repetido. Revisa la regla, no el pixel del día (lección 11). Aquí los toques son de dedo: por la lista, no por el mapa.
 import { test, expect } from '@playwright/test';
 import { elegirRuta, leerDatos, sentido, vigilarRed } from './ayuda.mjs';
-import { fijarHora } from './v09-ayuda.mjs';
+import { abrirListaParadas, fijarHora } from './v09-ayuda.mjs';
 
 const R1 = 'U-001';
 const trazos = leerDatos('trazos.json');
@@ -58,6 +58,7 @@ test('p4-b: el círculo dice el estado de cada parada (lleno, punteado, hueco gr
 
 test('p4-c: inicio y fin con iconos grandes; nombres y círculos del medio 25 % más chicos (ajuste 2.3)', async ({ page }) => {
   await elegirRuta(page, R1);
+  await abrirListaParadas(page); // D-84 renglón 13: la lista nace plegada; se abre «Paradas (N)» (respuesta 14 de Miguel)
   const medida = (sel) => page.locator(sel).first().evaluate((e) => { const c = getComputedStyle(e); return [parseFloat(c.fontSize), e.getBoundingClientRect().width]; });
   const [fMedio] = await medida('.linea-paradas li:not(.primera):not(.ultima) .pf-nombre');
   const [fInicio] = await medida('.linea-paradas li.primera .pf-nombre');
@@ -75,6 +76,7 @@ test('p4-c: inicio y fin con iconos grandes; nombres y círculos del medio 25 % 
 
 test('p4-d: tocar una parada de la lista abre su ficha con el «próximo camión» y la resalta; también una SIN PUNTO', async ({ page }) => {
   await elegirRuta(page, R1);
+  await abrirListaParadas(page); // D-84 renglón 13: la lista nace plegada; se abre «Paradas (N)» (respuesta 14 de Miguel)
   const ida = de(R1, 'IDA');
   const conPunto = ida.find((p) => p.orden > 2 && p.estado === 'UBICADO');
   await page.locator(`.parada-fila[data-orden="${conPunto.orden}"]`).click();
@@ -112,6 +114,7 @@ test('p4-e: en las 42 rutas y sus 2 sentidos la lista trae SUS paradas, de la pr
 
 test('p4-f: tocar una parada de la lista no hace ninguna petición de red (regla 7)', async ({ page }) => {
   await elegirRuta(page, R1);
+  await abrirListaParadas(page); // D-84 renglón 13: la lista nace plegada; se abre «Paradas (N)» (respuesta 14 de Miguel)
   const vistas = await vigilarRed(page);
   await page.locator('.parada-fila[data-orden="5"]').click();
   await expect(page.locator('#ficha-est')).toBeVisible();
@@ -123,6 +126,7 @@ for (const [nombre, v, movil] of [['390 × 844', { width: 390, height: 844 }, tr
     test.use({ viewport: v, isMobile: movil, hasTouch: movil });
     test('la lista no desborda de lado, los nombres largos se parten, y se llega al final del detalle', async ({ page }) => {
       await elegirRuta(page, R1);
+      await abrirListaParadas(page); // D-84 renglón 13: la lista nace plegada; se abre «Paradas (N)» (respuesta 14 de Miguel)
       const [sw, cw] = await page.locator('.hoja-cuerpo').evaluate((e) => [e.scrollWidth, e.clientWidth]);
       expect(sw, 'sin scroll de lado en el menú').toBeLessThanOrEqual(cw);
       const largo = await page.locator('.linea-paradas .pf-nombre').evaluateAll((ns) => ns.every((n) => n.scrollWidth <= n.clientWidth + 1 && n.getBoundingClientRect().right <= n.closest('.hoja-cuerpo').getBoundingClientRect().right + 1));

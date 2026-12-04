@@ -4,7 +4,39 @@ Estado: v2 · 17 nov 2026
 Referencias: `docs/HANDOFF.md` (contrato de origen) y `docs/DECISIONES.md`
 (manda sobre el HANDOFF).
 
-## Estado actual (2 dic 2026, 8:10 pm)
+## Estado actual (3 dic 2026, 5:43 pm)
+
+**B4 · D-84 v0.10 construida, sin subir · publicada sigue v0.9** (rama `b4/d84-recorrido`). Miguel aprobó la maqueta y sus 15
+recomendaciones (1:31 pm) y las respuestas A, B, C, H-3 y H-4. Revisión independiente (Fable) devolvió H-1 a H-7; retrabajo cerrado.
+Puerta completa: Mac 394 de 394 y Linux con la letra de GitHub 394 de 394. Evidencia: `docs/evidencia/d84-v010/`.
+- **Siguiente:** respuesta de Miguel a los caminos A y B de H-1 y su permiso de push; PR en borrador hacia `main`; Miguel integra.
+- **En espera:** D-82 R24 (respuestas del chofer); decisiones pendientes de D-80 (v0.9.1).
+
+### Relevo para la siguiente sesión (3 dic 2026, 5:43 pm)
+0. Fase 0: `TZ=America/Mexico_City date`, `git status -sb`, leer D-84 hasta el final; si no cuadra, parar.
+1. Si no se ha subido: pedir a Miguel el permiso de push (lo bloquea el candado de `.githooks/pre-push`, que corre la puerta completa).
+2. Con el PR abierto: confirmar en GitHub Actions la prueba de iPhone (WebKit) nueva (lección 5: los dos ambientes); Miguel integra.
+
+## Estado anterior (3 dic 2026, 4:36 am)
+
+**B4 · D-84 maqueta de v0.10 lista · publicada sigue v0.9** (rama `b4/d84-recorrido`, sin subir). Miguel eligió los renglones 1 a 15
+(ALTA y MEDIA, 2 dic, 11:45 pm). La maqueta (app real compilada con cambios desde `docs/maquetas/d84/`, `web/` sin tocar) cumple los
+15 criterios: prueba A 39 de 39 y prueba B 31 de 31 (Mac y Linux), contra v0.9 0 de 39 y 0 de 31. Entrega para Miguel:
+`docs/maquetas/d84/ENTREGA.md` (capturas por renglón y 15 preguntas con recomendación).
+- **Siguiente:** el sí de Miguel a la maqueta y sus respuestas a las 15 preguntas; con eso se construye v0.10 en `web/` (D-54).
+- **En espera:** D-82 R24 (respuestas del chofer); decisiones pendientes de D-80 (v0.9.1).
+
+## Estado anterior (2 dic 2026, 11:04 pm)
+
+**B3 · v0.9 integrada · publicada v0.9** (`e461e42`, Miguel integró el PR 12 el 2 dic a las 10:39 pm; «verificar» en verde en
+el PR y en `main`; https://sjdrbus-sjr.vercel.app responde). Rama `b3/d77-integral` ya integrada.
+- **Siguiente: D-84 (PROPUESTA).** Miguel contó su uso de v0.9 (M-1 a M-10: icono del camión en las paradas, «Cambiar ruta» siempre
+  a la vista, paradas en desplegable, avisos dentro de «¿Qué lo mueve?», nombre de la parada en Calcula, rutas como tarjetas en
+  Calcula, todo de un vistazo en computadora, botón borrar con icono, recorrido de la ruta elegida en Calcula, «Tu parada» que tapa el número). Pide una prueba
+  de usuario con un agente Fable que tome su experiencia como referencia. Chat nuevo, Opus orquesta y Fable recorre.
+- **En espera:** D-82 R24 (respuestas del chofer); decisiones pendientes de D-80 (v0.9.1).
+
+## Estado anterior (2 dic 2026, 8:10 pm)
 
 **B3 · v0.9 cierre · publicada sigue v0.8 · PR 12 abierto, sin integrar:** https://github.com/miguetdmz/sjdr-bus/pull/12
 (rama `b3/d77-integral`; Miguel integra).

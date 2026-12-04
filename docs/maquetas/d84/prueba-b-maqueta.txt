@@ -1,0 +1,39 @@
+# probar-b.mjs contra la maqueta final (Mac). Compilación: SALIDA=web/dist npx vite build -c docs/maquetas/d84/vite.config.mjs → código 0 (index.html 099c83821c1d). Salida copiada el 3 dic 2026 a las 4:00 am (hora de México).
+App: /Users/miguetdmz/Proyectos/SJDRbus-sjr/web/dist (index.html 099c83821c1d)
+  PASA  [iphone] R6a R24 ida en Rutas, alejado y acercado: cada parada dibujada es un icono de camión; acercado, todas llevan número (se ve)
+  PASA  [iphone] R6b Calcula, Galerías + R2: cada parada del viaje es el mismo icono de camión
+  PASA  [iphone] R7a R24 vuelta con la lista abierta y el panel bajado hasta el fondo: «Cambiar ruta» está a la vista y se puede tocar
+  PASA  [iphone] R7b (solo teléfono) con la ficha de una parada abierta hay cómo volver al detalle de la ruta, en un toque
+  PASA  [iphone] R10a ficha de una parada de la R24: ningún «Dato por capturar…» con letra de más de 14 px, y el detalle de lo que falta sigue
+  PASA  [iphone] R10b Calcula, Galerías + R2: la tarjeta de la ruta no tiene «Dato por capturar…» con letra de más de 14 px
+  PASA  [iphone] R11 R24: «¿Qué lo mueve?» no dice «El camión del mapa se mueve» y dice que falta el dato; la R11 (con camión) sigue igual y la R1 (sin camión a esa hora) lo dice
+  PASA  [iphone] R12 (solo teléfono) recién elegida la R24 hay un control a la vista que lleva al mapa en un toque y deja «R24 · Ver detalle»
+  PASA  [iphone] R13 recién elegida la R24, la lista de paradas está plegada y dice «Paradas (34)»; un toque la abre y otro la cierra
+  PASA  [iphone] R14 R24: el aviso de datos ya no está suelto al fondo del detalle y sí en «¿Qué lo mueve?»; ESTIMADO sigue a la vista con su detalle
+  PASA  [iphone] R15 R24: junto al número de paradas dice cuántas están en el mapa y cuadra con lo dibujado; el «1» de la ida se ve; la 12 de la vuelta (encimada con la 13) se ve al elegirla
+  PASA  [pc] R6a R24 ida en Rutas, alejado y acercado: cada parada dibujada es un icono de camión; acercado, todas llevan número (se ve)
+  PASA  [pc] R6b Calcula, Galerías + R2: cada parada del viaje es el mismo icono de camión
+  PASA  [pc] R7a R24 vuelta con la lista abierta y el panel bajado hasta el fondo: «Cambiar ruta» está a la vista y se puede tocar
+  NO APLICA [pc] R7b (solo teléfono) con la ficha de una parada abierta hay cómo volver al detalle de la ruta, en un toque
+        → en computadora el detalle sigue abierto junto a la ficha
+  PASA  [pc] R10a ficha de una parada de la R24: ningún «Dato por capturar…» con letra de más de 14 px, y el detalle de lo que falta sigue
+  PASA  [pc] R10b Calcula, Galerías + R2: la tarjeta de la ruta no tiene «Dato por capturar…» con letra de más de 14 px
+  PASA  [pc] R11 R24: «¿Qué lo mueve?» no dice «El camión del mapa se mueve» y dice que falta el dato; la R11 (con camión) sigue igual y la R1 (sin camión a esa hora) lo dice
+  NO APLICA [pc] R12 (solo teléfono) recién elegida la R24 hay un control a la vista que lleva al mapa en un toque y deja «R24 · Ver detalle»
+        → en computadora el mapa se ve junto al menú
+  PASA  [pc] R13 recién elegida la R24, la lista de paradas está plegada y dice «Paradas (34)»; un toque la abre y otro la cierra
+  PASA  [pc] R14 R24: el aviso de datos ya no está suelto al fondo del detalle y sí en «¿Qué lo mueve?»; ESTIMADO sigue a la vista con su detalle
+  PASA  [pc] R15 R24: junto al número de paradas dice cuántas están en el mapa y cuadra con lo dibujado; el «1» de la ida se ve; la 12 de la vuelta (encimada con la 13) se ve al elegirla
+  PASA  [320] R6a R24 ida en Rutas, alejado y acercado: cada parada dibujada es un icono de camión; acercado, todas llevan número (se ve)
+  PASA  [320] R6b Calcula, Galerías + R2: cada parada del viaje es el mismo icono de camión
+  PASA  [320] R7a R24 vuelta con la lista abierta y el panel bajado hasta el fondo: «Cambiar ruta» está a la vista y se puede tocar
+  PASA  [320] R7b (solo teléfono) con la ficha de una parada abierta hay cómo volver al detalle de la ruta, en un toque
+  PASA  [320] R10a ficha de una parada de la R24: ningún «Dato por capturar…» con letra de más de 14 px, y el detalle de lo que falta sigue
+  PASA  [320] R10b Calcula, Galerías + R2: la tarjeta de la ruta no tiene «Dato por capturar…» con letra de más de 14 px
+  PASA  [320] R11 R24: «¿Qué lo mueve?» no dice «El camión del mapa se mueve» y dice que falta el dato; la R11 (con camión) sigue igual y la R1 (sin camión a esa hora) lo dice
+  PASA  [320] R12 (solo teléfono) recién elegida la R24 hay un control a la vista que lleva al mapa en un toque y deja «R24 · Ver detalle»
+  PASA  [320] R13 recién elegida la R24, la lista de paradas está plegada y dice «Paradas (34)»; un toque la abre y otro la cierra
+  PASA  [320] R14 R24: el aviso de datos ya no está suelto al fondo del detalle y sí en «¿Qué lo mueve?»; ESTIMADO sigue a la vista con su detalle
+  PASA  [320] R15 R24: junto al número de paradas dice cuántas están en el mapa y cuadra con lo dibujado; el «1» de la ida se ve; la 12 de la vuelta (encimada con la 13) se ve al elegirla
+
+Resultado: 31 de 31 pasan · 0 fallan · 2 no aplican (solo teléfono)

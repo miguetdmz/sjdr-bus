@@ -5,7 +5,7 @@
 // el resultado está en docs/evidencia/v09/correcciones-fable.md.
 import { test, expect } from '@playwright/test';
 import { abrirMenu, elegirRuta, leerDatos, sentido } from './ayuda.mjs';
-import { fijarHora, mapaQuieto } from './v09-ayuda.mjs';
+import { abrirListaParadas, fijarHora, mapaQuieto } from './v09-ayuda.mjs';
 
 const YO = { latitude: 20.38529, longitude: -99.96639 }; // la de la maqueta de D-79
 const ORIGEN = 'http://localhost:4317';
@@ -74,6 +74,7 @@ async function abrirTablero(page) {
 async function abrirFicha(page, route_id, key, orden) {
   await elegirRuta(page, route_id);
   if (key === 'REGRESO') await sentido(page, 1);
+  await abrirListaParadas(page); // D-84 renglón 13: la lista nace plegada; se abre «Paradas (N)» (respuesta 14 de Miguel)
   await page.locator(`.parada-fila[data-orden="${orden}"]`).click();
   await expect(page.locator('#ficha-est')).toBeVisible();
 }
@@ -142,6 +143,7 @@ test('fa-02b (H-13): lo que NO cambia: una ruta sin datos sigue con su titular �
   // R2 no tiene trazo con punto: se abre la primera parada con punto que tenga
   const r2 = trazos.find((r) => r.route_id === 'U-002').sentidos.IDA.paradas.find((p) => p.lat != null);
   if (r2) {
+    await abrirListaParadas(page); // D-84 renglón 13: la lista nace plegada; se abre «Paradas (N)» (respuesta 14 de Miguel)
     await page.locator(`.parada-fila[data-orden="${r2.orden}"]`).click();
     await expect(page.locator('#ficha-est .proximo-motivo')).toHaveText(/^Dato por capturar: /);
     await expect(page.locator('#ficha-est .nota')).toContainText('no se inventa');
@@ -158,6 +160,7 @@ test('fa-07 (H-07): a las 22:03, con camión en el mapa, la ficha de una parada 
   await expect(page.locator('.bus-mapa')).toHaveCount(1);
   await expect(page.locator('#bus-estado')).toContainText('autobús ESTIMADO en este sentido a las 22:03');
   await abrirMenu(page);
+  await abrirListaParadas(page); // D-84 renglón 13: la lista nace plegada; se abre «Paradas (N)» (respuesta 14 de Miguel)
   await page.locator('.parada-fila[data-orden="10"]').click();
   const f = page.locator('#ficha-est');
   await expect(f.locator('.proximo-num')).toBeVisible();

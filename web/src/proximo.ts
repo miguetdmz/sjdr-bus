@@ -1,3 +1,4 @@
+// D-84 · v0.10 (maqueta aprobada, docs/maquetas/d84/): renglón 10 (titular sin «Dato por capturar»).
 // D-77 v0.9 parte 2 · «Próximo camión» (maqueta aprobada: docs/maquetas/integral/comun/proximo.js).
 // Muestra: mini animación de un camión llegando a la parada + «≈ N min» grande + ESTIMADO (regla 2) + EJEMPLO si el
 // tipo es EJEMPLO (regla 1). El rango va dentro de «¿Cómo se calcula?», no aquí. Sin dato: «Dato por capturar», sin
@@ -28,6 +29,15 @@ export function crearProximo(entrada: Estimado | null): HTMLElement {
     const p = document.createElement('p');
     p.className = 'proximo-motivo';
     p.textContent = e?.motivo || 'Dato por capturar';
+    // D-84 renglón 10: cuando falta un dato, el titular dice algo útil y el detalle de qué falta va abajo, en letra chica
+    // (el mismo texto de v0.9, con su clase: nada se quita). Fuera de horario y «ya no hay más salidas» siguen de titular.
+    if (/^Dato por capturar/i.test(p.textContent)) {
+      const t = document.createElement('p');
+      t.className = 'proximo-titular84';
+      t.textContent = 'Sin tiempo estimado todavía';
+      caja.classList.add('proximo-falta84');
+      caja.append(t);
+    }
     caja.append(p);
     // D-80 H-02: el horario de muestra se dice con EJEMPLO junto (regla 1).
     if (esFueraDeHorario(e) && e?.tipo === 'EJEMPLO') {

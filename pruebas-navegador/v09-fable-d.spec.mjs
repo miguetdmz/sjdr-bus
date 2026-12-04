@@ -3,7 +3,7 @@
 // Cada prueba se corrió con el código de antes y debía fallar; el resultado está en docs/evidencia/v09/correcciones-fable.md.
 import { test, expect } from '@playwright/test';
 import { elegirRuta } from './ayuda.mjs';
-import { fijarHora, mapaQuieto } from './v09-ayuda.mjs';
+import { abrirListaParadas, fijarHora, mapaQuieto } from './v09-ayuda.mjs';
 
 const YO = { latitude: 20.38529, longitude: -99.96639 };
 const ORIGEN = 'http://localhost:4317';
@@ -29,6 +29,7 @@ for (const [ancho, alto, sin] of [...TAMANOS.map((t) => [...t, false]), [260, 44
     const { ctx, page } = await abrir(browser, { ancho, alto, ubicacion: sin ? null : YO });
     if (sin) await expect(page.locator('#cercana-pill')).toBeVisible(); else await expect(page.locator('#cercana .cn-caja')).toBeVisible();
     await elegirRuta(page, 'U-011');
+    await abrirListaParadas(page); // D-84 renglón 13: la lista nace plegada; se abre «Paradas (N)» (respuesta 14 de Miguel)
     await page.locator('.parada-fila[data-orden="15"]').click();
     await expect(page.locator('#ficha-est')).toBeVisible();
     await page.waitForTimeout(500);
