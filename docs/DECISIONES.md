@@ -2901,7 +2901,7 @@ Miguel).
   `verificar-mac-final.txt` y `linux-final.txt`). Subido con el sí de Miguel (2 dic, 10:10 pm); «verificar» en verde en el PR y en `main`.
   **Miguel integró el PR 12 el 2 dic a las 10:39 pm (`e461e42`): v0.9 publicada.**
 
-## D-84 · 2 dic 2026 · Recorrido de Miguel como usuario sanjuanense (v0.9 publicada) y prueba de usuario con Fable · PROPUESTA (sin construir)
+## D-84 · 2 dic 2026 · Recorrido de Miguel como usuario sanjuanense (v0.9 publicada) y prueba de usuario con Fable · APROBADA y construida en v0.10 (PR 13 integrado a `main` el 3 dic a las 7:10 pm, merge 9a927e5)
 - **Origen (Miguel, 2 dic, 11:03 pm), antes de seguir con la R24:** contó cómo usa la app hoy y qué se le dificultó. Pide que un
   agente Fable repita el uso como usuario sanjuanense, con su experiencia de referencia (y capturas que adjuntará), y que proponga
   más mejoras, sobre todo en la pestaña Rutas. Prueba manual primero (en Second Brain esto iba a ser «el MVP»).
@@ -2989,3 +2989,37 @@ Miguel).
   caminos A y B de H-1 (cambiar la salida dentro de Calcula quita la ruta de Rutas) y el permiso de push.
 - **Respuestas de Miguel (anotadas a las 5:55 pm):** caminos A y B de H-1: se dejan así (lo que se hace dentro de Calcula dibuja el viaje y
   reemplaza la ruta de Rutas). Da permiso de subir `b4/d84-recorrido` y abrir el PR de v0.10 hacia `main`; Miguel integra.
+
+## D-85 · 3 dic 2026 · Inspección única: la completa es la de CI; lo local ≤ 2 min y solo secretos · PROPUESTA (sin aplicar)
+- **Origen (Miguel, chat lateral del 3 dic, 6:59 pm):** una sola inspección completa por entrega, la de GitHub Actions (regla 17 de
+  `~/.claude/standards.md`). Lo que corre en la Mac antes de subir es rápido (≤ 2 min) y solo atrapa lo irreversible (secretos, llaves).
+- **Qué cambia (al aplicarse):** `.githooks/pre-push` deja de llamar a `npm run verificar` completo y pasa a la versión rápida: reglas
+  del proyecto (`scripts/reglas.mjs`) + gitleaks. La puerta completa (`npm run verificar`) sigue en GitHub Actions. Toda inspección extra
+  o duplicada necesita el sí de Miguel y queda aquí.
+- **Lección nueva en `CLAUDE.md`:** «Claude agregó inspecciones duplicadas sin el sí de Miguel».
+- **Cuándo:** al inicio del chat de construcción de v0.11, antes de su primer push (orden de Miguel del 4 dic, 1:00 am). Hasta entonces el
+  candado actual sigue como está.
+
+## D-86 · 4 dic 2026 · Maqueta inspirada en Transit (función y diseño premium) hacia v0.11 · PROPUESTA (maqueta en curso)
+- **Origen (Miguel, 4 dic, 12:05 am):** capturas de Transit en `referencias/transit-2026-12-04/` (fuera de git, D-07; `LEEME.md`). Le
+  gustan: tu punto y la lista de lo que pasa cerca; deslizar una ruta para ver el otro sentido; tocar una ruta y ver en cuánto llega a tu
+  parada, los siguientes y las paradas abajo; los logos (con un camión); el botón de sentido que acerca el mapa. Que se sienta moderna y
+  premium y se entienda a la primera dónde tocar. **Solo la idea de funcionamiento y la calidad visual: no se copia el diseño ni la marca.**
+- **Orden (Miguel, 4 dic, 1:00 am):** 1) maqueta en `docs/maquetas/d86/` (la app v0.10 real compilada con cambios; `web/` no se toca);
+  2) sí de Miguel; 3) en otro chat, D-85 y la construcción de v0.11; 4) ya publicada, recorrido 360 de Fable (D-87).
+- **Seis renglones** (especificación con criterio medible en `docs/maquetas/d86/ESPEC.md`): 1) lo que pasa cerca de ti; 2) cambiar de
+  sentido deslizando y con control de dos puntos; 3) detalle de la ruta con el siguiente camión destacado y «a pie N min»; 4) línea
+  vertical de paradas con hora estimada y rutas que conectan; 5) camión en el mapa como círculo blanco y botones redondos; 6) aspecto
+  premium y áreas de toque de al menos 44 px.
+- **Choques con lo aprobado (se muestran como dos opciones, Miguel elige; lección 14):** (A) primera pantalla = mapa completo sin scroll
+  (regla 5, D-53, D-79): lista asomando plegada sobre el mapa contra el tablero de D-79 rediseñado. (B) camiones como iconos de línea
+  monocromos (decisión del 15 nov, `CLAUDE.local.md`) contra logo de camión con el color de la ruta.
+- **No se rompe:** todo tiempo dice ESTIMADO, nunca EN VIVO sin GPS (sin icono de señal ni «23s»); sin número si falta el dato («Sin
+  tiempo estimado todavía»); Leaflet + OpenStreetMap; no se quita ninguna función aprobada (lección 20). Nada se construye en `web/` ni
+  se sube sin el sí de Miguel.
+
+## D-87 · 4 dic 2026 · Recorrido 360 de Fable sobre v0.11 publicada (función y diseño) · PROPUESTA
+- **Origen (Miguel, 4 dic, 12:05 am y 1:00 am):** después de publicar v0.11, un agente Fable recorre la app como usuario sanjuanense,
+  con solo toques, en iPhone (WebKit, 390 px) y computadora (1280 px), y revisa también lo visual: ¿se siente moderna y premium?, ¿se
+  entiende a la primera dónde tocar? Transit (`referencias/transit-2026-12-04/`) es el punto de comparación. Sale una tabla de
+  hallazgos por gravedad; Miguel elige.

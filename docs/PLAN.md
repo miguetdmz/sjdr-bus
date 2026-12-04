@@ -4,7 +4,17 @@ Estado: v2 · 17 nov 2026
 Referencias: `docs/HANDOFF.md` (contrato de origen) y `docs/DECISIONES.md`
 (manda sobre el HANDOFF).
 
-## Estado actual (3 dic 2026, 5:43 pm)
+## Estado actual (4 dic 2026, 1:03 am)
+
+**B4 · D-86 maqueta inspirada en Transit · hacia v0.11 · publicada v0.10** (rama `b4/d86-maqueta-transit`, local). v0.10 (D-84) se
+integró a `main` el 3 dic a las 7:10 pm (PR 13, merge 9a927e5) y https://sjdrbus-sjr.vercel.app ya la sirve.
+- **En curso:** especificación (`docs/maquetas/d86/ESPEC.md`) y maqueta en `docs/maquetas/d86/`; en este chat no se construye en `web/`
+  ni se sube nada.
+- **Siguiente (orden de Miguel, 4 dic, 1:00 am):** sí de Miguel a la maqueta; en otro chat, D-85 (inspección única) antes del primer
+  push y la construcción de v0.11; ya publicada, D-87 (recorrido 360 de Fable).
+- **En espera:** D-82 R24 (respuestas del chofer); decisiones pendientes de D-80 (v0.9.1).
+
+## Estado anterior (3 dic 2026, 5:43 pm)
 
 **B4 · D-84 v0.10 construida, sin subir · publicada sigue v0.9** (rama `b4/d84-recorrido`). Miguel aprobó la maqueta y sus 15
 recomendaciones (1:31 pm) y las respuestas A, B, C, H-3 y H-4. Revisión independiente (Fable) devolvió H-1 a H-7; retrabajo cerrado.
@@ -12,7 +22,7 @@ Puerta completa: Mac 394 de 394 y Linux con la letra de GitHub 394 de 394. Evide
 - **Siguiente:** respuesta de Miguel a los caminos A y B de H-1 y su permiso de push; PR en borrador hacia `main`; Miguel integra.
 - **En espera:** D-82 R24 (respuestas del chofer); decisiones pendientes de D-80 (v0.9.1).
 
-### Relevo para la siguiente sesión (3 dic 2026, 5:43 pm)
+### Relevo anterior (3 dic 2026, 5:43 pm)
 0. Fase 0: `TZ=America/Mexico_City date`, `git status -sb`, leer D-84 hasta el final; si no cuadra, parar.
 1. Si no se ha subido: pedir a Miguel el permiso de push (lo bloquea el candado de `.githooks/pre-push`, que corre la puerta completa).
 2. Con el PR abierto: confirmar en GitHub Actions la prueba de iPhone (WebKit) nueva (lección 5: los dos ambientes); Miguel integra.
