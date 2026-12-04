@@ -3017,6 +3017,14 @@ Miguel).
 - **No se rompe:** todo tiempo dice ESTIMADO, nunca EN VIVO sin GPS (sin icono de señal ni «23s»); sin número si falta el dato («Sin
   tiempo estimado todavía»); Leaflet + OpenStreetMap; no se quita ninguna función aprobada (lección 20). Nada se construye en `web/` ni
   se sube sin el sí de Miguel.
+- **Construir todo junto, revisar una vez (Miguel, 4 dic, 1:16 am; `referencias/transit-2026-12-04/PLAN-TRAMOS.md`):** la maqueta
+  se construye con los 6 renglones de una vez, sin revisiones parciales; al final, una sola revisión: prueba de usuario por renglón
+  (falla en v0.10, pasa en la maqueta), una corrida de las pruebas existentes y la revisión de capturas por Claude. El sí de Miguel a
+  la maqueta (D-54) se queda: es su elección de diseño, no una inspección. En la construcción (T4), igual: todo de una vez y una sola
+  revisión al final (CI de GitHub y la revisión independiente que solo lee, juntas).
+- **Sí a construir desde el chat de la especificación aunque pase del paro al 40 % de contexto (Miguel, 4 dic, 1:24 am),** con un
+  implementador. Pide ver la maqueta presentada como lienzo de diseño (marcos de teléfono que se pueden tocar, marco de computadora y
+  nota lateral), en el estilo del lienzo «DISENO-01 · Tu casa» de Kaseta-KZ.
 
 ## D-87 · 4 dic 2026 · Recorrido 360 de Fable sobre v0.11 publicada (función y diseño) · PROPUESTA
 - **Origen (Miguel, 4 dic, 12:05 am y 1:00 am):** después de publicar v0.11, un agente Fable recorre la app como usuario sanjuanense,

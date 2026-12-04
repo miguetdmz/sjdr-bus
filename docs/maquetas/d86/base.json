@@ -1,0 +1,8 @@
+{
+  "nota": "Huella sha256 de cada archivo de web/src/ del que salió una copia en src/ (base: v0.10, main 9a927e5). Si web/src cambia, la compilación se niega: hay que revisar la copia.",
+  "base": {
+    "main.ts": "0e081602a27234d2141ddedd0665097f3f373f78ec6375a89145d0f250412cc7",
+    "cercana.ts": "148453c3a8c0c5c60d195da1b90ff87e6e67346a17d6861d7e74a4e1ef883dea",
+    "autobus.ts": "2ebbcfc5f47c8d978f3903af2c7eb35fd28b2a8ef674419b1ecadf76bd14ad86"
+  }
+}

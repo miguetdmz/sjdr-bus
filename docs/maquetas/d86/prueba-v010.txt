@@ -1,0 +1,40 @@
+# Prueba de usuario D-86 (docs/maquetas/d86/probar.mjs) contra v0.10
+# Compilación: npm run build → web/dist, código 0: compilación OK
+# Corrida: Fri Dec  4 01:54:07 CST 2026
+App: /Users/miguetdmz/Proyectos/SJDRbus-sjr/web/dist (index.html f9dafd390b10) · referencia v0.10: /private/tmp/claude-501/s/790776451587/scratchpad/v010-ref
+Escenario: ubicación de PRUEBA (D-79) → parada más cercana «AV. RÍO MOCTEZUMA-GRAL. VÍCTOR HERNÁNDEZ COBARUBIAS» (150 m); pasan 12 rutas: R1, R2, R4, R5, R11, R12, R14, R19, R25, R28, R31, R38
+  PASA  A0 sin ubicación (A1 y A2): la primera pantalla es idéntica a v0.10 (píxel por píxel), con la pastilla «Activa tu ubicación», y la app no pide la ubicación sola
+  FALLA A1 (?a=1) con ubicación: hoja abajo con la primera fila entera, el mapa visible en ≥ 70 % del alto sin scroll, nada encima de la leyenda; un toque la sube a ≈ 60 % con todas las filas; deslizar hacia arriba también
+        → con ubicación no hay hoja «Cerca de ti» abajo (#cerca.hoja-cerca)
+  FALLA A2 (?a=2) con ubicación: la cápsula de D-79 se queda bajo «¿A dónde quieres ir?»; al abrirla el tablero trae las filas grandes; el mapa sin scroll y nada encima
+        → el tablero abierto no trae las filas grandes (0)
+  FALLA R1 «Cerca de ti» a las 10:10: filas de R1 y R14 con número (≥ 32 px) y ESTIMADO/EJEMPLO; ninguna ruta sin dato con número; cada fila con su destino y su parada; tocar la R1 abre su detalle con el mismo sentido y los mismos minutos
+        → no hay lista «Cerca de ti» (.cerca-lista)
+  FALLA R2a detalle de la R1 (ida): un toque al control de dos puntos (área ≥ 44 × 44) cambia el destino de «Centro» al otro extremo, el segmento dice Vuelta, el mapa se acerca ≥ 1 nivel y tu parada queda en la parte visible (tras «Ver mapa»)
+        → no hay lista «Cerca de ti» (.cerca-lista)
+  FALLA R2b «Cerca de ti»: deslizar la fila de la R1 60 px a la izquierda cambia su destino y sus minutos a los de la vuelta
+        → no hay lista «Cerca de ti» (.cerca-lista)
+  FALLA R3a detalle R1 ida con ubicación: insignia ≥ 56 px con logo, 3 tarjetas (la primera más grande), mismos minutos que la fila, las siguientes a una frecuencia ± 1, hora «HH:MM» y ESTIMADO, «a pie N» = la cápsula de D-79
+        → no hay lista «Cerca de ti» (.cerca-lista)
+  FALLA R3b R24 (sin dato): una sola tarjeta «Sin tiempo estimado todavía» y ningún número de minutos
+        → no hay detalle (#det86)
+  FALLA R3c sin ubicación, R1: las tarjetas miden desde el inicio («desde el inicio») y en lugar de «a pie» va «Activa tu ubicación», que no pregunta sola
+        → no hay detalle (#det86)
+  FALLA R4 R1 con «Paradas (N)» abierta: N filas por sentido (ida y vuelta), horas que crecen hacia el final, tu parada marcada, conexiones con una parada a ≤ 20 m (o el mismo número); R24 sin horas
+        → no hay lista «Cerca de ti» (.cerca-lista)
+  FALLA R5a R1 ida a las 10:10: ≥ 1 camión en el mapa en un círculo blanco con su icono y «ESTIMADO»; cerrar deja el mapa sin la ruta
+        → no hay lista «Cerca de ti» (.cerca-lista)
+  FALLA R5b fijar la R14 y recargar: la R14 sale primera en «Cerca de ti»
+        → no hay lista «Cerca de ti» (.cerca-lista)
+  FALLA R5c a 320, 390 y 1280: cerrar, fijar y ubicarme miden ≥ 44 × 44 y no se enciman con el zoom ni con la barra de abajo
+        → 320: faltan botones () (y 2 criterio(s) más: 390: faltan botones () · 1280: faltan botones ())
+  FALLA R6a a 390: en «Cerca de ti», el detalle y la línea de paradas, 0 áreas tocables nuevas < 44 × 44 y 0 textos nuevos con contraste < 4,5:1 (números grandes < 3:1); una sola forma de insignia
+        → no hay lista «Cerca de ti» (.cerca-lista)
+  FALLA R6b (revisión de capturas, añadido) el texto nuevo cabe en su caja: nada de la fila sale de la fila y los minutos de cada tarjeta no se salen de su tarjeta
+        → no hay lista «Cerca de ti» (.cerca-lista)
+  FALLA B1 (?b=1) logo monocromo oscuro en la insignia de la fila, del detalle y en el camión del mapa (círculo blanco)
+        → no hay lista «Cerca de ti» (.cerca-lista)
+  FALLA B2 (?b=2) logo en el color de la ruta (o un tono más oscuro del mismo color si ese color no llega a 3:1 sobre la chapa blanca), en la lista, el detalle y el camión del mapa (círculo blanco)
+        → no hay lista «Cerca de ti» (.cerca-lista)
+
+Resultado: 1 de 17 pasan · 16 fallan

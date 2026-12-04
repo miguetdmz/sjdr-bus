@@ -1,0 +1,2510 @@
+
+Running 394 tests using 1 worker
+
+  ✓    1 pruebas-navegador/b2a.spec.mjs:33:1 › primera pantalla (regla 5, D-53): mapa + ☰ + «¿A dónde quieres ir?» + paradas, sin scroll ni reporte (575ms)
+  ✓    2 pruebas-navegador/b2a.spec.mjs:53:1 › menú lateral (D-48): ☰ lo abre con el nombre; Esc y el velo lo cierran (518ms)
+  ✓    3 pruebas-navegador/b2a.spec.mjs:79:1 › atribución de OpenStreetMap visible y no tapada (regla 6), en el pie (257ms)
+  ✓    4 pruebas-navegador/b2a.spec.mjs:88:1 › áreas táctiles de al menos 44 px y tarjetas operables con teclado (353ms)
+  ✓    5 pruebas-navegador/b2a.spec.mjs:103:1 › detalle por sentido: la 001 trae las paradas y la duración de CADA sentido (regla 10) (480ms)
+  ✓    6 pruebas-navegador/b2a.spec.mjs:132:1 › una ruta sin dato del estimador dice «dato por capturar» y no muestra ningún minuto ni horario (383ms)
+  ✓    7 pruebas-navegador/b2a.spec.mjs:143:1 › sin restos al cambiar de ruta, ni línea continua en el mapa (771ms)
+  ✓    8 pruebas-navegador/b2a.spec.mjs:171:1 › paradas de OpenStreetMap: ocultas al cargar; el botón muestra 49 con su marca (321ms)
+  ✓    9 pruebas-navegador/b2a.spec.mjs:186:1 › sin tiempo calculado ni «en vivo» en ninguna pantalla (9.4s)
+  ✓   10 pruebas-navegador/b2a.spec.mjs:205:3 › teléfono con pantalla baja › el detalle se desplaza dentro del menú y se alcanza entero (920ms)
+  ✓   11 pruebas-navegador/b2a.spec.mjs:221:3 › computadora 1280 × 800 › menú integrado: flota sobre el mapa sin recorrerlo; el pie sigue a la vista (550ms)
+  ✓   12 pruebas-navegador/d50.spec.mjs:40:1 › criterio 1 (regla 9): las rutas en tarjetas, en el orden de routes.txt, ninguna oculta y sin desplegable (547ms)
+  ✓   13 pruebas-navegador/d50.spec.mjs:55:1 › criterio 2 y 3 (390 px, D-53): más tarjetas a la vista que con D-52, aviso de colores, 44 px (443ms)
+  ✓   14 pruebas-navegador/d50.spec.mjs:73:1 › criterio 4: tocar una tarjeta elige la ruta; mismo color en el detalle; «Cambiar ruta» vuelve (540ms)
+  ✓   15 pruebas-navegador/d50.spec.mjs:90:1 › criterio 5: «Tus rutas recientes» no sale la primera vez, guarda hasta 3 y «Borrar» la vacía (1.0s)
+  ✓   16 pruebas-navegador/d50.spec.mjs:111:1 › criterio 6: inicio y fin como zona, con leyenda estimado; sin línea de trayectoria (2.5s)
+  ✓   17 pruebas-navegador/d50.spec.mjs:139:1 › criterio 6: un extremo FALTANTE no se dibuja y se dice (1.4s)
+  ✓   18 pruebas-navegador/d50.spec.mjs:151:3 › computadora 1280 × 800 › criterio 2: al menos 12 tarjetas a la vista; el mapa sigue completo bajo el menú flotante (1.3s)
+  ✓   19 pruebas-navegador/d53.spec.mjs:48:1 › a1: no hay desplegable en la app (541ms)
+  ✓   20 pruebas-navegador/d53.spec.mjs:54:1 › a2: menú cerrado = mapa completo; arriba solo ☰, «¿A dónde quieres ir?» y paradas (301ms)
+  ✓   21 pruebas-navegador/d53.spec.mjs:68:1 › a3: Ida / Vuelta solo dentro del detalle, en el menú (495ms)
+  ✓   22 pruebas-navegador/d53.spec.mjs:74:1 › a4: pestañas arriba del cuerpo del menú, de al menos 44 px (389ms)
+  ✓   23 pruebas-navegador/d53.spec.mjs:85:1 › a5: tarjeta → detalle; al cerrar, aviso de la ruta con insignia y «Ver detalle»; zonas sin línea (1.3s)
+  ✓   24 pruebas-navegador/d53.spec.mjs:109:1 › b1–b4: paradas ocultas; el botón muestra círculos con camión y guía, con aviso; ninguna línea (457ms)
+  ✓   25 pruebas-navegador/d53.spec.mjs:139:1 › c1: «Ruta 001» nunca en pantalla ni en lo que lee el lector, con ninguna ruta ni sentido (9.0s)
+  ✓   26 pruebas-navegador/d53.spec.mjs:155:1 › c4 y c5: insignia del aviso más grande que la de la tarjeta; mismo color tarjeta y detalle (1.2s)
+  ✓   27 pruebas-navegador/d53.spec.mjs:166:1 › d1–d4: un solo pie legal, verde, chico y sin fondo; avisos discretos; «estimado» en minúscula en el aviso de la ruta (1.1s)
+  ✓   28 pruebas-navegador/d53.spec.mjs:200:1 › e1–e3: «¿A dónde quieres ir?» abre «Calcula tu ruta» con el campo listo y busca en los lugares guardados, sin red (827ms)
+  ✓   29 pruebas-navegador/d53.spec.mjs:221:3 › con ubicación de PRUEBA (Plaza Independencia) › e5: el botón de ubicación de «Calcula tu ruta» toma tu ubicación, la pone una vez en el mapa y no pide nada a la red (895ms)
+  ✓   30 pruebas-navegador/d53.spec.mjs:232:1 › e6: sin permiso de ubicación, la app lo dice y sigue funcionando (400ms)
+  ✓   31 pruebas-navegador/d53.spec.mjs:247:3 › computadora 1280 × 800 › a4, a6 y d2 en computadora; capturas de las 6 pantallas (721ms)
+  ✓   32 pruebas-navegador/d55.spec.mjs:62:1 › b1 y b4 (390 px): sale la primera vez, con los textos de la maqueta, sin tapar la barra ni el pie (222ms)
+  ✓   33 pruebas-navegador/d55.spec.mjs:67:1 › b2 y b3: la X la cierra y no vuelve al recargar; solo localStorage, sin cookies (292ms)
+  ✓   34 pruebas-navegador/d55.spec.mjs:78:1 › b2 y b3: «Elegir ruta» la cierra y abre el menú en «Rutas»; no vuelve al recargar (267ms)
+  ✓   35 pruebas-navegador/d55.spec.mjs:89:1 › b2 y b3: «¿A dónde quieres ir?» la cierra y abre «Calcula tu ruta» con el campo listo; no vuelve (356ms)
+  ✓   36 pruebas-navegador/d55.spec.mjs:99:1 › con el menú abierto la bienvenida no se ve; al cerrarlo, sin haberla cerrado, vuelve (212ms)
+  ✓   37 pruebas-navegador/d55.spec.mjs:111:1 › b5: si el navegador no deja guardar, la app sigue y la X la cierra igual (201ms)
+  ✓   38 pruebas-navegador/d55.spec.mjs:209:1 › t1–t8 (390 px): 3 columnas, 70 px parejas, nombre completo con su letra, sin partir (393ms)
+  ✓   39 pruebas-navegador/d55.spec.mjs:218:3 › computadora 1280 × 800 › b1 y b4 en computadora (197ms)
+  ✓   40 pruebas-navegador/d55.spec.mjs:223:3 › computadora 1280 × 800 › t1–t8 (1280 px): 3 columnas, 60 px parejas (356ms)
+  ✓   41 pruebas-navegador/d55.spec.mjs:228:3 › computadora 1280 × 800 › al pasar de computadora a teléfono la letra se vuelve a ajustar (439ms)
+  ✓   42 pruebas-navegador/d58.spec.mjs:102:1 › z1–z4 (390 px): zoom en píldora, funciona y no se encima con el chip de la ruta (1.3s)
+  ✓   43 pruebas-navegador/d58.spec.mjs:127:1 › k1–k3 (390 px): píldoras en el detalle, las tarjetas y «Calcula tu ruta» (549ms)
+  ✓   44 pruebas-navegador/d58.spec.mjs:163:3 › teléfono angosto 320 × 568 › z4: con la ruta de nombre más largo, el zoom no se encima con el chip (403ms)
+  ✓   45 pruebas-navegador/d58.spec.mjs:178:3 › computadora 1280 × 800 › z1–z3 y k2: zoom en píldora y tarjetas en esquina suave de 60 px de alto (956ms)
+  ✓   46 pruebas-navegador/d59.spec.mjs:30:1 › a1–a3 (390 px): la página no se amplía; el mapa y el menú conservan sus gestos (246ms)
+  ✓   47 pruebas-navegador/d59.spec.mjs:60:3 › teléfono acostado 844 × 390 › b1–b3: se ve como teléfono (barra flotante, menú encima, tarjetas de 70 px, zoom libre del chip) (385ms)
+  ✓   48 pruebas-navegador/d59.spec.mjs:90:3 › computadora 1280 × 800 › c1: la cabecera de computadora (v0.9 parte 6, maqueta aprobada): sin fondo verde y con la marca en su cápsula blanca (216ms)
+  ✓   49 pruebas-navegador/d60.spec.mjs:42:5 › teléfono acostado 844 × 280 › e1 y e3: el zoom libre del botón de paradas; el chip en columna, a la izquierda y chico (397ms)
+  ✓   50 pruebas-navegador/d60.spec.mjs:42:5 › teléfono acostado 844 × 212 › e1 y e3: el zoom libre del botón de paradas; el chip en columna, a la izquierda y chico (408ms)
+  ✓   51 pruebas-navegador/d60.spec.mjs:69:3 › teléfono acostado 844 × 280 · menú › e2: caben al menos 2 filas completas de tarjetas de ruta (265ms)
+  ✓   52 pruebas-navegador/d60.spec.mjs:82:1 › e4 (390 × 844): parado, el chip sigue en renglón (428ms)
+  ✓   53 pruebas-navegador/d60.spec.mjs:104:3 › teléfono acostado 844 × 280 · encuadre de la ruta › e5: inicio y fin a la vista, casi tan cerca como parado (4.1s)
+  ✘   54 pruebas-navegador/d61.spec.mjs:66:5 › teléfono parado 390 × 844 › p1–p3: zoom arriba bajo paradas, círculo abajo; nada se encima con la ruta más larga (532ms)
+  ✘   55 pruebas-navegador/d61.spec.mjs:66:5 › teléfono parado 375 × 667 › p1–p3: zoom arriba bajo paradas, círculo abajo; nada se encima con la ruta más larga (562ms)
+  ✘   56 pruebas-navegador/d61.spec.mjs:66:5 › teléfono parado 320 × 568 › p1–p3: zoom arriba bajo paradas, círculo abajo; nada se encima con la ruta más larga (517ms)
+  ✓   57 pruebas-navegador/d61.spec.mjs:89:3 › con permiso de ubicación (390 × 844) › p4: el círculo pone «Tú» en el mapa, lo centra y no manda nada a la red (878ms)
+  ✓   58 pruebas-navegador/d61.spec.mjs:115:3 › sin permiso de ubicación (390 × 844) › p5: aviso de que no hay permiso y la app sigue (332ms)
+  ✘   59 pruebas-navegador/d62.spec.mjs:66:5 › computadora 1280 × 800 › c1–c3: zoom arriba a la derecha y el círculo abajo; nada se encima (536ms)
+  ✓   60 pruebas-navegador/d62.spec.mjs:103:5 › computadora 1280 × 800 › t1: tocar el círculo pone «Tú» sin mandar nada a la red (959ms)
+  ✘   61 pruebas-navegador/d62.spec.mjs:66:5 › computadora 1024 × 768 › c1–c3: zoom arriba a la derecha y el círculo abajo; nada se encima (500ms)
+  ✓   62 pruebas-navegador/d62.spec.mjs:103:5 › computadora 1024 × 768 › t1: tocar el círculo pone «Tú» sin mandar nada a la red (859ms)
+  ✘   63 pruebas-navegador/d62.spec.mjs:113:5 › teléfono acostado 844 × 280 › a1–a3: zoom como D-60 y el círculo a su izquierda; nada se encima (503ms)
+  ✓   64 pruebas-navegador/d62.spec.mjs:147:5 › teléfono acostado 844 × 280 › t1: tocar el círculo pone «Tú» sin mandar nada a la red (801ms)
+  ✘   65 pruebas-navegador/d62.spec.mjs:113:5 › teléfono acostado 844 × 212 › a1–a3: zoom como D-60 y el círculo a su izquierda; nada se encima (503ms)
+  ✓   66 pruebas-navegador/d62.spec.mjs:147:5 › teléfono acostado 844 × 212 › t1: tocar el círculo pone «Tú» sin mandar nada a la red (867ms)
+  ✘   67 pruebas-navegador/d62.spec.mjs:153:1 › t2: al girar el teléfono el círculo sigue y el zoom baja y sube (361ms)
+  ✓   68 pruebas-navegador/d66.spec.mjs:33:1 › c0: elegir la ruta y tocar «Iniciar viaje» basta (la IDA viene marcada); sin ruta, avisa (322ms)
+  ✓   69 pruebas-navegador/d66.spec.mjs:43:1 › c1 (a): los sentidos se nombran con su primera y última parada oficial y cada uno empieza en su parada 1, aunque el GPS esté lejos (1.1s)
+  ✓   70 pruebas-navegador/d66.spec.mjs:62:1 › c2 (d): cada parada muestra su número P- y su identificador; el resumen lo usa (276ms)
+  ✓   71 pruebas-navegador/d66.spec.mjs:74:1 › c3 (b): «Más cercana» salta a la parada con punto más cercana al GPS y luego sigue el orden (238ms)
+  ✓   72 pruebas-navegador/d66.spec.mjs:85:1 › c4 (b): sin puntos en el sentido, «Más cercana» se ve apagado, dice por qué y no salta (204ms)
+  ✓   73 pruebas-navegador/d66.spec.mjs:95:1 › c5: «enfrente» ofrece la parada a 60 m o menos del mismo sentido (REGRESO 11 y 12) y cambia a ella (270ms)
+  ✓   74 pruebas-navegador/d66.spec.mjs:106:1 › c6: cada botón guarda su respuesta; deshacer, terminar y el resumen sobreviven a recargar (515ms)
+  ✓   75 pruebas-navegador/d66.spec.mjs:132:1 › c7: «Otro nombre» guarda la hora y el punto del toque, no del guardado (770ms)
+  ✓   76 pruebas-navegador/d66.spec.mjs:146:1 › c8: el resumen avisa los huecos del GPS (más de 60 s sin punto) (133ms)
+  ✓   77 pruebas-navegador/d66.spec.mjs:159:1 › c9 (criterio 7): un viaje guardado antes de D-74 (sin sentido) se sigue abriendo y exportando (189ms)
+  ✓   78 pruebas-navegador/d66.spec.mjs:175:1 › c10 (c): el modo prueba no pide toques y da CORRESPONDE con su cuenta y su tramo; nunca dice MEDIDO EN CAMPO (40.9s)
+  ✓   79 pruebas-navegador/d66.spec.mjs:193:1 › c11 (c): NO CORRESPONDE cuando menos del 80 % del tramo queda cerca del camino (290ms)
+  ✓   80 pruebas-navegador/d66.spec.mjs:206:1 › c12 (c): SIN CALIFICACIÓN si el sentido no tiene puntos o el tramo tiene menos de 5 paradas (297ms)
+  ✓   81 pruebas-navegador/d66.spec.mjs:221:1 › c13: un viaje se borra desde la lista, con confirmación, y no vuelve al recargar (325ms)
+  ✓   82 pruebas-navegador/d66.spec.mjs:236:3 › c14: a 320 px sin scroll de lado y la barra no tapa la hora del GPS (288ms)
+  ✓   83 pruebas-navegador/d66.spec.mjs:236:3 › c14: a 1280 px sin scroll de lado y la barra no tapa la hora del GPS (286ms)
+  ✓   84 pruebas-navegador/d66.spec.mjs:258:1 › c15 (D-75): en la prueba el conteo de puntos se ve y tras más de 60 s sin ubicación la barra dice «GPS perdido» (223ms)
+  ✓   85 pruebas-navegador/d66.spec.mjs:273:1 › c16 (D-75): el resumen de la prueba muestra los huecos del GPS igual que el del recorrido (100ms)
+  ✓   86 pruebas-navegador/d66.spec.mjs:286:1 › c17 (D-75): cada punto guardado lleva una hora creíble (el simulador manda horas del año 58872) (3.8s)
+  ✓   87 pruebas-navegador/d66.spec.mjs:301:1 › c18 (D-75): a 320 px, caminando, «GPS perdido» cabe en su casilla (248ms)
+  ✓   88 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R1 viniendo de la R1 en Rutas, Galerías + R2: el trazo es el de la R2, nada de la R1, y tu parada, Bájate y Destino se ven sin tocar el mapa (17.1s)
+  ✓   89 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R1b Pedregoso → Loma Alta, R11 en vuelta: se dibujan las paradas de la vuelta de la R11 y la ficha de tu parada dice Vuelta (13.5s)
+  ✓   90 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R2 Galerías + R2: el nombre de tu parada es el mismo en la tarjeta, la indicación 1, la etiqueta del mapa y la ficha (20.5s)
+  ✓   91 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R3a Calcula: el botón con icono borra destino, ruta, tu parada, Bájate y Destino del mapa; la salida se queda (19.6s)
+  ✓   92 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R3b Rutas: después de Galerías + R2, al elegir la R1 en Rutas no hay Bájate ni Destino (ni tu parada) (20.0s)
+  ✓   93 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R3c Rutas: junto a la ruta elegida hay un botón con icono que la quita del mapa y regresa a las tarjetas; «Cambiar ruta» se queda (7.5s)
+  ✓   94 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R4 «Ver en el mapa»: la pestaña sigue en Calcula y Bájate se ve; en teléfono la barra de abajo regresa a las indicaciones (17.6s)
+  ✓   95 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R5a Galerías + R2 en Calcula: tu parada y Bájate dicen el nombre y su papel; 0 traslapes (16.9s)
+  ✓   96 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R5b Pedregoso → Centro + R1 en Calcula: 0 traslapes; la ficha de tu parada da el mismo próximo camión (lección 3) (10.0s)
+  ✓   97 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R5c R1 ida en Rutas (después de una consulta): 0 traslapes de etiquetas con paradas (11.5s)
+  ✓   98 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R8a Galerías: las rutas de tu parada se ven sin tocar «Tu parada» (13.7s)
+  ✓   99 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R8b Galerías + R2: en computadora las 4 indicaciones y la tarjeta de la R2 completas sin desplazar; en teléfono primero las indicaciones (15.6s)
+  ✓  100 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R9 las tarjetas de Calcula usan el mismo componente y estilo base que las de Rutas, en grupos de 3, con «te deja a N m» y la recomendada (13.6s)
+  ✓  101 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R6a R24 ida en Rutas, alejado y acercado: cada parada dibujada es un icono de camión; acercado, todas llevan número (se ve) (10.5s)
+  ✓  102 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R6b Calcula, Galerías + R2: cada parada del viaje es el mismo icono de camión (12.3s)
+  ✓  103 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R7a R24 vuelta con la lista abierta y el panel bajado hasta el fondo: «Cambiar ruta» está a la vista y se puede tocar (9.3s)
+  ✓  104 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R10a ficha de una parada de la R24: ningún «Dato por capturar…» con letra de más de 14 px, y el detalle de lo que falta sigue (7.0s)
+  ✓  105 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R10b Calcula, Galerías + R2: la tarjeta de la ruta no tiene «Dato por capturar…» con letra de más de 14 px (11.4s)
+  ✓  106 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R11 R24: «¿Qué lo mueve?» no dice «El camión del mapa se mueve» y dice que falta el dato; la R11 (con camión) sigue igual y la R1 (sin camión a esa hora) lo dice (19.2s)
+  ✓  107 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R13 recién elegida la R24, la lista de paradas está plegada y dice «Paradas (34)»; un toque la abre y otro la cierra (6.6s)
+  ✓  108 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R14 R24: el aviso de datos ya no está suelto al fondo del detalle y sí en «¿Qué lo mueve?»; ESTIMADO sigue a la vista con su detalle (7.9s)
+  ✓  109 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › R15 R24: junto al número de paradas dice cuántas están en el mapa y cuadra con lo dibujado; el «1» de la ida se ve; la 12 de la vuelta (encimada con la 13) se ve al elegirla (14.3s)
+  ✓  110 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › P1 (respuesta 1) Galerías, antes de elegir ruta: «Tu parada» ya es la parada de la ruta recomendada, con su distancia, y no cambia al elegirla; al elegir otra ruta es la de esa ruta (renglón 2) (16.2s)
+  ✓  111 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › P3 (respuesta 3) Galerías + R2: la etiqueta del destino dice el nombre del lugar y abajo, más chico, «destino»; 0 traslapes (17.0s)
+  ✓  112 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › P5 (respuesta 5) Galerías + R2 (ida) y Pedregoso → Loma Alta + R11 (vuelta): junto al sentido dice «hacia» y el final de ESE sentido, sin salirse (20.7s)
+  ✓  113 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › P9 (respuesta 9) R24 ida en Rutas: a zoom 15 las paradas van sin número y desde zoom 16 todas lo llevan (zoom medido en la pantalla) (10.4s)
+  ✓  114 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › P15 (respuesta 15) R24 en Rutas: el fondo del detalle dice «Sin tiempo estimado todavía» de titular, como la ficha, y qué dato falta en letra chica (7.4s)
+  ✓  115 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › H1 (renglón 3 y respuesta 6) salida «Tu ubicación» + Galerías, luego la R1 en Rutas: tocar «mi ubicación» no quita la R1 ni pone marcas de la consulta; al volver a Calcula la consulta sigue (15.0s)
+  ✓  116 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › H4 (respuesta de Miguel a H-4) Galerías sin ruta elegida: la indicación 2 dice «Ahí o muy cerca puedes tomar: …» (9.4s)
+  ✓  117 pruebas-navegador/d84.spec.mjs:19:7 › d84 · computadora 1280 × 800 › H5 (renglón 13 y respuesta 13) R24 con la lista abierta: cambiar de sentido la deja abierta; «Cambiar ruta» y la misma R24 otra vez la dejan plegada (11.8s)
+  ✓  118 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R1 viniendo de la R1 en Rutas, Galerías + R2: el trazo es el de la R2, nada de la R1, y tu parada, Bájate y Destino se ven sin tocar el mapa (19.4s)
+  ✓  119 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R1b Pedregoso → Loma Alta, R11 en vuelta: se dibujan las paradas de la vuelta de la R11 y la ficha de tu parada dice Vuelta (14.2s)
+  ✓  120 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R2 Galerías + R2: el nombre de tu parada es el mismo en la tarjeta, la indicación 1, la etiqueta del mapa y la ficha (22.3s)
+  ✓  121 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R3a Calcula: el botón con icono borra destino, ruta, tu parada, Bájate y Destino del mapa; la salida se queda (24.1s)
+  ✓  122 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R3b Rutas: después de Galerías + R2, al elegir la R1 en Rutas no hay Bájate ni Destino (ni tu parada) (22.5s)
+  ✓  123 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R3c Rutas: junto a la ruta elegida hay un botón con icono que la quita del mapa y regresa a las tarjetas; «Cambiar ruta» se queda (7.6s)
+  ✓  124 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R4 «Ver en el mapa»: la pestaña sigue en Calcula y Bájate se ve; en teléfono la barra de abajo regresa a las indicaciones (20.5s)
+  ✓  125 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R5a Galerías + R2 en Calcula: tu parada y Bájate dicen el nombre y su papel; 0 traslapes (19.2s)
+  ✓  126 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R5b Pedregoso → Centro + R1 en Calcula: 0 traslapes; la ficha de tu parada da el mismo próximo camión (lección 3) (10.8s)
+  ✓  127 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R5c R1 ida en Rutas (después de una consulta): 0 traslapes de etiquetas con paradas (12.1s)
+  ✓  128 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R8a Galerías: las rutas de tu parada se ven sin tocar «Tu parada» (15.1s)
+  ✓  129 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R8b Galerías + R2: en computadora las 4 indicaciones y la tarjeta de la R2 completas sin desplazar; en teléfono primero las indicaciones (17.0s)
+  ✓  130 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R9 las tarjetas de Calcula usan el mismo componente y estilo base que las de Rutas, en grupos de 3, con «te deja a N m» y la recomendada (13.6s)
+  ✓  131 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R6a R24 ida en Rutas, alejado y acercado: cada parada dibujada es un icono de camión; acercado, todas llevan número (se ve) (15.1s)
+  ✓  132 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R6b Calcula, Galerías + R2: cada parada del viaje es el mismo icono de camión (13.1s)
+  ✓  133 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R7a R24 vuelta con la lista abierta y el panel bajado hasta el fondo: «Cambiar ruta» está a la vista y se puede tocar (8.8s)
+  ✓  134 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R7b (solo teléfono) con la ficha de una parada abierta hay cómo volver al detalle de la ruta, en un toque (9.2s)
+  ✓  135 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R10a ficha de una parada de la R24: ningún «Dato por capturar…» con letra de más de 14 px, y el detalle de lo que falta sigue (8.0s)
+  ✓  136 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R10b Calcula, Galerías + R2: la tarjeta de la ruta no tiene «Dato por capturar…» con letra de más de 14 px (11.9s)
+  ✓  137 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R11 R24: «¿Qué lo mueve?» no dice «El camión del mapa se mueve» y dice que falta el dato; la R11 (con camión) sigue igual y la R1 (sin camión a esa hora) lo dice (20.8s)
+  ✓  138 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R12 (solo teléfono) recién elegida la R24 hay un control a la vista que lleva al mapa en un toque y deja «R24 · Ver detalle» (7.1s)
+  ✓  139 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R13 recién elegida la R24, la lista de paradas está plegada y dice «Paradas (34)»; un toque la abre y otro la cierra (6.7s)
+  ✓  140 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R14 R24: el aviso de datos ya no está suelto al fondo del detalle y sí en «¿Qué lo mueve?»; ESTIMADO sigue a la vista con su detalle (7.9s)
+  ✓  141 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › R15 R24: junto al número de paradas dice cuántas están en el mapa y cuadra con lo dibujado; el «1» de la ida se ve; la 12 de la vuelta (encimada con la 13) se ve al elegirla (18.8s)
+  ✓  142 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › P1 (respuesta 1) Galerías, antes de elegir ruta: «Tu parada» ya es la parada de la ruta recomendada, con su distancia, y no cambia al elegirla; al elegir otra ruta es la de esa ruta (renglón 2) (16.9s)
+  ✓  143 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › P3 (respuesta 3) Galerías + R2: la etiqueta del destino dice el nombre del lugar y abajo, más chico, «destino»; 0 traslapes (19.0s)
+  ✓  144 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › P5 (respuesta 5) Galerías + R2 (ida) y Pedregoso → Loma Alta + R11 (vuelta): junto al sentido dice «hacia» y el final de ESE sentido, sin salirse (20.5s)
+  ✓  145 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › P9 (respuesta 9) R24 ida en Rutas: a zoom 15 las paradas van sin número y desde zoom 16 todas lo llevan (zoom medido en la pantalla) (15.3s)
+  ✓  146 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › P10 (respuesta 10, solo teléfono) Galerías + R2: la ficha de tu parada abierta desde el mapa lleva «Ver indicaciones», que regresa a Calcula (21.8s)
+  ✓  147 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › P15 (respuesta 15) R24 en Rutas: el fondo del detalle dice «Sin tiempo estimado todavía» de titular, como la ficha, y qué dato falta en letra chica (8.1s)
+  ✓  148 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › H1 (renglón 3 y respuesta 6) salida «Tu ubicación» + Galerías, luego la R1 en Rutas: tocar «mi ubicación» no quita la R1 ni pone marcas de la consulta; al volver a Calcula la consulta sigue (16.5s)
+  ✓  149 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › H4 (respuesta de Miguel a H-4) Galerías sin ruta elegida: la indicación 2 dice «Ahí o muy cerca puedes tomar: …» (9.4s)
+  ✓  150 pruebas-navegador/d84.spec.mjs:19:7 › d84 · teléfono 320 × 658 › H5 (renglón 13 y respuesta 13) R24 con la lista abierta: cambiar de sentido la deja abierta; «Cambiar ruta» y la misma R24 otra vez la dejan plegada (11.9s)
+  ✓  151 pruebas-navegador/v09-cierre.spec.mjs:18:3 › c-01 390 × 844: la parada tocada donde abrirá la ficha queda a la vista: el mapa se recorre (5.2s)
+  ✓  152 pruebas-navegador/v09-cierre.spec.mjs:18:3 › c-01 320 × 658: la parada tocada donde abrirá la ficha queda a la vista: el mapa se recorre (5.2s)
+  ✓  153 pruebas-navegador/v09-cierre.spec.mjs:18:3 › c-01 acostado 844 × 280: la parada tocada donde abrirá la ficha queda a la vista: el mapa se recorre (5.2s)
+  ✓  154 pruebas-navegador/v09-d81.spec.mjs:91:5 › 390 px › d81-a: sin ubicación, los repetidos dicen «del Centro», el más cercano primero; los no repetidos no llevan distancia (1.2s)
+  ✓  155 pruebas-navegador/v09-d81.spec.mjs:101:5 › 390 px › d81-b: × cancela: regresan la salida y el resultado; sin salida previa, regresa el renglón con sus dos círculos (2.5s)
+  ✓  156 pruebas-navegador/v09-d81.spec.mjs:121:5 › 390 px › d81-c: la salida enseña 5 y «Ver 5 más» hasta todos; al escribir otra cosa vuelve a 5; sin resultados lo dice (1.4s)
+  ✓  157 pruebas-navegador/v09-d81.spec.mjs:147:5 › 390 px › d81-d: sin ruta directa, el aviso nace plegado («Ver más»), se despliega y se repliega sin cambiar de alto (1.3s)
+  ✓  158 pruebas-navegador/v09-d81.spec.mjs:177:5 › 390 px › d81-e: sin ruta directa, la parada del destino dice su nombre y distancia; al tocarla se cierra el menú y abre su ficha libre (1.6s)
+  ✓  159 pruebas-navegador/v09-d81.spec.mjs:91:5 › 320 px › d81-a: sin ubicación, los repetidos dicen «del Centro», el más cercano primero; los no repetidos no llevan distancia (1.2s)
+  ✓  160 pruebas-navegador/v09-d81.spec.mjs:101:5 › 320 px › d81-b: × cancela: regresan la salida y el resultado; sin salida previa, regresa el renglón con sus dos círculos (2.5s)
+  ✓  161 pruebas-navegador/v09-d81.spec.mjs:121:5 › 320 px › d81-c: la salida enseña 5 y «Ver 5 más» hasta todos; al escribir otra cosa vuelve a 5; sin resultados lo dice (1.4s)
+  ✓  162 pruebas-navegador/v09-d81.spec.mjs:147:5 › 320 px › d81-d: sin ruta directa, el aviso nace plegado («Ver más»), se despliega y se repliega sin cambiar de alto (1.4s)
+  ✓  163 pruebas-navegador/v09-d81.spec.mjs:177:5 › 320 px › d81-e: sin ruta directa, la parada del destino dice su nombre y distancia; al tocarla se cierra el menú y abre su ficha libre (1.7s)
+  ✓  164 pruebas-navegador/v09-d81.spec.mjs:202:3 › con tu ubicación (de prueba) › d81-f: los repetidos dicen «de ti», también en la salida; con una salida elegida vuelven a «del Centro»; sin red (1.3s)
+  ✓  165 pruebas-navegador/v09-d81.spec.mjs:220:3 › con tu ubicación (de prueba) › d81-g: «Usar mi ubicación» está al elegir la salida (1.3s)
+  ✘  166 pruebas-navegador/v09-d81.spec.mjs:231:3 › con tu ubicación (de prueba) › d81-h: con el tablero de D-79 en el mapa, la ficha de la parada del destino tampoco queda tapada (5.3s)
+  ✓  167 pruebas-navegador/v09-d81.spec.mjs:243:1 › d81-i: sin permiso, «Usar mi ubicación» lo dice y se puede seguir (1.4s)
+  ✓  168 pruebas-navegador/v09-d81.spec.mjs:256:5 › computadora 1024 px › d81-j: el menú se queda y la ficha de la parada del destino se ve entera a su lado (1.6s)
+  ✓  169 pruebas-navegador/v09-d81.spec.mjs:256:5 › computadora 1280 px › d81-j: el menú se queda y la ficha de la parada del destino se ve entera a su lado (1.6s)
+  ✓  170 pruebas-navegador/v09-d81.spec.mjs:269:5 › carreras › d81-k: tocarla 0 ms después de un acercamiento animado la deja a la vista (2.8s)
+  ✓  171 pruebas-navegador/v09-d81.spec.mjs:269:5 › carreras › d81-k: tocarla 60 ms después de un acercamiento animado la deja a la vista (2.9s)
+  ✓  172 pruebas-navegador/v09-d81.spec.mjs:269:5 › carreras › d81-k: tocarla 150 ms después de un acercamiento animado la deja a la vista (3.0s)
+  ✓  173 pruebas-navegador/v09-d81.spec.mjs:279:1 › d81-l: si el mapa se mide mal un instante mientras se cierra el menú (visto 1 vez en WebKit), la ficha termina a la vista (3.1s)
+  ✓  174 pruebas-navegador/v09-fable-a.spec.mjs:84:3 › fa-01 (H-01): a las 06:46, una parada con menos de 1 min dice «llegando» en la ficha, no «≈ 0 min» (1.5s)
+  ✓  175 pruebas-navegador/v09-fable-a.spec.mjs:84:3 › fa-01 (H-01): a las 17:33, una parada con menos de 1 min dice «llegando» en la ficha, no «≈ 0 min» (1.4s)
+  ✓  176 pruebas-navegador/v09-fable-a.spec.mjs:84:3 › fa-01 (H-01): a las 05:30, una parada con menos de 1 min dice «llegando» en la ficha, no «≈ 0 min» (1.4s)
+  ✓  177 pruebas-navegador/v09-fable-a.spec.mjs:84:3 › fa-01 (H-01): a las 07:09, una parada con menos de 1 min dice «llegando» en la ficha, no «≈ 0 min» (1.3s)
+  ✓  178 pruebas-navegador/v09-fable-a.spec.mjs:84:3 › fa-01 (H-01): a las 22:00, una parada con menos de 1 min dice «llegando» en la ficha, no «≈ 0 min» (1.4s)
+  ✓  179 pruebas-navegador/v09-fable-a.spec.mjs:103:1 › fa-01b (H-01): la ficha del camión dice «llegando» (no «menos de 1 min») y nunca «0 min»; el mismo texto que las demás pantallas (9.8s)
+  ✓  180 pruebas-navegador/v09-fable-a.spec.mjs:124:1 › fa-02 (H-02, H-13): a las 00:10 la ficha dice que no hay servicio, con su horario y EJEMPLO; ni «Faltan datos» ni «no se inventa» (1.4s)
+  ✓  181 pruebas-navegador/v09-fable-a.spec.mjs:140:1 › fa-02b (H-13): lo que NO cambia: una ruta sin datos sigue con su titular «Dato por capturar…» y su explicación (1.4s)
+  ✓  182 pruebas-navegador/v09-fable-a.spec.mjs:157:1 › fa-07 (H-07): a las 22:03, con camión en el mapa, la ficha de una parada que le falta da «≈ N min» y no «Fuera del horario» (1.4s)
+  ✘  183 pruebas-navegador/v09-fable-a.spec.mjs:172:1 › fa-03 (H-02, H-08): a las 00:10 la cápsula plegada y el tablero dicen el MISMO motivo (fuera del horario, con EJEMPLO) y los minutos a pie llevan ESTIMADO (5.7s)
+  ✘  184 pruebas-navegador/v09-fable-a.spec.mjs:193:1 › fa-03b (H-01): la cápsula y el tablero dicen «llegando» con menos de 1 min (la misma función), nunca «≈ 0 min» (5.9s)
+  ✘  185 pruebas-navegador/v09-fable-a.spec.mjs:220:3 › fa-04 (H-03): con la ubicación en Ciudad de México (lejos de toda parada) la cápsula dice que no hay paradas cerca, sin nombre, distancia ni minutos (5.8s)
+  ✘  186 pruebas-navegador/v09-fable-a.spec.mjs:220:3 › fa-04 (H-03): con la ubicación en 0,0 (lejos de toda parada) la cápsula dice que no hay paradas cerca, sin nombre, distancia ni minutos (5.8s)
+  ✘  187 pruebas-navegador/v09-fable-a.spec.mjs:220:3 › fa-04 (H-03): con la ubicación en Tequisquiapan (lejos de toda parada) la cápsula dice que no hay paradas cerca, sin nombre, distancia ni minutos (5.8s)
+  ✘  188 pruebas-navegador/v09-fable-a.spec.mjs:231:1 › fa-04b (H-03): el tope es el de Calcula (1500 m): a 1.4 km de la parada más cercana sí hay cápsula; a 1.6 km, el aviso (5.8s)
+  ✘  189 pruebas-navegador/v09-fable-a.spec.mjs:263:3 › fa-05 (H-04): a 260 px a las 11:55, ESTIMADO y EJEMPLO se ven completos y dentro de la pantalla en la cápsula plegada (5.8s)
+  ✘  190 pruebas-navegador/v09-fable-a.spec.mjs:263:3 › fa-05 (H-04): a 288 px a las 11:55, ESTIMADO y EJEMPLO se ven completos y dentro de la pantalla en la cápsula plegada (5.8s)
+  ✘  191 pruebas-navegador/v09-fable-a.spec.mjs:263:3 › fa-05 (H-04): a 320 px a las 11:55, ESTIMADO y EJEMPLO se ven completos y dentro de la pantalla en la cápsula plegada (5.8s)
+  ✘  192 pruebas-navegador/v09-fable-a.spec.mjs:263:3 › fa-05 (H-04): a 360 px con letra ×1.3 a las 11:55, ESTIMADO y EJEMPLO se ven completos y dentro de la pantalla en la cápsula plegada (6.2s)
+  ✘  193 pruebas-navegador/v09-fable-a.spec.mjs:263:3 › fa-05 (H-04): a 320 px a las 00:10, ESTIMADO y EJEMPLO se ven completos y dentro de la pantalla en la cápsula plegada (5.8s)
+  ✘  194 pruebas-navegador/v09-fable-a.spec.mjs:263:3 › fa-05 (H-04): a 260 px a las 00:10, ESTIMADO y EJEMPLO se ven completos y dentro de la pantalla en la cápsula plegada (5.9s)
+  ✘  195 pruebas-navegador/v09-fable-a.spec.mjs:286:3 › fa-06 (H-16): a 390 px el tablero abierto muestra el nombre de la parada completo (hasta 2 renglones); plegada se sigue cortando (5.8s)
+  ✘  196 pruebas-navegador/v09-fable-a.spec.mjs:286:3 › fa-06 (H-16): a 440 px el tablero abierto muestra el nombre de la parada completo (hasta 2 renglones); plegada se sigue cortando (5.8s)
+  ✘  197 pruebas-navegador/v09-fable-a.spec.mjs:286:3 › fa-06 (H-16): a 360 px el tablero abierto muestra el nombre de la parada completo (hasta 2 renglones); plegada se sigue cortando (5.8s)
+  ✘  198 pruebas-navegador/v09-fable-a.spec.mjs:286:3 › fa-06 (H-16): a 320 px el tablero abierto muestra el nombre de la parada completo (hasta 2 renglones); plegada se sigue cortando (5.8s)
+  ✘  199 pruebas-navegador/v09-fable-a.spec.mjs:312:1 › fa-07b (O-01): «+N rutas más» se lee como texto normal (no del color de los enlaces y sin subrayado) (5.8s)
+  ✘  200 pruebas-navegador/v09-fable-a.spec.mjs:332:1 › fa-08 (H-14): al tocar «mi ubicación» se pide una lectura nueva (maximumAge 0) y la cápsula se recalcula con la posición nueva (5.8s)
+  ✓  201 pruebas-navegador/v09-fable-b.spec.mjs:47:3 › fb-01 (H-05): teléfono parado de 260×443: no es «acostado»; la ficha cabe en la pantalla y su ✕ se puede tocar (1.9s)
+  ✓  202 pruebas-navegador/v09-fable-b.spec.mjs:47:3 › fb-01 (H-05): teléfono parado de 320×460: no es «acostado»; la ficha cabe en la pantalla y su ✕ se puede tocar (1.8s)
+  ✓  203 pruebas-navegador/v09-fable-b.spec.mjs:64:1 › fb-01b (H-05): acostado de verdad (más ancho que alto, 500 px de alto o menos) sigue acostado: ficha de 320 px a la izquierda y zoom abajo (5.3s)
+  ✘  204 pruebas-navegador/v09-fable-b.spec.mjs:80:3 › fb-02 (H-09): a 390×844, con «¿Cómo se calcula?» y «¿Qué lo mueve?» abiertos la ✕ sigue a la vista y la ficha no queda bajo la barra ni la cápsula (5.7s)
+  ✘  205 pruebas-navegador/v09-fable-b.spec.mjs:80:3 › fb-02 (H-09): a 320×658, con «¿Cómo se calcula?» y «¿Qué lo mueve?» abiertos la ✕ sigue a la vista y la ficha no queda bajo la barra ni la cápsula (5.8s)
+  ✘  206 pruebas-navegador/v09-fable-b.spec.mjs:80:3 › fb-02 (H-09): a 360×780, con «¿Cómo se calcula?» y «¿Qué lo mueve?» abiertos la ✕ sigue a la vista y la ficha no queda bajo la barra ni la cápsula (5.8s)
+  ✘  207 pruebas-navegador/v09-fable-b.spec.mjs:80:3 › fb-02 (H-09): a 260×443, con «¿Cómo se calcula?» y «¿Qué lo mueve?» abiertos la ✕ sigue a la vista y la ficha no queda bajo la barra ni la cápsula (5.8s)
+  ✘  208 pruebas-navegador/v09-fable-b.spec.mjs:80:3 › fb-02 (H-09): a 844×390, con «¿Cómo se calcula?» y «¿Qué lo mueve?» abiertos la ✕ sigue a la vista y la ficha no queda bajo la barra ni la cápsula (5.8s)
+  ✘  209 pruebas-navegador/v09-fable-b.spec.mjs:80:3 › fb-02 (H-09): a 1024×700 (computadora), con «¿Cómo se calcula?» y «¿Qué lo mueve?» abiertos la ✕ sigue a la vista y la ficha no queda bajo la barra ni la cápsula (5.8s)
+  ✓  210 pruebas-navegador/v09-fable-b.spec.mjs:105:1 › fb-02b (H-09): la ficha del camión con «¿Qué lo mueve?» abierto también deja la ✕ a la vista (7.4s)
+  ✘  211 pruebas-navegador/v09-fable-b.spec.mjs:126:3 › fb-03 (H-12): acostado a 844×390 con la R1, la ficha del camión no tapa al camión que se tocó (queda a la vista, a su lado) (30.0s)
+  ✘  212 pruebas-navegador/v09-fable-b.spec.mjs:126:3 › fb-03 (H-12): acostado a 932×430 con la R1, la ficha del camión no tapa al camión que se tocó (queda a la vista, a su lado) (30.0s)
+  ✘  213 pruebas-navegador/v09-fable-b.spec.mjs:126:3 › fb-03 (H-12): acostado a 740×360 con la R1, la ficha del camión no tapa al camión que se tocó (queda a la vista, a su lado) (30.0s)
+  ✘  214 pruebas-navegador/v09-fable-b.spec.mjs:126:3 › fb-03 (H-12): acostado a 844×390 con la R11, la ficha del camión no tapa al camión que se tocó (queda a la vista, a su lado) (30.0s)
+  ✘  215 pruebas-navegador/v09-fable-b.spec.mjs:126:3 › fb-03 (H-12): acostado a 932×430 con la R11, la ficha del camión no tapa al camión que se tocó (queda a la vista, a su lado) (30.0s)
+  ✘  216 pruebas-navegador/v09-fable-b.spec.mjs:126:3 › fb-03 (H-12): acostado a 740×360 con la R11, la ficha del camión no tapa al camión que se tocó (queda a la vista, a su lado) (30.0s)
+  ✓  217 pruebas-navegador/v09-fable-b.spec.mjs:149:1 › fb-04 (H-10): los enlaces del pie abren en otra pestaña (no sacan de la app) (764ms)
+  ✓  218 pruebas-navegador/v09-fable-b.spec.mjs:161:1 › fb-05 (H-15): la bienvenida recibe el foco, es modal, atrapa el foco y Escape la cierra devolviendo el foco al menú (710ms)
+  ✓  219 pruebas-navegador/v09-fable-b.spec.mjs:180:1 › fb-06 (H-15): Escape cierra la ficha abierta (1.7s)
+  ✓  220 pruebas-navegador/v09-fable-b.spec.mjs:188:1 › fb-07 (H-15): al elegir una ruta con Enter el foco va al detalle de la ruta, no se pierde (839ms)
+  ✓  221 pruebas-navegador/v09-fable-b.spec.mjs:198:1 › fb-08 (H-15): con el menú abierto el foco se queda dentro del menú (Tab y Mayús+Tab dan la vuelta) (811ms)
+  ✓  222 pruebas-navegador/v09-fable-b.spec.mjs:217:1 › fb-09 (O-05): doble toque muy rápido (≤ 60 ms) en «¿A dónde quieres ir?» de la bienvenida: el menú queda abierto, igual que con un toque (4.4s)
+  ✓  223 pruebas-navegador/v09-fable-b.spec.mjs:256:1 › fb-10 (O-07): una intermunicipal sin ninguna parada con punto dice «Ninguna de sus 12 paradas tiene punto aún», no «solo 0…», y no repite «Sin trazo» (1.2s)
+  ✓  224 pruebas-navegador/v09-fable-c.spec.mjs:33:1 › fb-11 (H-06, R-01): «su final aún no está en el mapa» solo en las rutas cuya ÚLTIMA parada no tiene punto (R5, R11 y R28); el resto se evalúa como antes (1.4s)
+  ✓  225 pruebas-navegador/v09-fable-c.spec.mjs:56:1 › fb-11b (H-06): el tablero y Calcula no se contradicen: lo que el tablero da como «→ Central de Autobuses» no sale en Calcula como «no te acerca» (1.4s)
+  ✓  226 pruebas-navegador/v09-fable-c.spec.mjs:67:1 › fb-12 (O-09): en Calcula la caminata dice «≈» (no «~») y «a N m de ti» solo cuando sales de tu ubicación; con un lugar elegido dice «de <lugar>» (1.4s)
+  ✘  227 pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 260×443 ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta (5.7s)
+  ✘  228 pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 240×520 ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta (5.9s)
+  ✘  229 pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 320×460 ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta (5.8s)
+  ✘  230 pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 390×844 ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta (5.8s)
+  ✘  231 pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 402×874 ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta (5.8s)
+  ✘  232 pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 440×763 ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta (5.8s)
+  ✘  233 pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 412×915 ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta (5.8s)
+  ✘  234 pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 360×780 ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta (5.8s)
+  ✘  235 pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 320×658 ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta (5.8s)
+  ✓  236 pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 260×443 SIN ubicación ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta (2.3s)
+  ✓  237 pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 240×520 SIN ubicación ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta (2.3s)
+  ✓  238 pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 320×460 SIN ubicación ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta (2.2s)
+  ✓  239 pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 390×844 SIN ubicación ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta (2.2s)
+  ✘  240 pruebas-navegador/v09-fable-d.spec.mjs:59:3 › fd-02 (R-03): a 320×460 con ruta elegida y el tablero abierto, nada se encima con el aviso de la ruta («Ver detalle») (5.8s)
+  ✘  241 pruebas-navegador/v09-fable-d.spec.mjs:59:3 › fd-02 (R-03): a 260×443 con ruta elegida y el tablero abierto, nada se encima con el aviso de la ruta («Ver detalle») (5.8s)
+  ✘  242 pruebas-navegador/v09-fable-d.spec.mjs:59:3 › fd-02 (R-03): a 240×520 con ruta elegida y el tablero abierto, nada se encima con el aviso de la ruta («Ver detalle») (6.0s)
+  ✘  243 pruebas-navegador/v09-fable-d.spec.mjs:59:3 › fd-02 (R-03): a 280×560 con ruta elegida y el tablero abierto, nada se encima con el aviso de la ruta («Ver detalle») (5.8s)
+  ✘  244 pruebas-navegador/v09-fable-d.spec.mjs:94:1 › fd-02b (R-03): los teléfonos altos no cambian: el aviso de la ruta sigue visible con el tablero abierto (390×844) (5.8s)
+  ✘  245 pruebas-navegador/v09-fable-d.spec.mjs:108:3 › fd-03 (H-12): 390×844 con la R1: tocar el camión parado y girar deja al camión libre, no bajo la ficha (30.0s)
+  ✘  246 pruebas-navegador/v09-fable-d.spec.mjs:108:3 › fd-03 (H-12): 390×844 con la R11: tocar el camión parado y girar deja al camión libre, no bajo la ficha (30.0s)
+  ✘  247 pruebas-navegador/v09-fable-d.spec.mjs:108:3 › fd-03 (H-12): 360×780 con la R11: tocar el camión parado y girar deja al camión libre, no bajo la ficha (30.0s)
+  ✘  248 pruebas-navegador/v09-fable-d.spec.mjs:108:3 › fd-03 (H-12): 320×658 con la R11: tocar el camión parado y girar deja al camión libre, no bajo la ficha (30.0s)
+  ✘  249 pruebas-navegador/v09-fable-d.spec.mjs:108:3 › fd-03 (H-12): 412×915 con la R11: tocar el camión parado y girar deja al camión libre, no bajo la ficha (30.0s)
+  ✘  250 pruebas-navegador/v09-fable-d.spec.mjs:108:3 › fd-03 (H-12): 440×763 con la R11: tocar el camión parado y girar deja al camión libre, no bajo la ficha (30.0s)
+  ✓  251 pruebas-navegador/v09-hora.spec.mjs:29:5 › teléfono en America/Mexico_City › hora-a: a las 11:55 de México, «≈ 14 min» en la parada 5 de la R1, y el detalle dice 11:55 (2.0s)
+  ✓  252 pruebas-navegador/v09-hora.spec.mjs:37:5 › teléfono en America/Mexico_City › hora-b: a las 23:30 de México dice «Fuera del horario de servicio» (1.9s)
+  ✓  253 pruebas-navegador/v09-hora.spec.mjs:29:5 › teléfono en UTC › hora-a: a las 11:55 de México, «≈ 14 min» en la parada 5 de la R1, y el detalle dice 11:55 (1.9s)
+  ✓  254 pruebas-navegador/v09-hora.spec.mjs:37:5 › teléfono en UTC › hora-b: a las 23:30 de México dice «Fuera del horario de servicio» (1.9s)
+  ✓  255 pruebas-navegador/v09-hora.spec.mjs:29:5 › teléfono en America/Los_Angeles › hora-a: a las 11:55 de México, «≈ 14 min» en la parada 5 de la R1, y el detalle dice 11:55 (1.9s)
+  ✓  256 pruebas-navegador/v09-hora.spec.mjs:37:5 › teléfono en America/Los_Angeles › hora-b: a las 23:30 de México dice «Fuera del horario de servicio» (1.9s)
+  ✓  257 pruebas-navegador/v09-hora.spec.mjs:29:5 › teléfono en Europe/Madrid › hora-a: a las 11:55 de México, «≈ 14 min» en la parada 5 de la R1, y el detalle dice 11:55 (1.9s)
+  ✓  258 pruebas-navegador/v09-hora.spec.mjs:37:5 › teléfono en Europe/Madrid › hora-b: a las 23:30 de México dice «Fuera del horario de servicio» (1.9s)
+  ✓  259 pruebas-navegador/v09-hora.spec.mjs:29:5 › teléfono en Asia/Tokyo › hora-a: a las 11:55 de México, «≈ 14 min» en la parada 5 de la R1, y el detalle dice 11:55 (1.9s)
+  ✓  260 pruebas-navegador/v09-hora.spec.mjs:37:5 › teléfono en Asia/Tokyo › hora-b: a las 23:30 de México dice «Fuera del horario de servicio» (1.9s)
+  ✓  261 pruebas-navegador/v09-parte0.spec.mjs:22:1 › p0-a: la ficha de parada trae «¿Cómo se calcula?» y «¿Qué lo mueve?», y el segundo abre su explicación (2.0s)
+  ✘  262 pruebas-navegador/v09-parte0.spec.mjs:33:1 › p0-b: con la ficha de parada abierta el camión ESTIMADO sigue a la vista en el mapa y no queda bajo la ficha (6.9s)
+  ✓  263 pruebas-navegador/v09-parte1.spec.mjs:22:1 › p1-a: la ruta se dibuja con su trazo PUNTEADO y sus paradas con punto (regla 8) (1.3s)
+  ✓  264 pruebas-navegador/v09-parte1.spec.mjs:35:1 › p1-b: cambiar de sentido cambia trazo, paradas y conteo; cada sentido con lo suyo (regla 10) (1.3s)
+  ✓  265 pruebas-navegador/v09-parte1.spec.mjs:52:1 › p1-c: «Trazo ESTIMADO» a la vista; «¿Cómo obtenemos el trazo?» es un enlace con la explicación y el «N de M»; nada de eso en el mapa (ajuste 3) (1.3s)
+  ✓  266 pruebas-navegador/v09-parte1.spec.mjs:73:1 › p1-d: el botón de paradas, con una ruta con trazo, alterna SUS paradas (1.3s)
+  ✓  267 pruebas-navegador/v09-parte1.spec.mjs:86:1 › p1-e: una ruta sin trazo dice «Sin trazo», no dibuja línea y sigue con sus zonas de D-50 (1.2s)
+  ✓  268 pruebas-navegador/v09-parte1.spec.mjs:98:1 › p1-f: las 42 rutas, en el orden de routes.txt, y en cada una los dos sentidos con SU conteo y SUS paradas (reglas 9 y 10) (8.2s)
+  ✓  269 pruebas-navegador/v09-parte1.spec.mjs:115:1 › p1-g: la app no consulta OSRM, Nominatim ni Overpass; los trazos salen de un archivo propio (regla 7) (1.3s)
+  ✓  270 pruebas-navegador/v09-parte1.spec.mjs:124:3 › p1-h (390 px): el detalle con trazo no desborda de lado (1.2s)
+  ✘  271 pruebas-navegador/v09-parte1.spec.mjs:124:3 › p1-h (320 px): el detalle con trazo no desborda de lado (1.4s)
+  ✓  272 pruebas-navegador/v09-parte1.spec.mjs:140:5 › p1-i parado 390 × 844 › el trazo y sus extremos se ven enteros y nada los tapa (2.2s)
+  ✓  273 pruebas-navegador/v09-parte1.spec.mjs:140:5 › p1-i acostado 844 × 280 › el trazo y sus extremos se ven enteros y nada los tapa (2.2s)
+  ✓  274 pruebas-navegador/v09-parte1.spec.mjs:140:5 › p1-i computadora 1280 × 800 › el trazo y sus extremos se ven enteros y nada los tapa (2.2s)
+  ✓  275 pruebas-navegador/v09-parte2.spec.mjs:53:1 › p2-a: al tocar la parada 5 de la R1 sale «≈ 14 min» ESTIMADO y EJEMPLO, con su nombre, «5/29» y la ruta; sin código de parada (2.0s)
+  ✓  276 pruebas-navegador/v09-parte2.spec.mjs:72:1 › p2-b: cada sentido con su cálculo: la vuelta (21 paradas, 18 min) da su propio número, no el de la ida (1.9s)
+  ✓  277 pruebas-navegador/v09-parte2.spec.mjs:89:1 › p2-c: el rango solo va dentro de «¿Cómo se calcula?» (enlace); ahí están la frecuencia, la fórmula y cada dato con su tipo (2.0s)
+  ✓  278 pruebas-navegador/v09-parte2.spec.mjs:117:1 › p2-d: sin dato (unidades POR CAPTURAR) no hay número: dice «dato por capturar», nunca «≈ 0 min» (1.9s)
+  ✓  279 pruebas-navegador/v09-parte2.spec.mjs:132:1 › p2-e: fuera del horario de servicio (23:30) no hay número y se dice por qué (1.9s)
+  ✓  280 pruebas-navegador/v09-parte2.spec.mjs:140:1 › p2-f: el número cambia con la hora (12:30 → 4 min en la parada 5 de la R1) (1.9s)
+  ✓  281 pruebas-navegador/v09-parte2.spec.mjs:147:1 › p2-g: tocar la parada no hace ninguna petición de red (regla 7) (1.9s)
+  ✓  282 pruebas-navegador/v09-parte2.spec.mjs:157:1 › p2-h: la X cierra la ficha y vuelve el aviso de la ruta; cambiar de sentido la cierra (sin restos) (3.0s)
+  ✓  283 pruebas-navegador/v09-parte2.spec.mjs:175:5 › p2-i 390 × 844 › la ficha cabe en la pantalla, no desborda de lado y la parada elegida se ve y no queda bajo la ficha, el zoom ni «mi ubicación» (4.0s)
+  ✘  284 pruebas-navegador/v09-parte2.spec.mjs:175:5 › p2-i 320 × 658 › la ficha cabe en la pantalla, no desborda de lado y la parada elegida se ve y no queda bajo la ficha, el zoom ni «mi ubicación» (4.1s)
+  ✓  285 pruebas-navegador/v09-parte2.spec.mjs:175:5 › p2-i acostado 844 × 280 › la ficha cabe en la pantalla, no desborda de lado y la parada elegida se ve y no queda bajo la ficha, el zoom ni «mi ubicación» (4.0s)
+  ✓  286 pruebas-navegador/v09-parte2.spec.mjs:175:5 › p2-i computadora 1280 × 800 › la ficha cabe en la pantalla, no desborda de lado y la parada elegida se ve y no queda bajo la ficha, el zoom ni «mi ubicación» (4.0s)
+  ✘  287 pruebas-navegador/v09-parte3.spec.mjs:49:1 › p3-a: el camión sale con su mosaico y «R1 · ESTIMADO», sobre el trazo y entre la parada 20 y la 21 (nunca EN VIVO) (6.9s)
+  ✓  288 pruebas-navegador/v09-parte3.spec.mjs:65:1 › p3-b: al tocarlo sale la ficha compacta: camión que late, «Próxima parada», su nombre y «≈ 1 min» ESTIMADO + EJEMPLO, «parada 20 de 29» (2.1s)
+  ✓  289 pruebas-navegador/v09-parte3.spec.mjs:90:1 › p3-c: la ficha del camión mide lo mismo o menos que la de parada (el mismo tamaño para que luzca la ruta) (2.0s)
+  ✓  290 pruebas-navegador/v09-parte3.spec.mjs:104:1 › p3-d: el latido no salta (lección 5): el primer y el último cuadro del ciclo son el mismo dibujo, y en medio sí se ve (2.1s)
+  ✓  291 pruebas-navegador/v09-parte3.spec.mjs:124:3 › con «reducir movimiento» › p3-e: el latido, el camión llegando y el desvanecer quedan quietos (1.6s)
+  ✓  292 pruebas-navegador/v09-parte3.spec.mjs:138:3 › con «reducir movimiento» › p3-f: el camión no se mueve solo (quieto) mientras pasan los segundos (6.0s)
+  ✓  293 pruebas-navegador/v09-parte3.spec.mjs:151:1 › p3-g: el camión avanza sobre el trazo con el tiempo, sin saltos (se mueve unos píxeles en 8 s y sigue sobre el trazo) (10.4s)
+  ✓  294 pruebas-navegador/v09-parte3.spec.mjs:167:1 › p3-g2: más tarde va más adelante: a las 11:58 el camión va al 84 % (parada 24), a las 11:55 al 69 % (parada 20) (2.6s)
+  ✓  295 pruebas-navegador/v09-parte3.spec.mjs:183:1 › p3-h: al llegar al final se queda en la última parada y se desvanece, sin pasarse (12:01:15 es la llegada) (4.9s)
+  ✓  296 pruebas-navegador/v09-parte3.spec.mjs:208:1 › p3-i: sin dato (unidades POR CAPTURAR) o fuera de horario no hay camión y el detalle lo dice (1.2s)
+  ✓  297 pruebas-navegador/v09-parte3.spec.mjs:221:1 › p3-j: fuera del horario de servicio (23:30) no hay camión y el detalle lo dice (1.2s)
+  ✓  298 pruebas-navegador/v09-parte3.spec.mjs:229:1 › p3-k: el detalle dice cuántos camiones hay y «¿Qué lo mueve?» (enlace) abre la explicación sin tocar el camión (1.3s)
+  ✓  299 pruebas-navegador/v09-parte3.spec.mjs:241:1 › p3-l: cambiar de sentido cambia el camión (la vuelta lleva su propia posición y su propio recorrido) (2.9s)
+  ✓  300 pruebas-navegador/v09-parte3.spec.mjs:257:1 › p3-m: tocar el camión no hace ninguna petición de red (regla 7) (2.0s)
+  ✓  301 pruebas-navegador/v09-parte3.spec.mjs:268:5 › p3-n 390 × 844 › la ficha del camión cabe, no desborda de lado, no tapa el zoom ni «mi ubicación» y con «¿Qué lo mueve?» abierto sigue entera (2.1s)
+  ✓  302 pruebas-navegador/v09-parte3.spec.mjs:268:5 › p3-n 320 × 658 › la ficha del camión cabe, no desborda de lado, no tapa el zoom ni «mi ubicación» y con «¿Qué lo mueve?» abierto sigue entera (2.1s)
+  ✓  303 pruebas-navegador/v09-parte3.spec.mjs:268:5 › p3-n acostado 844 × 280 › la ficha del camión cabe, no desborda de lado, no tapa el zoom ni «mi ubicación» y con «¿Qué lo mueve?» abierto sigue entera (2.0s)
+  ✓  304 pruebas-navegador/v09-parte3.spec.mjs:268:5 › p3-n computadora 1280 × 800 › la ficha del camión cabe, no desborda de lado, no tapa el zoom ni «mi ubicación» y con «¿Qué lo mueve?» abierto sigue entera (2.5s)
+  ✓  305 pruebas-navegador/v09-parte4.spec.mjs:22:1 › p4-a: la lista trae las paradas de ESTE sentido, en orden, sin códigos y sin encabezado repetido (1.3s)
+  ✓  306 pruebas-navegador/v09-parte4.spec.mjs:44:1 › p4-b: el círculo dice el estado de cada parada (lleno, punteado, hueco gris) y una leyenda lo explica; cuadra con el mapa (1.2s)
+  ✘  307 pruebas-navegador/v09-parte4.spec.mjs:59:1 › p4-c: inicio y fin con iconos grandes; nombres y círculos del medio 25 % más chicos (ajuste 2.3) (1.4s)
+  ✓  308 pruebas-navegador/v09-parte4.spec.mjs:77:1 › p4-d: tocar una parada de la lista abre su ficha con el «próximo camión» y la resalta; también una SIN PUNTO (1.8s)
+  ✓  309 pruebas-navegador/v09-parte4.spec.mjs:101:1 › p4-e: en las 42 rutas y sus 2 sentidos la lista trae SUS paradas, de la primera a la última (reglas 9 y 10) (8.4s)
+  ✓  310 pruebas-navegador/v09-parte4.spec.mjs:115:1 › p4-f: tocar una parada de la lista no hace ninguna petición de red (regla 7) (1.4s)
+  ✓  311 pruebas-navegador/v09-parte4.spec.mjs:127:5 › p4-g 390 × 844 › la lista no desborda de lado, los nombres largos se parten, y se llega al final del detalle (1.3s)
+  ✘  312 pruebas-navegador/v09-parte4.spec.mjs:127:5 › p4-g 320 × 658 › la lista no desborda de lado, los nombres largos se parten, y se llega al final del detalle (1.4s)
+  ✓  313 pruebas-navegador/v09-parte4.spec.mjs:127:5 › p4-g acostado 844 × 280 › la lista no desborda de lado, los nombres largos se parten, y se llega al final del detalle (1.4s)
+  ✓  314 pruebas-navegador/v09-parte4.spec.mjs:127:5 › p4-g computadora 1280 × 800 › la lista no desborda de lado, los nombres largos se parten, y se llega al final del detalle (1.4s)
+  ✓  315 pruebas-navegador/v09-parte5.spec.mjs:40:1 › p5-a: Granjas Banthí → Centro: UNA parada sugerida, las rutas que pasan, la ruta con iconos y 4 indicaciones; «Centro» no se repite como lugar y como parada (1.3s)
+  ✓  316 pruebas-navegador/v09-parte5.spec.mjs:68:1 › p5-b: el siguiente camión es el MISMO componente que la ficha de parada y da el MISMO número (lección 3) (2.3s)
+  ✓  317 pruebas-navegador/v09-parte5.spec.mjs:86:1 › p5-c: el destino se busca entre lugares ya guardados, dice su tipo y fuente, y nunca consulta la red en vivo (2.2s)
+  ✓  318 pruebas-navegador/v09-parte5.spec.mjs:107:1 › p5-d: sin salida no se inventa el punto de partida: «Falta saber de dónde sales» (ninguna ubicación de EJEMPLO) (1.2s)
+  ✓  319 pruebas-navegador/v09-parte5.spec.mjs:117:1 › p5-e: casos sin número: dato por capturar, fuera de horario y sin ruta directa (nunca «≈ 0 min» ni transbordo inventado) (1.4s)
+  ✓  320 pruebas-navegador/v09-parte5.spec.mjs:140:1 › p5-f: fuera de horario (23:30) el siguiente camión dice el motivo y no da número (2.1s)
+  ✓  321 pruebas-navegador/v09-parte5.spec.mjs:150:1 › p5-g: sin ruta directa: se dice, se da la parada cercana y no se inventa un transbordo (1.2s)
+  ✓  322 pruebas-navegador/v09-parte5.spec.mjs:162:1 › p5-h: «Ver en el mapa» abre la ruta en SU sentido (la vuelta, no la ida) y la parada de subida; el número coincide (regla 10) (2.4s)
+  ✓  323 pruebas-navegador/v09-parte5.spec.mjs:189:1 › p5-i: tu ubicación (GPS emulado) es la salida, sin la etiqueta de EJEMPLO; sin permiso se dice y la app sigue (2.6s)
+  ✓  324 pruebas-navegador/v09-parte5.spec.mjs:218:3 › p5-j: a 390 × 844 nada se sale del ancho y el siguiente camión queda a la vista sin scroll manual (D-78) (2.3s)
+  ✓  325 pruebas-navegador/v09-parte5.spec.mjs:218:3 › p5-j: a 360 × 780 nada se sale del ancho y el siguiente camión queda a la vista sin scroll manual (D-78) (2.3s)
+  ✓  326 pruebas-navegador/v09-parte5.spec.mjs:218:3 › p5-j: a 320 × 658 nada se sale del ancho y el siguiente camión queda a la vista sin scroll manual (D-78) (2.3s)
+  ✓  327 pruebas-navegador/v09-parte5.spec.mjs:218:3 › p5-j: a 320 × 640 nada se sale del ancho y el siguiente camión queda a la vista sin scroll manual (D-78) (2.4s)
+  ✓  328 pruebas-navegador/v09-parte5.spec.mjs:245:1 › p5-k: en computadora (1280 × 800) Calcula tu ruta funciona igual y «Ver en el mapa» deja el menú abierto con la ficha (2.4s)
+  ✓  329 pruebas-navegador/v09-parte5.spec.mjs:259:1 › p5-l: la lista de lugares enseña 5 y «Ver 5 más · quedan N» hasta mostrarlos todos; al escribir otra cosa vuelve a 5 (1.2s)
+  ✓  330 pruebas-navegador/v09-parte5.spec.mjs:276:3 › p5-m: a 320 px los pasos de las indicaciones llevan 2px de separación (D-78) (1.3s)
+  ✓  331 pruebas-navegador/v09-parte5.spec.mjs:276:3 › p5-m: a 340 px los pasos de las indicaciones llevan 2px de separación (D-78) (1.2s)
+  ✓  332 pruebas-navegador/v09-parte5.spec.mjs:276:3 › p5-m: a 360 px los pasos de las indicaciones llevan 5px de separación (D-78) (1.3s)
+  ✓  333 pruebas-navegador/v09-parte5.spec.mjs:276:3 › p5-m: a 390 px los pasos de las indicaciones llevan 5px de separación (D-78) (1.2s)
+  ✓  334 pruebas-navegador/v09-parte6.spec.mjs:28:3 › computadora 1280 × 800 › p6-a: sin barra verde de lado a lado: cápsula con icono y «SJDR Bus», búsqueda de 260 px y botón de paradas en mostaza (1.4s)
+  ✓  335 pruebas-navegador/v09-parte6.spec.mjs:60:3 › computadora 1280 × 800 › p6-b: el menú es una tarjeta flotante a la izquierda (16 px, 400 de ancho, 22 de esquina) y el mapa ya no se recorre (1.5s)
+  ✓  336 pruebas-navegador/v09-parte6.spec.mjs:75:3 › computadora 1280 × 800 › p6-c: con una ruta y el menú abierto, la ruta se encuadra fuera de la tarjeta; al cerrarla se vuelve a encuadrar (3.9s)
+  ✓  337 pruebas-navegador/v09-parte6.spec.mjs:90:1 › p6-d: «Así funciona»: los pasos 1, 2 y 3 llevan tres tonos del verde, de claro a fuerte, con contraste ≥ 4.5:1 (1.6s)
+  ✓  338 pruebas-navegador/v09-parte6.spec.mjs:105:3 › p6-e: a 320 px la búsqueda «¿A dónde quieres ir?» usa letra de 12.5px y se lee completa (752ms)
+  ✓  339 pruebas-navegador/v09-parte6.spec.mjs:105:3 › p6-e: a 360 px la búsqueda «¿A dónde quieres ir?» usa letra de 12.5px y se lee completa (839ms)
+  ✓  340 pruebas-navegador/v09-parte6.spec.mjs:105:3 › p6-e: a 374 px la búsqueda «¿A dónde quieres ir?» usa letra de 12.5px y se lee completa (898ms)
+  ✓  341 pruebas-navegador/v09-parte6.spec.mjs:105:3 › p6-e: a 375 px la búsqueda «¿A dónde quieres ir?» usa letra de 16px y se lee completa (908ms)
+  ✓  342 pruebas-navegador/v09-parte6.spec.mjs:105:3 › p6-e: a 390 px la búsqueda «¿A dónde quieres ir?» usa letra de 16px y se lee completa (925ms)
+  ✓  343 pruebas-navegador/v09-parte6.spec.mjs:121:1 › p6-f: el icono nuevo de la app sale en el menú del teléfono (36 px) y los dos archivos se cargan (896ms)
+  ✓  344 pruebas-navegador/v09-parte7.spec.mjs:89:1 › p7-a: sin ubicación solo hay la pastilla «Activa tu ubicación»; la app NO pide la posición ni el permiso al abrir (925ms)
+  ✘  345 pruebas-navegador/v09-parte7.spec.mjs:107:1 › p7-b: tocar la pastilla pide la ubicación (lo mismo que el círculo), muestra la cápsula con la parada más cercana y la distancia ESTIMADA (5.9s)
+  ✘  346 pruebas-navegador/v09-parte7.spec.mjs:132:1 › p7-c: con el permiso ya concedido la cápsula sale sola, sin pastilla, y no se abre ningún diálogo (6.2s)
+  ✓  347 pruebas-navegador/v09-parte7.spec.mjs:140:1 › p7-d: sin permiso, tocar la pastilla lo dice y la app sigue (la pastilla se queda) (1.2s)
+  ✘  348 pruebas-navegador/v09-parte7.spec.mjs:151:1 › p7-e: el tablero tiene 2 filas ordenadas por el próximo camión, «+N rutas más», ESTIMADO (y EJEMPLO) junto a cada tiempo, sin «EN VIVO» ni «≈ 0» (5.8s)
+  ✘  349 pruebas-navegador/v09-parte7.spec.mjs:177:1 › p7-f: tocar una fila abre ESA ruta, en SU sentido, y ESA parada; el número de la ficha es el mismo de la fila (lección 3) (6.0s)
+  ✘  350 pruebas-navegador/v09-parte7.spec.mjs:196:1 › p7-g: sin dato de las rutas: «dato por capturar», sin número (nunca inventado) (5.9s)
+  ✘  351 pruebas-navegador/v09-parte7.spec.mjs:217:1 › p7-h: con menos de 1 minuto dice «llegando» y nunca «≈ 0» (5.8s)
+  ✘  352 pruebas-navegador/v09-parte7.spec.mjs:237:1 › p7-i: se recalcula cada 15 s (el ciclo avanza y los minutos bajan con la hora) y las filas quedan ordenadas (5.8s)
+  ✘  353 pruebas-navegador/v09-parte7.spec.mjs:254:1 › p7-j: animación sin resorte y sin salto: ease-out, la caja queda igual en reposo, y quieta con «reducir movimiento» (5.8s)
+  ✘  354 pruebas-navegador/v09-parte7.spec.mjs:294:1 › p7-k: el zoom y «mi ubicación» bajan lo que mide la cápsula y el tablero; nada se encima (390 × 844) (5.8s)
+  ✘  355 pruebas-navegador/v09-parte7.spec.mjs:309:1 › p7-l: teléfono acostado (844 × 390): tarjeta en la esquina bajo la barra, sin tapar la ruta; con la ficha de una parada abierta se aparta (5.8s)
+  ✘  356 pruebas-navegador/v09-parte7.spec.mjs:336:1 › p7-m: computadora (1280 × 800): bajo la cabecera, de 400 px, y oculta con el menú abierto (5.8s)
+  ✘  357 pruebas-navegador/v09-parte7.spec.mjs:355:3 › p7-n: a 390 px la cápsula plegada y el tablero no se salen del ancho; el nombre largo se corta con «…» plegada y va completo abierto (D-80 H-16) (5.8s)
+  ✘  358 pruebas-navegador/v09-parte7.spec.mjs:355:3 › p7-n: a 360 px la cápsula plegada y el tablero no se salen del ancho; el nombre largo se corta con «…» plegada y va completo abierto (D-80 H-16) (5.8s)
+  ✘  359 pruebas-navegador/v09-parte7.spec.mjs:355:3 › p7-n: a 320 px la cápsula plegada y el tablero no se salen del ancho; el nombre largo se corta con «…» plegada y va completo abierto (D-80 H-16) (5.8s)
+  ✘  360 pruebas-navegador/v09-parte7.spec.mjs:381:1 › p7-o: otra ubicación (el Centro): la fila de la VUELTA abre la VUELTA de esa ruta, con su parada y su número (regla 10) (5.8s)
+  ✘  361 pruebas-navegador/v09-parte7.spec.mjs:404:1 › p7-p: con una ruta ALTA elegida (R8) y el tablero abierto (390 × 844) la ruta se encuadra fuera del tablero (5.8s)
+  ✓  362 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R1 viniendo de la R1 en Rutas, Galerías + R2: el trazo es el de la R2, nada de la R1, y tu parada, Bájate y Destino se ven sin tocar el mapa (21.2s)
+  ✓  363 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R1b Pedregoso → Loma Alta, R11 en vuelta: se dibujan las paradas de la vuelta de la R11 y la ficha de tu parada dice Vuelta (15.4s)
+  ✓  364 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R2 Galerías + R2: el nombre de tu parada es el mismo en la tarjeta, la indicación 1, la etiqueta del mapa y la ficha (22.8s)
+  ✓  365 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R3a Calcula: el botón con icono borra destino, ruta, tu parada, Bájate y Destino del mapa; la salida se queda (24.6s)
+  ✓  366 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R3b Rutas: después de Galerías + R2, al elegir la R1 en Rutas no hay Bájate ni Destino (ni tu parada) (22.9s)
+  ✓  367 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R3c Rutas: junto a la ruta elegida hay un botón con icono que la quita del mapa y regresa a las tarjetas; «Cambiar ruta» se queda (7.8s)
+  ✓  368 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R4 «Ver en el mapa»: la pestaña sigue en Calcula y Bájate se ve; en teléfono la barra de abajo regresa a las indicaciones (20.9s)
+  ✓  369 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R5a Galerías + R2 en Calcula: tu parada y Bájate dicen el nombre y su papel; 0 traslapes (19.7s)
+  ✓  370 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R5b Pedregoso → Centro + R1 en Calcula: 0 traslapes; la ficha de tu parada da el mismo próximo camión (lección 3) (11.0s)
+  ✓  371 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R5c R1 ida en Rutas (después de una consulta): 0 traslapes de etiquetas con paradas (12.6s)
+  ✓  372 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R8a Galerías: las rutas de tu parada se ven sin tocar «Tu parada» (15.6s)
+  ✓  373 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R8b Galerías + R2: en computadora las 4 indicaciones y la tarjeta de la R2 completas sin desplazar; en teléfono primero las indicaciones (17.7s)
+  ✓  374 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R9 las tarjetas de Calcula usan el mismo componente y estilo base que las de Rutas, en grupos de 3, con «te deja a N m» y la recomendada (14.0s)
+  ✓  375 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R6a R24 ida en Rutas, alejado y acercado: cada parada dibujada es un icono de camión; acercado, todas llevan número (se ve) (15.7s)
+  ✓  376 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R6b Calcula, Galerías + R2: cada parada del viaje es el mismo icono de camión (13.6s)
+  ✓  377 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R7a R24 vuelta con la lista abierta y el panel bajado hasta el fondo: «Cambiar ruta» está a la vista y se puede tocar (9.2s)
+  ✓  378 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R7b (solo teléfono) con la ficha de una parada abierta hay cómo volver al detalle de la ruta, en un toque (9.5s)
+  ✓  379 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R10a ficha de una parada de la R24: ningún «Dato por capturar…» con letra de más de 14 px, y el detalle de lo que falta sigue (8.2s)
+  ✓  380 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R10b Calcula, Galerías + R2: la tarjeta de la ruta no tiene «Dato por capturar…» con letra de más de 14 px (11.8s)
+  ✓  381 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R11 R24: «¿Qué lo mueve?» no dice «El camión del mapa se mueve» y dice que falta el dato; la R11 (con camión) sigue igual y la R1 (sin camión a esa hora) lo dice (21.2s)
+  ✓  382 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R12 (solo teléfono) recién elegida la R24 hay un control a la vista que lleva al mapa en un toque y deja «R24 · Ver detalle» (7.5s)
+  ✓  383 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R13 recién elegida la R24, la lista de paradas está plegada y dice «Paradas (34)»; un toque la abre y otro la cierra (7.0s)
+  ✓  384 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R14 R24: el aviso de datos ya no está suelto al fondo del detalle y sí en «¿Qué lo mueve?»; ESTIMADO sigue a la vista con su detalle (8.2s)
+  ✓  385 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › R15 R24: junto al número de paradas dice cuántas están en el mapa y cuadra con lo dibujado; el «1» de la ida se ve; la 12 de la vuelta (encimada con la 13) se ve al elegirla (18.8s)
+  ✓  386 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › P1 (respuesta 1) Galerías, antes de elegir ruta: «Tu parada» ya es la parada de la ruta recomendada, con su distancia, y no cambia al elegirla; al elegir otra ruta es la de esa ruta (renglón 2) (17.2s)
+  ✓  387 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › P3 (respuesta 3) Galerías + R2: la etiqueta del destino dice el nombre del lugar y abajo, más chico, «destino»; 0 traslapes (19.7s)
+  ✓  388 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › P5 (respuesta 5) Galerías + R2 (ida) y Pedregoso → Loma Alta + R11 (vuelta): junto al sentido dice «hacia» y el final de ESE sentido, sin salirse (20.6s)
+  ✓  389 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › P9 (respuesta 9) R24 ida en Rutas: a zoom 15 las paradas van sin número y desde zoom 16 todas lo llevan (zoom medido en la pantalla) (16.7s)
+  ✓  390 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › P10 (respuesta 10, solo teléfono) Galerías + R2: la ficha de tu parada abierta desde el mapa lleva «Ver indicaciones», que regresa a Calcula (23.2s)
+  ✓  391 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › P15 (respuesta 15) R24 en Rutas: el fondo del detalle dice «Sin tiempo estimado todavía» de titular, como la ficha, y qué dato falta en letra chica (9.3s)
+  ✓  392 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › H1 (renglón 3 y respuesta 6) salida «Tu ubicación» + Galerías, luego la R1 en Rutas: tocar «mi ubicación» no quita la R1 ni pone marcas de la consulta; al volver a Calcula la consulta sigue (17.0s)
+  ✓  393 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › H4 (respuesta de Miguel a H-4) Galerías sin ruta elegida: la indicación 2 dice «Ahí o muy cerca puedes tomar: …» (9.8s)
+  ✓  394 pruebas-navegador/d84-iphone.spec.mjs:12:5 › d84 · iPhone 13 (WebKit) › H5 (renglón 13 y respuesta 13) R24 con la lista abierta: cambiar de sentido la deja abierta; «Cambiar ruta» y la misma R24 otra vez la dejan plegada (12.5s)
+
+
+  1) pruebas-navegador/d61.spec.mjs:66:5 › teléfono parado 390 × 844 › p1–p3: zoom arriba bajo paradas, círculo abajo; nada se encima con la ruta más larga 
+
+    Error: espacio zoom → círculo
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 14
+    Received:    122
+
+      48 |   const espacio2 = circulo.y - (zoom.y + zoom.height);
+      49 |   expect(espacio2, 'espacio zoom → círculo').toBeGreaterThanOrEqual(6);
+    > 50 |   expect(espacio2, 'espacio zoom → círculo').toBeLessThanOrEqual(14);
+         |                                              ^
+      51 |   expect(circulo.width, 'ancho del círculo').toBeGreaterThanOrEqual(44);
+      52 |   expect(circulo.width, 'ancho del círculo').toBeLessThanOrEqual(48);
+      53 |   expect(Math.abs(circulo.width - circulo.height), 'el círculo es cuadrado').toBeLessThanOrEqual(0.5);
+        at revisarColumna (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d61.spec.mjs:50:46)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d61.spec.mjs:73:7
+
+    Error Context: test-results/d61-teléfono-parado-390-×--900a8-ncima-con-la-ruta-más-larga/error-context.md
+
+  2) pruebas-navegador/d61.spec.mjs:66:5 › teléfono parado 375 × 667 › p1–p3: zoom arriba bajo paradas, círculo abajo; nada se encima con la ruta más larga 
+
+    Error: espacio zoom → círculo
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 14
+    Received:    122
+
+      48 |   const espacio2 = circulo.y - (zoom.y + zoom.height);
+      49 |   expect(espacio2, 'espacio zoom → círculo').toBeGreaterThanOrEqual(6);
+    > 50 |   expect(espacio2, 'espacio zoom → círculo').toBeLessThanOrEqual(14);
+         |                                              ^
+      51 |   expect(circulo.width, 'ancho del círculo').toBeGreaterThanOrEqual(44);
+      52 |   expect(circulo.width, 'ancho del círculo').toBeLessThanOrEqual(48);
+      53 |   expect(Math.abs(circulo.width - circulo.height), 'el círculo es cuadrado').toBeLessThanOrEqual(0.5);
+        at revisarColumna (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d61.spec.mjs:50:46)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d61.spec.mjs:73:7
+
+    Error Context: test-results/d61-teléfono-parado-375-×--b9298-ncima-con-la-ruta-más-larga/error-context.md
+
+  3) pruebas-navegador/d61.spec.mjs:66:5 › teléfono parado 320 × 568 › p1–p3: zoom arriba bajo paradas, círculo abajo; nada se encima con la ruta más larga 
+
+    Error: espacio zoom → círculo
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 14
+    Received:    122
+
+      48 |   const espacio2 = circulo.y - (zoom.y + zoom.height);
+      49 |   expect(espacio2, 'espacio zoom → círculo').toBeGreaterThanOrEqual(6);
+    > 50 |   expect(espacio2, 'espacio zoom → círculo').toBeLessThanOrEqual(14);
+         |                                              ^
+      51 |   expect(circulo.width, 'ancho del círculo').toBeGreaterThanOrEqual(44);
+      52 |   expect(circulo.width, 'ancho del círculo').toBeLessThanOrEqual(48);
+      53 |   expect(Math.abs(circulo.width - circulo.height), 'el círculo es cuadrado').toBeLessThanOrEqual(0.5);
+        at revisarColumna (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d61.spec.mjs:50:46)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d61.spec.mjs:73:7
+
+    Error Context: test-results/d61-teléfono-parado-320-×--57b90-ncima-con-la-ruta-más-larga/error-context.md
+
+  4) pruebas-navegador/d62.spec.mjs:66:5 › computadora 1280 × 800 › c1–c3: zoom arriba a la derecha y el círculo abajo; nada se encima 
+
+    Error: espacio zoom → círculo
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 14
+    Received:    122
+
+      80 |         const espacio = c.y - (zoom.y + zoom.height);
+      81 |         expect(espacio, 'espacio zoom → círculo').toBeGreaterThanOrEqual(6);
+    > 82 |         expect(espacio, 'espacio zoom → círculo').toBeLessThanOrEqual(14);
+         |                                                   ^
+      83 |         expect(Math.abs(c.x + c.width - (zoom.x + zoom.width)), 'círculo alineado con el zoom').toBeLessThanOrEqual(4);
+      84 |         return { zoom, c };
+      85 |       };
+        at revisar (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d62.spec.mjs:82:51)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d62.spec.mjs:89:27
+
+    Error Context: test-results/d62-computadora-1280-×-800-c332a-írculo-abajo-nada-se-encima/error-context.md
+
+  5) pruebas-navegador/d62.spec.mjs:66:5 › computadora 1024 × 768 › c1–c3: zoom arriba a la derecha y el círculo abajo; nada se encima 
+
+    Error: espacio zoom → círculo
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 14
+    Received:    122
+
+      80 |         const espacio = c.y - (zoom.y + zoom.height);
+      81 |         expect(espacio, 'espacio zoom → círculo').toBeGreaterThanOrEqual(6);
+    > 82 |         expect(espacio, 'espacio zoom → círculo').toBeLessThanOrEqual(14);
+         |                                                   ^
+      83 |         expect(Math.abs(c.x + c.width - (zoom.x + zoom.width)), 'círculo alineado con el zoom').toBeLessThanOrEqual(4);
+      84 |         return { zoom, c };
+      85 |       };
+        at revisar (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d62.spec.mjs:82:51)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d62.spec.mjs:89:27
+
+    Error Context: test-results/d62-computadora-1024-×-768-88318-írculo-abajo-nada-se-encima/error-context.md
+
+  6) pruebas-navegador/d62.spec.mjs:113:5 › teléfono acostado 844 × 280 › a1–a3: zoom como D-60 y el círculo a su izquierda; nada se encima 
+
+    Error: espacio círculo → zoom
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 14
+    Received:    122
+
+      120 |         const espacio = zoom.x - (c.x + c.width);
+      121 |         expect(espacio, 'espacio círculo → zoom').toBeGreaterThanOrEqual(6);
+    > 122 |         expect(espacio, 'espacio círculo → zoom').toBeLessThanOrEqual(14);
+          |                                                   ^
+      123 |         expect(Math.abs(c.y + c.height - (zoom.y + zoom.height)), 'círculo alineado abajo con el zoom').toBeLessThanOrEqual(2);
+      124 |         for (const [nombre, s] of [['paradas', '#boton-paradas'], ['barra', '#boton-destino']]) {
+      125 |           expect(choca(c, await caja(page, s)), `círculo × ${nombre}`).toBe(false);
+        at revisar (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d62.spec.mjs:122:51)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d62.spec.mjs:132:27
+
+    Error Context: test-results/d62-teléfono-acostado-844--63e3f-su-izquierda-nada-se-encima/error-context.md
+
+  7) pruebas-navegador/d62.spec.mjs:113:5 › teléfono acostado 844 × 212 › a1–a3: zoom como D-60 y el círculo a su izquierda; nada se encima 
+
+    Error: espacio círculo → zoom
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 14
+    Received:    122
+
+      120 |         const espacio = zoom.x - (c.x + c.width);
+      121 |         expect(espacio, 'espacio círculo → zoom').toBeGreaterThanOrEqual(6);
+    > 122 |         expect(espacio, 'espacio círculo → zoom').toBeLessThanOrEqual(14);
+          |                                                   ^
+      123 |         expect(Math.abs(c.y + c.height - (zoom.y + zoom.height)), 'círculo alineado abajo con el zoom').toBeLessThanOrEqual(2);
+      124 |         for (const [nombre, s] of [['paradas', '#boton-paradas'], ['barra', '#boton-destino']]) {
+      125 |           expect(choca(c, await caja(page, s)), `círculo × ${nombre}`).toBe(false);
+        at revisar (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d62.spec.mjs:122:51)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d62.spec.mjs:132:27
+
+    Error Context: test-results/d62-teléfono-acostado-844--f8d37-su-izquierda-nada-se-encima/error-context.md
+
+  8) pruebas-navegador/d62.spec.mjs:153:1 › t2: al girar el teléfono el círculo sigue y el zoom baja y sube 
+
+    Error: nada tapa el círculo
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      43 |   const radio = await page.locator(UBICAME).evaluate((el) => parseFloat(getComputedStyle(el).borderTopLeftRadius));
+      44 |   expect(radio, 'el círculo es redondo').toBeGreaterThanOrEqual(c.width / 2 - 0.5);
+    > 45 |   expect(await sinTapar(page, UBICAME), 'nada tapa el círculo').toBe(true);
+         |                                                                 ^
+      46 |   return c;
+      47 | }
+      48 |
+        at circuloBien (/Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d62.spec.mjs:45:65)
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/d62.spec.mjs:162:3
+
+    Error Context: test-results/d62-t2-al-girar-el-teléfon-5ae42-sigue-y-el-zoom-baja-y-sube/error-context.md
+
+  9) pruebas-navegador/v09-d81.spec.mjs:231:3 › con tu ubicación (de prueba) › d81-h: con el tablero de D-79 en el mapa, la ficha de la parada del destino tampoco queda tapada 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      234 |     await page.goto('/');
+      235 |     await page.locator('#ubicame').click();
+    > 236 |     await expect(page.locator('#cercana .cn-caja')).toBeVisible();
+          |                                                     ^
+      237 |     await sinDirecta(page);
+      238 |     await page.locator('[data-acc="parada-destino"]').click();
+      239 |     await fichaLibre(page);
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-d81.spec.mjs:236:53
+
+    Error Context: test-results/v09-d81-con-tu-ubicación-d-960b0-estino-tampoco-queda-tapada/error-context.md
+
+  10) pruebas-navegador/v09-fable-a.spec.mjs:172:1 › fa-03 (H-02, H-08): a las 00:10 la cápsula plegada y el tablero dicen el MISMO motivo (fuera del horario, con EJEMPLO) y los minutos a pie llevan ESTIMADO 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      172 | test('fa-03 (H-02, H-08): a las 00:10 la cápsula plegada y el tablero dicen el MISMO motivo (fuera del horario, con EJEMPLO) y los minutos a pie llevan ESTIMADO', async ({ browser }) => {
+      173 |   const { ctx, page } = await abrir(browser, { hora: '00:10' });
+    > 174 |   await expect(capsula(page)).toBeVisible();
+          |                               ^
+      175 |   const plegada = (await page.locator('#cercana .cn-primera').innerText()).replace(/\s+/g, ' ');
+      176 |   expect(plegada).not.toMatch(/dato por capturar/i);
+      177 |   expect(plegada).toMatch(/Fuera del horario/);
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-a.spec.mjs:174:31
+
+    Error Context: test-results/v09-fable-a-fa-03-H-02-H-0-21850-nutos-a-pie-llevan-ESTIMADO/error-context.md
+
+  11) pruebas-navegador/v09-fable-a.spec.mjs:193:1 › fa-03b (H-01): la cápsula y el tablero dicen «llegando» con menos de 1 min (la misma función), nunca «≈ 0 min» 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      203 |   expect(hallado).not.toBeNull();
+      204 |   const { ctx, page } = await abrir(browser, { hora: hallado.hora, ubicacion: { latitude: parada.lat, longitude: parada.lon } });
+    > 205 |   await expect(capsula(page)).toBeVisible();
+          |                               ^
+      206 |   expect(await page.locator('#cercana').innerText()).not.toMatch(/≈\s*0\b/);
+      207 |   await abrirTablero(page);
+      208 |   expect(await page.locator('#cercana').innerText()).toContain('llegando');
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-a.spec.mjs:205:31
+
+    Error Context: test-results/v09-fable-a-fa-03b-H-01-la-e6926-sma-función-nunca-«≈-0-min»/error-context.md
+
+  12) pruebas-navegador/v09-fable-a.spec.mjs:220:3 › fa-04 (H-03): con la ubicación en Ciudad de México (lejos de toda parada) la cápsula dice que no hay paradas cerca, sin nombre, distancia ni minutos 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      220 |   test(`fa-04 (H-03): con la ubicación en ${nombre} (lejos de toda parada) la cápsula dice que no hay paradas cerca, sin nombre, distancia ni minutos`, async ({ browser }) => {
+      221 |     const { ctx, page } = await abrir(browser, { ubicacion });
+    > 222 |     await expect(capsula(page)).toBeVisible();
+          |                                 ^
+      223 |     const t = (await page.locator('#cercana').innerText()).replace(/\s+/g, ' ');
+      224 |     expect(t).toMatch(/Ninguna parada a menos de 1,5 km/);
+      225 |     expect(t).not.toMatch(/\d+\s*min|\d\s*km ·|dato por capturar|llegando/i);
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-a.spec.mjs:222:33
+
+    Error Context: test-results/v09-fable-a-fa-04-H-03-con-1a425-nombre-distancia-ni-minutos/error-context.md
+
+  13) pruebas-navegador/v09-fable-a.spec.mjs:220:3 › fa-04 (H-03): con la ubicación en 0,0 (lejos de toda parada) la cápsula dice que no hay paradas cerca, sin nombre, distancia ni minutos 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      220 |   test(`fa-04 (H-03): con la ubicación en ${nombre} (lejos de toda parada) la cápsula dice que no hay paradas cerca, sin nombre, distancia ni minutos`, async ({ browser }) => {
+      221 |     const { ctx, page } = await abrir(browser, { ubicacion });
+    > 222 |     await expect(capsula(page)).toBeVisible();
+          |                                 ^
+      223 |     const t = (await page.locator('#cercana').innerText()).replace(/\s+/g, ' ');
+      224 |     expect(t).toMatch(/Ninguna parada a menos de 1,5 km/);
+      225 |     expect(t).not.toMatch(/\d+\s*min|\d\s*km ·|dato por capturar|llegando/i);
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-a.spec.mjs:222:33
+
+    Error Context: test-results/v09-fable-a-fa-04-H-03-con-1e073-nombre-distancia-ni-minutos/error-context.md
+
+  14) pruebas-navegador/v09-fable-a.spec.mjs:220:3 › fa-04 (H-03): con la ubicación en Tequisquiapan (lejos de toda parada) la cápsula dice que no hay paradas cerca, sin nombre, distancia ni minutos 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      220 |   test(`fa-04 (H-03): con la ubicación en ${nombre} (lejos de toda parada) la cápsula dice que no hay paradas cerca, sin nombre, distancia ni minutos`, async ({ browser }) => {
+      221 |     const { ctx, page } = await abrir(browser, { ubicacion });
+    > 222 |     await expect(capsula(page)).toBeVisible();
+          |                                 ^
+      223 |     const t = (await page.locator('#cercana').innerText()).replace(/\s+/g, ' ');
+      224 |     expect(t).toMatch(/Ninguna parada a menos de 1,5 km/);
+      225 |     expect(t).not.toMatch(/\d+\s*min|\d\s*km ·|dato por capturar|llegando/i);
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-a.spec.mjs:222:33
+
+    Error Context: test-results/v09-fable-a-fa-04-H-03-con-40601-nombre-distancia-ni-minutos/error-context.md
+
+  15) pruebas-navegador/v09-fable-a.spec.mjs:231:1 › fa-04b (H-03): el tope es el de Calcula (1500 m): a 1.4 km de la parada más cercana sí hay cápsula; a 1.6 km, el aviso 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      235 |   const lejos = { latitude: norte.lat + dLat(1600), longitude: norte.lon };
+      236 |   const a = await abrir(browser, { ubicacion: cerca });
+    > 237 |   await expect(capsula(a.page)).toBeVisible();
+          |                                 ^
+      238 |   await expect(a.page.locator('#cercana')).toHaveAttribute('data-estado', 'con');
+      239 |   await expect(a.page.locator('#cercana-cab')).toBeVisible();
+      240 |   await a.ctx.close();
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-a.spec.mjs:237:33
+
+    Error Context: test-results/v09-fable-a-fa-04b-H-03-el-df545-y-cápsula-a-1-6-km-el-aviso/error-context.md
+
+  16) pruebas-navegador/v09-fable-a.spec.mjs:263:3 › fa-05 (H-04): a 260 px a las 11:55, ESTIMADO y EJEMPLO se ven completos y dentro de la pantalla en la cápsula plegada 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      263 |   test(`fa-05 (H-04): a ${ancho} px${escala !== 1 ? ` con letra ×${escala}` : ''} a las ${hora}, ESTIMADO y EJEMPLO se ven completos y dentro de la pantalla en la cápsula plegada`, async ({ browser }) => {
+      264 |     const { ctx, page } = await abrir(browser, { ancho, alto, hora, escala });
+    > 265 |     await expect(capsula(page)).toBeVisible();
+          |                                 ^
+      266 |     await page.waitForTimeout(500);
+      267 |     const r = await etiquetasDentro(page);
+      268 |     expect(r.n, 'hay etiquetas que revisar').toBeGreaterThanOrEqual(2);
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-a.spec.mjs:265:33
+
+    Error Context: test-results/v09-fable-a-fa-05-H-04-a-2-f9bac-talla-en-la-cápsula-plegada/error-context.md
+
+  17) pruebas-navegador/v09-fable-a.spec.mjs:263:3 › fa-05 (H-04): a 288 px a las 11:55, ESTIMADO y EJEMPLO se ven completos y dentro de la pantalla en la cápsula plegada 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      263 |   test(`fa-05 (H-04): a ${ancho} px${escala !== 1 ? ` con letra ×${escala}` : ''} a las ${hora}, ESTIMADO y EJEMPLO se ven completos y dentro de la pantalla en la cápsula plegada`, async ({ browser }) => {
+      264 |     const { ctx, page } = await abrir(browser, { ancho, alto, hora, escala });
+    > 265 |     await expect(capsula(page)).toBeVisible();
+          |                                 ^
+      266 |     await page.waitForTimeout(500);
+      267 |     const r = await etiquetasDentro(page);
+      268 |     expect(r.n, 'hay etiquetas que revisar').toBeGreaterThanOrEqual(2);
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-a.spec.mjs:265:33
+
+    Error Context: test-results/v09-fable-a-fa-05-H-04-a-2-79a14-talla-en-la-cápsula-plegada/error-context.md
+
+  18) pruebas-navegador/v09-fable-a.spec.mjs:263:3 › fa-05 (H-04): a 320 px a las 11:55, ESTIMADO y EJEMPLO se ven completos y dentro de la pantalla en la cápsula plegada 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      263 |   test(`fa-05 (H-04): a ${ancho} px${escala !== 1 ? ` con letra ×${escala}` : ''} a las ${hora}, ESTIMADO y EJEMPLO se ven completos y dentro de la pantalla en la cápsula plegada`, async ({ browser }) => {
+      264 |     const { ctx, page } = await abrir(browser, { ancho, alto, hora, escala });
+    > 265 |     await expect(capsula(page)).toBeVisible();
+          |                                 ^
+      266 |     await page.waitForTimeout(500);
+      267 |     const r = await etiquetasDentro(page);
+      268 |     expect(r.n, 'hay etiquetas que revisar').toBeGreaterThanOrEqual(2);
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-a.spec.mjs:265:33
+
+    Error Context: test-results/v09-fable-a-fa-05-H-04-a-3-d96f3-talla-en-la-cápsula-plegada/error-context.md
+
+  19) pruebas-navegador/v09-fable-a.spec.mjs:263:3 › fa-05 (H-04): a 360 px con letra ×1.3 a las 11:55, ESTIMADO y EJEMPLO se ven completos y dentro de la pantalla en la cápsula plegada 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      263 |   test(`fa-05 (H-04): a ${ancho} px${escala !== 1 ? ` con letra ×${escala}` : ''} a las ${hora}, ESTIMADO y EJEMPLO se ven completos y dentro de la pantalla en la cápsula plegada`, async ({ browser }) => {
+      264 |     const { ctx, page } = await abrir(browser, { ancho, alto, hora, escala });
+    > 265 |     await expect(capsula(page)).toBeVisible();
+          |                                 ^
+      266 |     await page.waitForTimeout(500);
+      267 |     const r = await etiquetasDentro(page);
+      268 |     expect(r.n, 'hay etiquetas que revisar').toBeGreaterThanOrEqual(2);
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-a.spec.mjs:265:33
+
+    Error Context: test-results/v09-fable-a-fa-05-H-04-a-3-717f2-talla-en-la-cápsula-plegada/error-context.md
+
+  20) pruebas-navegador/v09-fable-a.spec.mjs:263:3 › fa-05 (H-04): a 320 px a las 00:10, ESTIMADO y EJEMPLO se ven completos y dentro de la pantalla en la cápsula plegada 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      263 |   test(`fa-05 (H-04): a ${ancho} px${escala !== 1 ? ` con letra ×${escala}` : ''} a las ${hora}, ESTIMADO y EJEMPLO se ven completos y dentro de la pantalla en la cápsula plegada`, async ({ browser }) => {
+      264 |     const { ctx, page } = await abrir(browser, { ancho, alto, hora, escala });
+    > 265 |     await expect(capsula(page)).toBeVisible();
+          |                                 ^
+      266 |     await page.waitForTimeout(500);
+      267 |     const r = await etiquetasDentro(page);
+      268 |     expect(r.n, 'hay etiquetas que revisar').toBeGreaterThanOrEqual(2);
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-a.spec.mjs:265:33
+
+    Error Context: test-results/v09-fable-a-fa-05-H-04-a-3-d5aa7-talla-en-la-cápsula-plegada/error-context.md
+
+  21) pruebas-navegador/v09-fable-a.spec.mjs:263:3 › fa-05 (H-04): a 260 px a las 00:10, ESTIMADO y EJEMPLO se ven completos y dentro de la pantalla en la cápsula plegada 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      263 |   test(`fa-05 (H-04): a ${ancho} px${escala !== 1 ? ` con letra ×${escala}` : ''} a las ${hora}, ESTIMADO y EJEMPLO se ven completos y dentro de la pantalla en la cápsula plegada`, async ({ browser }) => {
+      264 |     const { ctx, page } = await abrir(browser, { ancho, alto, hora, escala });
+    > 265 |     await expect(capsula(page)).toBeVisible();
+          |                                 ^
+      266 |     await page.waitForTimeout(500);
+      267 |     const r = await etiquetasDentro(page);
+      268 |     expect(r.n, 'hay etiquetas que revisar').toBeGreaterThanOrEqual(2);
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-a.spec.mjs:265:33
+
+    Error Context: test-results/v09-fable-a-fa-05-H-04-a-2-80578-talla-en-la-cápsula-plegada/error-context.md
+
+  22) pruebas-navegador/v09-fable-a.spec.mjs:286:3 › fa-06 (H-16): a 390 px el tablero abierto muestra el nombre de la parada completo (hasta 2 renglones); plegada se sigue cortando 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      286 |   test(`fa-06 (H-16): a ${ancho} px el tablero abierto muestra el nombre de la parada completo (hasta 2 renglones); plegada se sigue cortando`, async ({ browser }) => {
+      287 |     const { ctx, page } = await abrir(browser, { ancho, alto });
+    > 288 |     await expect(capsula(page)).toBeVisible();
+          |                                 ^
+      289 |     const nombre = await page.locator('#cercana .cn-nombre').innerText();
+      290 |     const largo = await page.locator('#cercana .cn-nombre').evaluate((e) => ({ recortado: e.scrollWidth > e.clientWidth + 0.5, w: e.clientWidth }));
+      291 |     expect(nombre.length).toBeGreaterThan(20);
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-a.spec.mjs:288:33
+
+    Error Context: test-results/v09-fable-a-fa-06-H-16-a-3-31330-s-plegada-se-sigue-cortando/error-context.md
+
+  23) pruebas-navegador/v09-fable-a.spec.mjs:286:3 › fa-06 (H-16): a 440 px el tablero abierto muestra el nombre de la parada completo (hasta 2 renglones); plegada se sigue cortando 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      286 |   test(`fa-06 (H-16): a ${ancho} px el tablero abierto muestra el nombre de la parada completo (hasta 2 renglones); plegada se sigue cortando`, async ({ browser }) => {
+      287 |     const { ctx, page } = await abrir(browser, { ancho, alto });
+    > 288 |     await expect(capsula(page)).toBeVisible();
+          |                                 ^
+      289 |     const nombre = await page.locator('#cercana .cn-nombre').innerText();
+      290 |     const largo = await page.locator('#cercana .cn-nombre').evaluate((e) => ({ recortado: e.scrollWidth > e.clientWidth + 0.5, w: e.clientWidth }));
+      291 |     expect(nombre.length).toBeGreaterThan(20);
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-a.spec.mjs:288:33
+
+    Error Context: test-results/v09-fable-a-fa-06-H-16-a-4-6af7e-s-plegada-se-sigue-cortando/error-context.md
+
+  24) pruebas-navegador/v09-fable-a.spec.mjs:286:3 › fa-06 (H-16): a 360 px el tablero abierto muestra el nombre de la parada completo (hasta 2 renglones); plegada se sigue cortando 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      286 |   test(`fa-06 (H-16): a ${ancho} px el tablero abierto muestra el nombre de la parada completo (hasta 2 renglones); plegada se sigue cortando`, async ({ browser }) => {
+      287 |     const { ctx, page } = await abrir(browser, { ancho, alto });
+    > 288 |     await expect(capsula(page)).toBeVisible();
+          |                                 ^
+      289 |     const nombre = await page.locator('#cercana .cn-nombre').innerText();
+      290 |     const largo = await page.locator('#cercana .cn-nombre').evaluate((e) => ({ recortado: e.scrollWidth > e.clientWidth + 0.5, w: e.clientWidth }));
+      291 |     expect(nombre.length).toBeGreaterThan(20);
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-a.spec.mjs:288:33
+
+    Error Context: test-results/v09-fable-a-fa-06-H-16-a-3-9ca0d-s-plegada-se-sigue-cortando/error-context.md
+
+  25) pruebas-navegador/v09-fable-a.spec.mjs:286:3 › fa-06 (H-16): a 320 px el tablero abierto muestra el nombre de la parada completo (hasta 2 renglones); plegada se sigue cortando 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      286 |   test(`fa-06 (H-16): a ${ancho} px el tablero abierto muestra el nombre de la parada completo (hasta 2 renglones); plegada se sigue cortando`, async ({ browser }) => {
+      287 |     const { ctx, page } = await abrir(browser, { ancho, alto });
+    > 288 |     await expect(capsula(page)).toBeVisible();
+          |                                 ^
+      289 |     const nombre = await page.locator('#cercana .cn-nombre').innerText();
+      290 |     const largo = await page.locator('#cercana .cn-nombre').evaluate((e) => ({ recortado: e.scrollWidth > e.clientWidth + 0.5, w: e.clientWidth }));
+      291 |     expect(nombre.length).toBeGreaterThan(20);
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-a.spec.mjs:288:33
+
+    Error Context: test-results/v09-fable-a-fa-06-H-16-a-3-142ef-s-plegada-se-sigue-cortando/error-context.md
+
+  26) pruebas-navegador/v09-fable-a.spec.mjs:312:1 › fa-07b (O-01): «+N rutas más» se lee como texto normal (no del color de los enlaces y sin subrayado) 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      312 | test('fa-07b (O-01): «+N rutas más» se lee como texto normal (no del color de los enlaces y sin subrayado)', async ({ browser }) => {
+      313 |   const { ctx, page } = await abrir(browser);
+    > 314 |   await expect(capsula(page)).toBeVisible();
+          |                               ^
+      315 |   await abrirTablero(page);
+      316 |   const mas = page.locator('#cercana-mas');
+      317 |   await expect(mas).toBeVisible();
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-a.spec.mjs:314:31
+
+    Error Context: test-results/v09-fable-a-fa-07b-O-01-«--4bb72-os-enlaces-y-sin-subrayado-/error-context.md
+
+  27) pruebas-navegador/v09-fable-a.spec.mjs:332:1 › fa-08 (H-14): al tocar «mi ubicación» se pide una lectura nueva (maximumAge 0) y la cápsula se recalcula con la posición nueva 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      332 | test('fa-08 (H-14): al tocar «mi ubicación» se pide una lectura nueva (maximumAge 0) y la cápsula se recalcula con la posición nueva', async ({ browser }) => {
+      333 |   const { ctx, page } = await abrir(browser);
+    > 334 |   await expect(capsula(page)).toBeVisible();
+          |                               ^
+      335 |   const antes = (await page.locator('#cercana .cn-nombre').innerText()).trim();
+      336 |   // Se mueve 1.5 km hacia otra parte de la ciudad: la parada de otra zona
+      337 |   const otra = paradasConPunto.find((p) => metros({ lat: YO.latitude, lon: YO.longitude }, p) > 1800 && metros({ lat: YO.latitude, lon: YO.longitude }, p) < 3500);
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-a.spec.mjs:334:31
+
+    Error Context: test-results/v09-fable-a-fa-08-H-14-al--e9622-lcula-con-la-posición-nueva/error-context.md
+
+  28) pruebas-navegador/v09-fable-b.spec.mjs:80:3 › fb-02 (H-09): a 390×844, con «¿Cómo se calcula?» y «¿Qué lo mueve?» abiertos la ✕ sigue a la vista y la ficha no queda bajo la barra ni la cápsula 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      80 |   test(`fb-02 (H-09): a ${ancho}×${alto}${movil ? '' : ' (computadora)'}, con «¿Cómo se calcula?» y «¿Qué lo mueve?» abiertos la ✕ sigue a la vista y la ficha no queda bajo la barra ni la cápsula`, async ({ browser }) => {
+      81 |     const { ctx, page } = await abrir(browser, { ancho, alto, movil, ubicacion: YO });
+    > 82 |     await expect(page.locator('#cercana .cn-caja')).toBeVisible();
+         |                                                     ^
+      83 |     await abrirFicha(page, 'U-001', 5);
+      84 |     await page.locator('#boton-formula').click();
+      85 |     await page.locator('#boton-mueve').click();
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-b.spec.mjs:82:53
+
+    Error Context: test-results/v09-fable-b-fb-02-H-09-a-3-92dc8-bajo-la-barra-ni-la-cápsula/error-context.md
+
+  29) pruebas-navegador/v09-fable-b.spec.mjs:80:3 › fb-02 (H-09): a 320×658, con «¿Cómo se calcula?» y «¿Qué lo mueve?» abiertos la ✕ sigue a la vista y la ficha no queda bajo la barra ni la cápsula 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      80 |   test(`fb-02 (H-09): a ${ancho}×${alto}${movil ? '' : ' (computadora)'}, con «¿Cómo se calcula?» y «¿Qué lo mueve?» abiertos la ✕ sigue a la vista y la ficha no queda bajo la barra ni la cápsula`, async ({ browser }) => {
+      81 |     const { ctx, page } = await abrir(browser, { ancho, alto, movil, ubicacion: YO });
+    > 82 |     await expect(page.locator('#cercana .cn-caja')).toBeVisible();
+         |                                                     ^
+      83 |     await abrirFicha(page, 'U-001', 5);
+      84 |     await page.locator('#boton-formula').click();
+      85 |     await page.locator('#boton-mueve').click();
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-b.spec.mjs:82:53
+
+    Error Context: test-results/v09-fable-b-fb-02-H-09-a-3-edffd-bajo-la-barra-ni-la-cápsula/error-context.md
+
+  30) pruebas-navegador/v09-fable-b.spec.mjs:80:3 › fb-02 (H-09): a 360×780, con «¿Cómo se calcula?» y «¿Qué lo mueve?» abiertos la ✕ sigue a la vista y la ficha no queda bajo la barra ni la cápsula 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      80 |   test(`fb-02 (H-09): a ${ancho}×${alto}${movil ? '' : ' (computadora)'}, con «¿Cómo se calcula?» y «¿Qué lo mueve?» abiertos la ✕ sigue a la vista y la ficha no queda bajo la barra ni la cápsula`, async ({ browser }) => {
+      81 |     const { ctx, page } = await abrir(browser, { ancho, alto, movil, ubicacion: YO });
+    > 82 |     await expect(page.locator('#cercana .cn-caja')).toBeVisible();
+         |                                                     ^
+      83 |     await abrirFicha(page, 'U-001', 5);
+      84 |     await page.locator('#boton-formula').click();
+      85 |     await page.locator('#boton-mueve').click();
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-b.spec.mjs:82:53
+
+    Error Context: test-results/v09-fable-b-fb-02-H-09-a-3-9f788-bajo-la-barra-ni-la-cápsula/error-context.md
+
+  31) pruebas-navegador/v09-fable-b.spec.mjs:80:3 › fb-02 (H-09): a 260×443, con «¿Cómo se calcula?» y «¿Qué lo mueve?» abiertos la ✕ sigue a la vista y la ficha no queda bajo la barra ni la cápsula 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      80 |   test(`fb-02 (H-09): a ${ancho}×${alto}${movil ? '' : ' (computadora)'}, con «¿Cómo se calcula?» y «¿Qué lo mueve?» abiertos la ✕ sigue a la vista y la ficha no queda bajo la barra ni la cápsula`, async ({ browser }) => {
+      81 |     const { ctx, page } = await abrir(browser, { ancho, alto, movil, ubicacion: YO });
+    > 82 |     await expect(page.locator('#cercana .cn-caja')).toBeVisible();
+         |                                                     ^
+      83 |     await abrirFicha(page, 'U-001', 5);
+      84 |     await page.locator('#boton-formula').click();
+      85 |     await page.locator('#boton-mueve').click();
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-b.spec.mjs:82:53
+
+    Error Context: test-results/v09-fable-b-fb-02-H-09-a-2-5b686-bajo-la-barra-ni-la-cápsula/error-context.md
+
+  32) pruebas-navegador/v09-fable-b.spec.mjs:80:3 › fb-02 (H-09): a 844×390, con «¿Cómo se calcula?» y «¿Qué lo mueve?» abiertos la ✕ sigue a la vista y la ficha no queda bajo la barra ni la cápsula 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      80 |   test(`fb-02 (H-09): a ${ancho}×${alto}${movil ? '' : ' (computadora)'}, con «¿Cómo se calcula?» y «¿Qué lo mueve?» abiertos la ✕ sigue a la vista y la ficha no queda bajo la barra ni la cápsula`, async ({ browser }) => {
+      81 |     const { ctx, page } = await abrir(browser, { ancho, alto, movil, ubicacion: YO });
+    > 82 |     await expect(page.locator('#cercana .cn-caja')).toBeVisible();
+         |                                                     ^
+      83 |     await abrirFicha(page, 'U-001', 5);
+      84 |     await page.locator('#boton-formula').click();
+      85 |     await page.locator('#boton-mueve').click();
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-b.spec.mjs:82:53
+
+    Error Context: test-results/v09-fable-b-fb-02-H-09-a-8-b1af2-bajo-la-barra-ni-la-cápsula/error-context.md
+
+  33) pruebas-navegador/v09-fable-b.spec.mjs:80:3 › fb-02 (H-09): a 1024×700 (computadora), con «¿Cómo se calcula?» y «¿Qué lo mueve?» abiertos la ✕ sigue a la vista y la ficha no queda bajo la barra ni la cápsula 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      80 |   test(`fb-02 (H-09): a ${ancho}×${alto}${movil ? '' : ' (computadora)'}, con «¿Cómo se calcula?» y «¿Qué lo mueve?» abiertos la ✕ sigue a la vista y la ficha no queda bajo la barra ni la cápsula`, async ({ browser }) => {
+      81 |     const { ctx, page } = await abrir(browser, { ancho, alto, movil, ubicacion: YO });
+    > 82 |     await expect(page.locator('#cercana .cn-caja')).toBeVisible();
+         |                                                     ^
+      83 |     await abrirFicha(page, 'U-001', 5);
+      84 |     await page.locator('#boton-formula').click();
+      85 |     await page.locator('#boton-mueve').click();
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-b.spec.mjs:82:53
+
+    Error Context: test-results/v09-fable-b-fb-02-H-09-a-1-52c51-bajo-la-barra-ni-la-cápsula/error-context.md
+
+  34) pruebas-navegador/v09-fable-b.spec.mjs:126:3 › fb-03 (H-12): acostado a 844×390 con la R1, la ficha del camión no tapa al camión que se tocó (queda a la vista, a su lado) 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.boundingBox: Test ended.
+    Call log:
+      - waiting for locator('.bus-mapa .bus-mosaico').first()
+
+
+      136 |     await page.waitForTimeout(500);
+      137 |     const f = await page.locator('#ficha-est').boundingBox();
+    > 138 |     const b = await page.locator('.bus-mapa .bus-mosaico').first().boundingBox();
+          |                                                                    ^
+      139 |     expect(dentro(b, ancho, alto), `el camión ${JSON.stringify(b)} está en la pantalla`).toBe(true);
+      140 |     expect(choca(f, b), `la ficha ${JSON.stringify(f)} no tapa al camión ${JSON.stringify(b)}`).toBe(false);
+      141 |     const quien = await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.closest('.bus-mapa') !== null, { x: b.x + b.width / 2, y: b.y + b.height / 2 });
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-b.spec.mjs:138:68
+
+    Error Context: test-results/v09-fable-b-fb-03-H-12-aco-2ff47-queda-a-la-vista-a-su-lado-/error-context.md
+
+  35) pruebas-navegador/v09-fable-b.spec.mjs:126:3 › fb-03 (H-12): acostado a 932×430 con la R1, la ficha del camión no tapa al camión que se tocó (queda a la vista, a su lado) 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.boundingBox: Test ended.
+    Call log:
+      - waiting for locator('.bus-mapa .bus-mosaico').first()
+
+
+      136 |     await page.waitForTimeout(500);
+      137 |     const f = await page.locator('#ficha-est').boundingBox();
+    > 138 |     const b = await page.locator('.bus-mapa .bus-mosaico').first().boundingBox();
+          |                                                                    ^
+      139 |     expect(dentro(b, ancho, alto), `el camión ${JSON.stringify(b)} está en la pantalla`).toBe(true);
+      140 |     expect(choca(f, b), `la ficha ${JSON.stringify(f)} no tapa al camión ${JSON.stringify(b)}`).toBe(false);
+      141 |     const quien = await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.closest('.bus-mapa') !== null, { x: b.x + b.width / 2, y: b.y + b.height / 2 });
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-b.spec.mjs:138:68
+
+    Error Context: test-results/v09-fable-b-fb-03-H-12-aco-4d23a-queda-a-la-vista-a-su-lado-/error-context.md
+
+  36) pruebas-navegador/v09-fable-b.spec.mjs:126:3 › fb-03 (H-12): acostado a 740×360 con la R1, la ficha del camión no tapa al camión que se tocó (queda a la vista, a su lado) 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.boundingBox: Test ended.
+    Call log:
+      - waiting for locator('.bus-mapa .bus-mosaico').first()
+
+
+      136 |     await page.waitForTimeout(500);
+      137 |     const f = await page.locator('#ficha-est').boundingBox();
+    > 138 |     const b = await page.locator('.bus-mapa .bus-mosaico').first().boundingBox();
+          |                                                                    ^
+      139 |     expect(dentro(b, ancho, alto), `el camión ${JSON.stringify(b)} está en la pantalla`).toBe(true);
+      140 |     expect(choca(f, b), `la ficha ${JSON.stringify(f)} no tapa al camión ${JSON.stringify(b)}`).toBe(false);
+      141 |     const quien = await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.closest('.bus-mapa') !== null, { x: b.x + b.width / 2, y: b.y + b.height / 2 });
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-b.spec.mjs:138:68
+
+    Error Context: test-results/v09-fable-b-fb-03-H-12-aco-78902-queda-a-la-vista-a-su-lado-/error-context.md
+
+  37) pruebas-navegador/v09-fable-b.spec.mjs:126:3 › fb-03 (H-12): acostado a 844×390 con la R11, la ficha del camión no tapa al camión que se tocó (queda a la vista, a su lado) 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.boundingBox: Test ended.
+    Call log:
+      - waiting for locator('.bus-mapa .bus-mosaico').first()
+
+
+      136 |     await page.waitForTimeout(500);
+      137 |     const f = await page.locator('#ficha-est').boundingBox();
+    > 138 |     const b = await page.locator('.bus-mapa .bus-mosaico').first().boundingBox();
+          |                                                                    ^
+      139 |     expect(dentro(b, ancho, alto), `el camión ${JSON.stringify(b)} está en la pantalla`).toBe(true);
+      140 |     expect(choca(f, b), `la ficha ${JSON.stringify(f)} no tapa al camión ${JSON.stringify(b)}`).toBe(false);
+      141 |     const quien = await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.closest('.bus-mapa') !== null, { x: b.x + b.width / 2, y: b.y + b.height / 2 });
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-b.spec.mjs:138:68
+
+    Error Context: test-results/v09-fable-b-fb-03-H-12-aco-baa43-queda-a-la-vista-a-su-lado-/error-context.md
+
+  38) pruebas-navegador/v09-fable-b.spec.mjs:126:3 › fb-03 (H-12): acostado a 932×430 con la R11, la ficha del camión no tapa al camión que se tocó (queda a la vista, a su lado) 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.boundingBox: Test ended.
+    Call log:
+      - waiting for locator('.bus-mapa .bus-mosaico').first()
+
+
+      136 |     await page.waitForTimeout(500);
+      137 |     const f = await page.locator('#ficha-est').boundingBox();
+    > 138 |     const b = await page.locator('.bus-mapa .bus-mosaico').first().boundingBox();
+          |                                                                    ^
+      139 |     expect(dentro(b, ancho, alto), `el camión ${JSON.stringify(b)} está en la pantalla`).toBe(true);
+      140 |     expect(choca(f, b), `la ficha ${JSON.stringify(f)} no tapa al camión ${JSON.stringify(b)}`).toBe(false);
+      141 |     const quien = await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.closest('.bus-mapa') !== null, { x: b.x + b.width / 2, y: b.y + b.height / 2 });
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-b.spec.mjs:138:68
+
+    Error Context: test-results/v09-fable-b-fb-03-H-12-aco-5cfb1-queda-a-la-vista-a-su-lado-/error-context.md
+
+  39) pruebas-navegador/v09-fable-b.spec.mjs:126:3 › fb-03 (H-12): acostado a 740×360 con la R11, la ficha del camión no tapa al camión que se tocó (queda a la vista, a su lado) 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.boundingBox: Test ended.
+    Call log:
+      - waiting for locator('.bus-mapa .bus-mosaico').first()
+
+
+      136 |     await page.waitForTimeout(500);
+      137 |     const f = await page.locator('#ficha-est').boundingBox();
+    > 138 |     const b = await page.locator('.bus-mapa .bus-mosaico').first().boundingBox();
+          |                                                                    ^
+      139 |     expect(dentro(b, ancho, alto), `el camión ${JSON.stringify(b)} está en la pantalla`).toBe(true);
+      140 |     expect(choca(f, b), `la ficha ${JSON.stringify(f)} no tapa al camión ${JSON.stringify(b)}`).toBe(false);
+      141 |     const quien = await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.closest('.bus-mapa') !== null, { x: b.x + b.width / 2, y: b.y + b.height / 2 });
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-b.spec.mjs:138:68
+
+    Error Context: test-results/v09-fable-b-fb-03-H-12-aco-da12c-queda-a-la-vista-a-su-lado-/error-context.md
+
+  40) pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 260×443 ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      28 |   test(`fd-01 (R-02): a ${ancho}×${alto}${sin ? ' SIN ubicación' : ''} ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta`, async ({ browser }) => {
+      29 |     const { ctx, page } = await abrir(browser, { ancho, alto, ubicacion: sin ? null : YO });
+    > 30 |     if (sin) await expect(page.locator('#cercana-pill')).toBeVisible(); else await expect(page.locator('#cercana .cn-caja')).toBeVisible();
+         |                                                                                                                              ^
+      31 |     await elegirRuta(page, 'U-011');
+      32 |     await abrirListaParadas(page); // D-84 renglón 13: la lista nace plegada; se abre «Paradas (N)» (respuesta 14 de Miguel)
+      33 |     await page.locator('.parada-fila[data-orden="15"]').click();
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-d.spec.mjs:30:126
+
+    Error Context: test-results/v09-fable-d-fd-01-R-02-a-2-b392b-plicación-cerrada-y-abierta/error-context.md
+
+  41) pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 240×520 ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      28 |   test(`fd-01 (R-02): a ${ancho}×${alto}${sin ? ' SIN ubicación' : ''} ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta`, async ({ browser }) => {
+      29 |     const { ctx, page } = await abrir(browser, { ancho, alto, ubicacion: sin ? null : YO });
+    > 30 |     if (sin) await expect(page.locator('#cercana-pill')).toBeVisible(); else await expect(page.locator('#cercana .cn-caja')).toBeVisible();
+         |                                                                                                                              ^
+      31 |     await elegirRuta(page, 'U-011');
+      32 |     await abrirListaParadas(page); // D-84 renglón 13: la lista nace plegada; se abre «Paradas (N)» (respuesta 14 de Miguel)
+      33 |     await page.locator('.parada-fila[data-orden="15"]').click();
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-d.spec.mjs:30:126
+
+    Error Context: test-results/v09-fable-d-fd-01-R-02-a-2-57d0c-plicación-cerrada-y-abierta/error-context.md
+
+  42) pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 320×460 ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      28 |   test(`fd-01 (R-02): a ${ancho}×${alto}${sin ? ' SIN ubicación' : ''} ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta`, async ({ browser }) => {
+      29 |     const { ctx, page } = await abrir(browser, { ancho, alto, ubicacion: sin ? null : YO });
+    > 30 |     if (sin) await expect(page.locator('#cercana-pill')).toBeVisible(); else await expect(page.locator('#cercana .cn-caja')).toBeVisible();
+         |                                                                                                                              ^
+      31 |     await elegirRuta(page, 'U-011');
+      32 |     await abrirListaParadas(page); // D-84 renglón 13: la lista nace plegada; se abre «Paradas (N)» (respuesta 14 de Miguel)
+      33 |     await page.locator('.parada-fila[data-orden="15"]').click();
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-d.spec.mjs:30:126
+
+    Error Context: test-results/v09-fable-d-fd-01-R-02-a-3-2c3f3-plicación-cerrada-y-abierta/error-context.md
+
+  43) pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 390×844 ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      28 |   test(`fd-01 (R-02): a ${ancho}×${alto}${sin ? ' SIN ubicación' : ''} ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta`, async ({ browser }) => {
+      29 |     const { ctx, page } = await abrir(browser, { ancho, alto, ubicacion: sin ? null : YO });
+    > 30 |     if (sin) await expect(page.locator('#cercana-pill')).toBeVisible(); else await expect(page.locator('#cercana .cn-caja')).toBeVisible();
+         |                                                                                                                              ^
+      31 |     await elegirRuta(page, 'U-011');
+      32 |     await abrirListaParadas(page); // D-84 renglón 13: la lista nace plegada; se abre «Paradas (N)» (respuesta 14 de Miguel)
+      33 |     await page.locator('.parada-fila[data-orden="15"]').click();
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-d.spec.mjs:30:126
+
+    Error Context: test-results/v09-fable-d-fd-01-R-02-a-3-d18b0-plicación-cerrada-y-abierta/error-context.md
+
+  44) pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 402×874 ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      28 |   test(`fd-01 (R-02): a ${ancho}×${alto}${sin ? ' SIN ubicación' : ''} ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta`, async ({ browser }) => {
+      29 |     const { ctx, page } = await abrir(browser, { ancho, alto, ubicacion: sin ? null : YO });
+    > 30 |     if (sin) await expect(page.locator('#cercana-pill')).toBeVisible(); else await expect(page.locator('#cercana .cn-caja')).toBeVisible();
+         |                                                                                                                              ^
+      31 |     await elegirRuta(page, 'U-011');
+      32 |     await abrirListaParadas(page); // D-84 renglón 13: la lista nace plegada; se abre «Paradas (N)» (respuesta 14 de Miguel)
+      33 |     await page.locator('.parada-fila[data-orden="15"]').click();
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-d.spec.mjs:30:126
+
+    Error Context: test-results/v09-fable-d-fd-01-R-02-a-4-80c34-plicación-cerrada-y-abierta/error-context.md
+
+  45) pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 440×763 ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      28 |   test(`fd-01 (R-02): a ${ancho}×${alto}${sin ? ' SIN ubicación' : ''} ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta`, async ({ browser }) => {
+      29 |     const { ctx, page } = await abrir(browser, { ancho, alto, ubicacion: sin ? null : YO });
+    > 30 |     if (sin) await expect(page.locator('#cercana-pill')).toBeVisible(); else await expect(page.locator('#cercana .cn-caja')).toBeVisible();
+         |                                                                                                                              ^
+      31 |     await elegirRuta(page, 'U-011');
+      32 |     await abrirListaParadas(page); // D-84 renglón 13: la lista nace plegada; se abre «Paradas (N)» (respuesta 14 de Miguel)
+      33 |     await page.locator('.parada-fila[data-orden="15"]').click();
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-d.spec.mjs:30:126
+
+    Error Context: test-results/v09-fable-d-fd-01-R-02-a-4-d241e-plicación-cerrada-y-abierta/error-context.md
+
+  46) pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 412×915 ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      28 |   test(`fd-01 (R-02): a ${ancho}×${alto}${sin ? ' SIN ubicación' : ''} ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta`, async ({ browser }) => {
+      29 |     const { ctx, page } = await abrir(browser, { ancho, alto, ubicacion: sin ? null : YO });
+    > 30 |     if (sin) await expect(page.locator('#cercana-pill')).toBeVisible(); else await expect(page.locator('#cercana .cn-caja')).toBeVisible();
+         |                                                                                                                              ^
+      31 |     await elegirRuta(page, 'U-011');
+      32 |     await abrirListaParadas(page); // D-84 renglón 13: la lista nace plegada; se abre «Paradas (N)» (respuesta 14 de Miguel)
+      33 |     await page.locator('.parada-fila[data-orden="15"]').click();
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-d.spec.mjs:30:126
+
+    Error Context: test-results/v09-fable-d-fd-01-R-02-a-4-1aab7-plicación-cerrada-y-abierta/error-context.md
+
+  47) pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 360×780 ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      28 |   test(`fd-01 (R-02): a ${ancho}×${alto}${sin ? ' SIN ubicación' : ''} ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta`, async ({ browser }) => {
+      29 |     const { ctx, page } = await abrir(browser, { ancho, alto, ubicacion: sin ? null : YO });
+    > 30 |     if (sin) await expect(page.locator('#cercana-pill')).toBeVisible(); else await expect(page.locator('#cercana .cn-caja')).toBeVisible();
+         |                                                                                                                              ^
+      31 |     await elegirRuta(page, 'U-011');
+      32 |     await abrirListaParadas(page); // D-84 renglón 13: la lista nace plegada; se abre «Paradas (N)» (respuesta 14 de Miguel)
+      33 |     await page.locator('.parada-fila[data-orden="15"]').click();
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-d.spec.mjs:30:126
+
+    Error Context: test-results/v09-fable-d-fd-01-R-02-a-3-92000-plicación-cerrada-y-abierta/error-context.md
+
+  48) pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 320×658 ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      28 |   test(`fd-01 (R-02): a ${ancho}×${alto}${sin ? ' SIN ubicación' : ''} ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta`, async ({ browser }) => {
+      29 |     const { ctx, page } = await abrir(browser, { ancho, alto, ubicacion: sin ? null : YO });
+    > 30 |     if (sin) await expect(page.locator('#cercana-pill')).toBeVisible(); else await expect(page.locator('#cercana .cn-caja')).toBeVisible();
+         |                                                                                                                              ^
+      31 |     await elegirRuta(page, 'U-011');
+      32 |     await abrirListaParadas(page); // D-84 renglón 13: la lista nace plegada; se abre «Paradas (N)» (respuesta 14 de Miguel)
+      33 |     await page.locator('.parada-fila[data-orden="15"]').click();
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-d.spec.mjs:30:126
+
+    Error Context: test-results/v09-fable-d-fd-01-R-02-a-3-24d1c-plicación-cerrada-y-abierta/error-context.md
+
+  49) pruebas-navegador/v09-fable-d.spec.mjs:59:3 › fd-02 (R-03): a 320×460 con ruta elegida y el tablero abierto, nada se encima con el aviso de la ruta («Ver detalle») 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      59 |   test(`fd-02 (R-03): a ${ancho}×${alto} con ruta elegida y el tablero abierto, nada se encima con el aviso de la ruta («Ver detalle»)`, async ({ browser }) => {
+      60 |     const { ctx, page } = await abrir(browser, { ancho, alto, ubicacion: YO });
+    > 61 |     await expect(page.locator('#cercana .cn-caja')).toBeVisible();
+         |                                                     ^
+      62 |     await page.locator('#cercana-cab').click();
+      63 |     await page.waitForTimeout(900);
+      64 |     await page.locator('#cercana .cn-fila').first().click();
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-d.spec.mjs:61:53
+
+    Error Context: test-results/v09-fable-d-fd-02-R-03-a-3-39254-o-de-la-ruta-«Ver-detalle»-/error-context.md
+
+  50) pruebas-navegador/v09-fable-d.spec.mjs:59:3 › fd-02 (R-03): a 260×443 con ruta elegida y el tablero abierto, nada se encima con el aviso de la ruta («Ver detalle») 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      59 |   test(`fd-02 (R-03): a ${ancho}×${alto} con ruta elegida y el tablero abierto, nada se encima con el aviso de la ruta («Ver detalle»)`, async ({ browser }) => {
+      60 |     const { ctx, page } = await abrir(browser, { ancho, alto, ubicacion: YO });
+    > 61 |     await expect(page.locator('#cercana .cn-caja')).toBeVisible();
+         |                                                     ^
+      62 |     await page.locator('#cercana-cab').click();
+      63 |     await page.waitForTimeout(900);
+      64 |     await page.locator('#cercana .cn-fila').first().click();
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-d.spec.mjs:61:53
+
+    Error Context: test-results/v09-fable-d-fd-02-R-03-a-2-99061-o-de-la-ruta-«Ver-detalle»-/error-context.md
+
+  51) pruebas-navegador/v09-fable-d.spec.mjs:59:3 › fd-02 (R-03): a 240×520 con ruta elegida y el tablero abierto, nada se encima con el aviso de la ruta («Ver detalle») 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      59 |   test(`fd-02 (R-03): a ${ancho}×${alto} con ruta elegida y el tablero abierto, nada se encima con el aviso de la ruta («Ver detalle»)`, async ({ browser }) => {
+      60 |     const { ctx, page } = await abrir(browser, { ancho, alto, ubicacion: YO });
+    > 61 |     await expect(page.locator('#cercana .cn-caja')).toBeVisible();
+         |                                                     ^
+      62 |     await page.locator('#cercana-cab').click();
+      63 |     await page.waitForTimeout(900);
+      64 |     await page.locator('#cercana .cn-fila').first().click();
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-d.spec.mjs:61:53
+
+    Error Context: test-results/v09-fable-d-fd-02-R-03-a-2-3e531-o-de-la-ruta-«Ver-detalle»-/error-context.md
+
+  52) pruebas-navegador/v09-fable-d.spec.mjs:59:3 › fd-02 (R-03): a 280×560 con ruta elegida y el tablero abierto, nada se encima con el aviso de la ruta («Ver detalle») 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      59 |   test(`fd-02 (R-03): a ${ancho}×${alto} con ruta elegida y el tablero abierto, nada se encima con el aviso de la ruta («Ver detalle»)`, async ({ browser }) => {
+      60 |     const { ctx, page } = await abrir(browser, { ancho, alto, ubicacion: YO });
+    > 61 |     await expect(page.locator('#cercana .cn-caja')).toBeVisible();
+         |                                                     ^
+      62 |     await page.locator('#cercana-cab').click();
+      63 |     await page.waitForTimeout(900);
+      64 |     await page.locator('#cercana .cn-fila').first().click();
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-d.spec.mjs:61:53
+
+    Error Context: test-results/v09-fable-d-fd-02-R-03-a-2-be441-o-de-la-ruta-«Ver-detalle»-/error-context.md
+
+  53) pruebas-navegador/v09-fable-d.spec.mjs:94:1 › fd-02b (R-03): los teléfonos altos no cambian: el aviso de la ruta sigue visible con el tablero abierto (390×844) 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      94 | test('fd-02b (R-03): los teléfonos altos no cambian: el aviso de la ruta sigue visible con el tablero abierto (390×844)', async ({ browser }) => {
+      95 |   const { ctx, page } = await abrir(browser, { ubicacion: YO });
+    > 96 |   await expect(page.locator('#cercana .cn-caja')).toBeVisible();
+         |                                                   ^
+      97 |   await elegirRuta(page, 'U-001');
+      98 |   await page.keyboard.press('Escape');
+      99 |   await page.locator('#cercana-cab').click();
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-d.spec.mjs:96:51
+
+    Error Context: test-results/v09-fable-d-fd-02b-R-03-lo-8e8a8-el-tablero-abierto-390×844-/error-context.md
+
+  54) pruebas-navegador/v09-fable-d.spec.mjs:108:3 › fd-03 (H-12): 390×844 con la R1: tocar el camión parado y girar deja al camión libre, no bajo la ficha 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.boundingBox: Test ended.
+    Call log:
+      - waiting for locator('.bus-mapa .bus-mosaico').first()
+
+
+      118 |     await mapaQuieto(page);
+      119 |     const f = await page.locator('#ficha-est').boundingBox();
+    > 120 |     const b = await page.locator('.bus-mapa .bus-mosaico').first().boundingBox();
+          |                                                                    ^
+      121 |     expect(b.x >= -0.5 && b.y >= -0.5 && b.x + b.width <= alto + 0.5 && b.y + b.height <= ancho + 0.5, `el camión ${JSON.stringify(b)} está en la pantalla`).toBe(true);
+      122 |     expect(choca(f, b), `la ficha ${JSON.stringify(f)} no tapa al camión ${JSON.stringify(b)}`).toBe(false);
+      123 |     await ctx.close();
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-d.spec.mjs:120:68
+
+    Error Context: test-results/v09-fable-d-fd-03-H-12-390-18221-mión-libre-no-bajo-la-ficha/error-context.md
+
+  55) pruebas-navegador/v09-fable-d.spec.mjs:108:3 › fd-03 (H-12): 390×844 con la R11: tocar el camión parado y girar deja al camión libre, no bajo la ficha 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.boundingBox: Test ended.
+    Call log:
+      - waiting for locator('.bus-mapa .bus-mosaico').first()
+
+
+      118 |     await mapaQuieto(page);
+      119 |     const f = await page.locator('#ficha-est').boundingBox();
+    > 120 |     const b = await page.locator('.bus-mapa .bus-mosaico').first().boundingBox();
+          |                                                                    ^
+      121 |     expect(b.x >= -0.5 && b.y >= -0.5 && b.x + b.width <= alto + 0.5 && b.y + b.height <= ancho + 0.5, `el camión ${JSON.stringify(b)} está en la pantalla`).toBe(true);
+      122 |     expect(choca(f, b), `la ficha ${JSON.stringify(f)} no tapa al camión ${JSON.stringify(b)}`).toBe(false);
+      123 |     await ctx.close();
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-d.spec.mjs:120:68
+
+    Error Context: test-results/v09-fable-d-fd-03-H-12-390-d89e1-mión-libre-no-bajo-la-ficha/error-context.md
+
+  56) pruebas-navegador/v09-fable-d.spec.mjs:108:3 › fd-03 (H-12): 360×780 con la R11: tocar el camión parado y girar deja al camión libre, no bajo la ficha 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.boundingBox: Test ended.
+    Call log:
+      - waiting for locator('.bus-mapa .bus-mosaico').first()
+
+
+      118 |     await mapaQuieto(page);
+      119 |     const f = await page.locator('#ficha-est').boundingBox();
+    > 120 |     const b = await page.locator('.bus-mapa .bus-mosaico').first().boundingBox();
+          |                                                                    ^
+      121 |     expect(b.x >= -0.5 && b.y >= -0.5 && b.x + b.width <= alto + 0.5 && b.y + b.height <= ancho + 0.5, `el camión ${JSON.stringify(b)} está en la pantalla`).toBe(true);
+      122 |     expect(choca(f, b), `la ficha ${JSON.stringify(f)} no tapa al camión ${JSON.stringify(b)}`).toBe(false);
+      123 |     await ctx.close();
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-d.spec.mjs:120:68
+
+    Error Context: test-results/v09-fable-d-fd-03-H-12-360-ecdc4-mión-libre-no-bajo-la-ficha/error-context.md
+
+  57) pruebas-navegador/v09-fable-d.spec.mjs:108:3 › fd-03 (H-12): 320×658 con la R11: tocar el camión parado y girar deja al camión libre, no bajo la ficha 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.boundingBox: Test ended.
+    Call log:
+      - waiting for locator('.bus-mapa .bus-mosaico').first()
+
+
+      118 |     await mapaQuieto(page);
+      119 |     const f = await page.locator('#ficha-est').boundingBox();
+    > 120 |     const b = await page.locator('.bus-mapa .bus-mosaico').first().boundingBox();
+          |                                                                    ^
+      121 |     expect(b.x >= -0.5 && b.y >= -0.5 && b.x + b.width <= alto + 0.5 && b.y + b.height <= ancho + 0.5, `el camión ${JSON.stringify(b)} está en la pantalla`).toBe(true);
+      122 |     expect(choca(f, b), `la ficha ${JSON.stringify(f)} no tapa al camión ${JSON.stringify(b)}`).toBe(false);
+      123 |     await ctx.close();
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-d.spec.mjs:120:68
+
+    Error Context: test-results/v09-fable-d-fd-03-H-12-320-b51a3-mión-libre-no-bajo-la-ficha/error-context.md
+
+  58) pruebas-navegador/v09-fable-d.spec.mjs:108:3 › fd-03 (H-12): 412×915 con la R11: tocar el camión parado y girar deja al camión libre, no bajo la ficha 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.boundingBox: Test ended.
+    Call log:
+      - waiting for locator('.bus-mapa .bus-mosaico').first()
+
+
+      118 |     await mapaQuieto(page);
+      119 |     const f = await page.locator('#ficha-est').boundingBox();
+    > 120 |     const b = await page.locator('.bus-mapa .bus-mosaico').first().boundingBox();
+          |                                                                    ^
+      121 |     expect(b.x >= -0.5 && b.y >= -0.5 && b.x + b.width <= alto + 0.5 && b.y + b.height <= ancho + 0.5, `el camión ${JSON.stringify(b)} está en la pantalla`).toBe(true);
+      122 |     expect(choca(f, b), `la ficha ${JSON.stringify(f)} no tapa al camión ${JSON.stringify(b)}`).toBe(false);
+      123 |     await ctx.close();
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-d.spec.mjs:120:68
+
+    Error Context: test-results/v09-fable-d-fd-03-H-12-412-4a55d-mión-libre-no-bajo-la-ficha/error-context.md
+
+  59) pruebas-navegador/v09-fable-d.spec.mjs:108:3 › fd-03 (H-12): 440×763 con la R11: tocar el camión parado y girar deja al camión libre, no bajo la ficha 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.boundingBox: Test ended.
+    Call log:
+      - waiting for locator('.bus-mapa .bus-mosaico').first()
+
+
+      118 |     await mapaQuieto(page);
+      119 |     const f = await page.locator('#ficha-est').boundingBox();
+    > 120 |     const b = await page.locator('.bus-mapa .bus-mosaico').first().boundingBox();
+          |                                                                    ^
+      121 |     expect(b.x >= -0.5 && b.y >= -0.5 && b.x + b.width <= alto + 0.5 && b.y + b.height <= ancho + 0.5, `el camión ${JSON.stringify(b)} está en la pantalla`).toBe(true);
+      122 |     expect(choca(f, b), `la ficha ${JSON.stringify(f)} no tapa al camión ${JSON.stringify(b)}`).toBe(false);
+      123 |     await ctx.close();
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-fable-d.spec.mjs:120:68
+
+    Error Context: test-results/v09-fable-d-fd-03-H-12-440-d0e5b-mión-libre-no-bajo-la-ficha/error-context.md
+
+  60) pruebas-navegador/v09-parte0.spec.mjs:33:1 › p0-b: con la ficha de parada abierta el camión ESTIMADO sigue a la vista en el mapa y no queda bajo la ficha 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('.bus-mapa')
+    Expected substring: "R1 · ESTIMADO"
+    Received string:    "ESTIMADO"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" locator('.bus-mapa') with timeout 5000ms
+      - waiting for locator('.bus-mapa')
+        14 × locator resolved to <div tabindex="0" role="button" title="Autobús ESTIMADO de la ruta R1" class="leaflet-marker-icon bus-mapa bus86-mapa leaflet-zoom-animated leaflet-interactive">…</div>
+           - unexpected value "ESTIMADO"
+
+
+      36 |   await expect(bus).toHaveCount(1);
+      37 |   await expect(bus).toBeVisible();
+    > 38 |   await expect(bus).toContainText('R1 · ESTIMADO');
+         |                     ^
+      39 |   const [b, f, m] = await Promise.all([bus.boundingBox(), page.locator('#ficha-est').boundingBox(), page.locator('#mapa').boundingBox()]);
+      40 |   expect(b.y + b.height, 'el camión queda encima de la ficha').toBeLessThanOrEqual(f.y);
+      41 |   expect(b.x >= m.x && b.x + b.width <= m.x + m.width, 'el camión queda dentro del mapa').toBe(true);
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-parte0.spec.mjs:38:21
+
+    Error Context: test-results/v09-parte0-p0-b-con-la-fic-bdbdc-pa-y-no-queda-bajo-la-ficha/error-context.md
+
+  61) pruebas-navegador/v09-parte1.spec.mjs:124:3 › p1-h (320 px): el detalle con trazo no desborda de lado 
+
+    Error: sin scroll de lado en el menú
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 250
+    Received:    270
+
+      127 |     await page.locator('#boton-trazo').click();
+      128 |     const hoja = await page.locator('.hoja-cuerpo').evaluate((e) => [e.scrollWidth, e.clientWidth]);
+    > 129 |     expect(hoja[0], 'sin scroll de lado en el menú').toBeLessThanOrEqual(hoja[1]);
+          |                                                      ^
+      130 |     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(ancho);
+      131 |   });
+      132 | }
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-parte1.spec.mjs:129:54
+
+    Error Context: test-results/v09-parte1-p1-h-320-px-el--e67fe-n-trazo-no-desborda-de-lado/error-context.md
+
+  62) pruebas-navegador/v09-parte2.spec.mjs:175:5 › p2-i 320 × 658 › la ficha cabe en la pantalla, no desborda de lado y la parada elegida se ve y no queda bajo la ficha, el zoom ni «mi ubicación» 
+
+    Error: la parada elegida no queda bajo #ubicame
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      192 |       for (const s of ['#ficha-est', '#barra', '.leaflet-control-zoom', '#ubicame']) {
+      193 |         const b = await page.locator(s).boundingBox();
+    > 194 |         if (b) expect(choca(p, b), `la parada elegida no queda bajo ${s}`).toBe(false);
+          |                                                                            ^
+      195 |       }
+      196 |       // La ficha no tapa el zoom ni «mi ubicación».
+      197 |       for (const s of ['.leaflet-control-zoom', '#ubicame']) {
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-parte2.spec.mjs:194:76
+
+    Error Context: test-results/v09-parte2-p2-i-320-×-658--c48af-a-el-zoom-ni-«mi-ubicación»/error-context.md
+
+  63) pruebas-navegador/v09-parte3.spec.mjs:49:1 › p3-a: el camión sale con su mosaico y «R1 · ESTIMADO», sobre el trazo y entre la parada 20 y la 21 (nunca EN VIVO) 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('.bus-rotulo')
+    Expected: "R1 · ESTIMADO"
+    Received: "ESTIMADO"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" locator('.bus-rotulo') with timeout 5000ms
+      - waiting for locator('.bus-rotulo')
+        14 × locator resolved to <span class="bus-rotulo bus86-rotulo">ESTIMADO</span>
+           - unexpected value "ESTIMADO"
+
+
+      49 | test('p3-a: el camión sale con su mosaico y «R1 · ESTIMADO», sobre el trazo y entre la parada 20 y la 21 (nunca EN VIVO)', async ({ page }) => {
+      50 |   await conBus(page);
+    > 51 |   await expect(page.locator('.bus-rotulo')).toHaveText('R1 · ESTIMADO');
+         |                                             ^
+      52 |   await expect(page.locator('.bus-mosaico-mapa svg')).toHaveCount(1);
+      53 |   await expect(page.locator('.bus-mapa')).toHaveAttribute('title', 'Autobús ESTIMADO de la ruta R1');
+      54 |   expect(await page.locator('body').innerText()).not.toMatch(/en vivo/i);
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-parte3.spec.mjs:51:45
+
+    Error Context: test-results/v09-parte3-p3-a-el-camión--c5e1e-a-20-y-la-21-nunca-EN-VIVO-/error-context.md
+
+  64) pruebas-navegador/v09-parte4.spec.mjs:59:1 › p4-c: inicio y fin con iconos grandes; nombres y círculos del medio 25 % más chicos (ajuste 2.3) 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 13
+    Received: 14
+
+      64 |   const [fInicio] = await medida('.linea-paradas li.primera .pf-nombre');
+      65 |   const [fFin] = await medida('.linea-paradas li.ultima .pf-nombre');
+    > 66 |   expect(fInicio).toBe(13);
+         |                   ^
+      67 |   expect(fFin).toBe(13);
+      68 |   expect(fMedio, '25 % menos que el inicio y el fin').toBeCloseTo(13 * 0.75, 2);
+      69 |   const [, nMedio] = await medida('.linea-paradas li:not(.primera):not(.ultima) .pf-nodo');
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-parte4.spec.mjs:66:19
+
+    Error Context: test-results/v09-parte4-p4-c-inicio-y-f-e8368-o-25-más-chicos-ajuste-2-3-/error-context.md
+
+  65) pruebas-navegador/v09-parte4.spec.mjs:127:5 › p4-g 320 × 658 › la lista no desborda de lado, los nombres largos se parten, y se llega al final del detalle 
+
+    Error: sin scroll de lado en el menú
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 250
+    Received:    270
+
+      129 |       await abrirListaParadas(page); // D-84 renglón 13: la lista nace plegada; se abre «Paradas (N)» (respuesta 14 de Miguel)
+      130 |       const [sw, cw] = await page.locator('.hoja-cuerpo').evaluate((e) => [e.scrollWidth, e.clientWidth]);
+    > 131 |       expect(sw, 'sin scroll de lado en el menú').toBeLessThanOrEqual(cw);
+          |                                                   ^
+      132 |       const largo = await page.locator('.linea-paradas .pf-nombre').evaluateAll((ns) => ns.every((n) => n.scrollWidth <= n.clientWidth + 1 && n.getBoundingClientRect().right <= n.closest('.hoja-cuerpo').getBoundingClientRect().right + 1));
+      133 |       expect(largo, 'ningún nombre se sale de su caja').toBe(true);
+      134 |       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(v.width);
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-parte4.spec.mjs:131:51
+
+    Error Context: test-results/v09-parte4-p4-g-320-×-658--c9951--llega-al-final-del-detalle/error-context.md
+
+  66) pruebas-navegador/v09-parte7.spec.mjs:107:1 › p7-b: tocar la pastilla pide la ubicación (lo mismo que el círculo), muestra la cápsula con la parada más cercana y la distancia ESTIMADA 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      110 |   const red = await vigilarRed(page);
+      111 |   await page.locator('#cercana-pill').click();
+    > 112 |   await expect(capsula(page)).toBeVisible();
+          |                               ^
+      113 |   await expect(page.locator('#cercana-pill')).toBeHidden();
+      114 |   const o = esperadas();
+      115 |   const cab = page.locator('#cercana-cab');
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-parte7.spec.mjs:112:31
+
+    Error Context: test-results/v09-parte7-p7-b-tocar-la-p-a674a-ana-y-la-distancia-ESTIMADA/error-context.md
+
+  67) pruebas-navegador/v09-parte7.spec.mjs:132:1 › p7-c: con el permiso ya concedido la cápsula sale sola, sin pastilla, y no se abre ningún diálogo 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      132 | test('p7-c: con el permiso ya concedido la cápsula sale sola, sin pastilla, y no se abre ningún diálogo', async ({ browser }) => {
+      133 |   const { ctx, page } = await abrir(browser, { permiso: 'concedido' });
+    > 134 |   await expect(capsula(page)).toBeVisible();
+          |                               ^
+      135 |   await expect(page.locator('#cercana-pill')).toBeHidden();
+      136 |   expect(await page.evaluate(() => window.__geo), 'se leyó la posición una vez, sin tocar nada').toBeGreaterThanOrEqual(1);
+      137 |   await ctx.close();
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-parte7.spec.mjs:134:31
+
+    Error Context: test-results/v09-parte7-p7-c-con-el-per-f9cef-y-no-se-abre-ningún-diálogo/error-context.md
+
+  68) pruebas-navegador/v09-parte7.spec.mjs:151:1 › p7-e: el tablero tiene 2 filas ordenadas por el próximo camión, «+N rutas más», ESTIMADO (y EJEMPLO) junto a cada tiempo, sin «EN VIVO» ni «≈ 0» 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      151 | test('p7-e: el tablero tiene 2 filas ordenadas por el próximo camión, «+N rutas más», ESTIMADO (y EJEMPLO) junto a cada tiempo, sin «EN VIVO» ni «≈ 0»', async ({ browser }) => {
+      152 |   const { ctx, page } = await abrir(browser, { permiso: 'concedido' });
+    > 153 |   await expect(capsula(page)).toBeVisible();
+          |                               ^
+      154 |   await abrirTablero(page);
+      155 |   const o = esperadas();
+      156 |   await expect(filas(page)).toHaveCount(2);
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-parte7.spec.mjs:153:31
+
+    Error Context: test-results/v09-parte7-p7-e-el-tablero-0514f-empo-sin-«EN-VIVO»-ni-«≈-0»/error-context.md
+
+  69) pruebas-navegador/v09-parte7.spec.mjs:177:1 › p7-f: tocar una fila abre ESA ruta, en SU sentido, y ESA parada; el número de la ficha es el mismo de la fila (lección 3) 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      177 | test('p7-f: tocar una fila abre ESA ruta, en SU sentido, y ESA parada; el número de la ficha es el mismo de la fila (lección 3)', async ({ browser }) => {
+      178 |   const { ctx, page } = await abrir(browser, { permiso: 'concedido' });
+    > 179 |   await expect(capsula(page)).toBeVisible();
+          |                               ^
+      180 |   await abrirTablero(page);
+      181 |   const o = esperadas();
+      182 |   const segunda = o.con[1]; // la fila de abajo
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-parte7.spec.mjs:179:31
+
+    Error Context: test-results/v09-parte7-p7-f-tocar-una--fc7b4-mismo-de-la-fila-lección-3-/error-context.md
+
+  70) pruebas-navegador/v09-parte7.spec.mjs:196:1 › p7-g: sin dato de las rutas: «dato por capturar», sin número (nunca inventado) 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      202 |   });
+      203 |   const { ctx, page } = await abrir(browser, { permiso: 'concedido', antes: quitar });
+    > 204 |   await expect(capsula(page)).toBeVisible();
+          |                               ^
+      205 |   await expect(page.locator('#cercana .cn-primera')).toContainText('dato por capturar');
+      206 |   await expect(page.locator('#cercana .cn-primera')).toHaveAttribute('data-proximo', 'sin-dato');
+      207 |   await abrirTablero(page);
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-parte7.spec.mjs:204:31
+
+    Error Context: test-results/v09-parte7-p7-g-sin-dato-d-12764-sin-número-nunca-inventado-/error-context.md
+
+  71) pruebas-navegador/v09-parte7.spec.mjs:217:1 › p7-h: con menos de 1 minuto dice «llegando» y nunca «≈ 0» 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      223 |   expect(hallado, 'una hora con próximo = 0 para alguna ruta de la parada').not.toBeNull();
+      224 |   const { ctx, page } = await abrir(browser, { permiso: 'concedido', hora: hallado.hora });
+    > 225 |   await expect(capsula(page)).toBeVisible();
+          |                               ^
+      226 |   await abrirTablero(page);
+      227 |   const t = await page.locator('#cercana').innerText();
+      228 |   expect(t).toContain('llegando');
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-parte7.spec.mjs:225:31
+
+    Error Context: test-results/v09-parte7-p7-h-con-menos--a07ea-ce-«llegando»-y-nunca-«≈-0»/error-context.md
+
+  72) pruebas-navegador/v09-parte7.spec.mjs:237:1 › p7-i: se recalcula cada 15 s (el ciclo avanza y los minutos bajan con la hora) y las filas quedan ordenadas 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      241 |     window.setInterval = (f, ms, ...a) => si(f, ms === 15000 ? 400 : ms, ...a);
+      242 |   }) });
+    > 243 |   await expect(capsula(page)).toBeVisible();
+          |                               ^
+      244 |   await abrirTablero(page);
+      245 |   const antes = await filas(page).evaluateAll((fs) => fs.map((f) => Number(f.dataset.proximo)));
+      246 |   const ciclo0 = Number(await page.locator('#cercana').getAttribute('data-ciclo'));
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-parte7.spec.mjs:243:31
+
+    Error Context: test-results/v09-parte7-p7-i-se-recalcu-e3418--las-filas-quedan-ordenadas/error-context.md
+
+  73) pruebas-navegador/v09-parte7.spec.mjs:254:1 › p7-j: animación sin resorte y sin salto: ease-out, la caja queda igual en reposo, y quieta con «reducir movimiento» 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      254 | test('p7-j: animación sin resorte y sin salto: ease-out, la caja queda igual en reposo, y quieta con «reducir movimiento»', async ({ browser }) => {
+      255 |   const { ctx, page } = await abrir(browser, { permiso: 'concedido' });
+    > 256 |   await expect(capsula(page)).toBeVisible();
+          |                               ^
+      257 |   // Ninguna curva del tablero se pasa de 1 (sin resorte): se revisan todas las transiciones declaradas en .cercana
+      258 |   const curvas = await page.evaluate(() => {
+      259 |     const out = new Set();
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-parte7.spec.mjs:256:31
+
+    Error Context: test-results/v09-parte7-p7-j-animación--2b901-ta-con-«reducir-movimiento»/error-context.md
+
+  74) pruebas-navegador/v09-parte7.spec.mjs:294:1 › p7-k: el zoom y «mi ubicación» bajan lo que mide la cápsula y el tablero; nada se encima (390 × 844) 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      294 | test('p7-k: el zoom y «mi ubicación» bajan lo que mide la cápsula y el tablero; nada se encima (390 × 844)', async ({ browser }) => {
+      295 |   const { ctx, page } = await abrir(browser, { permiso: 'concedido' });
+    > 296 |   await expect(capsula(page)).toBeVisible();
+          |                               ^
+      297 |   const medir = async () => {
+      298 |     const [c, z, u] = await Promise.all([capsula(page).boundingBox(), page.locator('.leaflet-control-zoom').boundingBox(), page.locator('#ubicame').boundingBox()]);
+      299 |     expect(z.y, `zoom (${z.y}) bajo la cápsula (${c.y + c.height})`).toBeGreaterThanOrEqual(c.y + c.height - 1);
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-parte7.spec.mjs:296:31
+
+    Error Context: test-results/v09-parte7-p7-k-el-zoom-y--6a8eb-o-nada-se-encima-390-×-844-/error-context.md
+
+  75) pruebas-navegador/v09-parte7.spec.mjs:309:1 › p7-l: teléfono acostado (844 × 390): tarjeta en la esquina bajo la barra, sin tapar la ruta; con la ficha de una parada abierta se aparta 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      309 | test('p7-l: teléfono acostado (844 × 390): tarjeta en la esquina bajo la barra, sin tapar la ruta; con la ficha de una parada abierta se aparta', async ({ browser }) => {
+      310 |   const { ctx, page } = await abrir(browser, { ancho: 844, alto: 390, permiso: 'concedido', corre: true });
+    > 311 |   await expect(capsula(page)).toBeVisible();
+          |                               ^
+      312 |   const barra = await page.locator('#barra').boundingBox();
+      313 |   let c = await capsula(page).boundingBox();
+      314 |   expect(c.x, 'a la izquierda').toBeLessThan(40);
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-parte7.spec.mjs:311:31
+
+    Error Context: test-results/v09-parte7-p7-l-teléfono-a-98d59-na-parada-abierta-se-aparta/error-context.md
+
+  76) pruebas-navegador/v09-parte7.spec.mjs:336:1 › p7-m: computadora (1280 × 800): bajo la cabecera, de 400 px, y oculta con el menú abierto 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      336 | test('p7-m: computadora (1280 × 800): bajo la cabecera, de 400 px, y oculta con el menú abierto', async ({ browser }) => {
+      337 |   const { ctx, page } = await abrir(browser, { ancho: 1280, alto: 800, permiso: 'concedido', escritorio: true });
+    > 338 |   await expect(capsula(page)).toBeVisible();
+          |                               ^
+      339 |   const barra = await page.locator('#barra').boundingBox();
+      340 |   const r = await page.locator('#cercana').boundingBox();
+      341 |   expect(Math.round(r.x)).toBe(16);
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-parte7.spec.mjs:338:31
+
+    Error Context: test-results/v09-parte7-p7-m-computador-62fb5--oculta-con-el-menú-abierto/error-context.md
+
+  77) pruebas-navegador/v09-parte7.spec.mjs:355:3 › p7-n: a 390 px la cápsula plegada y el tablero no se salen del ancho; el nombre largo se corta con «…» plegada y va completo abierto (D-80 H-16) 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      355 |   test(`p7-n: a ${ancho} px la cápsula plegada y el tablero no se salen del ancho; el nombre largo se corta con «…» plegada y va completo abierto (D-80 H-16)`, async ({ browser }) => {
+      356 |     const { ctx, page } = await abrir(browser, { ancho, alto, permiso: 'concedido' });
+    > 357 |     await expect(capsula(page)).toBeVisible();
+          |                                 ^
+      358 |     // lo que se VE se mide con su propia caja: plegado, la cabecera; abierto, la cabecera sin lo plegado y el cuerpo
+      359 |     const medir = (abierto) => page.evaluate((abierto) => {
+      360 |       const caja = document.querySelector('#cercana .cn-caja').getBoundingClientRect();
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-parte7.spec.mjs:357:33
+
+    Error Context: test-results/v09-parte7-p7-n-a-390-px-l-09ea7-completo-abierto-D-80-H-16-/error-context.md
+
+  78) pruebas-navegador/v09-parte7.spec.mjs:355:3 › p7-n: a 360 px la cápsula plegada y el tablero no se salen del ancho; el nombre largo se corta con «…» plegada y va completo abierto (D-80 H-16) 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      355 |   test(`p7-n: a ${ancho} px la cápsula plegada y el tablero no se salen del ancho; el nombre largo se corta con «…» plegada y va completo abierto (D-80 H-16)`, async ({ browser }) => {
+      356 |     const { ctx, page } = await abrir(browser, { ancho, alto, permiso: 'concedido' });
+    > 357 |     await expect(capsula(page)).toBeVisible();
+          |                                 ^
+      358 |     // lo que se VE se mide con su propia caja: plegado, la cabecera; abierto, la cabecera sin lo plegado y el cuerpo
+      359 |     const medir = (abierto) => page.evaluate((abierto) => {
+      360 |       const caja = document.querySelector('#cercana .cn-caja').getBoundingClientRect();
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-parte7.spec.mjs:357:33
+
+    Error Context: test-results/v09-parte7-p7-n-a-360-px-l-5a8ab-completo-abierto-D-80-H-16-/error-context.md
+
+  79) pruebas-navegador/v09-parte7.spec.mjs:355:3 › p7-n: a 320 px la cápsula plegada y el tablero no se salen del ancho; el nombre largo se corta con «…» plegada y va completo abierto (D-80 H-16) 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      355 |   test(`p7-n: a ${ancho} px la cápsula plegada y el tablero no se salen del ancho; el nombre largo se corta con «…» plegada y va completo abierto (D-80 H-16)`, async ({ browser }) => {
+      356 |     const { ctx, page } = await abrir(browser, { ancho, alto, permiso: 'concedido' });
+    > 357 |     await expect(capsula(page)).toBeVisible();
+          |                                 ^
+      358 |     // lo que se VE se mide con su propia caja: plegado, la cabecera; abierto, la cabecera sin lo plegado y el cuerpo
+      359 |     const medir = (abierto) => page.evaluate((abierto) => {
+      360 |       const caja = document.querySelector('#cercana .cn-caja').getBoundingClientRect();
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-parte7.spec.mjs:357:33
+
+    Error Context: test-results/v09-parte7-p7-n-a-320-px-l-b4e47-completo-abierto-D-80-H-16-/error-context.md
+
+  80) pruebas-navegador/v09-parte7.spec.mjs:381:1 › p7-o: otra ubicación (el Centro): la fila de la VUELTA abre la VUELTA de esa ruta, con su parada y su número (regla 10) 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      384 |   expect(o.con.slice(0, 2).some((e) => e.x.key === 'REGRESO'), 'el oráculo espera una fila de REGRESO en el Centro').toBe(true);
+      385 |   const { ctx, page } = await abrir(browser, { permiso: 'concedido', ubicacion: centro });
+    > 386 |   await expect(capsula(page)).toBeVisible();
+          |                               ^
+      387 |   await abrirTablero(page);
+      388 |   const sentidos = await filas(page).evaluateAll((fs) => fs.map((f) => f.dataset.sentido));
+      389 |   expect(sentidos).toEqual(o.con.slice(0, 2).map((e) => e.x.key));
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-parte7.spec.mjs:386:31
+
+    Error Context: test-results/v09-parte7-p7-o-otra-ubica-1e072-arada-y-su-número-regla-10-/error-context.md
+
+  81) pruebas-navegador/v09-parte7.spec.mjs:404:1 › p7-p: con una ruta ALTA elegida (R8) y el tablero abierto (390 × 844) la ruta se encuadra fuera del tablero 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#cercana .cn-caja')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#cercana .cn-caja') with timeout 5000ms
+      - waiting for locator('#cercana .cn-caja')
+        14 × locator resolved to <div hidden="" class="cn-caja">…</div>
+           - unexpected value "hidden"
+
+
+      405 |   // con el reloj corriendo: con la hora congelada el desplazamiento suave de Leaflet no termina nunca (mide el tiempo con Date)
+      406 |   const { ctx, page } = await abrir(browser, { permiso: 'concedido', corre: true });
+    > 407 |   await expect(capsula(page)).toBeVisible();
+          |                               ^
+      408 |   await page.locator('#boton-menu').click();
+      409 |   await page.locator('#pestana-rutas').click();
+      410 |   await page.locator('#tarjetas .tarjeta-ruta[data-ruta="U-008"]').click(); // la de más alto contra ancho: llena el alto y llegaría bajo el tablero
+        at /Users/miguetdmz/Proyectos/SJDRbus-sjr/pruebas-navegador/v09-parte7.spec.mjs:407:31
+
+    Error Context: test-results/v09-parte7-p7-p-con-una-ru-02d48--encuadra-fuera-del-tablero/error-context.md
+
+  Slow test file: pruebas-navegador/d84.spec.mjs (14.8m)
+  Slow test file: pruebas-navegador/d84-iphone.spec.mjs (8.4m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  81 failed
+    pruebas-navegador/d61.spec.mjs:66:5 › teléfono parado 390 × 844 › p1–p3: zoom arriba bajo paradas, círculo abajo; nada se encima con la ruta más larga 
+    pruebas-navegador/d61.spec.mjs:66:5 › teléfono parado 375 × 667 › p1–p3: zoom arriba bajo paradas, círculo abajo; nada se encima con la ruta más larga 
+    pruebas-navegador/d61.spec.mjs:66:5 › teléfono parado 320 × 568 › p1–p3: zoom arriba bajo paradas, círculo abajo; nada se encima con la ruta más larga 
+    pruebas-navegador/d62.spec.mjs:66:5 › computadora 1280 × 800 › c1–c3: zoom arriba a la derecha y el círculo abajo; nada se encima 
+    pruebas-navegador/d62.spec.mjs:66:5 › computadora 1024 × 768 › c1–c3: zoom arriba a la derecha y el círculo abajo; nada se encima 
+    pruebas-navegador/d62.spec.mjs:113:5 › teléfono acostado 844 × 280 › a1–a3: zoom como D-60 y el círculo a su izquierda; nada se encima 
+    pruebas-navegador/d62.spec.mjs:113:5 › teléfono acostado 844 × 212 › a1–a3: zoom como D-60 y el círculo a su izquierda; nada se encima 
+    pruebas-navegador/d62.spec.mjs:153:1 › t2: al girar el teléfono el círculo sigue y el zoom baja y sube 
+    pruebas-navegador/v09-d81.spec.mjs:231:3 › con tu ubicación (de prueba) › d81-h: con el tablero de D-79 en el mapa, la ficha de la parada del destino tampoco queda tapada 
+    pruebas-navegador/v09-fable-a.spec.mjs:172:1 › fa-03 (H-02, H-08): a las 00:10 la cápsula plegada y el tablero dicen el MISMO motivo (fuera del horario, con EJEMPLO) y los minutos a pie llevan ESTIMADO 
+    pruebas-navegador/v09-fable-a.spec.mjs:193:1 › fa-03b (H-01): la cápsula y el tablero dicen «llegando» con menos de 1 min (la misma función), nunca «≈ 0 min» 
+    pruebas-navegador/v09-fable-a.spec.mjs:220:3 › fa-04 (H-03): con la ubicación en Ciudad de México (lejos de toda parada) la cápsula dice que no hay paradas cerca, sin nombre, distancia ni minutos 
+    pruebas-navegador/v09-fable-a.spec.mjs:220:3 › fa-04 (H-03): con la ubicación en 0,0 (lejos de toda parada) la cápsula dice que no hay paradas cerca, sin nombre, distancia ni minutos 
+    pruebas-navegador/v09-fable-a.spec.mjs:220:3 › fa-04 (H-03): con la ubicación en Tequisquiapan (lejos de toda parada) la cápsula dice que no hay paradas cerca, sin nombre, distancia ni minutos 
+    pruebas-navegador/v09-fable-a.spec.mjs:231:1 › fa-04b (H-03): el tope es el de Calcula (1500 m): a 1.4 km de la parada más cercana sí hay cápsula; a 1.6 km, el aviso 
+    pruebas-navegador/v09-fable-a.spec.mjs:263:3 › fa-05 (H-04): a 260 px a las 11:55, ESTIMADO y EJEMPLO se ven completos y dentro de la pantalla en la cápsula plegada 
+    pruebas-navegador/v09-fable-a.spec.mjs:263:3 › fa-05 (H-04): a 288 px a las 11:55, ESTIMADO y EJEMPLO se ven completos y dentro de la pantalla en la cápsula plegada 
+    pruebas-navegador/v09-fable-a.spec.mjs:263:3 › fa-05 (H-04): a 320 px a las 11:55, ESTIMADO y EJEMPLO se ven completos y dentro de la pantalla en la cápsula plegada 
+    pruebas-navegador/v09-fable-a.spec.mjs:263:3 › fa-05 (H-04): a 360 px con letra ×1.3 a las 11:55, ESTIMADO y EJEMPLO se ven completos y dentro de la pantalla en la cápsula plegada 
+    pruebas-navegador/v09-fable-a.spec.mjs:263:3 › fa-05 (H-04): a 320 px a las 00:10, ESTIMADO y EJEMPLO se ven completos y dentro de la pantalla en la cápsula plegada 
+    pruebas-navegador/v09-fable-a.spec.mjs:263:3 › fa-05 (H-04): a 260 px a las 00:10, ESTIMADO y EJEMPLO se ven completos y dentro de la pantalla en la cápsula plegada 
+    pruebas-navegador/v09-fable-a.spec.mjs:286:3 › fa-06 (H-16): a 390 px el tablero abierto muestra el nombre de la parada completo (hasta 2 renglones); plegada se sigue cortando 
+    pruebas-navegador/v09-fable-a.spec.mjs:286:3 › fa-06 (H-16): a 440 px el tablero abierto muestra el nombre de la parada completo (hasta 2 renglones); plegada se sigue cortando 
+    pruebas-navegador/v09-fable-a.spec.mjs:286:3 › fa-06 (H-16): a 360 px el tablero abierto muestra el nombre de la parada completo (hasta 2 renglones); plegada se sigue cortando 
+    pruebas-navegador/v09-fable-a.spec.mjs:286:3 › fa-06 (H-16): a 320 px el tablero abierto muestra el nombre de la parada completo (hasta 2 renglones); plegada se sigue cortando 
+    pruebas-navegador/v09-fable-a.spec.mjs:312:1 › fa-07b (O-01): «+N rutas más» se lee como texto normal (no del color de los enlaces y sin subrayado) 
+    pruebas-navegador/v09-fable-a.spec.mjs:332:1 › fa-08 (H-14): al tocar «mi ubicación» se pide una lectura nueva (maximumAge 0) y la cápsula se recalcula con la posición nueva 
+    pruebas-navegador/v09-fable-b.spec.mjs:80:3 › fb-02 (H-09): a 390×844, con «¿Cómo se calcula?» y «¿Qué lo mueve?» abiertos la ✕ sigue a la vista y la ficha no queda bajo la barra ni la cápsula 
+    pruebas-navegador/v09-fable-b.spec.mjs:80:3 › fb-02 (H-09): a 320×658, con «¿Cómo se calcula?» y «¿Qué lo mueve?» abiertos la ✕ sigue a la vista y la ficha no queda bajo la barra ni la cápsula 
+    pruebas-navegador/v09-fable-b.spec.mjs:80:3 › fb-02 (H-09): a 360×780, con «¿Cómo se calcula?» y «¿Qué lo mueve?» abiertos la ✕ sigue a la vista y la ficha no queda bajo la barra ni la cápsula 
+    pruebas-navegador/v09-fable-b.spec.mjs:80:3 › fb-02 (H-09): a 260×443, con «¿Cómo se calcula?» y «¿Qué lo mueve?» abiertos la ✕ sigue a la vista y la ficha no queda bajo la barra ni la cápsula 
+    pruebas-navegador/v09-fable-b.spec.mjs:80:3 › fb-02 (H-09): a 844×390, con «¿Cómo se calcula?» y «¿Qué lo mueve?» abiertos la ✕ sigue a la vista y la ficha no queda bajo la barra ni la cápsula 
+    pruebas-navegador/v09-fable-b.spec.mjs:80:3 › fb-02 (H-09): a 1024×700 (computadora), con «¿Cómo se calcula?» y «¿Qué lo mueve?» abiertos la ✕ sigue a la vista y la ficha no queda bajo la barra ni la cápsula 
+    pruebas-navegador/v09-fable-b.spec.mjs:126:3 › fb-03 (H-12): acostado a 844×390 con la R1, la ficha del camión no tapa al camión que se tocó (queda a la vista, a su lado) 
+    pruebas-navegador/v09-fable-b.spec.mjs:126:3 › fb-03 (H-12): acostado a 932×430 con la R1, la ficha del camión no tapa al camión que se tocó (queda a la vista, a su lado) 
+    pruebas-navegador/v09-fable-b.spec.mjs:126:3 › fb-03 (H-12): acostado a 740×360 con la R1, la ficha del camión no tapa al camión que se tocó (queda a la vista, a su lado) 
+    pruebas-navegador/v09-fable-b.spec.mjs:126:3 › fb-03 (H-12): acostado a 844×390 con la R11, la ficha del camión no tapa al camión que se tocó (queda a la vista, a su lado) 
+    pruebas-navegador/v09-fable-b.spec.mjs:126:3 › fb-03 (H-12): acostado a 932×430 con la R11, la ficha del camión no tapa al camión que se tocó (queda a la vista, a su lado) 
+    pruebas-navegador/v09-fable-b.spec.mjs:126:3 › fb-03 (H-12): acostado a 740×360 con la R11, la ficha del camión no tapa al camión que se tocó (queda a la vista, a su lado) 
+    pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 260×443 ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta 
+    pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 240×520 ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta 
+    pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 320×460 ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta 
+    pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 390×844 ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta 
+    pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 402×874 ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta 
+    pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 440×763 ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta 
+    pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 412×915 ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta 
+    pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 360×780 ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta 
+    pruebas-navegador/v09-fable-d.spec.mjs:28:3 › fd-01 (R-02): a 320×658 ESTIMADO y EJEMPLO quedan completos, en la fila visible del número, con la explicación cerrada y abierta 
+    pruebas-navegador/v09-fable-d.spec.mjs:59:3 › fd-02 (R-03): a 320×460 con ruta elegida y el tablero abierto, nada se encima con el aviso de la ruta («Ver detalle») 
+    pruebas-navegador/v09-fable-d.spec.mjs:59:3 › fd-02 (R-03): a 260×443 con ruta elegida y el tablero abierto, nada se encima con el aviso de la ruta («Ver detalle») 
+    pruebas-navegador/v09-fable-d.spec.mjs:59:3 › fd-02 (R-03): a 240×520 con ruta elegida y el tablero abierto, nada se encima con el aviso de la ruta («Ver detalle») 
+    pruebas-navegador/v09-fable-d.spec.mjs:59:3 › fd-02 (R-03): a 280×560 con ruta elegida y el tablero abierto, nada se encima con el aviso de la ruta («Ver detalle») 
+    pruebas-navegador/v09-fable-d.spec.mjs:94:1 › fd-02b (R-03): los teléfonos altos no cambian: el aviso de la ruta sigue visible con el tablero abierto (390×844) 
+    pruebas-navegador/v09-fable-d.spec.mjs:108:3 › fd-03 (H-12): 390×844 con la R1: tocar el camión parado y girar deja al camión libre, no bajo la ficha 
+    pruebas-navegador/v09-fable-d.spec.mjs:108:3 › fd-03 (H-12): 390×844 con la R11: tocar el camión parado y girar deja al camión libre, no bajo la ficha 
+    pruebas-navegador/v09-fable-d.spec.mjs:108:3 › fd-03 (H-12): 360×780 con la R11: tocar el camión parado y girar deja al camión libre, no bajo la ficha 
+    pruebas-navegador/v09-fable-d.spec.mjs:108:3 › fd-03 (H-12): 320×658 con la R11: tocar el camión parado y girar deja al camión libre, no bajo la ficha 
+    pruebas-navegador/v09-fable-d.spec.mjs:108:3 › fd-03 (H-12): 412×915 con la R11: tocar el camión parado y girar deja al camión libre, no bajo la ficha 
+    pruebas-navegador/v09-fable-d.spec.mjs:108:3 › fd-03 (H-12): 440×763 con la R11: tocar el camión parado y girar deja al camión libre, no bajo la ficha 
+    pruebas-navegador/v09-parte0.spec.mjs:33:1 › p0-b: con la ficha de parada abierta el camión ESTIMADO sigue a la vista en el mapa y no queda bajo la ficha 
+    pruebas-navegador/v09-parte1.spec.mjs:124:3 › p1-h (320 px): el detalle con trazo no desborda de lado 
+    pruebas-navegador/v09-parte2.spec.mjs:175:5 › p2-i 320 × 658 › la ficha cabe en la pantalla, no desborda de lado y la parada elegida se ve y no queda bajo la ficha, el zoom ni «mi ubicación» 
+    pruebas-navegador/v09-parte3.spec.mjs:49:1 › p3-a: el camión sale con su mosaico y «R1 · ESTIMADO», sobre el trazo y entre la parada 20 y la 21 (nunca EN VIVO) 
+    pruebas-navegador/v09-parte4.spec.mjs:59:1 › p4-c: inicio y fin con iconos grandes; nombres y círculos del medio 25 % más chicos (ajuste 2.3) 
+    pruebas-navegador/v09-parte4.spec.mjs:127:5 › p4-g 320 × 658 › la lista no desborda de lado, los nombres largos se parten, y se llega al final del detalle 
+    pruebas-navegador/v09-parte7.spec.mjs:107:1 › p7-b: tocar la pastilla pide la ubicación (lo mismo que el círculo), muestra la cápsula con la parada más cercana y la distancia ESTIMADA 
+    pruebas-navegador/v09-parte7.spec.mjs:132:1 › p7-c: con el permiso ya concedido la cápsula sale sola, sin pastilla, y no se abre ningún diálogo 
+    pruebas-navegador/v09-parte7.spec.mjs:151:1 › p7-e: el tablero tiene 2 filas ordenadas por el próximo camión, «+N rutas más», ESTIMADO (y EJEMPLO) junto a cada tiempo, sin «EN VIVO» ni «≈ 0» 
+    pruebas-navegador/v09-parte7.spec.mjs:177:1 › p7-f: tocar una fila abre ESA ruta, en SU sentido, y ESA parada; el número de la ficha es el mismo de la fila (lección 3) 
+    pruebas-navegador/v09-parte7.spec.mjs:196:1 › p7-g: sin dato de las rutas: «dato por capturar», sin número (nunca inventado) 
+    pruebas-navegador/v09-parte7.spec.mjs:217:1 › p7-h: con menos de 1 minuto dice «llegando» y nunca «≈ 0» 
+    pruebas-navegador/v09-parte7.spec.mjs:237:1 › p7-i: se recalcula cada 15 s (el ciclo avanza y los minutos bajan con la hora) y las filas quedan ordenadas 
+    pruebas-navegador/v09-parte7.spec.mjs:254:1 › p7-j: animación sin resorte y sin salto: ease-out, la caja queda igual en reposo, y quieta con «reducir movimiento» 
+    pruebas-navegador/v09-parte7.spec.mjs:294:1 › p7-k: el zoom y «mi ubicación» bajan lo que mide la cápsula y el tablero; nada se encima (390 × 844) 
+    pruebas-navegador/v09-parte7.spec.mjs:309:1 › p7-l: teléfono acostado (844 × 390): tarjeta en la esquina bajo la barra, sin tapar la ruta; con la ficha de una parada abierta se aparta 
+    pruebas-navegador/v09-parte7.spec.mjs:336:1 › p7-m: computadora (1280 × 800): bajo la cabecera, de 400 px, y oculta con el menú abierto 
+    pruebas-navegador/v09-parte7.spec.mjs:355:3 › p7-n: a 390 px la cápsula plegada y el tablero no se salen del ancho; el nombre largo se corta con «…» plegada y va completo abierto (D-80 H-16) 
+    pruebas-navegador/v09-parte7.spec.mjs:355:3 › p7-n: a 360 px la cápsula plegada y el tablero no se salen del ancho; el nombre largo se corta con «…» plegada y va completo abierto (D-80 H-16) 
+    pruebas-navegador/v09-parte7.spec.mjs:355:3 › p7-n: a 320 px la cápsula plegada y el tablero no se salen del ancho; el nombre largo se corta con «…» plegada y va completo abierto (D-80 H-16) 
+    pruebas-navegador/v09-parte7.spec.mjs:381:1 › p7-o: otra ubicación (el Centro): la fila de la VUELTA abre la VUELTA de esa ruta, con su parada y su número (regla 10) 
+    pruebas-navegador/v09-parte7.spec.mjs:404:1 › p7-p: con una ruta ALTA elegida (R8) y el tablero abierto (390 × 844) la ruta se encuadra fuera del tablero 
+  313 passed (42.6m)

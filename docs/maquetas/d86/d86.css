@@ -1,0 +1,207 @@
+/* ════════════════════════════════════════════════════════════════════════════
+   Maqueta D-86 (hacia v0.11, docs/maquetas/d86/ESPEC.md). Se carga DESPUÉS de web/src/estilos.css y web/src/d84.css (lo importa
+   src/main.ts). Solo se AGREGA: ninguna regla de v0.10 se borra (lección 13). Colores propios de SJDR (verde azulado #0d7a72,
+   tinta #12262d, mostaza #f0a032; nada de Transit). Letra del sistema (cero Google Fonts).
+   Opciones: .a86-1 / .a86-2 (dónde vive «Cerca de ti») y .b86-1 / .b86-2 (color del camión) en .app.
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* ── Renglón 6: LA insignia de ruta (una sola forma: lista, detalle, paradas y conexiones; cambia solo el tamaño) ── */
+.ins86 {
+  --c: var(--primario); --ct: #fff;
+  flex: none; display: inline-flex; align-items: center; gap: 7px; height: 44px; padding: 0 12px 0 7px; border-radius: 15px;
+  background: var(--c); color: var(--ct); box-shadow: 0 3px 10px rgba(18, 38, 45, .16); white-space: nowrap;
+}
+.ins86-chapa { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #fff; color: var(--tinta); }
+.ins86-chapa .logo86 { width: 20px; height: 20px; }
+.ins86-txt { font-size: 17px; font-weight: 800; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.ins86-g { height: 60px; gap: 9px; padding: 0 16px 0 8px; border-radius: 20px; }
+.ins86-g .ins86-chapa { width: 44px; height: 44px; }
+.ins86-g .ins86-chapa .logo86 { width: 28px; height: 28px; }
+.ins86-g .ins86-txt { font-size: 26px; }
+.ins86-c { height: 24px; gap: 4px; padding: 0 7px 0 3px; border-radius: 8px; box-shadow: none; }
+.ins86-c .ins86-chapa { width: 18px; height: 18px; }
+.ins86-c .ins86-chapa .logo86 { width: 13px; height: 13px; }
+.ins86-c .ins86-txt { font-size: 11.5px; }
+/* Opción B: B1 el logo monocromo oscuro; B2 el mismo dibujo en el color de la ruta (la chapa sigue blanca). */
+.b86-1 .ins86-chapa { color: var(--tinta); }
+/* Revisión D-86: --cl = el color de la ruta, o un tono más oscuro del mismo color si no llega a 3:1 sobre la chapa blanca (camion86.ts). */
+.b86-2 .ins86-chapa { color: var(--cl, var(--c)); }
+
+/* ── Renglón 2: control de dos puntos (el lleno = el sentido actual). Área de toque 44 × 44; se ve como una pastillita tocable. ── */
+.puntos-sentido {
+  flex: none; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  width: 44px; height: 44px; margin-top: -6px; margin-bottom: -6px; padding: 0; border: 0; background: none; cursor: pointer;
+}
+.puntos-sentido::before {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 34px; height: 18px; translate: -50% -50%; border-radius: 999px;
+  background: var(--tarjeta); box-shadow: inset 0 0 0 1.5px #b8c4c7;
+}
+.puntos-sentido i { position: relative; width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1.8px var(--tinta); }
+.puntos-sentido i.lleno { background: var(--tinta); }
+.puntos-sentido:focus-visible { outline: 3px solid var(--primario); outline-offset: -2px; border-radius: 12px; }
+
+/* ── Renglón 1: filas grandes de «Cerca de ti» ── */
+/* Revisión D-86: max-content para que cada fila crezca con su texto (en WebKit la fila se quedaba en 76 px y el texto salía). */
+.cerca-lista { display: grid; align-content: start; grid-auto-rows: max-content; gap: 8px; }
+.fila-cerca {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; min-height: 76px; padding: 6px 10px 6px 8px;
+  border-radius: 20px; background: var(--fondo); touch-action: pan-y; -webkit-user-select: none; user-select: none;
+}
+.fc-lado { display: grid; justify-items: center; align-content: center; }
+.fc-abrir {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; min-height: 64px; padding: 0;
+  border: 0; background: none; color: var(--tinta); text-align: left; cursor: pointer;
+}
+.fc-abrir:focus-visible { outline: 3px solid var(--primario); outline-offset: 2px; border-radius: 12px; }
+.fc-txt { display: grid; gap: 2px; min-width: 0; }
+/* Revisión final (Claude como Miguel): el destino es lo principal de la fila; nunca se corta a media palabra («→ Centra…»): hasta 2 renglones. La parada va en 1. */
+.fc-destino { font-size: 16px; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; overflow: hidden; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.fc-parada { font-size: 12.5px; font-weight: 600; line-height: 1.25; color: var(--suave); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.fc-pie { font-size: 11px; font-weight: 700; color: var(--suave); }
+.fc-tiempo { display: grid; justify-items: end; align-content: center; gap: 1px; min-width: 56px; }
+.fc-num { font-size: 36px; font-weight: 800; line-height: 1; letter-spacing: -1.2px; font-variant-numeric: tabular-nums; color: var(--tinta); }
+.fc-num.fc-llegando { font-size: 20px; letter-spacing: 0; }
+.fc-min { font-size: 12px; font-weight: 800; line-height: 1.1; color: var(--tinta); }
+/* Revisión final: ESTIMADO y EJEMPLO apiladas (no lado a lado), para que la columna del tiempo no le quite ancho al destino. */
+.fc-chips { display: grid; justify-items: end; gap: 3px; margin-top: 2px; }
+.fc-chips i { font-style: normal; font-size: 8.5px; font-weight: 800; letter-spacing: .4px; line-height: 1; padding: 2px 5px; border-radius: 999px; white-space: nowrap; }
+.fc-chips .est { background: #fdf1dc; color: #8a5a00; border: 1px solid #f0d49a; }
+.fc-chips .eje { color: #8a5a00; border: 1px dashed #c9962c; background: #fff; }
+.fc-sin { max-width: 92px; font-size: 13px; font-weight: 600; line-height: 1.25; color: var(--suave); text-align: right; }
+
+/* ── Opción A1: hoja abajo que asoma con la primera fila y una manija; sube a ~60 % (ease-out, sin resorte: lección 5) ── */
+.hoja-cerca {
+  position: absolute; z-index: 970; left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right));
+  bottom: calc(var(--abajo) + 32px); height: var(--asomo, 164px); /* revisión D-86: +32 px (antes +16) para no encimarse con la leyenda */ max-height: calc(100% - var(--arriba) - 52px - 24px - var(--abajo));
+  display: flex; flex-direction: column; overflow: hidden; border-radius: 26px; background: var(--tarjeta);
+  box-shadow: 0 14px 40px rgba(18, 38, 45, .22), 0 2px 6px rgba(18, 38, 45, .08);
+  transition: height .32s cubic-bezier(.2, .8, .2, 1);
+}
+.hoja-cerca[data-abierta="true"] { height: 60%; }
+.cerca-manija {
+  flex: none; display: grid; justify-items: center; gap: 4px; width: 100%; min-height: 50px; padding: 7px 16px 6px; border: 0;
+  background: none; color: var(--tinta); text-align: center; cursor: pointer; touch-action: none;
+}
+.cerca-manija:focus-visible { outline: 3px solid var(--primario); outline-offset: -3px; border-radius: 22px; }
+.manija-barra { width: 40px; height: 5px; border-radius: 3px; background: #b8c4c7; }
+.cerca-titulo { display: grid; justify-items: center; gap: 1px; max-width: 100%; min-width: 0; }
+.cerca-titulo b { font-size: 15px; font-weight: 800; letter-spacing: -.01em; }
+.cerca-sub { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11.5px; font-weight: 600; color: var(--suave); }
+.hoja-cerca .cerca-lista { flex: 1; min-height: 0; overflow: hidden; padding: 2px 10px 10px; }
+.hoja-cerca[data-abierta="true"] .cerca-lista { overflow-y: auto; overscroll-behavior: contain; }
+.hoja-cerca .fila-cerca { background: var(--fondo); }
+.cerca-nota { flex: none; margin: 0; padding: 0 16px 10px; font-size: 11px; font-weight: 600; color: var(--suave); text-align: right; }
+.hoja-cerca[data-abierta="false"] .cerca-nota { display: none; }
+/* Revisión final: plegada, la parada ya la dice el encabezado de la hoja («Cerca de ti» + parada); el destino gana ese renglón. */
+.hoja-cerca[data-abierta="false"] .fc-parada { display: none; }
+.cerca-lejos { flex: none; margin: 0; padding: 2px 16px 12px; font-size: 13px; font-weight: 700; color: var(--tinta); text-align: center; }
+/* Con la hoja, el zoom y los botones ya no bajan lo que medía la cápsula de arriba (no está). */
+@media (max-width: 767px) and (min-height: 501px), (max-width: 767px) and (orientation: portrait) {
+  .app.a86-1.cercana-con .leaflet-top.leaflet-right { margin-top: calc(var(--arriba) + 52px); }
+}
+@media (min-width: 768px) and (min-height: 501px) {
+  .hoja-cerca { left: 16px; right: auto; width: 400px; bottom: 32px; }
+  .hoja-cerca[data-abierta="true"] { height: min(60%, 560px); }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .hoja-cerca { left: max(12px, env(safe-area-inset-left)); right: auto; width: min(380px, calc(100% - 140px)); bottom: calc(var(--abajo) + 22px); }
+}
+
+/* ── Opción A2: el tablero de D-79 muestra las filas grandes (todas: se desliza dentro si no caben) ── */
+/* Revisión D-86 (fd-02b, D-80 R-03): con 52vh, a 390 × 844 con una ruta elegida el tablero empujaba el zoom y la columna de botones hasta
+   salirse de la pantalla y el aviso de la ruta («Ver detalle») se escondía. Con 36vh cabe todo; las demás filas se deslizan dentro. */
+.cerca-a2 { padding: 2px 8px 6px; max-height: min(36vh, 440px); overflow-y: auto; overscroll-behavior: contain; }
+
+/* ── Renglón 3: el detalle (tarjeta arriba del segmento Ida / Vuelta, que se queda) ── */
+.det86 {
+  display: grid; gap: 12px; padding: 14px; border-radius: 22px; background: var(--tarjeta);
+  box-shadow: 0 6px 18px rgba(18, 38, 45, .10), 0 1px 3px rgba(18, 38, 45, .06); touch-action: pan-y; -webkit-user-select: none; user-select: none;
+}
+.det86-cab { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 4px 12px; }
+.det86-lado { display: grid; justify-items: center; }
+.det86-lado .puntos-sentido { margin-top: 0; }
+.det86-txt { display: grid; gap: 4px; min-width: 0; padding-top: 2px; }
+.det86-destino { margin: 0; font-size: 21px; font-weight: 800; line-height: 1.15; letter-spacing: -.02em; color: var(--tinta); overflow-wrap: anywhere; }
+.det86-parada { font-size: 13px; font-weight: 600; line-height: 1.3; color: var(--suave); overflow-wrap: anywhere; }
+.det86-pie { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 800; color: var(--tinta); }
+.det86-pie svg { flex: none; color: var(--primario); }
+.det86-ubic {
+  justify-self: start; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px 0 12px; border: 0; border-radius: 22px;
+  background: var(--primario-suave); color: #0a5f59; font-size: 13.5px; font-weight: 800; cursor: pointer;
+}
+.det86-ubic:focus-visible { outline: 3px solid var(--primario); outline-offset: 2px; }
+/* Revisión D-86 (p1-h y p4-g a 320 px): «Activa tu ubicación» se parte en dos renglones en vez de empujar el detalle de lado. */
+.det86-ubic { max-width: 100%; white-space: normal; text-align: left; }
+.proximos86 {
+  /* Revisión D-86: cada tarjeta mide al menos lo que su texto («≈ 23 min» a 36 px se salía de 148 px); si no caben, se desliza. */
+  display: grid; grid-auto-flow: column; grid-template-columns: max-content; grid-auto-columns: max-content; gap: 8px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+}
+.proximos86::-webkit-scrollbar { display: none; }
+.prox86 { min-width: 104px; scroll-snap-align: start; display: grid; align-content: start; justify-items: start; gap: 3px; padding: 10px 12px; border-radius: 18px; background: var(--fondo); color: var(--tinta); }
+.prox86-rotulo { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--suave); }
+.prox86-min { font-size: 22px; font-weight: 800; line-height: 1.05; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.prox86-hora { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.prox86-desde { font-size: 11px; font-weight: 600; color: var(--suave); }
+.chips86 { display: flex; flex-wrap: wrap; gap: 4px; }
+.chips86 .px-chip { font-size: 9.5px; padding: 1px 6px; }
+.prox86-1 { min-width: 148px; padding: 12px 14px; background: var(--primario); color: #fff; box-shadow: 0 8px 18px rgba(13, 122, 114, .28); }
+.prox86-1 .prox86-rotulo, .prox86-1 .prox86-desde, .prox86-1 .prox86-hora { color: #fff; }
+.prox86-1 .prox86-min { font-size: 36px; letter-spacing: -1px; }
+.prox86-1 .px-ejemplo { background: #fff; }
+.prox86-sin { grid-column: 1 / -1; padding: 14px; }
+/* Revisión D-86 (p1-h y p4-g a 320 px): con una sola tarjeta (sin dato o fuera del horario) ocupa el ancho y su texto se parte; con las
+   columnas a la medida del texto se salía de lado. */
+.proximos86:has(.prox86-sin) { grid-template-columns: minmax(0, 1fr); }
+/* Revisión D-86 (p1-h y p4-g): a 320 px la columna de texto junto a la insignia grande medía ~70 px y «Activa tu ubicación» empujaba el
+   detalle de lado. En pantallas de menos de 360 px la insignia y los dos puntos van arriba y el texto abajo, a todo lo ancho. */
+@media (max-width: 359px) {
+  .det86-cab { grid-template-columns: minmax(0, 1fr); }
+  .det86-lado { grid-auto-flow: column; justify-content: start; align-items: center; gap: 8px; }
+}
+.prox86-titular { font-size: 16px; font-weight: 800; color: var(--tinta); }
+
+/* ── Renglón 4: la línea vertical de paradas con hora estimada, tu parada y las rutas que conectan ── */
+.linea86 .parada-fila { min-height: 44px; align-items: center; padding: 4px 8px 4px 6px; }
+.linea86 .pf-txt { flex: 1; min-width: 0; display: grid; justify-items: start; gap: 3px; }
+/* Revisión D-86 (p4-c, lección 14): los tamaños de letra de los nombres se quedan como v0.10 (ajuste 2.3: 13 px inicio y fin, 25 % menos
+   en medio); el renglón 4 no pedía cambiarlos. Antes aquí: 13 px en medio y 14 px en inicio y fin. */
+.linea86 .pf-nombre { font-weight: 600; color: var(--tinta); }
+.linea86 .lp-tu { padding: 1px 8px; border-radius: 999px; background: var(--primario); color: #fff; font-size: 11px; font-weight: 800; line-height: 1.4; }
+.linea86 .lp-con { display: flex; flex-wrap: wrap; gap: 4px; }
+.linea86 .lp-hora { flex: none; margin-left: auto; padding-left: 6px; font-size: 13px; font-weight: 800; color: #0a5f59; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.linea86 li.tu-parada86 > .parada-fila { background: rgba(13, 122, 114, .10); }
+
+/* ── Renglón 5: el camión ESTIMADO del mapa: círculo blanco con el logo y la etiqueta «ESTIMADO» (sin señal ni antigüedad) ── */
+.bus86-mapa .bus86 {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #fff; color: var(--tinta);
+  box-shadow: 0 6px 16px rgba(18, 38, 45, .28), 0 0 0 1.5px rgba(18, 38, 45, .10);
+}
+.bus86-mapa .bus86 .logo86 { width: 26px; height: 26px; }
+.bus86-mapa .bus86-rotulo { top: 38px; }
+.b86-1 .bus86-mapa .bus86 { color: var(--tinta); }
+.b86-2 .bus86-mapa .bus86 { color: var(--c86, var(--tinta)); }
+
+/* Columna de botones redondos a la derecha (≥ 44 px): cerrar, fijar y ubicarme (el círculo «mi ubicación» de v0.10). */
+.acciones86 { display: grid; justify-items: center; gap: 10px; }
+.leaflet-top.leaflet-right .acciones86 { margin: 10px max(12px, env(safe-area-inset-right)) 0 0; }
+.leaflet-right .acciones86 .ubicame { margin: 0; }
+.btn-accion {
+  width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; background: var(--tarjeta); box-shadow: var(--sombra);
+  display: grid; place-items: center; color: var(--tinta); cursor: pointer;
+}
+.btn-accion.ubicame { color: var(--primario); }
+.btn-accion[data-accion="fijar"][aria-pressed="true"] { background: var(--primario); color: #fff; }
+.btn-accion:focus-visible { outline: 3px solid var(--primario); outline-offset: 2px; }
+.app.controles-aparte .acciones86 { visibility: hidden; }
+@media (max-height: 500px) and (orientation: landscape) {
+  .leaflet-bottom.leaflet-right .acciones86 {
+    position: absolute; margin: 0; bottom: calc(var(--abajo) + 30px); right: calc(max(12px, env(safe-area-inset-right)) + 46px + 10px);
+    display: flex; flex-direction: row-reverse; gap: 10px;
+  }
+  .leaflet-bottom.leaflet-right .acciones86 .ubicame { position: static; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hoja-cerca { transition: none; }
+}
