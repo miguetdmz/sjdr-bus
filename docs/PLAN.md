@@ -4,7 +4,29 @@ Estado: v2 · 17 nov 2026
 Referencias: `docs/HANDOFF.md` (contrato de origen) y `docs/DECISIONES.md`
 (manda sobre el HANDOFF).
 
-## Estado actual (4 dic 2026, 1:03 am)
+## Estado actual (4 dic 2026, 3:20 am)
+
+**B4 · D-86 maqueta inspirada en Transit lista para el sí de Miguel · hacia v0.11 · publicada v0.10** (rama `b4/d86-maqueta-transit`,
+local, sin subir; `web/` sin tocar).
+- **Hecho:** `docs/maquetas/d86/ESPEC.md` (6 renglones) y la maqueta (app v0.10 real con cambios desde `docs/maquetas/d86/`, opciones
+  `?a=1|2&b=1|2`). Inspección única: prueba por renglón v0.10 1 de 17 y maqueta 17 de 17 (WebKit, iPhone 13, 10:10); pruebas
+  existentes 313 de 394 (76 por cambio pedido). Entrega: `docs/maquetas/d86/ENTREGA.md` (opciones A y B, preguntas 3 a 8) y lienzo de
+  diseño privado en claude.ai.
+- **Siguiente:** el sí de Miguel (A1/A2, B1/B2 y preguntas 3 a 8, que incluyen qué pruebas se reescriben, lección 20); en otro chat,
+  D-85 antes del primer push y luego la construcción de v0.11 en `web/`; ya publicada, D-87.
+- **En espera:** D-82 R24 (respuestas del chofer); decisiones pendientes de D-80 (v0.9.1).
+- **Hallazgo:** el umbral de contexto 30/40 % deja ~10 % útil a un chat nuevo (abre en ~28 %); Miguel autorizó pasarlo en este chat
+  (1:24 am). Detalle en `docs/maquetas/d86/NOTAS-FASE0.md`.
+
+### Relevo para la siguiente sesión (4 dic 2026, 3:20 am)
+0. Fase 0: `TZ=America/Mexico_City date`, `git status -sb` en `b4/d86-maqueta-transit`, leer D-85, D-86 y
+   `docs/maquetas/d86/ENTREGA.md`; registrar en D-86 las respuestas de Miguel. Si no las hay, preguntar antes de construir.
+1. D-85: `.githooks/pre-push` pasa a la versión rápida (reglas + gitleaks); la puerta completa queda en GitHub Actions.
+2. v0.11: pasar la maqueta a `web/` con las opciones elegidas (los archivos de `docs/maquetas/d86/src/` y `d86.css` son la base),
+   todo de una vez; reescribir con el sí de Miguel las pruebas de la pregunta 8 y sumar `probar.mjs` como prueba de navegador;
+   una sola inspección: la CI del PR más la revisión independiente que solo lee.
+
+## Estado anterior (4 dic 2026, 1:03 am)
 
 **B4 · D-86 maqueta inspirada en Transit · hacia v0.11 · publicada v0.10** (rama `b4/d86-maqueta-transit`, local). v0.10 (D-84) se
 integró a `main` el 3 dic a las 7:10 pm (PR 13, merge 9a927e5) y https://sjdrbus-sjr.vercel.app ya la sirve.
@@ -16,7 +38,7 @@ integró a `main` el 3 dic a las 7:10 pm (PR 13, merge 9a927e5) y https://sjdrbu
 - **Corte (1:06 am):** el chat de arranque hizo la fase 0 y se detuvo por la regla de paro al 40 % de contexto (medido: 43 %). Hallazgos
   en `docs/maquetas/d86/NOTAS-FASE0.md` (hora fija 10:10, no 10:00; qué hay en v0.10 por renglón). La fase 1 no empezó.
 
-### Relevo para la siguiente sesión (4 dic 2026, 1:06 am)
+### Relevo anterior (4 dic 2026, 1:06 am)
 0. Fase 0 corta: `TZ=America/Mexico_City date`, `git status -sb` en `b4/d86-maqueta-transit` (local, sin subir), leer D-86 y
    `docs/maquetas/d86/NOTAS-FASE0.md`, mirar las 6 capturas de `referencias/transit-2026-12-04/`. Si no cuadra, parar.
 1. Fase 1: `docs/maquetas/d86/ESPEC.md` (6 renglones con criterio medible, choques A y B como dos opciones).
