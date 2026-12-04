@@ -13,6 +13,15 @@ integró a `main` el 3 dic a las 7:10 pm (PR 13, merge 9a927e5) y https://sjdrbu
 - **Siguiente (orden de Miguel, 4 dic, 1:00 am):** sí de Miguel a la maqueta; en otro chat, D-85 (inspección única) antes del primer
   push y la construcción de v0.11; ya publicada, D-87 (recorrido 360 de Fable).
 - **En espera:** D-82 R24 (respuestas del chofer); decisiones pendientes de D-80 (v0.9.1).
+- **Corte (1:06 am):** el chat de arranque hizo la fase 0 y se detuvo por la regla de paro al 40 % de contexto (medido: 43 %). Hallazgos
+  en `docs/maquetas/d86/NOTAS-FASE0.md` (hora fija 10:10, no 10:00; qué hay en v0.10 por renglón). La fase 1 no empezó.
+
+### Relevo para la siguiente sesión (4 dic 2026, 1:06 am)
+0. Fase 0 corta: `TZ=America/Mexico_City date`, `git status -sb` en `b4/d86-maqueta-transit` (local, sin subir), leer D-86 y
+   `docs/maquetas/d86/NOTAS-FASE0.md`, mirar las 6 capturas de `referencias/transit-2026-12-04/`. Si no cuadra, parar.
+1. Fase 1: `docs/maquetas/d86/ESPEC.md` (6 renglones con criterio medible, choques A y B como dos opciones).
+2. Fase 2: maqueta por partes con implementadores, capturas a las 10:10, pruebas por renglón, `ENTREGA.md`; commit local, sin push.
+3. Antes de lanzar implementadores, medir el uso semanal (al corte: 86 % de «todos los modelos», se reinicia el sáb 5 dic a las 10:00 am).
 
 ## Estado anterior (3 dic 2026, 5:43 pm)
 
