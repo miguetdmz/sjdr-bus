@@ -44,3 +44,12 @@ tienen valores en el estimador (R1 DATO; R11 y R14 EJEMPLO); las otras 39 rutas 
 ## Herramienta
 `docs/maquetas/d86/mirar.mjs <carpeta compilada> <salida> [HH:MM]`: capturas de referencia para Claude (no para Miguel), fuera de
 git la salida (usar el scratchpad). Va en `docs/maquetas/d86/` porque desde fuera del repositorio no encuentra `@playwright/test`.
+
+## Fase 1 (chat «Maqueta inspirada en Transit», 2.º chat)
+- `docs/maquetas/d86/ESPEC.md` escrita: 6 renglones con criterio medible, opciones A (A1 hoja asomando / A2 tablero de D-79
+  rediseñado) y B (B1 monocromo / B2 color de la ruta) por parámetro `?a=&b=` en la misma compilación.
+- **Hallazgo (medido con get_usage):** este chat abrió en 28 % de contexto (110 212 de 400 000 tokens) antes de trabajar: ~20 % es
+  fijo (herramientas, memoria, sistema) y la lectura de la fase 0 con las 6 capturas suma ~8 %. Al terminar la especificación iba en
+  38 % (150 100). Con el aviso al 30 % y el paro al 40 % (umbrales ESTIMADOS del 17 nov, «se revisan con datos a las dos semanas»), un
+  chat nuevo tiene ~10 % útil: la maqueta no cabe en un solo chat si el orquestador lee o construye él mismo. Pregunta para Miguel.
+- Uso semanal del plan al terminar la fase 1: 87 % de «todos los modelos» (se reinicia el sáb 5 dic a las 10:00 am).
