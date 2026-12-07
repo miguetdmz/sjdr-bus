@@ -1,10 +1,29 @@
-// M-08: pruebas en navegador (Playwright, Apache-2.0) a 390 px de ancho.
-// Prueban la app ya compilada (web/dist), servida en local con «vite preview».
-// Las teselas del mapa se bloquean en las pruebas: no se descargan teselas de
-// OpenStreetMap en cada corrida (HANDOFF §11.6).
+// Plan de Control E2E (Playwright) a 390 × 844 sobre la app compilada (web/dist).
+import { existsSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { defineConfig } from '@playwright/test';
 
 const PUERTO = 4317;
+
+// Si existe un Chromium preinstalado en el entorno (p. ej. VM o CI) y no se indicó otro,
+// úsalo como respaldo cuando el binario exacto de la versión de Playwright no esté descargado.
+function detectarChromium() {
+  if (process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH) return process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH;
+  const base = '/opt/ms-playwright';
+  if (existsSync(base)) {
+    const dirs = readdirSync(base)
+      .filter((d) => d.startsWith('chromium-'))
+      .sort()
+      .reverse();
+    for (const d of dirs) {
+      const bin = join(base, d, 'chrome-linux64', 'chrome');
+      if (existsSync(bin)) return bin;
+    }
+  }
+  return undefined;
+}
+
+const executablePath = detectarChromium();
 
 export default defineConfig({
   testDir: 'pruebas-navegador',
@@ -15,6 +34,7 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${PUERTO}/`,
     browserName: 'chromium',
+    ...(executablePath ? { launchOptions: { executablePath } } : {}),
     viewport: { width: 390, height: 844 },
     deviceScaleFactor: 1,
     hasTouch: true,
@@ -22,9 +42,6 @@ export default defineConfig({
     locale: 'es-MX',
     trace: 'off',
     serviceWorkers: 'block',
-    // D-55: las pruebas de antes revisan la pantalla con la bienvenida ya cerrada
-    // (como la ve quien ya la leyó). pruebas-navegador/d55.spec.mjs la revisa
-    // desde cero, sin nada guardado.
     storageState: {
       cookies: [],
       origins: [{ origin: `http://localhost:${PUERTO}`, localStorage: [{ name: 'sjdrbus.bienvenida', value: '1' }] }],

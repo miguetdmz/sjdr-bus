@@ -2,12 +2,11 @@ name: Puerta de calidad
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'v0.11/**']
   pull_request:
 
 permissions:
   contents: read
-  # gitleaks-action lee la lista de commits del PR (solo lectura).
   pull-requests: read
 
 jobs:
@@ -19,29 +18,25 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@v5
         with:
-          node-version: 24
+          node-version: 22
       - name: Dependencias (solo open source)
         run: npm ci
-      - name: Reglas del proyecto
-        run: npm run reglas
-      - name: Licencias (solo open source)
-        run: node scripts/licencias.mjs
-      # El validador GTFS de MobilityData necesita Java (gratuito).
+      - name: Reglas y licencias
+        run: npm run reglas && npm run licencias
+      - name: Pruebas unitarias (Plan de Control)
+        run: npm test
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 21
-      - name: Pruebas (incluye el validador GTFS)
-        run: npm test
-      - name: Compilación de la app (web/)
-        run: npm run build
-      - name: Revisión de la compilación (manifiesto, íconos y service worker)
-        run: node scripts/revisar-compilacion.mjs
-      # M-08: navegador de prueba (Chromium de Playwright, gratuito). D-84 (v0.10): también WebKit, para la prueba de usuario en iPhone.
-      - name: Navegador de prueba
-        run: npx playwright install --with-deps chromium webkit
-      - name: Pruebas en navegador a 390 px
-        run: bash scripts/navegador.sh
+      - name: Validación oficial GTFS (MobilityData)
+        run: npm run test:gtfs
+      - name: Compilación de la app y revisión PWA
+        run: npm run build && node scripts/revisar-compilacion.mjs
+      - name: Instalar Chromium de Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Recorridos E2E en móvil (390 px)
+        run: npm run navegador
       - name: Gitleaks (secretos)
         uses: gitleaks/gitleaks-action@v2
         env:

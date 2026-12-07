@@ -6,7 +6,7 @@
   "license": "MIT",
   "type": "module",
   "engines": {
-    "node": ">=24"
+    "node": ">=22"
   },
   "scripts": {
     "dev": "node scripts/datos-app.mjs && vite",
@@ -14,15 +14,15 @@
     "empaquetar": "node scripts/empaquetar-gtfs.mjs",
     "licencias": "node scripts/licencias.mjs",
     "reglas": "node scripts/reglas.mjs",
-    "test": "node scripts/datos-app.mjs && node --test \"scripts/pruebas/*.test.mjs\"",
+    "test": "node --test \"scripts/pruebas/*.test.mjs\"",
+    "test:gtfs": "node --test \"scripts/pruebas/*.gtfs.mjs\"",
     "verificar": "bash scripts/verificar.sh",
     "datos-app": "node scripts/datos-app.mjs",
     "investigacion": "node scripts/investigacion.mjs",
     "calles-oficiales": "node scripts/calles-oficiales.mjs",
     "extremos": "node scripts/extremos.mjs",
     "cruces": "node scripts/cruces.mjs",
-    "navegador": "bash scripts/navegador.sh",
-    "capturas": "CAPTURAS=1 bash scripts/navegador.sh"
+    "navegador": "bash scripts/navegador.sh"
   },
   "dependencies": {
     "leaflet": "^1.9.4"
