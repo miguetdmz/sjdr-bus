@@ -315,8 +315,12 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
     // D-80 H-06: si después de tu parada hay paradas SIN PUNTO no se sabe si te acerca: no se afirma que «no te acerca».
     const incierta = !o.directa && o.finalSinPunto === true;
     const reco = o.directa && plan.recomendada === o;
-    const texto = o.directa ? `Te deja a ${mTxt(o.caminaD as number)}` : incierta ? 'Pasa aquí; su final aún no está en el mapa' : 'Pasa aquí, pero no te acerca a tu destino';
-    const largo = o.directa ? `Te deja a ${mTxt(o.caminaD as number)} de tu destino` : texto;
+    const texto = o.directa ? `Te deja a ${mTxt(o.caminaD as number)}` : incierta ? 'Final sin punto en mapa' : 'No te acerca al destino';
+    const largo = o.directa
+      ? `Te deja a ${mTxt(o.caminaD as number)} de tu destino`
+      : incierta
+        ? 'Pasa aquí; su final aún no está en el mapa'
+        : 'Pasa aquí, pero no te acerca a tu destino';
     const b = tarjetaPartida({
       route_id: o.ruta.route_id,
       insignia: o.ruta.insignia,

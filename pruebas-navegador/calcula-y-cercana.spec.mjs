@@ -22,23 +22,27 @@ test('recorrido B1: planear viaje Granjas Banthí → Centro en «Calcula tu rut
   await page.locator('#calc-destino').fill('Centro');
   await page.locator('#calcula-contenedor .calc-lugares button').first().click();
 
-  // Verificar que todas las tarjetas directas miden igual y la recomendada solo muestra ★ dentro del recuadro.
+  // Verificar que todas las tarjetas (.calc-ruta directas e inciertas) miden igual y la recomendada solo muestra ★ adentro.
   const primeraDirecta = page.locator('[data-r="r-directas"] button').first();
   await expect(primeraDirecta).toBeVisible();
   const metricasTarjetas = await page.evaluate(() => {
-    const tarjetas = [...document.querySelectorAll('[data-r="r-directas"] .calc-ruta')];
+    const tarjetas = [...document.querySelectorAll('#calcula-contenedor .calc-ruta')];
     const rects = tarjetas.map((t) => t.getBoundingClientRect());
     const estrella = document.querySelector('[data-r="r-directas"] .calc-recom');
+    const re = estrella?.getBoundingClientRect();
+    const rp = estrella?.parentElement?.getBoundingClientRect();
     return {
       total: tarjetas.length,
       maxDiffAlto: rects.length > 1 ? Math.max(...rects.map((r) => Math.abs(r.height - rects[0].height))) : 0,
       maxDiffAncho: rects.length > 1 ? Math.max(...rects.map((r) => Math.abs(r.width - rects[0].width))) : 0,
       textoEstrella: estrella?.textContent?.trim() ?? null,
+      estrellaDentro: !!(re && rp && re.top >= rp.top + 5 && re.right <= rp.right - 5),
     };
   });
   expect(metricasTarjetas.maxDiffAlto).toBeLessThanOrEqual(1);
   expect(metricasTarjetas.maxDiffAncho).toBeLessThanOrEqual(1);
   expect(metricasTarjetas.textoEstrella).toBe('★');
+  expect(metricasTarjetas.estrellaDentro).toBe(true);
   await primeraDirecta.click();
 
   await expect(page.locator('[data-r="ruta-recomendada"]')).toBeVisible();

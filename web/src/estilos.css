@@ -1219,37 +1219,41 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ── Renglón 9: las rutas de Calcula con la MISMA tarjeta de Rutas (tarjeta partida de D-55), en grupos de 3; abajo, «te deja a N m»
    y la marca de recomendada. Las reglas de abajo solo deshacen lo que el estilo viejo de .calc-ruta y de «.calc button» le ponían. ── */
-.calc .calc-rejilla { gap: 6px; grid-auto-rows: 1fr; }
+.calc .calc-rejilla { gap: 6px; grid-auto-rows: 86px; }
 .calc .tarjeta-ruta.calc-ruta {
   position: relative;
-  display: grid; grid-template-columns: 36px minmax(0, 1fr); grid-template-rows: 54px auto; align-items: center; justify-items: stretch;
-  gap: 0 3px; width: auto; height: 100%; min-height: 0; padding: 4px 4px 6px;
+  display: grid; grid-template-columns: 36px minmax(0, 1fr); grid-template-rows: 52px 24px; align-items: center; justify-items: stretch;
+  gap: 0 3px; width: auto; height: 86px; min-height: 86px; padding: 4px 5px 5px;
   background: var(--c); color: var(--ct); text-align: left; box-shadow: 0 1px 4px rgba(18, 38, 45, 0.14);
 }
 .calc .tarjeta-ruta.calc-ruta.sel { background: var(--c); box-shadow: 0 0 0 1px #fff, 0 0 0 2.5px var(--tinta); }
 .calc .tarjeta-ruta .insignia { font-weight: 800; }
 .calc .tarjeta-ruta.calc-ruta .tarjeta-nombre { align-self: stretch; }
-.calc .tarjeta-ruta.calc-ruta:has(.calc-recom) .tarjeta-nombre { padding-right: 18px; }
+.calc .tarjeta-ruta.calc-ruta:has(.calc-recom) .tarjeta-nombre { padding-right: 16px; }
 .calc-tr-pie {
-  grid-column: 1 / -1; display: grid; justify-items: start; gap: 2px; margin-top: 2px; padding: 3px 2px 0;
-  border-top: 1px solid rgba(255, 255, 255, .45); font-size: 10px; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere;
+  grid-column: 1 / -1; display: grid; align-content: center; justify-items: start; gap: 0; margin-top: 1px; padding: 2px 2px 0;
+  border-top: 1px solid rgba(255, 255, 255, .45); font-size: 9.5px; font-weight: 700; line-height: 1.12; overflow-wrap: anywhere;
 }
-/* Estrellita discreta dentro del mismo recuadro para marcar la recomendada sin agrandar ni desalinear la tarjeta. */
+.calc-tr-pie.incierta, .calc-tr-pie.nope {
+  font-size: 8.5px;
+  line-height: 1.1;
+}
+/* Estrellita compacta (~30 % menor y metida dentro de la curva del borde para no cortarse jamás). */
 .calc-recom {
   position: absolute;
-  top: 4px;
-  right: 4px;
-  width: 14px;
-  height: 14px;
+  top: 7px;
+  right: 7px;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.96);
   color: var(--ci);
   display: grid;
   place-items: center;
-  font-size: 9px;
+  font-size: 7px;
   line-height: 1;
   pointer-events: none;
-  box-shadow: 0 1px 2px rgba(18, 38, 45, 0.16);
+  box-shadow: 0 1px 2px rgba(18, 38, 45, 0.18);
 }
 
 /* ── Renglón 8: «Tu parada» ya no se despliega (las rutas se ven sin tocarla): es una tarjeta, no un botón. ── */
