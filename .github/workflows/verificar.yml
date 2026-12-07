@@ -21,8 +21,8 @@ jobs:
           node-version: 22
       - name: Dependencias (solo open source)
         run: npm ci
-      - name: Reglas y licencias
-        run: npm run reglas && npm run licencias
+      - name: Reglas, licencias y linter (Biome)
+        run: npm run reglas && npm run licencias && npm run lint
       - name: Pruebas unitarias (Plan de Control)
         run: npm test
       - uses: actions/setup-java@v4

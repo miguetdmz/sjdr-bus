@@ -16,12 +16,7 @@ import { posicionesBuses, type Sentido } from './estimador';
 import { ICONO_BUS_PROXIMO } from './proximo';
 import type { ParadaTrazo } from './trazos';
 
-const rad = Math.PI / 180;
-function metros(a: [number, number], b: [number, number]): number {
-  const dLa = (b[0] - a[0]) * rad, dLo = (b[1] - a[1]) * rad;
-  const h = Math.sin(dLa / 2) ** 2 + Math.cos(a[0] * rad) * Math.cos(b[0] * rad) * Math.sin(dLo / 2) ** 2;
-  return 12742000 * Math.asin(Math.sqrt(h));
-}
+import { distanciaTuplas as metros } from './geo';
 
 interface Ancla {
   tf: number;

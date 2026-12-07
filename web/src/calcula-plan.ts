@@ -71,14 +71,9 @@ export interface Plan {
   caminaD?: number;
 }
 
-const rad = Math.PI / 180;
-export function distancia(a: { lat: number; lon: number }, b: { lat: number; lon: number }): number {
-  const dLat = (b.lat - a.lat) * rad;
-  const dLon = (b.lon - a.lon) * rad;
-  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLon / 2) ** 2;
-  return 2 * 6371000 * Math.asin(Math.sqrt(h));
-}
-export const norm = (t: string): string => String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+import { distanciaMetros } from './geo.ts';
+export const distancia = distanciaMetros;
+export const norm = (t: string): string => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 
 const CLAVES: Clave[] = ['IDA', 'REGRESO'];
 const conPunto = (p: ParadaTrazo): p is ParadaConPunto => p.lat != null && p.lon != null;

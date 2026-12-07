@@ -14,6 +14,8 @@
     "empaquetar": "node scripts/empaquetar-gtfs.mjs",
     "licencias": "node scripts/licencias.mjs",
     "reglas": "node scripts/reglas.mjs",
+    "lint": "biome lint web/src pruebas-navegador scripts/pruebas",
+    "format": "biome format --write web/src pruebas-navegador scripts/pruebas",
     "test": "node --test \"scripts/pruebas/*.test.mjs\"",
     "test:gtfs": "node --test \"scripts/pruebas/*.gtfs.mjs\"",
     "verificar": "bash scripts/verificar.sh",
@@ -30,6 +32,7 @@
     "leaflet": "^1.9.4"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.10",
     "@playwright/test": "1.63.0",
     "@types/leaflet": "^1.9.22",
     "typescript": "^5.9.3",

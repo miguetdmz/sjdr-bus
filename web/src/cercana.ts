@@ -18,24 +18,16 @@ import L from 'leaflet';
 import type { Config } from './config';
 import { esFueraDeHorario, esLlegando, estimar, horarioDeMotivo, TEXTO_LLEGANDO, textoMinutos, type Estimado } from './estimador';
 import { RADIO_SALIDA_M } from './calcula-plan';
+import { el } from './dom';
+import { distanciaMetros, type Punto } from './geo';
 import type { DatosTrazos } from './trazos';
 
 const M_POR_MIN = 80; // caminando, ESTIMADO
 const PERIODO_MS = 15000; // se recalcula cada 15 s
 const EASE = 'cubic-bezier(.2,.8,.2,1)'; // ease-out sin rebote (ningún valor de y pasa de 1)
-const rad = Math.PI / 180;
 
-export interface Punto {
-  lat: number;
-  lon: number;
-}
-
-export function metros(a: Punto, b: Punto): number {
-  const dLa = (b.lat - a.lat) * rad;
-  const dLo = (b.lon - a.lon) * rad;
-  const h = Math.sin(dLa / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLo / 2) ** 2;
-  return 12742000 * Math.asin(Math.sqrt(h));
-}
+export type { Punto };
+export const metros = distanciaMetros;
 export const textoMetros = (m: number): string => (m < 1000 ? `${Math.max(10, Math.round(m / 10) * 10)} m` : `${(m / 1000).toFixed(1).replace('.', ',')} km`);
 export const minAPie = (m: number): number => Math.max(1, Math.round(m / M_POR_MIN));
 
@@ -43,13 +35,6 @@ const SVG_PARADA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 const SVG_PIE = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.5" r="1.8"/><path d="M12 8.5 9 12l3 3-1 6M12 8.5l3 3 3 1M9 12l-3 2"/></svg>';
 const SVG_CHEV = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 const SVG_UBIC = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>';
-
-function el<K extends keyof HTMLElementTagNameMap>(tag: K, clase?: string, texto?: string): HTMLElementTagNameMap[K] {
-  const e = document.createElement(tag);
-  if (clase) e.className = clase;
-  if (texto != null) e.textContent = texto;
-  return e;
-}
 
 interface Entrada {
   numero: string;

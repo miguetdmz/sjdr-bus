@@ -13,6 +13,7 @@ columna, con el nombre exacto del paquete).
 | typescript | 5.9.3 | Apache-2.0 | Revisión de tipos del código de la app (solo desarrollo) |
 | @types/leaflet | 1.9.22 | MIT | Tipos de Leaflet para TypeScript (solo desarrollo) |
 | @playwright/test | 1.63.0 | Apache-2.0 | Pruebas en navegador a 390 px (M-08) y conversión de los íconos a PNG (M-07). Solo desarrollo. Trae `playwright` y `playwright-core` (Apache-2.0) |
+| @biomejs/biome | 2.6.10 | MIT OR Apache-2.0 | Linter y formateador de código TypeScript/JS/CSS (solo desarrollo) |
 
 Herramientas que no son dependencias de `package.json` (se descargan o instalan
 aparte; no se suben al repositorio):

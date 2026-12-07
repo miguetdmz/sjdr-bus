@@ -7,6 +7,8 @@
 import L from 'leaflet';
 import type { Config, Valor } from './config';
 import { sentidoDe, type DatosTrazos, type NombreSentidoDatos, type ParadaTrazo, type SentidoTrazo } from './trazos';
+import { el } from './dom';
+import { distanciaMetros } from './geo';
 import { ICONO_BUS_CHICO, ICONO_PARADAS_DETALLE, ICONO_RELOJ } from './iconos';
 
 // D-84 renglón 14: el aviso de datos de las paradas (antes, suelto al fondo del detalle). Lo usan el detalle (tras ESTIMADO) y
@@ -27,12 +29,6 @@ export interface Dibujo {
   origen: string | null;
 }
 
-function el<K extends keyof HTMLElementTagNameMap>(tag: K, clase?: string, texto?: string): HTMLElementTagNameMap[K] {
-  const e = document.createElement(tag);
-  if (clase) e.className = clase;
-  if (texto != null) e.textContent = texto;
-  return e;
-}
 function icono(svg: string): HTMLElement {
   const s = el('span', 'icono');
   s.innerHTML = svg;
@@ -99,12 +95,7 @@ const capaDe = (p: ParadaTrazo, n: number, base: number): number => (p.orden ===
 
 // D-84 renglón 1: el viaje de Calcula. Se dibuja el sentido que se toma con sus paradas; el tramo que recorres (de tu parada a la
 // bajada) resaltado y el resto del sentido tenue (para ver qué otras paradas quedan cerca del destino). Siempre PUNTEADO (regla 8).
-const rad = Math.PI / 180;
-const metros = (a: [number, number], b: { lat: number; lon: number }): number => {
-  const x = (b.lon - a[1]) * rad * Math.cos(((a[0] + b.lat) / 2) * rad);
-  const y = (b.lat - a[0]) * rad;
-  return Math.sqrt(x * x + y * y) * 6371000;
-};
+const metros = (a: [number, number], b: { lat: number; lon: number }): number => distanciaMetros({ lat: a[0], lon: a[1] }, b);
 // Índice del trazo más cercano a cada parada, en orden y sin regresar (la ruta puede pasar dos veces cerca del mismo punto):
 // se cobra un poco por avanzar (5 cm por metro de trazo) para que gane el paso que toca y no uno de más adelante.
 function indicesEnTrazo(trazo: [number, number][], paradas: { orden: number; lat: number; lon: number }[]): Map<number, number> {

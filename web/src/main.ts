@@ -1,172 +1,106 @@
-// SJDR Bus (D-28).
-// M-01: mapa real de OpenStreetMap con Leaflet (HANDOFF §11.1). La atribución de
-//       OpenStreetMap queda visible en todo momento (en el pie, D-53).
-// M-04: detalle de la ruta elegida, del sentido elegido. Sin trazo en el mapa.
-// M-05: paradas de OpenStreetMap, no ligadas a ninguna ruta.
-// M-07: instalable (manifiesto e íconos en web/public) y service worker que
-//       guarda la app y sus datos, no las teselas del mapa.
-// D-48 a D-52: mapa completo, menú lateral izquierdo, tarjetas de rutas (D-50),
-//       zonas probables de inicio y fin (ESTIMADO), detalle visual sin fuentes.
-// D-53 (maqueta aprobada por Miguel, 20 nov 2026, docs/maquetas/d53/):
-//   (a) sin desplegable: la ruta se elige en las tarjetas; el sentido vive en el
-//       detalle, dentro del menú; pestañas arriba; menú cerrado = mapa completo;
-//   (b) botón redondo de paradas; cada parada es un círculo levantado con el
-//       camión y una guía de puntitos; ocultas hasta presionarlo;
-//   (c) tarjetas más chicas, sin «Ruta 001», 20 colores;
-//   (d) un solo pie legal, chico, verde y sin fondo; avisos discretos;
-//   (e) «¿A dónde quieres ir?»: catálogo guardado, rutas que empiezan o terminan
-//       a ≤ 1 km y parada de OSM más cercana con el GPS del teléfono. Nunca se
-//       consulta Nominatim ni OSRM (regla 7) y la ubicación no sale del teléfono.
+// SJDR Bus · Orquestador principal de la aplicación.
+// Conecta el mapa base, navegación, rutas, ficha de estimados, autobuses, parada cercana y planeador.
 import 'leaflet/dist/leaflet.css';
 import './estilos.css';
-import './acomodo'; // D-83: acomodar el número de la ficha si no cabe
 import L from 'leaflet';
-import { cargarDatos, type Ruta } from './datos';
-import type { NombreSentido } from './detalle';
-import { cargarEstimador, type Config } from './config';
-import { cargarTrazos, type DatosTrazos, type NombreSentidoDatos } from './trazos';
-import { montarRutas } from './rutas-mapa';
-import { montarFicha } from './ficha-est';
 import { montarAutobus } from './autobus';
-import { insumos, posicionesBuses } from './estimador';
-import { ahoraSJR } from './hora';
-import {
-  ICONO_CALCULA,
-  ICONO_CERRAR,
-  ICONO_LUPA,
-  ICONO_MENU,
-  ICONO_RUTAS,
-  ICONO_MI_UBICACION,
-  ICONO_QUITAR,
-  PARADA_CIRCULO,
-  camioncito,
-  iconoBus,
-} from './iconos';
-import {
-  AVISO_COLORES,
-  CLAVE_BIENVENIDA,
-  CLAVE_RECIENTES,
-  agregarReciente,
-  colorTarjeta,
-  insignia,
-  leerRecientes,
-  type ColorTarjeta,
-} from './tarjetas';
-import { ponerColor, tarjetaPartida, vigiaLetra } from './tarjeta-ruta';
-import './d84.css'; // D-84: después de estilos.css, para que sus reglas ganen con la misma especificidad
-import { zonasRuta } from './zonas';
-import { cargarParadas, fichaParada, type Parada } from './paradas';
-import { catalogo, cargarLugares, type Punto } from './destino';
 import { montarCalcula, type Calcula } from './calcula';
 import { montarCercana, type Cercana } from './cercana';
+import { cargarEstimador, type Config } from './config';
+import { cargarDatos, cargarLugares, catalogoZonas, type NombreSentido, type Ruta } from './datos';
+import { el } from './dom';
+import { insumos, posicionesBuses } from './estimador';
+import { montarFicha } from './ficha-est';
+import type { Punto } from './geo';
+import { ahoraSJR } from './hora';
+import { ICONO_LUPA, ICONO_QUITAR, camioncito, iconoBus } from './iconos';
+import { crearMapaBase, escritorio, leerUbicacion } from './mapa-base';
+import { montarPanelNav, nombreAccesible } from './panel-nav';
+import { cargarParadas, type Parada } from './paradas';
+import { montarRutas } from './rutas-mapa';
+import { ponerColor } from './tarjeta-ruta';
+import { colorTarjeta, insignia, type ColorTarjeta } from './tarjetas';
+import { cargarTrazos, type DatosTrazos, type NombreSentidoDatos } from './trazos';
+import { zonasRuta } from './zonas';
 
-// D-53: la vista inicial es la de la maqueta aprobada (la ciudad completa). Plaza
-// Independencia (HANDOFF §11.3, coordenada verificada: 20.38883, -99.99639)
-// queda a la vista, al oeste del centro de la pantalla.
-const VISTA_CIUDAD: L.LatLngTuple = [20.389, -99.975];
-// D-59, 2: computadora = ancho de 768 px o más Y alto de más de 500 px (igual que
-// estilos.css): el teléfono acostado se queda con la vista de teléfono.
-// D-80 H-05: «acostado» = 500 px de alto o menos Y más ancho que alto (orientación horizontal). Un teléfono parado con poco alto
-// visible (zoom de página, iPhone SE) NO está acostado: usa la vista de teléfono parado.
-const ACOSTADO = '(max-height: 500px) and (orientation: landscape)';
-const escritorio = () => window.matchMedia('(min-width: 768px) and (min-height: 501px)').matches;
-
-// D-59, 1: Safari de iPhone ignora user-scalable=no; se frena el pellizco de la
-// página. El mapa no lo pierde: Leaflet usa eventos de toque, no estos.
-for (const ev of ['gesturestart', 'gesturechange']) document.addEventListener(ev, (e) => e.preventDefault(), { passive: false });
-
-const mapa = L.map('mapa', { zoomControl: false, attributionControl: false }).setView(VISTA_CIUDAD, escritorio() ? 14 : 13);
-// D-58, 1: zoom «+ / −» en píldora, abajo a la derecha (teléfono y computadora).
-// D-61 y D-62: parado y en computadora sube arriba a la derecha (ver «Círculo mi ubicación»).
-const controlZoom = L.control.zoom({ position: 'bottomright', zoomInTitle: 'Acercar', zoomOutTitle: 'Alejar' }).addTo(mapa);
-
-// Teselas estándar de OpenStreetMap: solo las del área visible, con la caché
-// normal del navegador (HANDOFF §11.6). La atribución va en el pie (#pie),
-// siempre visible: «© colaboradores de OpenStreetMap» con su enlace
-// https://www.openstreetmap.org/copyright (regla 6).
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(mapa);
-
-// D-77 v0.9: con el mapa lejos las paradas de la ruta van sin número. D-84 respuesta 9 de Miguel (3 dic 2026): el número sale desde
-// zoom 16 (a zoom 15 las cabezas de dos paradas a ~100 m se tocan). Inicio, fin, la elegida, tu parada y la bajada lo conservan
-// alejado (respuesta 7, d84.css).
-const ZOOM_NUMEROS = 16;
-const claseZoom = () => document.querySelector<HTMLElement>('#mapa')!.classList.toggle('zoom-lejos', mapa.getZoom() < ZOOM_NUMEROS);
-mapa.on('zoomend', claseZoom);
-claseZoom();
-
+// --- Referencias de elementos raíz -------------------------------------------
 const app = document.querySelector<HTMLElement>('.app')!;
 const barra = document.querySelector<HTMLElement>('#barra')!;
 const hoja = document.querySelector<HTMLElement>('#hoja')!;
 const chip = document.querySelector<HTMLElement>('#chip-ruta')!;
-// D-58: el zoom va arriba del chip; si el nombre de la ruta ocupa más renglones el
-// chip crece y el zoom sube con él (estilos.css usa --chip-alto, mínimo 60 px).
-new ResizeObserver(() => {
-  document.documentElement.style.setProperty('--chip-alto', `${Math.max(chip.hidden ? 0 : chip.offsetHeight, 60)}px`);
-}).observe(chip);
+const fichaEl = document.querySelector<HTMLElement>('#ficha-est')!;
+const avisoUbicacion = document.querySelector<HTMLElement>('#aviso-ubicacion')!;
+const avisoParadas = document.querySelector<HTMLElement>('#aviso-paradas')!;
+const botonParadas = document.querySelector<HTMLButtonElement>('#boton-paradas')!;
+const botonDestino = document.querySelector<HTMLButtonElement>('#boton-destino')!;
+const selectorVisual = document.querySelector<HTMLElement>('#selector-visual')!;
+const rutaElegida = document.querySelector<HTMLElement>('#ruta-elegida')!;
+const encabezado = document.querySelector<HTMLElement>('#encabezado-ruta')!;
+const datosDetalle = document.querySelector<HTMLElement>('#detalle-datos')!;
+const segmento = document.querySelector<HTMLElement>('#segmento')!;
+const subIda = document.querySelector<HTMLElement>('#sub-ida')!;
+const subVuelta = document.querySelector<HTMLElement>('#sub-vuelta')!;
+const cabFija = document.querySelector<HTMLElement>('#cab-ruta')!;
+const filaTituloRuta = cabFija.querySelector<HTMLElement>('.fila-titulo')!;
+const cuerpoHoja = hoja.querySelector<HTMLElement>('.hoja-cuerpo')!;
+const quitarRutaBtn = document.querySelector<HTMLButtonElement>('#quitar-ruta')!;
 
-// La ficha de una parada o zona nunca queda debajo de la barra, del menú abierto
-// o del aviso de la ruta: el mapa se mueve lo necesario. Se mide contra la caja
-// del mapa (en computadora empieza debajo de la barra y se recorre con el menú).
-// D-79 (v0.9 parte 7): «Tu parada más cercana»; se monta con el círculo «mi ubicación» (más abajo).
-let cercana: Cercana | null = null;
+quitarRutaBtn.innerHTML = ICONO_QUITAR.replace('width="16" height="16"', 'width="20" height="20"');
+botonDestino.innerHTML = `${ICONO_LUPA}<span>¿A dónde quieres ir?</span>`;
 
-function margenesFicha(): { arriba: L.Point; abajo: L.Point } {
-  const m = document.querySelector<HTMLElement>('#mapa')!.getBoundingClientRect();
-  const b = barra.getBoundingClientRect();
-  let arriba = b.bottom > m.top ? b.bottom - m.top : 0;
-  // D-79: la ruta no queda bajo la cápsula o el tablero de «tu parada más cercana» (teléfono parado y computadora).
-  const oc = cercana?.ocupa();
-  if (oc && !window.matchMedia(ACOSTADO).matches) arriba = Math.max(arriba, oc.abajo + 8);
-  const izquierda = panelAbierto() ? Math.max(0, hoja.getBoundingClientRect().right - m.left) : 0;
-  // Con la ficha de una parada abierta, lo de abajo es la ficha (D-77 v0.9); si no, el aviso de la ruta.
-  const abajo = !fichaEl.hidden ? m.bottom - fichaEl.getBoundingClientRect().top : chip.hidden ? 40 : m.bottom - chip.getBoundingClientRect().top;
-  return { arriba: L.point(izquierda + 16, arriba + 16), abajo: L.point(16, abajo + 16) };
-}
-
-function fichaConMargenes(ancho: number): L.Popup {
-  const ficha = L.popup({ maxWidth: ancho });
-  Object.defineProperty(ficha.options, 'autoPanPaddingTopLeft', { get: () => margenesFicha().arriba });
-  Object.defineProperty(ficha.options, 'autoPanPaddingBottomRight', { get: () => margenesFicha().abajo });
-  return ficha;
-}
-
-function cajaFicha(titulo: string, lineas: string[], marcada: (i: number, linea: string) => boolean, clase = ''): HTMLElement {
-  const caja = document.createElement('div');
-  caja.className = `ficha-parada ${clase}`.trim();
-  const b = document.createElement('b');
-  b.textContent = titulo;
-  caja.append(b);
-  lineas.forEach((linea, i) => {
-    const renglon = document.createElement('span');
-    renglon.textContent = linea;
-    if (marcada(i, linea)) renglon.className = 'marca-verificar';
-    caja.append(renglon);
-  });
-  return caja;
-}
-
-// --- Estado de la app ---------------------------------------------------------
-
-interface Estado {
-  ruta: Ruta | null;
-  sentido: NombreSentido;
-  yo: Punto | null;
-}
-
-const estado: Estado = { ruta: null, sentido: 'ida', yo: null };
+// --- Estado compartido -------------------------------------------------------
+const estado: { ruta: Ruta | null; sentido: NombreSentido; yo: Punto | null } = { ruta: null, sentido: 'ida', yo: null };
 let rutas: Ruta[] = [];
 let rutasPorId = new Map<string, Ruta>();
 const colores = new Map<string, ColorTarjeta>();
-
-// D-77 v0.9: trazos por ruta y sentido (ya construidos, sin OSRM en vivo) y configuración del estimador.
 let trazos: DatosTrazos | null = null;
 const config: Config = {};
+let paradas: Parada[] = [];
+let viajeCalcula: { route_id: string; sentido: 'IDA' | 'REGRESO'; insignia: string; nombre: string } | null = null;
+let cercana: Cercana | null = null;
+let calcula: Calcula | null = null;
+
 const claveSentido = (): NombreSentidoDatos => (estado.sentido === 'ida' ? 'IDA' : 'REGRESO');
-const rutasUI = montarRutas({ mapa, config, trazos: () => trazos, alParada: (orden) => abrirParada(orden) });
-// D-77 v0.9 parte 2: la ficha de la parada con el «próximo camión» (reloj real; nada en vivo, todo ESTIMADO).
-const fichaEl = document.querySelector<HTMLElement>('#ficha-est')!;
 const entradaFicha = (r: Ruta) => ({ route_id: r.route_id, insignia: insignia(r), nombre: r.nombre });
-// D-77 v0.9 parte 3: el autobús ESTIMADO sobre el trazo (nunca EN VIVO: sale de la configuración, no de un GPS).
+
+// --- Módulos base: navegación y mapa -----------------------------------------
+const nav = montarPanelNav({
+  app,
+  hoja,
+  alCambiarPanel: (abierto) => {
+    window.setTimeout(() => mapaBase.mapa.invalidateSize(), 320);
+    chip.hidden = !chipVisible();
+    if (abierto && escritorio() && estado.ruta) mapaBase.reencuadrar();
+    window.requestAnimationFrame(mapaBase.acomodarEncimados);
+  },
+  hayFichaAbierta: () => estUI.abierta(),
+  cerrarFicha: () => estUI.cerrar(),
+  alElegirRuta: (id) => elegirRuta(id),
+  alAbrirDestino: () => abrirDestino(),
+});
+
+const quitarPanelEnTelefono = (): void => {
+  if (nav.panelAbierto() && !escritorio()) nav.ponerPanel(false, false);
+};
+
+const mapaBase = crearMapaBase({
+  app,
+  barra,
+  hoja,
+  chip,
+  fichaEl,
+  avisoUbicacion,
+  panelAbierto: nav.panelAbierto,
+  cerrarPanelEnTelefono: quitarPanelEnTelefono,
+  ocupacionCercana: () => cercana?.ocupa() ?? null,
+  alUbicar: (yo) => ponerYo(yo),
+});
+const { mapa } = mapaBase;
+
+// --- Rutas, ficha de parada y autobús estimado -------------------------------
+const rutasUI = montarRutas({ mapa, config, trazos: () => trazos, alParada: (orden) => abrirParada(orden) });
+const rutaConTrazo = (): boolean => !!estado.ruta && rutasUI.sentido(estado.ruta.route_id, claveSentido())?.estado === 'con trazo';
+
 const bus = montarAutobus({
   mapa,
   config,
@@ -178,11 +112,11 @@ const bus = montarAutobus({
     quitarPanelEnTelefono();
     chip.hidden = true;
     estUI.abrirBus(entradaFicha(ruta), claveSentido(), d, info);
-    // D-80 H-12: acostado, la ficha del camión queda al lado del camión que se tocó, no encima de él.
     const punto = L.latLng(info.ll[0], info.ll[1]);
-    window.requestAnimationFrame(() => asegurarVisible(punto, true));
+    window.requestAnimationFrame(() => mapaBase.asegurarVisible(punto));
   },
 });
+
 const estUI = montarFicha({
   cont: fichaEl,
   config,
@@ -190,11 +124,9 @@ const estUI = montarFicha({
   colorRuta: (id) => colores.get(id),
   alCerrar: () => {
     rutasUI.resaltar(null);
-    chip.hidden = !(estado.ruta || viajeCalcula) || panelAbierto();
+    chip.hidden = !chipVisible();
+    window.requestAnimationFrame(mapaBase.acomodarEncimados);
   },
-  // D-84 renglón 7: en teléfono la ficha tapa la barra «R24 · Ver detalle»; la ficha lleva su propio «Ver detalle» de la ruta de Rutas.
-  // D-84 respuesta 10 de Miguel (3 dic 2026): la ficha abierta desde Calcula (tu parada en el mapa) lleva «Ver indicaciones», que
-  // regresa a Calcula (como la barra de abajo).
   volver: () => {
     const s = estUI.sesion();
     const ruta = estado.ruta;
@@ -205,8 +137,8 @@ const estUI = montarFicha({
         etiqueta: `Ver indicaciones de Calcula tu ruta (${viajeCalcula.insignia})`,
         ir: () => {
           estUI.cerrar();
-          ponerModo('calcula');
-          ponerPanel(true);
+          nav.ponerModo('calcula');
+          nav.ponerPanel(true);
         },
       };
     }
@@ -216,256 +148,50 @@ const estUI = montarFicha({
       etiqueta: `Ver detalle de la ruta ${insignia(ruta)}`,
       ir: () => {
         estUI.cerrar();
-        ponerModo('rutas');
-        ponerPanel(true);
+        nav.ponerModo('rutas');
+        nav.ponerPanel(true);
       },
     };
   },
 });
-// ¿La ruta elegida tiene trazo en este sentido? Entonces se dibuja su trazo y sus paradas, no las zonas de D-50.
-const rutaConTrazo = (): boolean => !!estado.ruta && rutasUI.sentido(estado.ruta.route_id, claveSentido())?.estado === 'con trazo';
 
-// --- (b) Paradas de OpenStreetMap: ocultas hasta presionar el botón ----------
+const chipVisible = (): boolean => !!(estado.ruta || viajeCalcula) && !nav.panelAbierto() && !estUI.abierta();
 
-const capaParadas = L.layerGroup();
-// Círculo levantado con el camión; la punta de la guía marca el lugar exacto.
-const iconoParada = L.divIcon({ className: 'parada-toque', html: PARADA_CIRCULO, iconSize: [26, 44], iconAnchor: [13, 41.5], popupAnchor: [0, -32] });
-let paradas: Parada[] = [];
-const paradasListas = cargarParadas().then((d) => {
-  paradas = d.paradas;
-  dibujarParadas(paradas);
-  return paradas;
-});
-paradasListas.catch((error: unknown) => console.error(error));
-
-// La capa de paradas no depende de la ruta elegida: no se sabe qué ruta pasa por
-// cada parada (R-07) y nunca se unen entre sí.
-function dibujarParadas(lista: Parada[]): void {
-  for (const p of lista) {
-    const nombre = p.nombre ?? 'Parada sin nombre';
-    const f = fichaParada(p);
-    const ficha = fichaConMargenes(260);
-    ficha.setContent(() => cajaFicha(f.nombre, f.lineas, (_, l) => l === f.lineas[2]));
-    L.marker([p.lat, p.lon], { icon: iconoParada, title: nombre, alt: `Parada: ${nombre}`, keyboard: true })
-      .bindPopup(ficha)
-      .addTo(capaParadas);
-  }
-}
-
-// Botón redondo de paradas (D-53, 1), con estado (aria-pressed).
-const botonParadas = document.querySelector<HTMLButtonElement>('#boton-paradas')!;
-const avisoParadas = document.querySelector<HTMLElement>('#aviso-paradas')!;
+// --- Botón de paradas OSM / de ruta ------------------------------------------
 function pintarBotonParadas(): void {
-  // D-77 v0.9: con una ruta con trazo elegida, el botón alterna SUS paradas numeradas (como la maqueta);
-  // sin ruta (primera pantalla de D-53) sigue igual que en v0.8: las paradas de OpenStreetMap.
   const deRuta = rutaConTrazo();
-  const activo = deRuta ? rutasUI.paradasVisibles() : mapa.hasLayer(capaParadas);
+  const activo = deRuta ? rutasUI.paradasVisibles() : mapa.hasLayer(mapaBase.capaParadas);
   botonParadas.setAttribute('aria-pressed', String(activo));
-  // La ventana del camión toma el color del fondo del botón.
-  // En computadora el botón es mostaza siempre (ajuste 1 de D-77): la ventana del camión toma ese color.
   botonParadas.innerHTML = iconoBus(escritorio() ? '#f0a032' : activo ? '#0d7a72' : '#fff');
   avisoParadas.hidden = deRuta || !activo;
   avisoParadas.textContent = !deRuta && activo ? `${paradas.length} paradas de OpenStreetMap · por verificar en campo` : '';
 }
+
 botonParadas.addEventListener('click', () => {
   if (rutaConTrazo()) rutasUI.alternarParadas();
-  else if (mapa.hasLayer(capaParadas)) capaParadas.remove();
-  else capaParadas.addTo(mapa);
+  else if (mapa.hasLayer(mapaBase.capaParadas)) mapaBase.capaParadas.remove();
+  else mapaBase.capaParadas.addTo(mapa);
   pintarBotonParadas();
 });
 pintarBotonParadas();
-paradasListas.then(pintarBotonParadas, () => undefined);
 
-// --- Zonas probables de inicio, fin y destino (D-50, D-46) -------------------
-// Su propio panel: el panel normal de líneas sigue vacío (regla 8: sin trazo).
-mapa.createPane('zonas');
-mapa.getPane('zonas')!.style.zIndex = '390';
-// Las etiquetas van encima de las paradas (600).
-mapa.createPane('etiquetas-zona');
-mapa.getPane('etiquetas-zona')!.style.zIndex = '650';
-const capaZonas = L.layerGroup().addTo(mapa);
-const capaUbicacion = L.layerGroup().addTo(mapa);
-
-function dibujarZona(capa: L.LayerGroup, clase: string, etiqueta: string, centro: Punto, radio: number, ficha: L.Popup): L.LatLngBounds {
-  const circulo = L.circle([centro.lat, centro.lon], { pane: 'zonas', radius: radio, className: `zona ${clase}`, weight: 2, dashArray: '6 6', fillOpacity: 0.14 });
-  circulo.bindPopup(ficha).addTo(capa);
-  const ancho = Math.round(etiqueta.length * 7.2 + 26);
-  L.marker([centro.lat, centro.lon], {
-    pane: 'etiquetas-zona',
-    icon: L.divIcon({ className: `punto-zona ${clase}`, html: `<span></span>`, iconSize: [ancho, 26], iconAnchor: [ancho / 2, 13] }),
-    title: etiqueta,
-    alt: etiqueta,
-    keyboard: true,
+cargarParadas()
+  .then((d) => {
+    paradas = d.paradas;
+    mapaBase.dibujarParadas(paradas);
+    pintarBotonParadas();
   })
-    .bindPopup(ficha)
-    .on('add', (e) => {
-      const span = (e.target as L.Marker).getElement()?.querySelector('span');
-      if (span) span.textContent = etiqueta;
-    })
-    .addTo(capa);
-  return circulo.getBounds();
-}
+  .catch((error: unknown) => console.error(error));
 
-// Un solo encuadre pendiente a la vez: si llegan dos seguidos (tu ubicación y
-// luego el destino), gana el último. Leaflet ignora un acercamiento nuevo
-// mientras anima el anterior, así que se espera a que termine (zoomend).
-let encuadrePendiente: number | undefined;
-// Computadora (v0.9 parte 6, maqueta aprobada): el menú es una tarjeta flotante de 16 + 400 px sobre el mapa; el encuadre de
-// la ruta deja ese espacio libre y, al abrir o cerrar el menú, se repite con la última caja.
-const PANEL_ANCHO = 416;
-let ultimaCaja: L.LatLngBounds[] | null = null;
-function encuadrar(limites: L.LatLngBounds[]): void {
-  if (!limites.length) return;
-  ultimaCaja = limites;
-  const todo = limites.reduce((a, b) => a.extend(b), L.latLngBounds(limites[0].getSouthWest(), limites[0].getNorthEast()));
-  const aplicar = () => {
-    if ((mapa as unknown as { _animatingZoom?: boolean })._animatingZoom) {
-      mapa.once('zoomend', aplicar);
-      return;
-    }
-    mapa.invalidateSize();
-    const m = margenesFicha();
-    // D-60 (Miguel, 21 nov 2026, 2:05 am): con el teléfono acostado (500 px de alto o
-    // menos) las márgenes normales se comían todo el alto y el mapa se alejaba hasta la
-    // región. Acostado se reserva solo lo que tapa: la barra arriba, el pie abajo, el
-    // chip vertical a la izquierda (su ancho máximo) y el zoom a la derecha.
-    if (window.matchMedia(ACOSTADO).matches) {
-      // D-79: acostado, la tarjeta de «tu parada más cercana» queda en la esquina: abierta ocupa su ancho; plegada, su alto.
-      const oc = cercana?.ocupa();
-      const izquierda = Math.max((parseFloat(getComputedStyle(chip).maxWidth) || 190) + 24, oc && oc.abierto ? oc.derecha + 12 : 0);
-      const arriba = Math.max(m.arriba.y + 4, oc && !oc.abierto ? oc.abajo + 8 : 0);
-      mapa.fitBounds(todo, { paddingTopLeft: L.point(izquierda, arriba), paddingBottomRight: L.point(70, 34), maxZoom: 16 });
-      return;
-    }
-    mapa.fitBounds(todo, { paddingTopLeft: L.point(44 + (escritorio() && panelAbierto() ? PANEL_ANCHO : 0), m.arriba.y + 30), paddingBottomRight: L.point(44, Math.max(m.abajo.y, 100) + 20), maxZoom: 16 });
-  };
-  // Después de que el mapa se recorre (menú en computadora), con margen para la
-  // barra de arriba y el aviso de abajo.
-  window.clearTimeout(encuadrePendiente);
-  encuadrePendiente = window.setTimeout(aplicar, 330);
-}
+// --- Cabecera fija, sentido y chip inferior ----------------------------------
+const altoFijo = (): number => (getComputedStyle(cabFija).display === 'contents' ? filaTituloRuta.offsetHeight : cabFija.offsetHeight);
+const vigiaCab = new ResizeObserver(() => cuerpoHoja.style.setProperty('--cab84', `${altoFijo()}px`));
+vigiaCab.observe(cabFija);
+vigiaCab.observe(filaTituloRuta);
 
-function dibujarZonas(): void {
-  capaZonas.clearLayers();
-  if (!estado.ruta) return;
-  const limites: L.LatLngBounds[] = [];
-  for (const z of zonasRuta(estado.ruta, estado.sentido).zonas) {
-    const clase = z.papel === 'Inicio' ? 'zona-inicio' : 'zona-fin';
-    const ficha = fichaConMargenes(280);
-    ficha.setContent(() => cajaFicha(z.titulo, z.lineas, (i) => i === 0, 'ficha-zona'));
-    limites.push(dibujarZona(capaZonas, clase, `${z.papel}: ${z.lugar}`, z, z.radio_m, ficha));
-  }
-  encuadrar(limites);
-}
-
-// --- (c) Tarjetas de rutas (D-50, D-53) ---------------------------------------
-const selectorVisual = document.querySelector<HTMLElement>('#selector-visual')!;
-const contTarjetas = document.querySelector<HTMLElement>('#tarjetas')!;
-const seccionRecientes = document.querySelector<HTMLElement>('#recientes')!;
-const listaRecientes = document.querySelector<HTMLElement>('#lista-recientes')!;
-document.querySelector<HTMLElement>('#aviso-colores')!.textContent = AVISO_COLORES;
-
-// «Ruta 001» es el nombre oficial y se queda solo en los datos (Miguel, 20 nov
-// 2026, D-53): ni en pantalla ni en lo que lee el lector de pantalla.
-function nombreAccesible(ruta: Ruta): string {
-  return `${insignia(ruta)}: ${ruta.nombre}${ruta.tipo === 'intermunicipal' ? ' · Intermunicipal' : ''}`;
-}
-
-function tarjeta(ruta: Ruta, distancia?: string): HTMLButtonElement {
-  const color = colores.get(ruta.route_id)!;
-  // D-84 renglón 9: la tarjeta partida de D-55 sale del componente único (tarjeta-ruta.ts), el mismo de Calcula.
-  if (!distancia) {
-    const t = tarjetaPartida({ route_id: ruta.route_id, insignia: insignia(ruta), nombre: ruta.nombre, etiqueta: nombreAccesible(ruta), color });
-    t.addEventListener('click', () => elegirRuta(ruta.route_id));
-    return t;
-  }
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.className = 'tarjeta-ruta';
-  b.dataset.ruta = ruta.route_id;
-  ponerColor(b, color);
-  b.setAttribute('aria-label', `${nombreAccesible(ruta)} · ${distancia}`);
-  const nombre = document.createElement('span');
-  nombre.className = 'tarjeta-nombre';
-  // «Rutas que empiezan o terminan cerca»: no estaba en la maqueta de D-55, se
-  // queda como en D-53 (lección 14).
-  b.innerHTML = camioncito(insignia(ruta));
-  nombre.textContent = ruta.nombre;
-  b.append(nombre);
-  if (distancia) {
-    const d = document.createElement('span');
-    d.className = 'dist';
-    d.textContent = distancia;
-    b.append(d);
-  }
-  b.addEventListener('click', () => elegirRuta(ruta.route_id));
-  return b;
-}
-
-// «Tus rutas recientes»: solo en este navegador (localStorage), sin cookies.
-function recientesGuardadas(): string[] {
-  try {
-    return leerRecientes(localStorage.getItem(CLAVE_RECIENTES), new Set(rutasPorId.keys()));
-  } catch {
-    return [];
-  }
-}
-
-function guardarRecientes(lista: string[]): void {
-  try {
-    if (lista.length) localStorage.setItem(CLAVE_RECIENTES, JSON.stringify(lista));
-    else localStorage.removeItem(CLAVE_RECIENTES);
-  } catch {
-    // Navegación privada sin almacenamiento: la app sigue igual, sin recientes.
-  }
-}
-
-function pintarRecientes(): void {
-  const lista = recientesGuardadas();
-  seccionRecientes.hidden = lista.length === 0;
-  listaRecientes.querySelectorAll('.tarjeta-nombre').forEach((n) => vigiaLetra.unobserve(n));
-  listaRecientes.replaceChildren(...lista.map((id) => tarjeta(rutasPorId.get(id)!)));
-}
-
-document.querySelector<HTMLButtonElement>('#borrar-recientes')!.addEventListener('click', () => {
-  guardarRecientes([]);
-  pintarRecientes();
-});
-
-// --- (a) Ruta elegida y su detalle, con el sentido dentro del menú -----------
-const rutaElegida = document.querySelector<HTMLElement>('#ruta-elegida')!;
-const encabezado = document.querySelector<HTMLElement>('#encabezado-ruta')!;
-const datosDetalle = document.querySelector<HTMLElement>('#detalle-datos')!;
-const segmento = document.querySelector<HTMLElement>('#segmento')!;
-const subIda = document.querySelector<HTMLElement>('#sub-ida')!;
-const subVuelta = document.querySelector<HTMLElement>('#sub-vuelta')!;
-
-function elegirRuta(id: string | null, sentido?: NombreSentido): void {
-  const anterior = estado.ruta;
-  // D-84 renglón 3: ir a Rutas y elegir otra ruta quita del mapa las marcas de la consulta (Tu parada, Bájate, Destino y su ruta).
-  if (id) calcula?.quitarDelMapa();
-  estado.ruta = id ? rutasPorId.get(id) ?? null : null;
-  if (estado.ruta && estado.ruta !== anterior) {
-    // Una ruta nueva empieza en su ida (D-18).
-    estado.sentido = 'ida';
-    guardarRecientes(agregarReciente(recientesGuardadas(), estado.ruta.route_id));
-  }
-  // «Ver en el mapa» de Calcula trae el sentido que se va a tomar.
-  if (estado.ruta && sentido) estado.sentido = sentido;
-  if (estado.ruta) segmento.querySelector<HTMLInputElement>(`input[value="${estado.sentido}"]`)!.checked = true;
-  // D-84 renglón 13 (retrabajo H-5): elegir una ruta, también la misma otra vez, deja la lista de paradas plegada.
-  if (id) rutasUI.plegarLista();
-  mostrarRuta();
-  // D-49: al elegir una ruta nueva, el menú se abre solo en su detalle.
-  if (estado.ruta && estado.ruta !== anterior) {
-    ponerModo('rutas');
-    ponerPanel(true, false);
-    hoja.querySelector<HTMLElement>('.hoja-cuerpo')!.scrollTop = 0;
-    // D-80 H-15: al elegir una ruta el foco va a su detalle (si no, se perdía al desaparecer la tarjeta tocada).
-    encabezado.tabIndex = -1;
-    encabezado.focus({ preventScroll: true });
-  }
-}
+document.querySelector<HTMLButtonElement>('#cambiar-ruta')!.addEventListener('click', () => elegirRuta(null));
+quitarRutaBtn.addEventListener('click', () => elegirRuta(null));
+document.querySelector<HTMLButtonElement>('#ver-mapa')!.addEventListener('click', () => nav.ponerPanel(false, false));
 
 segmento.addEventListener('change', () => {
   const marcado = segmento.querySelector<HTMLInputElement>('input[name="sentido"]:checked');
@@ -473,126 +199,67 @@ segmento.addEventListener('change', () => {
   mostrarRuta();
 });
 
-document.querySelector<HTMLButtonElement>('#cambiar-ruta')!.addEventListener('click', () => elegirRuta(null));
-
-// D-84 renglón 3: junto a la ruta elegida, un botón con icono (×) que la quita del mapa y regresa a las tarjetas. «Cambiar ruta» se queda.
-const quitarRuta = document.createElement('button');
-quitarRuta.type = 'button';
-quitarRuta.id = 'quitar-ruta';
-quitarRuta.className = 'quitar-ruta';
-quitarRuta.setAttribute('aria-label', 'Quitar la ruta del mapa');
-quitarRuta.title = 'Quitar la ruta del mapa';
-quitarRuta.innerHTML = ICONO_QUITAR.replace('width="16" height="16"', 'width="20" height="20"');
-quitarRuta.addEventListener('click', () => elegirRuta(null));
-const filaEncabezado = document.createElement('div');
-filaEncabezado.className = 'enc-fila';
-encabezado.replaceWith(filaEncabezado);
-filaEncabezado.append(encabezado, quitarRuta);
-
-// D-84 renglón 7: la cabecera del detalle («Tu ruta», «Cambiar ruta», la ruta y su ×) se queda fija arriba al bajar en el panel.
-// D-84 renglón 12: en esa cabecera, en teléfono, «Ver mapa» cierra el panel y deja la barra «R24 · Ver detalle» (el mapa con la
-// ruta ya está detrás). En computadora no sale: el mapa se ve junto al menú.
-const filaTituloRuta = rutaElegida.querySelector<HTMLElement>('.fila-titulo')!;
-const cabFija = document.createElement('div');
-cabFija.className = 'cab84';
-filaTituloRuta.before(cabFija);
-cabFija.append(filaTituloRuta, filaEncabezado);
-const verMapa = document.createElement('button');
-verMapa.type = 'button';
-verMapa.id = 'ver-mapa';
-verMapa.className = 'ver-mapa84';
-verMapa.setAttribute('aria-label', 'Ver mapa');
-verMapa.innerHTML =
-  '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span>Ver mapa</span>';
-verMapa.addEventListener('click', () => ponerPanel(false, false));
-filaTituloRuta.querySelector('#cambiar-ruta')!.before(verMapa);
-// Al tocar algo de la lista, el navegador lo trae a la vista sin dejarlo bajo la cabecera fija (scroll-padding con su alto).
-const cuerpoHoja = hoja.querySelector<HTMLElement>('.hoja-cuerpo')!;
-// En pantallas bajas solo la fila de «Cambiar ruta» se queda fija (d84.css): se mide lo que de verdad queda fijo.
-const altoFijo = (): number => (getComputedStyle(cabFija).display === 'contents' ? filaTituloRuta.offsetHeight : cabFija.offsetHeight);
-const vigiaCab = new ResizeObserver(() => cuerpoHoja.style.setProperty('--cab84', `${altoFijo()}px`));
-vigiaCab.observe(cabFija);
-vigiaCab.observe(filaTituloRuta);
-
-function texto(t: string, clase: string): HTMLElement {
-  const e = document.createElement('span');
-  e.className = clase;
-  e.textContent = t;
-  return e;
-}
-
 function ponerEncabezado(ruta: Ruta): void {
-  // D-52: la tarjeta de la ruta, con el mismo camioncito y color que en la lista (lección 3).
   const color = colores.get(ruta.route_id);
   if (color) ponerColor(encabezado, color);
-  const nombre = texto(ruta.nombre, 'enc-nombre');
   encabezado.innerHTML = camioncito(insignia(ruta));
-  encabezado.append(nombre);
+  encabezado.append(el('span', 'enc-nombre', ruta.nombre));
   encabezado.setAttribute('aria-label', nombreAccesible(ruta));
 }
 
-// D-84 renglón 4: con la ruta de Calcula en el mapa (y el menú cerrado), la barra de abajo dice esa ruta y «Ver indicaciones».
-let viajeCalcula: { route_id: string; sentido: 'IDA' | 'REGRESO'; insignia: string; nombre: string } | null = null;
-const chipVisible = (): boolean => !!(estado.ruta || viajeCalcula) && !panelAbierto() && !estUI.abierta();
-function ponerChipCalcula(v: NonNullable<typeof viajeCalcula>): void {
-  const placa = document.createElement('span');
-  placa.className = 'placa';
-  const color = colores.get(v.route_id);
+function crearChipBase(route_id: string, ins: string, titulo: string, subtexto: string, btnId: string, btnTxt: string, alVer: () => void): void {
+  const placa = el('span', 'placa');
+  const color = colores.get(route_id);
   if (color) ponerColor(placa, color);
-  placa.innerHTML = camioncito(v.insignia);
-  const nombre = document.createElement('span');
-  nombre.className = 'nombre-chip';
-  nombre.textContent = v.nombre;
-  const sub = document.createElement('small');
-  sub.textContent = `Calcula tu ruta · ${v.sentido === 'IDA' ? 'Ida' : 'Vuelta'} · ESTIMADO`;
-  nombre.append(sub);
-  const ver = document.createElement('button');
+  placa.innerHTML = camioncito(ins);
+  const nombre = el('span', 'nombre-chip', titulo);
+  nombre.append(el('small', undefined, subtexto));
+  const ver = el('button', 'ver', btnTxt);
   ver.type = 'button';
-  ver.className = 'ver';
-  ver.id = 'ver-indicaciones';
-  ver.textContent = 'Ver indicaciones';
+  ver.id = btnId;
   ver.setAttribute('aria-controls', 'hoja');
-  ver.addEventListener('click', () => {
-    ponerModo('calcula');
-    ponerPanel(true);
-  });
-  chip.dataset.modo = 'calcula';
+  ver.addEventListener('click', alVer);
   chip.append(placa, nombre, ver);
 }
+
 function ponerChip(ruta: Ruta | null): void {
   chip.replaceChildren();
   delete chip.dataset.modo;
   if (!ruta) {
-    if (viajeCalcula) ponerChipCalcula(viajeCalcula);
+    if (viajeCalcula) {
+      chip.dataset.modo = 'calcula';
+      crearChipBase(
+        viajeCalcula.route_id,
+        viajeCalcula.insignia,
+        viajeCalcula.nombre,
+        `Calcula tu ruta · ${viajeCalcula.sentido === 'IDA' ? 'Ida' : 'Vuelta'} · ESTIMADO`,
+        'ver-indicaciones',
+        'Ver indicaciones',
+        () => {
+          nav.ponerModo('calcula');
+          nav.ponerPanel(true);
+        },
+      );
+    }
     return;
   }
-  const placa = document.createElement('span');
-  placa.className = 'placa';
-  const color = colores.get(ruta.route_id);
-  if (color) ponerColor(placa, color);
-  placa.innerHTML = camioncito(insignia(ruta));
-  const nombre = document.createElement('span');
-  nombre.className = 'nombre-chip';
-  nombre.textContent = ruta.nombre;
-  const sub = document.createElement('small');
-  // Con trazo (D-77 v0.9) el aviso dice ESTIMADO; sin trazo se dibujan las zonas de D-50 y sigue el texto de v0.8.
-  sub.textContent = `${estado.sentido === 'ida' ? 'Ida' : 'Vuelta'} · ${rutaConTrazo() ? 'ESTIMADO' : 'zonas aproximadas (estimado)'}`;
-  nombre.append(sub);
-  const ver = document.createElement('button');
-  ver.type = 'button';
-  ver.className = 'ver';
-  ver.id = 'ver-detalle';
-  ver.textContent = 'Ver detalle';
-  ver.setAttribute('aria-controls', 'hoja');
-  ver.addEventListener('click', () => {
-    ponerModo('rutas');
-    ponerPanel(true);
-  });
-  chip.append(placa, nombre, ver);
+  crearChipBase(
+    ruta.route_id,
+    insignia(ruta),
+    ruta.nombre,
+    `${estado.sentido === 'ida' ? 'Ida' : 'Vuelta'} · ${rutaConTrazo() ? 'ESTIMADO' : 'zonas aproximadas (estimado)'}`,
+    'ver-detalle',
+    'Ver detalle',
+    () => {
+      nav.ponerModo('rutas');
+      nav.ponerPanel(true);
+    },
+  );
 }
 
-// D-77 v0.9 parte 3: bajo el detalle, cuántos autobuses ESTIMADOS hay ahora en este sentido y «¿Qué lo mueve?».
+// --- Bloque de estado del autobús estimado -----------------------------------
 let estadoBus: HTMLElement | null = null;
+
 function textoEstadoBus(): string {
   const ruta = estado.ruta;
   if (!ruta) return '';
@@ -601,18 +268,17 @@ function textoEstadoBus(): string {
   const ahora = ahoraSJR();
   const n = posicionesBuses({ config, route_id: ruta.route_id, sentido: claveSentido(), ahora }).length;
   const ins = insumos(config, ruta.route_id, claveSentido());
-  if (ins.falta && ins.falta.length) return `Dato por capturar: ${ins.falta.join(', ')}`; // D-84 (sí de Miguel, 3 dic 2026): el mismo texto que la ficha (lección 3)
+  if (ins.falta && ins.falta.length) return `Dato por capturar: ${ins.falta.join(', ')}`;
   if (n === 0) return 'Ningún autobús ESTIMADO en este momento (fuera del horario o entre salidas).';
   const hhmm = `${String(ahora.getHours()).padStart(2, '0')}:${String(ahora.getMinutes()).padStart(2, '0')}`;
   return `${n === 1 ? '1 autobús ESTIMADO' : `${n} autobuses ESTIMADOS`} en este sentido a las ${hhmm}${ins.tipo === 'EJEMPLO' ? ' (con valores EJEMPLO)' : ''}.`;
 }
+
 function pintarEstadoBus(): void {
   if (!estadoBus) return;
   const texto = textoEstadoBus();
   estadoBus.hidden = !texto;
   const span = estadoBus.querySelector('span')!;
-  // D-84 respuesta 15 de Miguel (3 dic 2026): cuando falta el dato, el fondo del detalle dice de titular «Sin tiempo estimado todavía»
-  // y abajo, en letra chica, el detalle de qué falta (el mismo texto de v0.9: nada se quita), igual que la ficha y Calcula (lección 3).
   const falta = /^Dato por capturar: /.test(texto);
   const clave = `${falta ? 'falta' : 'texto'}|${texto}`;
   if (span.dataset.pintado === clave) return;
@@ -622,26 +288,18 @@ function pintarEstadoBus(): void {
     span.textContent = texto;
     return;
   }
-  const titular = document.createElement('b');
-  titular.className = 'bus-titular84';
-  titular.textContent = 'Sin tiempo estimado todavía';
-  const detalle = document.createElement('small');
-  detalle.className = 'bus-detalle84';
-  detalle.textContent = texto;
-  span.replaceChildren(titular, detalle);
+  span.replaceChildren(el('b', 'bus-titular84', 'Sin tiempo estimado todavía'), el('small', 'bus-detalle84', texto));
 }
+
 function bloqueBus(): HTMLElement {
   const d = estado.ruta && rutasUI.sentido(estado.ruta.route_id, claveSentido());
-  estadoBus = document.createElement('div');
-  estadoBus.className = 'bus-estado';
+  estadoBus = el('div', 'bus-estado');
   estadoBus.id = 'bus-estado';
-  estadoBus.append(document.createElement('span'));
+  estadoBus.append(el('span'));
   if (d && d.estado === 'con trazo') {
-    const b = document.createElement('button');
+    const b = el('button', 'enlace', '¿Qué lo mueve?');
     b.type = 'button';
-    b.className = 'enlace';
     b.id = 'detalle-mueve';
-    b.textContent = '¿Qué lo mueve?';
     b.addEventListener('click', () => {
       quitarPanelEnTelefono();
       chip.hidden = true;
@@ -652,423 +310,155 @@ function bloqueBus(): HTMLElement {
   estadoBus.hidden = true;
   return estadoBus;
 }
+
 window.setInterval(pintarEstadoBus, 1000);
-// La ficha del camión toma lo suyo del mismo camión del mapa (lección 3).
 window.setInterval(() => estUI.actualizarBus(bus.infos()), 500);
 
-// Cambiar de ruta o de sentido reemplaza TODO el detalle: no quedan restos.
-// D-77 v0.9: con trazo se dibujan el trazo punteado y las paradas de ESE sentido; sin trazo (hoy las dos
-// intermunicipales, sin ningún punto) siguen las zonas aproximadas de D-50.
+// --- Selección y pintado de ruta ---------------------------------------------
 let osmEstabaActiva = false;
+
 function mostrarRuta(): void {
   const ruta = estado.ruta;
   estUI.cerrarSinAviso();
-  ultimaCaja = null;
+  mapaBase.limpiarCaja();
   rutasUI.limpiar();
   bus.detener();
   ponerChip(ruta);
   chip.hidden = !chipVisible();
   selectorVisual.hidden = !!ruta;
   rutaElegida.hidden = !ruta;
-  // Las paradas de OpenStreetMap se apartan mientras se ve una ruta con paradas propias; al salir vuelven.
-  if (rutaConTrazo() && mapa.hasLayer(capaParadas)) {
+
+  if (rutaConTrazo() && mapa.hasLayer(mapaBase.capaParadas)) {
     osmEstabaActiva = true;
-    capaParadas.remove();
+    mapaBase.capaParadas.remove();
   } else if (!rutaConTrazo() && osmEstabaActiva) {
     osmEstabaActiva = false;
-    capaParadas.addTo(mapa);
+    mapaBase.capaParadas.addTo(mapa);
   }
+
   if (rutaConTrazo()) {
-    capaZonas.clearLayers();
+    mapaBase.capaZonas.clearLayers();
     const dib = rutasUI.dibujar(ruta!.route_id, claveSentido());
     if (dib) {
-      encuadrar([L.latLngBounds(dib.limites)]);
+      mapaBase.encuadrar([L.latLngBounds(dib.limites)]);
       bus.mostrar({ route_id: ruta!.route_id, sentido: claveSentido(), insignia: insignia(ruta!), trazo: dib.trazo, paradas: dib.paradas });
     }
-  } else dibujarZonas();
+  } else {
+    mapaBase.dibujarZonas(ruta, estado.sentido);
+  }
   pintarBotonParadas();
+  window.requestAnimationFrame(mapaBase.acomodarEncimados);
+
   if (!ruta) {
     encabezado.replaceChildren();
     datosDetalle.replaceChildren();
-    pintarRecientes();
+    nav.pintarRecientes();
     return;
   }
+
   ponerEncabezado(ruta);
-  // D-18: la ida sale del origen y la vuelta del destino; mismos dos lugares.
   const { origen, destino } = ruta.extremos;
   subIda.textContent = `${origen.lugar} → ${destino.lugar}`;
   subVuelta.textContent = `${destino.lugar} → ${origen.lugar}`;
 
-  // Tipo, paradas, duración y horario con su tipo de dato (POR CAPTURAR / EJEMPLO / DATO) y el trazo (D-77).
   if (!trazos) {
-    datosDetalle.replaceChildren(); // los trazos todavía se leen; al llegar se vuelve a pintar
+    datosDetalle.replaceChildren();
     return;
   }
   rutasUI.pintarDetalle(datosDetalle, { route_id: ruta.route_id, tipo: ruta.tipo, nombre: ruta.nombre, insignia: insignia(ruta) }, claveSentido());
   datosDetalle.append(bloqueBus());
   pintarEstadoBus();
-  // Abajo y en chico: lo que falta de las zonas (D-52), solo cuando se dibujan zonas.
+
   if (!rutaConTrazo()) {
     const pie = datosDetalle.querySelector<HTMLElement>('.detalle-pie');
     for (const f of zonasRuta(ruta, estado.sentido).faltantes) {
-      const p = document.createElement('p');
-      p.className = 'detalle-aviso';
-      p.textContent = f.replace(' · FALTANTE', ': sin punto todavía (FALTANTE).');
-      pie?.append(p);
+      pie?.append(el('p', 'detalle-aviso', f.replace(' · FALTANTE', ': sin punto todavía (FALTANTE).')));
     }
   }
 }
 
-// --- D-77 v0.9 parte 2: tocar una parada (en el mapa o en la lista) abre su ficha con el «próximo camión» ---
-function quitarPanelEnTelefono(): void {
-  if (panelAbierto() && !escritorio()) ponerPanel(false, false);
-}
-
-// La parada elegida nunca queda bajo la barra, el menú o la ficha. Si un acercamiento animado sigue en
-// curso se espera a que termine (como encuadrar e irAParada, lección de D-56 fase 2).
-function asegurarVisible(punto: L.LatLng, camion = false): void {
-  if ((mapa as unknown as { _animatingZoom?: boolean })._animatingZoom) {
-    mapa.once('zoomend', () => asegurarVisible(punto, camion));
-    return;
+function elegirRuta(id: string | null, sentido?: NombreSentido): void {
+  const anterior = estado.ruta;
+  if (id) calcula?.quitarDelMapa();
+  estado.ruta = id ? rutasPorId.get(id) ?? null : null;
+  if (estado.ruta && estado.ruta !== anterior) {
+    estado.sentido = 'ida';
+    nav.registrarReciente(estado.ruta.route_id);
   }
-  mapa.invalidateSize();
-  const m = document.querySelector<HTMLElement>('#mapa')!.getBoundingClientRect();
-  const p = mapa.latLngToContainerPoint(punto);
-  const arriba = barra.getBoundingClientRect().bottom - m.top + 24;
-  const abajo = (fichaEl.hidden ? m.bottom : fichaEl.getBoundingClientRect().top) - m.top - 28;
-  const izquierda = panelAbierto() ? hoja.getBoundingClientRect().right - m.left + 20 : 24;
-  // D-80 H-12: acostado la ficha va a la izquierda y el camión (icono de 44 px) debe quedar a su lado, a la vista.
-  // D-83 (2 dic 2026): lo mismo para una parada. Antes la parada usaba la regla del teléfono parado (la ficha abajo), tomaba
-  // el borde de arriba de la ficha como límite de abajo y la empujaba bajo la barra (p2-i acostado 844 × 280).
-  if (acostado.matches && !fichaEl.hidden) {
-    const f = fichaEl.getBoundingClientRect();
-    const libre = f.right - m.left + 16 + 22;
-    const dxc = p.x < libre ? p.x - libre : p.x > m.width - 90 ? p.x - (m.width - 90) : 0;
-    const dyc = p.y < arriba ? p.y - arriba : p.y > m.height - 70 ? p.y - (m.height - 70) : 0;
-    if (dxc || dyc) mapa.panBy([dxc, dyc]);
-    return;
+  if (estado.ruta && sentido) estado.sentido = sentido;
+  if (estado.ruta) segmento.querySelector<HTMLInputElement>(`input[value="${estado.sentido}"]`)!.checked = true;
+  if (id) rutasUI.plegarLista();
+  mostrarRuta();
+  if (estado.ruta && estado.ruta !== anterior) {
+    nav.ponerModo('rutas');
+    nav.ponerPanel(true, false);
+    cuerpoHoja.scrollTop = 0;
+    encabezado.tabIndex = -1;
+    encabezado.focus({ preventScroll: true });
   }
-  const dx = p.x < izquierda ? p.x - izquierda : p.x > m.width - 70 ? p.x - (m.width - 70) : 0;
-  const dy = p.y < arriba ? p.y - arriba : p.y > abajo ? p.y - abajo : 0;
-  if (dx || dy) mapa.panBy([dx, dy]);
 }
 
 function abrirParada(orden: number): void {
   const ruta = estado.ruta;
-  if (!ruta) return;
-  const d = rutasUI.sentido(ruta.route_id, claveSentido());
-  if (!d) return;
+  const d = ruta && rutasUI.sentido(ruta.route_id, claveSentido());
+  if (!ruta || !d) return;
   quitarPanelEnTelefono();
   chip.hidden = true;
-  // Un encuadre pendiente de la ruta (330 ms) alejaría el mapa y dejaría la parada fuera de la vista.
-  window.clearTimeout(encuadrePendiente);
+  mapaBase.cancelarEncuadre();
   estUI.abrirParada(entradaFicha(ruta), claveSentido(), d, orden);
   rutasUI.resaltar(orden);
   const punto = rutasUI.puntoParada(orden);
   window.requestAnimationFrame(() => {
-    if (punto) asegurarVisible(punto);
+    if (punto) mapaBase.asegurarVisible(punto);
   });
 }
 
-// D-84 renglones 2 y 5: una parada del viaje de Calcula (o su etiqueta) abre la MISMA ficha de parada que en Rutas, sin elegir la
-// ruta en Rutas (la consulta sigue en el mapa).
-function abrirParadaDe(route_id: string, key: NombreSentidoDatos, orden: number, punto: { lat: number; lon: number }): void {
+function abrirParadaDe(route_id: string, key: NombreSentidoDatos, orden: number, punto: Punto): void {
   const ruta = rutasPorId.get(route_id);
   const d = ruta && rutasUI.sentido(route_id, key);
   if (!ruta || !d) return;
   quitarPanelEnTelefono();
   chip.hidden = true;
-  window.clearTimeout(encuadrePendiente);
+  mapaBase.cancelarEncuadre();
   estUI.abrirParada(entradaFicha(ruta), key, d, orden);
-  const ll = L.latLng(punto.lat, punto.lon);
-  window.requestAnimationFrame(() => asegurarVisible(ll));
+  window.requestAnimationFrame(() => mapaBase.asegurarVisible(L.latLng(punto.lat, punto.lon)));
 }
 
-// D-84 renglón 1: lo que tapa el mapa, para encuadrar el viaje de Calcula en la parte que se ve. En computadora el menú flota a la
-// izquierda (su ancho real: en Calcula se ensancha, renglón 8); en teléfono el menú se cierra para ver el mapa, así que no se descuenta
-// y abajo va la barra «Ver indicaciones».
-function rellenoCalcula(): { arriba: number; abajo: number; izq: number; der: number } {
-  const m = document.querySelector<HTMLElement>('#mapa')!.getBoundingClientRect();
-  const arriba = margenesFicha().arriba.y - 16;
-  if (escritorio()) {
-    const izq = panelAbierto() ? Math.max(0, hoja.getBoundingClientRect().right - m.left) : 0;
-    return { arriba, abajo: 34, izq, der: 70 };
-  }
-  const alto = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--chip-alto')) || 60;
-  return { arriba, abajo: 44 + alto + 8, izq: 0, der: 0 };
-}
-
-// --- Menú lateral izquierdo (D-48): el mismo en teléfono y en computadora ----
-// Cerrado al cargar: el mapa ocupa toda la pantalla (D-53, 5). Lo abren ☰,
-// «¿A dónde quieres ir?» y «Ver detalle»; lo cierran su botón, Esc o el velo.
-const botonMenu = document.querySelector<HTMLButtonElement>('#boton-menu')!;
-const cerrarMenu = document.querySelector<HTMLButtonElement>('#cerrar-menu')!;
-const velo = document.querySelector<HTMLElement>('#velo')!;
-botonMenu.innerHTML = ICONO_MENU;
-cerrarMenu.innerHTML = ICONO_CERRAR;
-
-function panelAbierto(): boolean {
-  return !hoja.classList.contains('cerrada');
-}
-
-// D-80 O-05: un segundo toque muy rápido (≤ 60 ms) sobre lo que acaba de abrir el menú cae en el velo y lo cerraba. El velo no
-// cierra el menú durante los primeros 120 ms (el segundo toque llega a los ≤ 60 ms): el resultado es el mismo que con un solo toque.
-let panelAbiertoEn = 0;
-function ponerPanel(abierto: boolean, enfocar = true): void {
-  if (abierto && !panelAbierto()) panelAbiertoEn = performance.now();
-  hoja.classList.toggle('cerrada', !abierto);
-  app.classList.toggle('menu-abierto', abierto);
-  // En computadora el mapa se recorre para quedar completo junto al menú.
-  window.setTimeout(() => mapa.invalidateSize(), 320);
-  hoja.toggleAttribute('inert', !abierto);
-  velo.hidden = !abierto;
-  chip.hidden = abierto || !(estado.ruta || viajeCalcula) || estUI.abierta();
-  botonMenu.setAttribute('aria-expanded', String(abierto));
-  // Computadora: el menú flota sobre el mapa (no lo recorre): se vuelve a encuadrar la ruta fuera de él.
-  if (escritorio() && ultimaCaja && estado.ruta) encuadrar(ultimaCaja);
-  if (abierto && enfocar) cerrarMenu.focus({ preventScroll: true });
-}
-
-hoja.toggleAttribute('inert', true);
-botonMenu.addEventListener('click', () => ponerPanel(!panelAbierto()));
-cerrarMenu.addEventListener('click', () => {
-  ponerPanel(false);
-  botonMenu.focus();
-});
-velo.addEventListener('click', () => {
-  if (performance.now() - panelAbiertoEn < 120) return;
-  ponerPanel(false);
-});
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && panelAbierto()) {
-    ponerPanel(false);
-    botonMenu.focus();
-  } else if (e.key === 'Escape' && !bienvenida.hidden) {
-    cerrarBienvenida(); // D-55: Esc también cierra la bienvenida
-    botonMenu.focus({ preventScroll: true });
-  } else if (e.key === 'Escape' && estUI.abierta()) {
-    estUI.cerrar(); // D-80 H-15: Escape también cierra la ficha abierta
-  }
-  // D-80 H-15: con el menú o la bienvenida abiertos el foco se queda dentro (Tab y Mayús+Tab dan la vuelta).
-  if (e.key === 'Tab') {
-    const caja = !bienvenida.hidden ? bienvenida : panelAbierto() ? hoja : null;
-    if (caja) atraparFoco(e, caja);
-  }
-});
-
-const FOCALIZABLES = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
-function atraparFoco(e: KeyboardEvent, caja: HTMLElement): void {
-  const lista = [...caja.querySelectorAll<HTMLElement>(FOCALIZABLES)].filter((x) => x.getClientRects().length > 0 && getComputedStyle(x).visibility !== 'hidden');
-  if (!lista.length) return;
-  const primero = lista[0];
-  const ultimo = lista[lista.length - 1];
-  const activo = document.activeElement as HTMLElement | null;
-  if (!activo || !caja.contains(activo) || activo === caja) {
-    e.preventDefault();
-    (e.shiftKey ? ultimo : primero).focus({ preventScroll: true });
-  } else if (e.shiftKey && activo === primero) {
-    e.preventDefault();
-    ultimo.focus({ preventScroll: true });
-  } else if (!e.shiftKey && activo === ultimo) {
-    e.preventDefault();
-    primero.focus({ preventScroll: true });
-  }
-}
-
-// --- Pestañas «Rutas» / «Calcula tu ruta», arriba del menú (D-53, 8) ---------
-const modoRutas = document.querySelector<HTMLElement>('#modo-rutas')!;
-const modoCalcula = document.querySelector<HTMLElement>('#modo-calcula')!;
-const pestanaRutas = document.querySelector<HTMLButtonElement>('#pestana-rutas')!;
-const pestanaCalcula = document.querySelector<HTMLButtonElement>('#pestana-calcula')!;
-pestanaRutas.insertAdjacentHTML('afterbegin', ICONO_RUTAS);
-pestanaCalcula.insertAdjacentHTML('afterbegin', ICONO_CALCULA);
-
-function ponerModo(modo: 'rutas' | 'calcula'): void {
-  const calcula = modo === 'calcula';
-  modoRutas.hidden = calcula;
-  modoCalcula.hidden = !calcula;
-  pestanaRutas.classList.toggle('activo', !calcula);
-  pestanaCalcula.classList.toggle('activo', calcula);
-  pestanaRutas.setAttribute('aria-pressed', String(!calcula));
-  pestanaCalcula.setAttribute('aria-pressed', String(calcula));
-}
-
-pestanaRutas.addEventListener('click', () => ponerModo('rutas'));
-pestanaCalcula.addEventListener('click', () => ponerModo('calcula'));
-
-// --- D-55, 1: bienvenida «Así funciona» ---------------------------------------
-// Como la hoja de instrucciones pegada en una estación nueva: se lee una vez y se
-// quita. Sale solo si este navegador no la ha cerrado antes (localStorage, sin
-// cookies). Mientras el menú está abierto no se ve (CSS), para no taparlo.
-const bienvenida = document.querySelector<HTMLElement>('#bienvenida')!;
-
-function bienvenidaVista(): boolean {
-  try {
-    return localStorage.getItem(CLAVE_BIENVENIDA) === '1';
-  } catch {
-    return false;
-  }
-}
-
-function cerrarBienvenida(): void {
-  bienvenida.hidden = true;
-  try {
-    localStorage.setItem(CLAVE_BIENVENIDA, '1');
-  } catch {
-    // Navegación privada sin almacenamiento: se cierra igual, solo no se recuerda.
-  }
-}
-
-bienvenida.hidden = bienvenidaVista();
-// D-80 H-15: la bienvenida es modal: al abrir recibe el foco (ella misma, sin recuadro: la primera pantalla no cambia) y Tab no se sale de ella.
-if (!bienvenida.hidden) bienvenida.focus({ preventScroll: true });
-document.querySelector<HTMLButtonElement>('#bienvenida-cerrar')!.addEventListener('click', () => {
-  cerrarBienvenida();
-  botonMenu.focus({ preventScroll: true });
-});
-document.querySelector<HTMLButtonElement>('#bienvenida-rutas')!.addEventListener('click', () => {
-  cerrarBienvenida();
-  ponerModo('rutas');
-  ponerPanel(true);
-});
-document.querySelector<HTMLButtonElement>('#bienvenida-destino')!.addEventListener('click', () => {
-  cerrarBienvenida();
-  botonDestino.click();
-});
-// --- (e) «¿A dónde quieres ir?» (D-53, 7) y «Calcula tu ruta» (D-72, v0.9 parte 5) ----------
-// La búsqueda de destino, la parada sugerida, las indicaciones y el siguiente camión viven en calcula.ts (la maqueta
-// aprobada de D-77); aquí solo se abre el menú en esa pestaña y se le presta lo que necesita.
-const botonDestino = document.querySelector<HTMLButtonElement>('#boton-destino')!;
-let calcula: Calcula | null = null;
-
-botonDestino.innerHTML = `${ICONO_LUPA}<span>¿A dónde quieres ir?</span>`;
-botonDestino.addEventListener('click', () => {
-  ponerModo('calcula');
-  ponerPanel(true, false);
+function abrirDestino(): void {
+  nav.ponerModo('calcula');
+  nav.ponerPanel(true, false);
   window.requestAnimationFrame(() => document.querySelector<HTMLInputElement>('#calc-destino')?.focus({ preventScroll: true }));
-});
-
-// El punto «Tú» en el mapa: uno solo, lo pone el círculo «mi ubicación» (D-61) y «Calcula tu ruta». La ubicación se usa
-// aquí y no se envía a ningún lado: no hay ninguna petición de red con ella (regla 7).
-let marcadorYo: L.Marker | null = null;
-function ponerYo(yo: Punto, opciones?: { centrar?: boolean }): void {
-  estado.yo = yo;
-  if (marcadorYo && capaUbicacion.hasLayer(marcadorYo)) {
-    marcadorYo.setLatLng([yo.lat, yo.lon]);
-  } else {
-    marcadorYo = L.marker([yo.lat, yo.lon], { icon: L.divIcon({ className: 'punto-yo', html: '<div class="yo"></div>', iconSize: [16, 16], iconAnchor: [8, 8] }), title: 'Tú', alt: 'Tu ubicación', keyboard: false }).addTo(capaUbicacion);
-  }
-  calcula?.usarYo();
-  cercana?.ponerYo(yo, opciones);
 }
+botonDestino.addEventListener('click', abrirDestino);
 
-// Una lectura del GPS del teléfono (solo cuando la persona la pide).
-function leerUbicacion(maxEdadMs = 60000): Promise<Punto> {
-  return new Promise((ok, mal) => {
-    if (!('geolocation' in navigator)) {
-      mal(new Error('sin geolocalización'));
-      return;
-    }
-    navigator.geolocation.getCurrentPosition((pos) => ok({ lat: pos.coords.latitude, lon: pos.coords.longitude }), mal, { enableHighAccuracy: true, timeout: 15000, maximumAge: maxEdadMs });
-  });
-}
-
-// Para «Ver en el mapa» de Calcula: ir a una ruta, un sentido y una parada.
 function irARuta(route_id: string, sentido: string, orden: number): void {
   if (!rutasPorId.has(route_id)) return;
   const vuelta = sentido === 'REGRESO' || sentido === 'vuelta';
   estado.ruta = null;
   elegirRuta(route_id, vuelta ? 'vuelta' : 'ida');
-  ponerModo('rutas');
+  nav.ponerModo('rutas');
   if (orden) abrirParada(orden);
-  else ponerPanel(true, false);
+  else nav.ponerPanel(true, false);
 }
 
-// --- Círculo «mi ubicación» (D-61, maqueta aprobada por Miguel, 21 nov 2026) -------
-// Con el teléfono parado el zoom sube arriba a la derecha, abajo del botón de
-// paradas, y debajo va este círculo (D-62 lo lleva también a acostado y a
-// computadora). Usa la ubicación como «Buscar mi parada más cercana» (D-57):
-// se queda en el teléfono, sin ninguna petición de red (regla 7).
-const acostado = window.matchMedia(ACOSTADO);
-const botonUbicame = document.createElement('button');
-botonUbicame.type = 'button';
-botonUbicame.id = 'ubicame';
-botonUbicame.className = 'ubicame';
-botonUbicame.title = 'Mi ubicación';
-botonUbicame.setAttribute('aria-label', 'Mostrar mi ubicación en el mapa');
-botonUbicame.innerHTML = ICONO_MI_UBICACION;
-L.DomEvent.disableClickPropagation(botonUbicame);
-const ControlUbicame = L.Control.extend({ onAdd: () => botonUbicame });
-const controlUbicame = new ControlUbicame({ position: 'topright' });
-
-const avisoUbicacion = document.querySelector<HTMLElement>('#aviso-ubicacion')!;
-let avisoUbicacionFin: number | undefined;
-function avisarEnMapa(textoAviso: string): void {
-  avisoUbicacion.textContent = textoAviso;
-  avisoUbicacion.hidden = false;
-  window.clearTimeout(avisoUbicacionFin);
-  avisoUbicacionFin = window.setTimeout(() => {
-    avisoUbicacion.hidden = true;
-  }, 6000);
+function ponerYo(yo: Punto, opciones?: { centrar?: boolean }): void {
+  estado.yo = yo;
+  mapaBase.ponerMarcadorYo(yo);
+  calcula?.usarYo();
+  cercana?.ponerYo(yo, opciones);
+  window.requestAnimationFrame(mapaBase.acomodarEncimados);
 }
 
-// Lo que hace el círculo «mi ubicación» y también la pastilla «Activa tu ubicación» de D-79 (la misma acción, no otra).
-function ubicarmeEnMapa(): void {
-  if (!('geolocation' in navigator)) {
-    avisarEnMapa('Este navegador no da tu ubicación; la app sigue igual');
-    return;
-  }
-  botonUbicame.disabled = true;
-  navigator.geolocation.getCurrentPosition(
-    (pos) => {
-      const yo = { lat: pos.coords.latitude, lon: pos.coords.longitude };
-      ponerYo(yo);
-      avisoUbicacion.hidden = true;
-      window.clearTimeout(encuadrePendiente);
-      mapa.setView([yo.lat, yo.lon], Math.max(mapa.getZoom(), 16));
-      botonUbicame.disabled = false;
-    },
-    (error) => {
-      avisarEnMapa(
-        error.code === error.PERMISSION_DENIED
-          ? 'Sin permiso de ubicación; la app sigue igual'
-          : 'No se pudo obtener tu ubicación; intenta de nuevo',
-      );
-      botonUbicame.disabled = false;
-    },
-    // D-80 H-14: tocar «mi ubicación» pide una lectura nueva (no la guardada hasta 60 s); la cápsula y el tablero se recalculan en ponerYo.
-    // Sigue siendo una lectura por toque: no hay seguimiento continuo.
-    { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 },
-  );
-}
-botonUbicame.addEventListener('click', ubicarmeEnMapa);
-
-// D-62 (maqueta aprobada por Miguel, 22 nov 2026, 3:47 pm): el círculo va en los
-// tres. Parado y computadora: arriba a la derecha, primero «+ / −» y abajo el círculo.
-// Acostado: el zoom abajo (D-60) y el círculo a su izquierda (estilos.css).
-function acomodarControles(): void {
-  const lugar = acostado.matches ? 'bottomright' : 'topright';
-  controlUbicame.remove();
-  controlZoom.setPosition(lugar);
-  controlUbicame.setPosition(lugar);
-  controlUbicame.addTo(mapa);
-}
-acomodarControles();
-acostado.addEventListener('change', acomodarControles);
-// D-80 H-12: al girar el teléfono con la ficha del camión abierta, el mapa se recorre para que el camión quede libre (no bajo la ficha).
-acostado.addEventListener('change', () => {
+mapaBase.acostado.addEventListener('change', () => {
   window.setTimeout(() => {
     const s = estUI.sesion();
     if (!s || s.modo !== 'bus' || !s.info) return;
     mapa.invalidateSize();
-    asegurarVisible(L.latLng(s.info.ll[0], s.info.ll[1]), true);
+    mapaBase.asegurarVisible(L.latLng(s.info.ll[0], s.info.ll[1]));
   }, 350);
 });
 
-// --- D-79 (aprobada por Miguel, 27 nov 2026): «Tu parada más cercana» ----------------------------------------------------
-// Sin ubicación: la pastilla «Activa tu ubicación» bajo el buscador (hace lo mismo que el círculo). Con ella: la cápsula y su
-// tablero. NUNCA se pide el permiso al abrir: solo si ya está concedido (la API de permisos lo dice sin diálogo) se lee la
-// posición al arrancar; en cualquier otro caso se espera a que la persona toque la pastilla o el círculo.
+// --- Parada más cercana y permiso de ubicación ya concedido ------------------
 cercana = montarCercana({
   mapa,
   app,
@@ -1084,37 +474,17 @@ cercana = montarCercana({
   },
   irARuta,
   escritorio,
-  acostado,
+  acostado: mapaBase.acostado,
   ficha: fichaEl,
   hayRuta: () => !!estado.ruta,
-  // Al abrir o plegar el tablero, la ruta elegida se vuelve a encuadrar fuera de él.
   alCambiar: () => {
-    if (ultimaCaja && estado.ruta) encuadrar(ultimaCaja);
+    if (estado.ruta) mapaBase.reencuadrar();
+    window.requestAnimationFrame(mapaBase.acomodarEncimados);
   },
-  cerrarPanel: () => ponerPanel(false, false),
-  pedir: ubicarmeEnMapa,
+  cerrarPanel: () => nav.ponerPanel(false, false),
+  pedir: mapaBase.ubicarmeEnMapa,
   ahora: ahoraSJR,
 });
-// D-80 R-03: por el espacio real, no por un alto fijo. Si el aviso de la ruta («Ver detalle») se encimaría con el zoom, «mi ubicación» o el
-// tablero, el aviso se aparta; si los controles se encimarían con el tablero abierto, se apartan los controles (vuelven al plegar).
-const choca = (a: DOMRect, b: DOMRect): boolean => a.width > 0 && b.width > 0 && a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
-function acomodarEncimados(): void {
-  app.classList.remove('chip-aparta', 'controles-aparte');
-  const caja = document.querySelector<HTMLElement>('#cercana .cn-caja');
-  const zoom = document.querySelector<HTMLElement>('.leaflet-control-zoom');
-  const rc = caja && !caja.hidden && getComputedStyle(raizCercana()).visibility !== 'hidden' ? caja.getBoundingClientRect() : null;
-  const ctl = [zoom, botonUbicame].filter((e): e is HTMLElement => !!e).map((e) => e.getBoundingClientRect());
-  if (rc && ctl.some((r) => choca(r, rc))) app.classList.add('controles-aparte');
-  if (!chip.hidden && getComputedStyle(chip).display !== 'none') {
-    const rch = chip.getBoundingClientRect();
-    const otros = app.classList.contains('controles-aparte') ? [] : ctl;
-    if (rc) otros.push(rc);
-    if (otros.some((r) => choca(r, rch))) app.classList.add('chip-aparta');
-  }
-}
-const raizCercana = (): HTMLElement => document.querySelector<HTMLElement>('#cercana')!;
-window.setInterval(acomodarEncimados, 250);
-window.addEventListener('resize', acomodarEncimados);
 
 if ('permissions' in navigator) {
   navigator.permissions
@@ -1126,64 +496,21 @@ if ('permissions' in navigator) {
     .catch(() => undefined);
 }
 
-// D-81: la parada más cercana al destino (Calcula, sin ruta directa): cierra el menú en el teléfono, centra el mapa y abre su ficha.
-// Carreras (lección 16): si hay un acercamiento animado en curso se espera a que termine; y cuando el menú acaba de cerrarse (el mapa
-// se vuelve a medir a los 320 ms) se revisa una vez que la ficha siga a la vista.
-let turnoVerEnMapa = 0;
-function verEnMapa(p: Punto, titulo: string, lineas: string[]): void {
-  const turno = ++turnoVerEnMapa;
-  quitarPanelEnTelefono();
-  const ficha = fichaConMargenes(260);
-  ficha.options.autoPan = false;
-  ficha.setContent(() => cajaFicha(titulo, lineas, (_, linea) => linea.includes('POR VERIFICAR')));
-  const r = (e: Element) => e.getBoundingClientRect();
-  const lienzo = document.querySelector<HTMLElement>('#mapa')!;
-  const colocar = (): void => {
-    if (turno !== turnoVerEnMapa) return;
-    if ((mapa as unknown as { _animatingZoom?: boolean })._animatingZoom) {
-      mapa.once('zoomend', colocar);
-      return;
-    }
-    mapa.stop();
-    mapa.invalidateSize({ animate: false, pan: false });
-    mapa.setView([p.lat, p.lon], Math.max(17, mapa.getZoom()), { animate: false });
-    ficha.setLatLng([p.lat, p.lon]).openOn(mapa);
-    // La ficha no queda bajo el menú abierto, la barra, el zoom, «mi ubicación» ni el tablero de D-79: el mapa se recorre lo justo.
-    const c = r(ficha.getElement()!);
-    const m = r(lienzo);
-    const izq = (panelAbierto() ? Math.max(m.left, r(hoja).right) : m.left) + 8;
-    const dx = Math.max(0, izq - c.left);
-    let tope = m.top + margenesFicha().arriba.y - 8;
-    for (const e of document.querySelectorAll('.leaflet-control-zoom, #ubicame, #cercana .cn-caja, #cercana button')) {
-      const k = r(e);
-      if (k.height && k.right > c.left + dx && k.left < c.right + dx && k.bottom + 8 > tope && k.top < c.bottom) tope = k.bottom + 8;
-    }
-    const dy = Math.max(0, Math.min(tope - c.top, m.bottom - 60 - c.bottom));
-    if (dx || dy) mapa.panBy([-dx, -dy], { animate: false });
-  };
-  colocar();
-  window.setTimeout(() => {
-    if (turno !== turnoVerEnMapa || !ficha.isOpen()) return;
-    const c = r(ficha.getElement()!);
-    const m = r(lienzo);
-    if (c.top < m.top || c.bottom > m.bottom || c.left < m.left || c.right > m.right) colocar();
-  }, 420);
-}
-
-// --- Arranque ------------------------------------------------------------------
+// --- Arranque de datos estáticos y Service Worker ----------------------------
 cargarDatos()
   .then((datos) => {
     rutas = datos.rutas;
     rutasPorId = new Map(rutas.map((r) => [r.route_id, r]));
-    // D-56 fase 2: los lugares de OSM (archivo ya guardado). Si no se pueden leer, Calcula sigue con los de inicio y fin de ruta.
+    rutas.forEach((r, i) => colores.set(r.route_id, colorTarjeta(rutas, i)));
+    nav.cargarCatalogo(rutas, rutasPorId, colores);
+
     const lugaresOSM = cargarLugares()
       .then((osm) => osm.lugares)
       .catch((error: unknown) => {
         console.error(error);
         return [];
       });
-    // D-77 v0.9: trazos y configuración del estimador (archivos ya construidos). Al llegar, si ya hay
-    // una ruta elegida se vuelve a pintar con ellos, y se monta «Calcula tu ruta» (parte 5).
+
     Promise.all([cargarTrazos(), cargarEstimador(), lugaresOSM])
       .then(([t, c, osm]) => {
         trazos = t;
@@ -1196,24 +523,24 @@ cargarDatos()
           rutas: t.rutas,
           etiqueta: t.etiqueta,
           config,
-          zonas: catalogo(rutas).map((z) => ({ lugar: z.lugar, lat: z.lat, lon: z.lon })),
+          zonas: catalogoZonas(rutas).map((z) => ({ lugar: z.lugar, lat: z.lat, lon: z.lon })),
           lugares: osm,
           colorRuta: (id) => colores.get(id),
-          // D-84: lo que Calcula pide al resto de la app (renglones 1 a 4).
           quitarRutaDeRutas: () => {
             if (estado.ruta) elegirRuta(null);
           },
           hayRutaEnRutas: () => !!estado.ruta,
           alParadaViaje: (route_id, sentido, orden, punto) => abrirParadaDe(route_id, sentido, orden, punto),
           verViaje: () => {
-            if (!escritorio()) ponerPanel(false, false);
+            if (!escritorio()) nav.ponerPanel(false, false);
           },
           alViaje: (v) => {
             viajeCalcula = v;
             if (!estado.ruta) ponerChip(null);
             chip.hidden = !chipVisible();
+            window.requestAnimationFrame(mapaBase.acomodarEncimados);
           },
-          relleno: rellenoCalcula,
+          relleno: mapaBase.rellenoCalcula,
           ubicar: async () => {
             const yo = await leerUbicacion();
             ponerYo(yo);
@@ -1221,21 +548,16 @@ cargarDatos()
           },
           yo: () => estado.yo,
           ahora: ahoraSJR,
-          verEnMapa,
+          verEnMapa: mapaBase.verEnMapa,
         });
       })
       .catch((error: unknown) => console.error(error));
-    rutas.forEach((r, i) => colores.set(r.route_id, colorTarjeta(rutas, i)));
-    contTarjetas.replaceChildren(...rutas.map((r) => tarjeta(r)));
-    pintarRecientes();
   })
   .catch((error: unknown) => {
     console.error(error);
     document.querySelector<HTMLElement>('#hoja-titulo')!.textContent = 'No se pudieron cargar las rutas';
   });
 
-// M-07: el service worker solo se registra en la app compilada (en desarrollo
-// estorbaría al recargar).
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch((error: unknown) => console.error(error));

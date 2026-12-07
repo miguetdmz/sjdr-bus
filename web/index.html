@@ -88,11 +88,20 @@
               <div class="rejilla" id="tarjetas" aria-label="Las rutas"></div>
             </div>
             <div class="ruta-elegida" id="ruta-elegida" hidden>
-              <div class="fila-titulo">
-                <h2 class="titulo-seccion">Tu ruta</h2>
-                <button type="button" class="borrar" id="cambiar-ruta" aria-label="Cambiar de ruta: volver a las tarjetas">Cambiar ruta</button>
+              <div class="cab84" id="cab-ruta">
+                <div class="fila-titulo">
+                  <h2 class="titulo-seccion">Tu ruta</h2>
+                  <button type="button" class="ver-mapa84" id="ver-mapa" aria-label="Ver mapa">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg>
+                    <span>Ver mapa</span>
+                  </button>
+                  <button type="button" class="borrar" id="cambiar-ruta" aria-label="Cambiar de ruta: volver a las tarjetas">Cambiar ruta</button>
+                </div>
+                <div class="enc-fila">
+                  <div class="enc-ruta" id="encabezado-ruta"></div>
+                  <button type="button" class="quitar-ruta" id="quitar-ruta" aria-label="Quitar la ruta del mapa" title="Quitar la ruta del mapa"></button>
+                </div>
               </div>
-              <div class="enc-ruta" id="encabezado-ruta"></div>
               <section id="detalle" class="detalle" aria-live="polite" aria-label="Detalle de la ruta">
                 <!-- D-53: el sentido vive dentro del detalle, en el menú. -->
                 <fieldset class="sentido" id="sentido">

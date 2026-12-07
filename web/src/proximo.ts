@@ -5,7 +5,7 @@
 // número, y nunca «≈ 0 min» (sin próxima salida hoy tampoco hay número).
 // Animación (lección 5): el ciclo empieza y termina con el camión invisible (opacidad 0), así que no hay salto al
 // reiniciar; no se pasa de la parada (sin resorte). Con «reducir movimiento»: camión quieto en la parada.
-import { esFueraDeHorario, esLlegando, horarioDeMotivo, TEXTO_LLEGANDO, type Estimado } from './estimador';
+import { esFueraDeHorario, esLlegando, TEXTO_LLEGANDO, type Estimado } from './estimador';
 
 export const ICONO_BUS_PROXIMO =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 21v-3M16 21v-3"/><circle cx="8" cy="14.5" r=".6" fill="currentColor"/><circle cx="16" cy="14.5" r=".6" fill="currentColor"/></svg>';
