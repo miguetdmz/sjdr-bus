@@ -33,10 +33,10 @@ jobs:
         run: npm run test:gtfs
       - name: Compilación de la app y revisión PWA
         run: npm run build && node scripts/revisar-compilacion.mjs
-      - name: Instalar Chromium de Playwright
-        run: npx playwright install --with-deps chromium
-      - name: Recorridos E2E en móvil (390 px)
-        run: npm run navegador
+      - name: Instalar Chromium y WebKit (Safari iOS) de Playwright
+        run: npx playwright install --with-deps chromium webkit
+      - name: Recorridos E2E en móvil (Chrome + Safari iOS a 390 px)
+        run: npm run navegador:todo
       - name: Gitleaks (secretos)
         uses: gitleaks/gitleaks-action@v2
         env:

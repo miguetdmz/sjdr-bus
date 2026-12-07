@@ -22,7 +22,9 @@
     "calles-oficiales": "node scripts/calles-oficiales.mjs",
     "extremos": "node scripts/extremos.mjs",
     "cruces": "node scripts/cruces.mjs",
-    "navegador": "bash scripts/navegador.sh"
+    "navegador": "bash scripts/navegador.sh --project=chromium-movil",
+    "navegador:safari": "bash scripts/navegador.sh --project=safari-iphone",
+    "navegador:todo": "bash scripts/navegador.sh"
   },
   "dependencies": {
     "leaflet": "^1.9.4"

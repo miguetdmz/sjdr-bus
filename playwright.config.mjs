@@ -1,29 +1,31 @@
 // Plan de Control E2E (Playwright) a 390 × 844 sobre la app compilada (web/dist).
+// Dos proyectos:
+//   - chromium-movil (rápido en local: `npm run navegador`)
+//   - safari-iphone  (motor WebKit de Safari iOS: `npm run navegador:safari` y CI)
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { defineConfig } from '@playwright/test';
 
 const PUERTO = 4317;
 
-// Si existe un Chromium preinstalado en el entorno (p. ej. VM o CI) y no se indicó otro,
-// úsalo como respaldo cuando el binario exacto de la versión de Playwright no esté descargado.
-function detectarChromium() {
-  if (process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH) return process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH;
+function detectarBinario(envVar, prefijo, rutaRelativa) {
+  if (process.env[envVar]) return process.env[envVar];
   const base = '/opt/ms-playwright';
   if (existsSync(base)) {
     const dirs = readdirSync(base)
-      .filter((d) => d.startsWith('chromium-'))
+      .filter((d) => d.startsWith(prefijo))
       .sort()
       .reverse();
     for (const d of dirs) {
-      const bin = join(base, d, 'chrome-linux64', 'chrome');
+      const bin = join(base, d, rutaRelativa);
       if (existsSync(bin)) return bin;
     }
   }
   return undefined;
 }
 
-const executablePath = detectarChromium();
+const chromiumBin = detectarBinario('PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH', 'chromium-', join('chrome-linux64', 'chrome'));
+const webkitBin = detectarBinario('PLAYWRIGHT_WEBKIT_EXECUTABLE_PATH', 'webkit-', 'pw_run.sh');
 
 export default defineConfig({
   testDir: 'pruebas-navegador',
@@ -33,8 +35,6 @@ export default defineConfig({
   reporter: [['list']],
   use: {
     baseURL: `http://localhost:${PUERTO}/`,
-    browserName: 'chromium',
-    ...(executablePath ? { launchOptions: { executablePath } } : {}),
     viewport: { width: 390, height: 844 },
     deviceScaleFactor: 1,
     hasTouch: true,
@@ -47,6 +47,22 @@ export default defineConfig({
       origins: [{ origin: `http://localhost:${PUERTO}`, localStorage: [{ name: 'sjdrbus.bienvenida', value: '1' }] }],
     },
   },
+  projects: [
+    {
+      name: 'chromium-movil',
+      use: {
+        browserName: 'chromium',
+        ...(chromiumBin ? { launchOptions: { executablePath: chromiumBin } } : {}),
+      },
+    },
+    {
+      name: 'safari-iphone',
+      use: {
+        browserName: 'webkit',
+        ...(webkitBin ? { launchOptions: { executablePath: webkitBin } } : {}),
+      },
+    },
+  ],
   webServer: {
     command: `npx vite preview --port ${PUERTO} --strictPort`,
     url: `http://localhost:${PUERTO}/`,
