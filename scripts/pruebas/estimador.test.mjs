@@ -1,90 +1,93 @@
-// D-77 v0.9 parte 2: el estimador de la app (web/src/estimador.ts) da LAS MISMAS salidas que el de la maqueta
-// aprobada (docs/maquetas/integral/comun/estimador.js), con la configuración real de datos/estimador/config.json.
+// Pilar 2 del Plan de Control: motor de tiempos estimados y reloj de San Juan del Río.
+// 100 % independiente de docs/maquetas/: prueba reglas matemáticas y casos reales directamente.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import vm from 'node:vm';
-import { estimar, posicionesBuses, insumos } from '../../web/src/estimador.ts';
+import { readdirSync, readFileSync } from 'node:fs';
+import { estimar, insumos, posicionesBuses, textoMinutos } from '../../web/src/estimador.ts';
+import { ahoraSJR } from '../../web/src/hora.ts';
+import { armarTrazosApp } from '../trazos-app.mjs';
 
-const raiz = new URL('../../', import.meta.url);
-const config = JSON.parse(readFileSync(new URL('datos/estimador/config.json', raiz), 'utf8')).rutas;
+const config = JSON.parse(readFileSync(new URL('../../datos/estimador/config.json', import.meta.url), 'utf8')).rutas;
+const trazos = armarTrazosApp();
 
-// El de la maqueta, tal cual: se ejecuta su archivo y se toma window.SJDR_EST.
-const ventana = {};
-vm.runInNewContext(readFileSync(new URL('docs/maquetas/integral/comun/estimador.js', raiz), 'utf8'), { window: ventana });
-const maqueta = ventana.SJDR_EST;
+const ahoraEn = (hh, mm, ss = 0) => new Date(2026, 10, 27, hh, mm, ss);
+const clonar = (x) => JSON.parse(JSON.stringify(x));
 
-// Tiempos: de madrugada, al inicio, a media mañana, a mediodía, tarde, al cierre y de noche.
-const HORAS = ['04:10', '05:29', '05:30', '05:31', '07:45', '11:55', '12:00', '15:20', '18:59', '21:59', '22:00', '22:01', '23:30'];
-const ahoraEn = (hhmm, seg = 0) => {
-  const [h, m] = hhmm.split(':').map(Number);
-  return new Date(2026, 10, 27, h, m, seg);
-};
-const copiar = (x) => JSON.parse(JSON.stringify(x));
-
-test('estimador: la app y la maqueta dan lo mismo en las 42 rutas, los 2 sentidos, 3 paradas y 13 horas', () => {
-  let casos = 0;
-  for (const id of Object.keys(config)) {
-    for (const sentido of ['IDA', 'REGRESO']) {
-      for (const [total, orden] of [[29, 1], [29, 5], [29, 29], [12, 7], [2, 2], [1, 1]]) {
-        for (const h of HORAS) {
-          const entrada = { config, route_id: id, sentido, paradasTotal: total, ordenMiParada: orden, ahora: ahoraEn(h) };
-          assert.deepEqual(copiar(estimar(entrada)), copiar(maqueta.estimar(entrada)), `${id} ${sentido} parada ${orden}/${total} a las ${h}`);
-          casos++;
-        }
-      }
-    }
-  }
-  assert.ok(casos > 6000, `casos: ${casos}`);
-});
-
-test('estimador: sin la hora (ahora) tampoco difiere: sin próximo, con su rango y su fórmula', () => {
-  for (const id of ['U-001', 'U-011', 'U-014', 'U-002']) {
-    for (const sentido of ['IDA', 'REGRESO']) {
-      const entrada = { config, route_id: id, sentido, paradasTotal: 21, ordenMiParada: 6 };
-      assert.deepEqual(copiar(estimar(entrada)), copiar(maqueta.estimar(entrada)), `${id} ${sentido}`);
-    }
-  }
-});
-
-test('estimador: las posiciones de los camiones del mapa son las mismas, cada 20 s, de 5:00 a 23:00', () => {
-  let casos = 0, conCamion = 0;
-  for (const id of Object.keys(config)) {
-    for (const sentido of ['IDA', 'REGRESO']) {
-      for (let min = 5 * 60; min <= 23 * 60; min += 37) {
-        for (const seg of [0, 20, 40]) {
-          const ahora = new Date(2026, 10, 27, Math.floor(min / 60), min % 60, seg);
-          const a = posicionesBuses({ config, route_id: id, sentido, ahora });
-          const b = maqueta.posicionesBuses({ config, route_id: id, sentido, ahora });
-          assert.deepEqual(copiar(a), copiar(b), `${id} ${sentido} ${ahora.toTimeString().slice(0, 8)}`);
-          casos++;
-          if (a.length) conCamion++;
-        }
-      }
-    }
-  }
-  assert.ok(casos > 3000 && conCamion > 100, `casos ${casos}, con camión ${conCamion}`);
-});
-
-test('estimador: los insumos y su tipo (EJEMPLO / ESTIMADO / falta) son los mismos', () => {
-  for (const id of Object.keys(config)) {
-    for (const sentido of ['IDA', 'REGRESO']) {
-      assert.deepEqual(copiar(insumos(config, id, sentido)), copiar(maqueta.insumos(config, id, sentido)), `${id} ${sentido}`);
-    }
-  }
-  assert.deepEqual(copiar(insumos(config, 'U-999', 'IDA')), copiar(maqueta.insumos(config, 'U-999', 'IDA')));
-});
-
-test('estimador: regla de la R1 (5 unidades DATO, el resto EJEMPLO): da un número y dice EJEMPLO; con unidades POR CAPTURAR no da número', () => {
-  const e = estimar({ config, route_id: 'U-001', sentido: 'IDA', paradasTotal: 29, ordenMiParada: 5, ahora: ahoraEn('11:55') });
+test('estimador: R1 ida parada 5/29 a las 11:55 calcula 14 min y marca EJEMPLO', () => {
+  // 05:30–22:00 (990 min) ÷ (5 unidades × 8 vueltas) = 24.75 min/salida;
+  // en ruta: 4/28 × 20 min = 2.86 min; desde 05:30 van 385 min → k=16 → 16×24.75 + 2.86 - 385 ≈ 14 min.
+  const e = estimar({ config, route_id: 'U-001', sentido: 'IDA', paradasTotal: 29, ordenMiParada: 5, ahora: ahoraEn(11, 55) });
   assert.equal(e.mostrable, true);
   assert.equal(e.tipo, 'EJEMPLO');
-  assert.equal(e.proximo_min, 14); // 24.75 min entre salidas (990 min ÷ 5 unidades × 8 vueltas) → llega en 14 min
+  assert.equal(e.proximo_min, 14);
   assert.deepEqual(e.rango, { min: 0, max: 25 });
-  const sin = copiar(config);
-  sin['U-001'].unidades = { valor: null, tipo: 'POR CAPTURAR' };
-  const s = estimar({ config: sin, route_id: 'U-001', sentido: 'IDA', paradasTotal: 29, ordenMiParada: 5, ahora: ahoraEn('11:55') });
-  assert.equal(s.mostrable, false);
-  assert.match(s.motivo, /^Dato por capturar: unidades/);
-  assert.equal(s.proximo_min, undefined);
+});
+
+test('estimador: si falta un insumo (POR CAPTURAR) nunca inventa un número', () => {
+  const sinUnidades = clonar(config);
+  sinUnidades['U-001'].unidades = { valor: null, tipo: 'POR CAPTURAR' };
+  const e = estimar({ config: sinUnidades, route_id: 'U-001', sentido: 'IDA', paradasTotal: 29, ordenMiParada: 5, ahora: ahoraEn(11, 55) });
+  assert.equal(e.mostrable, false);
+  assert.equal(e.proximo_min, undefined);
+  assert.match(e.motivo, /^Dato por capturar: unidades/);
+  assert.deepEqual(insumos(sinUnidades, 'U-001', 'IDA').falta, ['unidades']);
+});
+
+test('estimador: textoMinutos nunca muestra «0 min»; menos de 1 min es «llegando»', () => {
+  assert.equal(textoMinutos(0), 'llegando');
+  assert.equal(textoMinutos(0.49), 'llegando');
+  assert.equal(textoMinutos(0.5), '≈ 1 min');
+  assert.equal(textoMinutos(1), '≈ 1 min');
+  assert.equal(textoMinutos(14), '≈ 14 min');
+
+  const r1 = trazos.rutas.find((r) => r.route_id === 'U-001');
+  const n = r1.sentidos.IDA.paradas.length;
+  let vistosLlegando = 0;
+  for (let t = 0; t < 1440; t++) {
+    const e = estimar({ config, route_id: 'U-001', sentido: 'IDA', paradasTotal: n, ordenMiParada: 5, ahora: ahoraEn(Math.floor(t / 60), t % 60) });
+    if (!e.mostrable || e.proximo_min == null) continue;
+    const txt = textoMinutos(e.proximo_min);
+    if (e.proximo_min < 1) {
+      vistosLlegando++;
+      assert.equal(txt, 'llegando');
+    } else {
+      assert.match(txt, /^≈ [1-9]\d* min$/);
+    }
+  }
+  assert.ok(vistosLlegando > 0, 'debe cubrir casos menores a 1 min');
+});
+
+test('estimador: después del cierre, el camión que ya salió sigue dando estimado a paradas pendientes', () => {
+  const n = trazos.rutas.find((r) => r.route_id === 'U-001').sentidos.IDA.paradas.length;
+  const buses = posicionesBuses({ config, route_id: 'U-001', sentido: 'IDA', ahora: ahoraEn(22, 3) });
+  assert.ok(buses.length > 0, 'a las 22:03 aún hay un camión en ruta');
+
+  const pendiente = estimar({ config, route_id: 'U-001', sentido: 'IDA', paradasTotal: n, ordenMiParada: 10, ahora: ahoraEn(22, 3) });
+  assert.equal(pendiente.mostrable, true);
+  assert.ok(pendiente.proximo_min >= 0);
+
+  const yaPasada = estimar({ config, route_id: 'U-001', sentido: 'IDA', paradasTotal: n, ordenMiParada: 1, ahora: ahoraEn(22, 3) });
+  assert.equal(yaPasada.mostrable, false);
+  assert.match(yaPasada.motivo, /^Fuera del horario/);
+});
+
+test('hora: ahoraSJR devuelve siempre la hora de México en 7 zonas horarias y nadie más usa new Date()', () => {
+  const ZONAS = ['America/Mexico_City', 'UTC', 'America/Los_Angeles', 'Europe/Madrid', 'Asia/Kolkata', 'Asia/Tokyo', 'Pacific/Auckland'];
+  const campos = (d) => [d.getFullYear(), d.getMonth() + 1, d.getDate(), d.getHours(), d.getMinutes(), d.getSeconds()];
+  const instante = Date.UTC(2026, 10, 27, 17, 55, 7); // 11:55:07 en SJR (UTC-6)
+  const antes = process.env.TZ;
+  try {
+    for (const zona of ZONAS) {
+      process.env.TZ = zona;
+      assert.deepEqual(campos(ahoraSJR(new Date(instante))), [2026, 11, 27, 11, 55, 7], zona);
+    }
+  } finally {
+    if (antes === undefined) delete process.env.TZ;
+    else process.env.TZ = antes;
+  }
+
+  const src = new URL('../../web/src/', import.meta.url);
+  for (const f of readdirSync(src).filter((x) => x.endsWith('.ts') && x !== 'hora.ts')) {
+    assert.doesNotMatch(readFileSync(new URL(f, src), 'utf8'), /new Date\(\s*\)|Date\.now\(/, `${f}: usa ahoraSJR() de hora.ts`);
+  }
 });

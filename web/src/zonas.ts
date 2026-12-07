@@ -2,8 +2,7 @@
 // Lógica pura, sin DOM. Como la tolerancia de una cota en el plano: se dibuja el
 // rango donde probablemente está la parada, no un punto que aparente exactitud.
 // No hay trayectoria: sin trazo verificado no se dibuja ninguna línea (D-49).
-import type { Ruta, ZonaExtremo } from './datos.ts';
-import type { NombreSentido } from './detalle.ts';
+import type { NombreSentido, Ruta, ZonaExtremo } from './datos.ts';
 
 // D-52: una sola leyenda general, sin detallar estado ni fuente de cada zona
 // (siguen en los datos).

@@ -1,16 +1,16 @@
-// D-77 v0.9 parte 1 (maqueta aprobada: docs/maquetas/integral/modulos/rutas.js): ruta y sentido en el
-// mapa y en el detalle.
-// - Trazo siempre PUNTEADO (verde azulado #0d7a72 con borde blanco), nunca continuo (regla 8), con el origen
-//   dicho tal cual en «¿Cómo obtenemos el trazo?» (ESTIMADO · Nivel C).
-// - Cada sentido trae SU conteo, SU duración y SU trazo (regla 10); cambiar de sentido reemplaza todo.
+// Rutas y sentido en el mapa y en el detalle (v0.11 · Rediseño Transit).
+// - Trazo CONTINUO y ancho estilo Transit (color de la ruta con halo blanco), manteniendo la etiqueta
+//   ESTIMADO en las tarjetas, el autobús y «ⓘ Cómo se estima».
+// - Cada sentido trae SU conteo, SU duración y SU trazo; cambiar de sentido reemplaza todo.
 // - Duración y horario salen de la configuración del estimador, cada uno con su tipo (POR CAPTURAR / EJEMPLO / DATO).
 import L from 'leaflet';
 import type { Config, Valor } from './config';
+import { el } from './dom';
+import { estimar } from './estimador';
+import { distanciaMetros } from './geo';
+import { conexionesParada, horaEn, ICONO_INFO, insigniaRuta, paradaMasCercanaDeSentido } from './transit-ui';
 import { sentidoDe, type DatosTrazos, type NombreSentidoDatos, type ParadaTrazo, type SentidoTrazo } from './trazos';
-import { ICONO_BUS_CHICO, ICONO_PARADAS_DETALLE, ICONO_RELOJ } from './iconos';
 
-// D-84 renglón 14: el aviso de datos de las paradas (antes, suelto al fondo del detalle). Lo usan el detalle (tras ESTIMADO) y
-// «¿Qué lo mueve?» (ficha-est.ts).
 export const AVISO_PARADAS = 'Paradas oficiales por sentido; el punto en el mapa es ESTIMADO (OpenStreetMap). Las de círculo hueco gris (sin punto) no se dibujan.';
 
 export interface EntradaRuta {
@@ -27,26 +27,12 @@ export interface Dibujo {
   origen: string | null;
 }
 
-function el<K extends keyof HTMLElementTagNameMap>(tag: K, clase?: string, texto?: string): HTMLElementTagNameMap[K] {
-  const e = document.createElement(tag);
-  if (clase) e.className = clase;
-  if (texto != null) e.textContent = texto;
-  return e;
-}
-function icono(svg: string): HTMLElement {
-  const s = el('span', 'icono');
-  s.innerHTML = svg;
-  return s;
-}
-
 // Etiqueta del tipo de un dato de configuración: POR CAPTURAR / EJEMPLO / DATO.
 export function etiquetaTipo(tipo: string): HTMLElement {
   const clase = tipo === 'EJEMPLO' ? 'ejemplo' : tipo === 'DATO' ? 'dato' : 'captura';
   return el('span', `etiqueta ${clase}`, tipo);
 }
 
-// Escala visual de la duración (D-52): 3 puntos hasta 29 min, 4 desde 30 y uno más cada 10 min.
-const puntosDuracion = (min: number) => Math.max(3, Math.floor(min / 10) + 1);
 const TIPOS = { urbana: 'Urbana', intermunicipal: 'Intermunicipal' } as const;
 const ESTADO_CLASE = { UBICADO: 'ubicado', APROXIMADO: 'aprox', 'SIN PUNTO': 'sinpunto' } as const;
 const ESTADO_TXT = { UBICADO: 'en el mapa', APROXIMADO: 'ubicación aproximada', 'SIN PUNTO': 'sin punto en el mapa' } as const;
@@ -99,12 +85,7 @@ const capaDe = (p: ParadaTrazo, n: number, base: number): number => (p.orden ===
 
 // D-84 renglón 1: el viaje de Calcula. Se dibuja el sentido que se toma con sus paradas; el tramo que recorres (de tu parada a la
 // bajada) resaltado y el resto del sentido tenue (para ver qué otras paradas quedan cerca del destino). Siempre PUNTEADO (regla 8).
-const rad = Math.PI / 180;
-const metros = (a: [number, number], b: { lat: number; lon: number }): number => {
-  const x = (b.lon - a[1]) * rad * Math.cos(((a[0] + b.lat) / 2) * rad);
-  const y = (b.lat - a[0]) * rad;
-  return Math.sqrt(x * x + y * y) * 6371000;
-};
+const metros = (a: [number, number], b: { lat: number; lon: number }): number => distanciaMetros({ lat: a[0], lon: a[1] }, b);
 // Índice del trazo más cercano a cada parada, en orden y sin regresar (la ruta puede pasar dos veces cerca del mismo punto):
 // se cobra un poco por avanzar (5 cm por metro de trazo) para que gane el paso que toca y no uno de más adelante.
 function indicesEnTrazo(trazo: [number, number][], paradas: { orden: number; lat: number; lon: number }[]): Map<number, number> {
@@ -132,7 +113,14 @@ export interface Viaje {
   marcadores: Map<number, L.Marker>;
   limites: [number, number][];
 }
-export function dibujarViaje(capa: L.LayerGroup, s: SentidoTrazo, desde: number, hasta: number, alParada?: (orden: number) => void): Viaje {
+export function dibujarViaje(
+  capa: L.LayerGroup,
+  s: SentidoTrazo,
+  desde: number,
+  hasta: number,
+  alParada?: (orden: number) => void,
+  color = '#0d7a72',
+): Viaje {
   const marcadores = new Map<number, L.Marker>();
   const limites: [number, number][] = [];
   const conPunto = s.paradas.filter((p): p is ParadaTrazo & { lat: number; lon: number } => p.lat != null && p.lon != null);
@@ -141,8 +129,24 @@ export function dibujarViaje(capa: L.LayerGroup, s: SentidoTrazo, desde: number,
     const i = idx.get(desde) ?? 0;
     const j = Math.max(i, idx.get(hasta) ?? s.trazo.length - 1);
     const linea = (puntos: [number, number][], tenue: boolean) => {
-      L.polyline(puntos, { color: '#ffffff', weight: tenue ? 7 : 10, opacity: tenue ? 0.6 : 1, dashArray: '10 9', lineCap: 'butt', interactive: false, className: `trazo-borde ${tenue ? 'viaje-tenue' : 'viaje-tramo'}` }).addTo(capa);
-      L.polyline(puntos, { color: '#0d7a72', weight: tenue ? 4 : 6, opacity: tenue ? 0.38 : 1, dashArray: '10 9', lineCap: 'butt', interactive: false, className: `trazo-punteado ${tenue ? 'viaje-tenue' : 'viaje-tramo'}` }).addTo(capa);
+      L.polyline(puntos, {
+        color: '#ffffff',
+        weight: tenue ? 8 : 12,
+        opacity: tenue ? 0.68 : 0.96,
+        lineCap: 'round',
+        lineJoin: 'round',
+        interactive: false,
+        className: `trazo-borde ${tenue ? 'viaje-tenue' : 'viaje-tramo'}`,
+      }).addTo(capa);
+      L.polyline(puntos, {
+        color,
+        weight: tenue ? 4.5 : 7,
+        opacity: tenue ? 0.36 : 1,
+        lineCap: 'round',
+        lineJoin: 'round',
+        interactive: false,
+        className: `trazo-linea ${tenue ? 'viaje-tenue' : 'viaje-tramo'}`,
+      }).addTo(capa);
     };
     linea(s.trazo, true);
     linea(s.trazo.slice(i, j + 1), false);
@@ -194,8 +198,8 @@ export function montarRutas({ mapa, config, trazos, alParada }: Montaje) {
     actual = null;
   }
 
-  // Dibuja el trazo punteado y las paradas con punto de ese sentido. Devuelve los límites o null.
-  function dibujar(route_id: string, key: NombreSentidoDatos): Dibujo | null {
+  // Dibuja el trazo continuo y ancho estilo Transit (con halo blanco) y las paradas con punto de ese sentido.
+  function dibujar(route_id: string, key: NombreSentidoDatos, color = '#0d7a72'): Dibujo | null {
     limpiar();
     trazoAbierto = false;
     const d = sentido(route_id, key);
@@ -203,9 +207,24 @@ export function montarRutas({ mapa, config, trazos, alParada }: Montaje) {
     if (!d) return null;
     const limites: [number, number][] = [];
     if (d.estado === 'con trazo' && d.trazo && d.trazo.length > 1) {
-      // Borde blanco y encima el trazo verde azulado, los dos PUNTEADOS (nunca línea continua).
-      L.polyline(d.trazo, { color: '#ffffff', weight: 9, opacity: 1, dashArray: '10 9', lineCap: 'butt', interactive: false, className: 'trazo-borde' }).addTo(capaTrazo);
-      L.polyline(d.trazo, { color: '#0d7a72', weight: 5, opacity: 1, dashArray: '10 9', lineCap: 'butt', interactive: false, className: 'trazo-punteado' }).addTo(capaTrazo);
+      L.polyline(d.trazo, {
+        color: '#ffffff',
+        weight: 12,
+        opacity: 0.96,
+        lineCap: 'round',
+        lineJoin: 'round',
+        interactive: false,
+        className: 'trazo-borde',
+      }).addTo(capaTrazo);
+      L.polyline(d.trazo, {
+        color,
+        weight: 7,
+        opacity: 1,
+        lineCap: 'round',
+        lineJoin: 'round',
+        interactive: false,
+        className: 'trazo-linea',
+      }).addTo(capaTrazo);
       d.trazo.forEach((p) => limites.push(p));
     }
     const n = d.paradas.length;
@@ -241,184 +260,192 @@ export function montarRutas({ mapa, config, trazos, alParada }: Montaje) {
   const puntoParada = (orden: number) => marcadores.get(orden)?.getLatLng() ?? null;
 
   // ── Detalle en el menú ────────────────────────────────────────────────
-  function filaDetalle(clase: string, dato: string, contenido: (Node | string)[]): HTMLElement {
-    const grupo = el('div', `fila ${clase}`);
-    const dd = el('dd');
-    dd.append(...contenido);
-    grupo.append(el('dt', 'solo-lector', dato), dd);
-    return grupo;
-  }
 
-  function pintarDetalle(cont: HTMLElement, entrada: EntradaRuta, key: NombreSentidoDatos): void {
+  function pintarDetalle(
+    cont: HTMLElement,
+    entrada: EntradaRuta,
+    key: NombreSentidoDatos,
+    extras?: {
+      ahora?: () => Date;
+      yo?: { lat: number; lon: number } | null;
+      colorRuta?: (route_id: string) => { fondo: string; texto: string } | undefined;
+      alConexion?: (route_id: string) => void;
+    },
+  ): void {
     cont.replaceChildren();
-    const lista = el('dl', 'detalle-filas');
     const d = sentido(entrada.route_id, key);
-    const fila1 = el('div', 'fila-doble');
-    fila1.append(filaDetalle('fila-tipo', 'Tipo', [el('span', 'chip-tipo', TIPOS[entrada.tipo])]));
-    // D-84 renglón 15: junto al número de paradas, cuántas están en el mapa (las que tienen punto: las mismas que se dibujan).
-    if (d) fila1.append(filaDetalle('fila-paradas', 'Paradas', [icono(ICONO_PARADAS_DETALLE), el('span', 'valor', String(d.paradas.length)), ' paradas', el('span', 'en-mapa84', `· ${d.paradas.filter((p) => p.lat != null && p.lon != null).length} en el mapa`)]));
-    lista.append(fila1);
-
     const c = config[entrada.route_id];
     const dur = c?.[key]?.duracion_min;
-    const durFila: (Node | string)[] = [];
-    if (conValor(dur)) {
-      const linea = el('span', 'linea-duracion');
-      linea.append(icono(ICONO_BUS_CHICO));
-      for (let i = 0; i < puntosDuracion(dur.valor); i++) linea.append(el('span', 'punto'));
-      linea.append(icono(ICONO_BUS_CHICO));
-      durFila.push(linea, el('span', 'valor', `${dur.valor} min`), etiquetaTipo(dur.tipo));
-    } else {
-      durFila.push(icono(ICONO_BUS_CHICO), el('span', 'valor', 'Duración: dato por capturar'), etiquetaTipo('POR CAPTURAR'));
-    }
-    lista.append(filaDetalle('fila-duracion', 'Duración del recorrido en este sentido', durFila));
-
     const h = c?.horario;
-    const hFila: (Node | string)[] = [icono(ICONO_RELOJ)];
-    if (conValor(h)) hFila.push(el('span', 'valor', `${h.valor.inicio} a ${h.valor.fin}`), etiquetaTipo(h.tipo));
-    else hFila.push(el('span', 'valor', 'Horario: dato por capturar'), etiquetaTipo('POR CAPTURAR'));
-    lista.append(filaDetalle('fila-horario', 'Horario de servicio', hFila));
-    cont.append(lista);
+
+    // Resumen compacto para el pasajero (sin jerga interna).
+    const resumen = el('div', 'det-resumen');
+    resumen.append(el('span', 'chip-tipo', TIPOS[entrada.tipo]));
+    if (d) {
+      const conPunto = d.paradas.filter((p) => p.lat != null && p.lon != null).length;
+      resumen.append(el('span', 'det-meta', `${d.paradas.length} paradas (${conPunto} en mapa)`));
+    }
+    if (conValor(dur)) resumen.append(el('span', 'det-meta', `~${dur.valor} min de recorrido`));
+    if (conValor(h)) resumen.append(el('span', 'det-meta', `${h.valor.inicio}–${h.valor.fin}`));
+    cont.append(resumen);
 
     if (!d) {
       const aviso = el('div', 'en-verificacion');
       aviso.append(el('b', undefined, 'Recorrido en verificación'));
-      aviso.append(el('p', undefined, 'Todavía no hay paradas ni trazo de esta ruta. No se dibuja nada hasta tener el dato: no se inventa.'));
-      cont.append(aviso, pie(null));
+      aviso.append(el('p', undefined, 'Todavía no hay paradas mapeadas para esta ruta. Cuando se midan en campo aparecerán aquí.'));
+      cont.append(aviso, bloqueInfoTecnica(null, entrada, key));
       return;
     }
 
-    // Trazo (ajuste 3): una mini pastilla con la palabra ESTIMADO siempre a la vista y un enlace discreto que
-    // despliega el nivel, el origen y la explicación (reglas 2 y 8). El «N de M paradas con punto» va ahí, no en el mapa.
-    const traz = el('div', 'trazo-info');
-    const fila = el('div', 'trazo-fila');
-    const conTrazo = d.estado === 'con trazo';
-    const esq = d.trazo_origen === 'ESQUEMÁTICO';
-    fila.append(el('span', `etiqueta trazo-pill${conTrazo && esq ? ' esq' : ''}`, !conTrazo ? 'Sin trazo' : esq ? 'Trazo ESQUEMÁTICO' : 'Trazo ESTIMADO'));
-    const bt = el('button', 'enlace');
-    bt.type = 'button';
-    bt.id = 'boton-trazo';
-    bt.textContent = '¿Cómo obtenemos el trazo?';
-    bt.setAttribute('aria-expanded', String(trazoAbierto));
-    bt.setAttribute('aria-controls', 'trazo-texto');
-    fila.append(bt);
-    const expl = el('div', 'trazo-explica');
-    expl.id = 'trazo-texto';
-    expl.hidden = !trazoAbierto;
-    const e1 = el('div', 'trazo-etiquetas');
-    e1.append(el('span', 'etiqueta', 'ESTIMADO · Nivel C'));
-    if (conTrazo) e1.append(el('span', `etiqueta ${esq ? 'esq' : 'osrm'}`, esq ? 'ESQUEMÁTICO' : 'calles OSM (OSRM)'));
-    expl.append(e1);
-    const con = d.paradas.filter((p) => p.lat != null).length;
-    let txt: string;
-    // D-80 O-07: con 0 paradas con punto no se dice «solo 0 …»; y no se repite «Sin trazo» (ya lo dice la pastilla de al lado).
-    if (!conTrazo) txt = con === 0 ? `Ninguna de sus ${d.paradas.length} paradas tiene punto aún: no hay con qué trazar (sin punto no se inventa).` : `Sin trazo: ${d.motivo || 'falta el dato'}.`;
-    else if (esq) txt = `Trazo punteado ESQUEMÁTICO: ${d.motivo}. No sigue las calles ni es el recorrido real.`;
-    else txt = `Trazo punteado ESTIMADO sobre calles de OpenStreetMap, calculado al construir el dato (no durante el uso). El trazo pasa por ${con} de las ${d.paradas.length} paradas de este sentido, las que tienen punto; las SIN PUNTO no entran al trazo.`;
-    expl.append(el('p', undefined, txt));
-    bt.addEventListener('click', () => {
-      trazoAbierto = !trazoAbierto;
-      expl.hidden = !trazoAbierto;
-      bt.setAttribute('aria-expanded', String(trazoAbierto));
-    });
-    traz.append(fila, expl);
-    cont.append(traz);
-
-    // Paradas en orden (ajuste 1.5 y 2.3): línea de tiempo vertical, círculos unidos por una línea y el nombre a la
-    // derecha; sin código de parada y sin encabezado repetido. El estado se ve en el círculo (lleno / punteado / hueco
-    // gris); inicio y fin con iconos grandes; nombres y círculos intermedios 25 % más chicos.
+    // Línea vertical de paradas plegable con hora estimada, «tu parada» y conexiones (D-86 renglón 4).
     const n = d.paradas.length;
-    const ol = el('ol', 'linea-paradas');
+    const fecha = extras?.ahora?.() ?? null;
+    const cercanaUsuario = extras?.yo ? paradaMasCercanaDeSentido(d.paradas, extras.yo) : null;
+    const baseTrazos = trazos();
+
+    const ol = el('ol', 'linea-paradas linea86');
     for (const p of d.paradas) {
-      const li = el('li', p.orden === 1 ? 'primera' : p.orden === n ? 'ultima' : '');
+      const esTuya = cercanaUsuario?.parada.orden === p.orden && cercanaUsuario.metros <= 1500;
+      const li = el('li', [p.orden === 1 ? 'primera' : p.orden === n ? 'ultima' : '', esTuya ? 'es-tuya' : ''].filter(Boolean).join(' '));
       const b = el('button', 'parada-fila');
       b.type = 'button';
       b.dataset.orden = String(p.orden);
-      b.dataset.codigo = p.numero; // solo para pruebas: nunca visible
+      b.dataset.codigo = p.numero;
       b.dataset.estado = p.estado;
       b.setAttribute('aria-label', `Parada ${p.orden}: ${p.nombre}, ${ESTADO_TXT[p.estado] ?? p.estado}`);
+
       const nodo = el('span', `pf-nodo ${ESTADO_CLASE[p.estado] ?? 'sinpunto'}`);
       nodo.setAttribute('aria-hidden', 'true');
-      b.append(nodo, el('span', 'pf-nombre', p.nombre));
+
+      const cuerpo = el('span', 'pf-cuerpo');
+      const lineaTop = el('span', 'pf-top');
+      lineaTop.append(el('span', 'pf-nombre', p.nombre));
+
+      // Hora estimada del próximo camión en esta parada.
+      if (fecha && c) {
+        const est = estimar({ config, route_id: entrada.route_id, sentido: key, paradasTotal: n, ordenMiParada: p.orden, ahora: fecha });
+        if (est.mostrable && est.proximo_min != null) {
+          lineaTop.append(el('span', 'pf-hora', `≈ ${horaEn(fecha, est.proximo_min)}`));
+        }
+      }
+      cuerpo.append(lineaTop);
+
+      if (esTuya && cercanaUsuario) {
+        cuerpo.append(el('span', 'pf-tuya', `Tu parada · a pie ${Math.max(1, Math.round(cercanaUsuario.metros / 80))} min`));
+      }
+
+      // Conexiones con otras rutas a <= 20 m.
+      const conx = conexionesParada(baseTrazos, entrada.route_id, p, MISMO_PUNTO_M);
+      if (conx.length) {
+        const filaConx = el('span', 'pf-conexiones');
+        for (const cx of conx.slice(0, 6)) {
+          const badge = insigniaRuta(cx.insignia, 'c', extras?.colorRuta?.(cx.route_id));
+          badge.title = `Conecta con ${cx.insignia}`;
+          filaConx.append(badge);
+        }
+        cuerpo.append(filaConx);
+      }
+
+      b.append(nodo, cuerpo);
       b.addEventListener('click', () => alParada?.(p.orden));
       li.append(b);
       ol.append(li);
     }
+
     const ley = el('p', 'lp-leyenda');
-    for (const [clase, txt2] of [['ubicado', 'En el mapa'], ['aprox', 'Aproximado'], ['sinpunto', 'Sin punto']]) {
+    for (const [clase, txt2] of [
+      ['ubicado', 'En el mapa'],
+      ['aprox', 'Aproximado'],
+      ['sinpunto', 'Sin punto'],
+    ]) {
       const it = el('span', 'lp-ley-item');
       it.append(el('span', `pf-nodo ${clase}`), txt2);
       ley.append(it);
     }
-    // D-84 renglón 13: la lista (con su leyenda) va plegada bajo «Paradas (N)» con flecha; un toque la abre y otro la cierra.
+
     const caja = el('div', 'lista84');
     caja.id = 'lista-paradas';
     caja.hidden = !listaAbierta;
     caja.append(ol, ley);
+
     const bl = el('button', 'lista84-boton');
     bl.type = 'button';
     bl.setAttribute('aria-controls', 'lista-paradas');
     bl.setAttribute('aria-expanded', String(listaAbierta));
     bl.append(el('span', undefined, `Paradas (${n})`));
-    bl.insertAdjacentHTML('beforeend', '<svg class="lista84-flecha" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>');
+    bl.insertAdjacentHTML(
+      'beforeend',
+      '<svg class="lista84-flecha" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+    );
     bl.addEventListener('click', () => {
       listaAbierta = !listaAbierta;
       caja.hidden = !listaAbierta;
       bl.setAttribute('aria-expanded', String(listaAbierta));
+      if (listaAbierta) {
+        ol.querySelectorAll<HTMLLIElement>(':scope > li').forEach((li, idx) => {
+          li.classList.remove('lab-stagger');
+          if (idx < 9) {
+            li.style.setProperty('--i', String(idx));
+            void li.offsetWidth;
+            li.classList.add('lab-stagger');
+          }
+        });
+      }
     });
-    cont.append(bl, caja);
-    cont.append(pie(d));
+
+    cont.append(bl, caja, bloqueInfoTecnica(d, entrada, key));
   }
 
-  // D-84 renglón 14: el aviso de datos ya no va suelto al fondo: pasa a «¿Qué lo mueve?» (ficha-est.ts). Aquí se queda la etiqueta
-  // ESTIMADO a la vista; su detalle aparece al pasar el cursor (computadora) o al tocarla (teléfono). La leyenda general «datos en
-  // proceso de validación» del pie de la app sigue igual (D-52).
-  function pie(d: SentidoTrazo | null): HTMLElement {
-    const p = el('div', 'detalle-pie');
-    const b = el('button', 'etiqueta est84', 'ESTIMADO');
-    b.type = 'button';
-    b.setAttribute('aria-expanded', 'false');
-    b.setAttribute('aria-controls', 'est84-detalle');
-    const det = el('span', 'est84-detalle');
-    det.id = 'est84-detalle';
-    det.setAttribute('role', 'note');
-    det.hidden = true;
-    det.append(el('b', undefined, 'Datos en proceso de validación'));
-    if (d) det.append(el('span', undefined, AVISO_PARADAS));
-    let fijo = false;
-    let encima = false;
-    const ver = () => {
-      det.hidden = !(fijo || encima);
-      b.setAttribute('aria-expanded', String(!det.hidden));
-    };
-    // Tocar fija o quita el detalle; si ya se ve por el cursor, el clic lo deja fijo.
-    b.addEventListener('click', () => {
-      fijo = encima && !fijo ? true : !fijo;
-      ver();
+  // Jerga técnica, trazado y fuentes guardados detrás de un botón discreto «ⓘ Cómo se estima».
+  function bloqueInfoTecnica(d: SentidoTrazo | null, entrada: EntradaRuta, key: NombreSentidoDatos): HTMLElement {
+    const wrap = el('div', 'info-tecnica');
+    const fila = el('div', 'info-tecnica-fila');
+    fila.append(el('span', 'etiqueta trazo-pill', 'ESTIMADO'));
+
+    const btn = el('button', 'btn-info-discreto');
+    btn.type = 'button';
+    btn.id = 'boton-trazo';
+    btn.innerHTML = `${ICONO_INFO}<span>Cómo se estima</span>`;
+    btn.setAttribute('aria-expanded', String(trazoAbierto));
+    btn.setAttribute('aria-controls', 'trazo-texto');
+    fila.append(btn);
+
+    const expl = el('div', 'trazo-explica');
+    expl.id = 'trazo-texto';
+    expl.hidden = !trazoAbierto;
+
+    const c = config[entrada.route_id];
+    const conTrazo = d?.estado === 'con trazo';
+    const esq = d?.trazo_origen === 'ESQUEMÁTICO';
+    const tags = el('div', 'trazo-etiquetas');
+    tags.append(el('span', 'etiqueta', 'ESTIMADO · Nivel C'));
+    if (conTrazo) tags.append(el('span', `etiqueta ${esq ? 'esq' : 'osrm'}`, esq ? 'ESQUEMÁTICO' : 'Calles OpenStreetMap'));
+    expl.append(tags);
+
+    if (d) {
+      const con = d.paradas.filter((p) => p.lat != null).length;
+      const txt = !conTrazo
+        ? `Todavía no hay suficientes paradas con punto (${con} de ${d.paradas.length}) para trazar esta ruta.`
+        : esq
+          ? `Trazo esquemático provisional: ${d.motivo}.`
+          : `Trazo estimado sobre calles de OpenStreetMap pasando por ${con} de ${d.paradas.length} paradas. ${AVISO_PARADAS}`;
+      expl.append(el('p', undefined, txt));
+    }
+    if (c) {
+      const dur = c[key]?.duracion_min;
+      const h = c.horario;
+      const resumenDatos = `Horario: ${conValor(h) ? `${h.valor.inicio}–${h.valor.fin} (${h.tipo})` : 'por capturar'} · Duración: ${conValor(dur) ? `${dur.valor} min (${dur.tipo})` : 'por capturar'}.`;
+      expl.append(el('p', undefined, resumenDatos));
+    }
+
+    btn.addEventListener('click', () => {
+      trazoAbierto = !trazoAbierto;
+      expl.hidden = !trazoAbierto;
+      btn.setAttribute('aria-expanded', String(trazoAbierto));
     });
-    b.addEventListener('pointerenter', (e) => {
-      if (e.pointerType === 'mouse') {
-        encima = true;
-        ver();
-      }
-    });
-    b.addEventListener('pointerleave', (e) => {
-      if (e.pointerType === 'mouse') {
-        encima = false;
-        ver();
-      }
-    });
-    b.addEventListener('focus', () => {
-      if (!b.matches(':focus-visible')) return; // con teclado (Tab) se ve como con el cursor; un toque no cuenta como «encima»
-      encima = true;
-      ver();
-    });
-    b.addEventListener('blur', () => {
-      encima = false;
-      ver();
-    });
-    p.append(b, det);
-    return p;
+
+    wrap.append(fila, expl);
+    return wrap;
   }
 
   return {

@@ -9,22 +9,16 @@ import { esFueraDeHorario, esLlegando, estimar, horarioDeMotivo, insumos, posici
 import type { InfoBus } from './autobus';
 import { crearProximo, ICONO_BUS_PROXIMO } from './proximo';
 import { AVISO_PARADAS, etiquetaTipo } from './rutas-mapa';
+import { el } from './dom';
+import { ICONO_CERRAR as CERRAR } from './iconos';
 import type { ParadaTrazo, SentidoTrazo } from './trazos';
 
 const NOMBRE_SENTIDO = { IDA: 'Ida', REGRESO: 'Vuelta' } as const;
-const CERRAR = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#12262d" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
 const SENTIDO_FLECHA = {
   IDA: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>',
   REGRESO: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg>',
 };
 const ICO_PARADA_MINI = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="2.4"/><circle cx="6" cy="18" r="2.4"/><path d="M6 8.6v6.8M13 6h7M13 18h7"/></svg>';
-
-function el<K extends keyof HTMLElementTagNameMap>(tag: K, clase?: string, texto?: string): HTMLElementTagNameMap[K] {
-  const e = document.createElement(tag);
-  if (clase) e.className = clase;
-  if (texto != null) e.textContent = texto;
-  return e;
-}
 
 export interface EntradaFicha {
   route_id: string;
@@ -232,7 +226,10 @@ export function montarFicha({ cont, config, ahora, colorRuta, alCerrar, volver }
     sesion.vista = null;
     const { entrada, key, datos } = sesion;
     const n = datos.paradas.length;
-    if (sesion.modo === 'bus') return renderBus();
+    if (sesion.modo === 'bus') {
+      renderBus();
+      return;
+    }
     const p = datos.paradas.find((x) => x.orden === sesion!.orden) as ParadaTrazo;
     // El código de parada (P-xxxx) no se muestra: queda solo en data-* para las pruebas.
     cont.dataset.codigo = p.numero;

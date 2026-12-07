@@ -1,10 +1,31 @@
-// M-08: pruebas en navegador (Playwright, Apache-2.0) a 390 px de ancho.
-// Prueban la app ya compilada (web/dist), servida en local con «vite preview».
-// Las teselas del mapa se bloquean en las pruebas: no se descargan teselas de
-// OpenStreetMap en cada corrida (HANDOFF §11.6).
+// Plan de Control E2E (Playwright) a 390 × 844 sobre la app compilada (web/dist).
+// Dos proyectos:
+//   - chromium-movil (rápido en local: `npm run navegador`)
+//   - safari-iphone  (motor WebKit de Safari iOS: `npm run navegador:safari` y CI)
+import { existsSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { defineConfig } from '@playwright/test';
 
 const PUERTO = 4317;
+
+function detectarBinario(envVar, prefijo, rutaRelativa) {
+  if (process.env[envVar]) return process.env[envVar];
+  const base = '/opt/ms-playwright';
+  if (existsSync(base)) {
+    const dirs = readdirSync(base)
+      .filter((d) => d.startsWith(prefijo))
+      .sort()
+      .reverse();
+    for (const d of dirs) {
+      const bin = join(base, d, rutaRelativa);
+      if (existsSync(bin)) return bin;
+    }
+  }
+  return undefined;
+}
+
+const chromiumBin = detectarBinario('PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH', 'chromium-', join('chrome-linux64', 'chrome'));
+const webkitBin = detectarBinario('PLAYWRIGHT_WEBKIT_EXECUTABLE_PATH', 'webkit-', 'pw_run.sh');
 
 export default defineConfig({
   testDir: 'pruebas-navegador',
@@ -14,7 +35,6 @@ export default defineConfig({
   reporter: [['list']],
   use: {
     baseURL: `http://localhost:${PUERTO}/`,
-    browserName: 'chromium',
     viewport: { width: 390, height: 844 },
     deviceScaleFactor: 1,
     hasTouch: true,
@@ -22,14 +42,27 @@ export default defineConfig({
     locale: 'es-MX',
     trace: 'off',
     serviceWorkers: 'block',
-    // D-55: las pruebas de antes revisan la pantalla con la bienvenida ya cerrada
-    // (como la ve quien ya la leyó). pruebas-navegador/d55.spec.mjs la revisa
-    // desde cero, sin nada guardado.
     storageState: {
       cookies: [],
       origins: [{ origin: `http://localhost:${PUERTO}`, localStorage: [{ name: 'sjdrbus.bienvenida', value: '1' }] }],
     },
   },
+  projects: [
+    {
+      name: 'chromium-movil',
+      use: {
+        browserName: 'chromium',
+        ...(chromiumBin ? { launchOptions: { executablePath: chromiumBin } } : {}),
+      },
+    },
+    {
+      name: 'safari-iphone',
+      use: {
+        browserName: 'webkit',
+        ...(webkitBin ? { launchOptions: { executablePath: webkitBin } } : {}),
+      },
+    },
+  ],
   webServer: {
     command: `npx vite preview --port ${PUERTO} --strictPort`,
     url: `http://localhost:${PUERTO}/`,

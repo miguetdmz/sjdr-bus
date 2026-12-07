@@ -56,7 +56,7 @@ const IC = {
   mapa: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>',
 };
 
-const esc = (t: unknown): string => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string);
+import { esc } from './dom';
 
 interface Origen {
   nombre: string;
@@ -97,6 +97,8 @@ export interface MontajeCalcula {
   verViaje: () => void;
   // D-84 renglón 4: qué viaje queda en el mapa (para la barra de abajo); null = ninguno.
   alViaje: (v: { route_id: string; sentido: Clave; insignia: string; nombre: string } | null) => void;
+  // v0.11: notifica si el usuario eligió un origen manual distinto a su GPS (para contextualizar «Cerca de …»).
+  alOrigen?: (origen: { nombre: string; lat: number; lon: number } | null) => void;
   // Pide tu ubicación (la misma del círculo «mi ubicación»); rechaza si no hay permiso o GPS.
   ubicar: () => Promise<{ lat: number; lon: number }>;
   yo: () => { lat: number; lon: number } | null;
@@ -191,10 +193,17 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
       const o = elegida as Opcion;
       const s = o.ruta.sentidos[o.sentido];
       const hasta = o.directa && o.bajada ? o.bajada.orden : s.paradas[s.paradas.length - 1].orden;
-      dibujarViaje(c, s, o.subida.orden, hasta, (orden) => {
-        const p = s.paradas.find((x) => x.orden === orden);
-        if (p && p.lat != null && p.lon != null) op.alParadaViaje(o.ruta.route_id, o.sentido, orden, { lat: p.lat, lon: p.lon });
-      });
+      dibujarViaje(
+        c,
+        s,
+        o.subida.orden,
+        hasta,
+        (orden) => {
+          const p = s.paradas.find((x) => x.orden === orden);
+          if (p && p.lat != null && p.lon != null) op.alParadaViaje(o.ruta.route_id, o.sentido, orden, { lat: p.lat, lon: p.lon });
+        },
+        op.colorRuta?.(o.ruta.route_id)?.fondo,
+      );
       S.dibujado = true;
       op.alViaje({ route_id: o.ruta.route_id, sentido: o.sentido, insignia: o.ruta.insignia, nombre: o.ruta.nombre });
     }
@@ -306,8 +315,12 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
     // D-80 H-06: si después de tu parada hay paradas SIN PUNTO no se sabe si te acerca: no se afirma que «no te acerca».
     const incierta = !o.directa && o.finalSinPunto === true;
     const reco = o.directa && plan.recomendada === o;
-    const texto = o.directa ? `Te deja a ${mTxt(o.caminaD as number)}` : incierta ? 'Pasa aquí; su final aún no está en el mapa' : 'Pasa aquí, pero no te acerca a tu destino';
-    const largo = o.directa ? `Te deja a ${mTxt(o.caminaD as number)} de tu destino` : texto;
+    const texto = o.directa ? `Te deja a ${mTxt(o.caminaD as number)}` : incierta ? 'Final sin punto en mapa' : 'No te acerca al destino';
+    const largo = o.directa
+      ? `Te deja a ${mTxt(o.caminaD as number)} de tu destino`
+      : incierta
+        ? 'Pasa aquí; su final aún no está en el mapa'
+        : 'Pasa aquí, pero no te acerca a tu destino';
     const b = tarjetaPartida({
       route_id: o.ruta.route_id,
       insignia: o.ruta.insignia,
@@ -321,9 +334,17 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
     if (incierta) b.classList.add('incierta');
     b.dataset.ruta = String(i);
     b.setAttribute('aria-pressed', String(sel));
+    if (reco) {
+      const estrella = document.createElement('span');
+      estrella.className = 'calc-recom';
+      estrella.title = 'Ruta recomendada';
+      estrella.setAttribute('aria-hidden', 'true');
+      estrella.textContent = '★';
+      b.append(estrella);
+    }
     const pie = document.createElement('span');
     pie.className = `calc-tr-pie ${o.directa ? 'si' : incierta ? 'incierta' : 'nope'}`;
-    pie.innerHTML = `${reco ? '<span class="calc-recom">★ Recomendada</span>' : ''}<span>${esc(texto)}</span>`;
+    pie.innerHTML = `<span>${esc(texto)}</span>`;
     b.append(pie);
     return b;
   }
@@ -558,6 +579,7 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
       S.origen = { nombre: e.A.lugar, lat: e.A.lat, lon: e.A.lon, ejemplo: true };
       S.destinoLugar = { nombre: e.B.lugar, lat: e.B.lat, lon: e.B.lon, tipo: '', fuente: '' };
       S.texto = e.B.lugar;
+      notificarOrigen();
       calcular();
       todo();
       return;
@@ -595,7 +617,10 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
       S.origen = S.origenPrevio;
       S.origenPrevio = null;
       if (!S.origen) usarYo();
-      else if (S.destinoLugar && !S.plan) calcular();
+      else {
+        notificarOrigen();
+        if (S.destinoLugar && !S.plan) calcular();
+      }
       todo();
       (zonaSalida.querySelector('[data-acc="otro"]') as HTMLElement | null)?.focus({ preventScroll: true });
       return;
@@ -636,6 +661,7 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
         (pos) => {
           S.origen = { nombre: 'Tu ubicación', lat: pos.lat, lon: pos.lon, gps: true };
           S.eligiendoOrigen = false;
+          notificarOrigen();
           calcular();
           todo();
         },
@@ -688,6 +714,7 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
       const l = catalogo[+(b.dataset.o as string)];
       S.origen = { nombre: l.nombre, lat: l.lat, lon: l.lon };
       S.eligiendoOrigen = false;
+      notificarOrigen();
       calcular();
       todo();
     });
@@ -713,14 +740,33 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
     }
   });
 
+  function notificarOrigen(): void {
+    op.alOrigen?.(S.origen && !S.origen.gps ? { nombre: S.origen.nombre, lat: S.origen.lat, lon: S.origen.lon } : null);
+  }
+
   // Tu ubicación ya dada (círculo «mi ubicación», pastilla de D-79 o este mismo botón) es la salida, si no elegiste otra.
   function usarYo(): void {
     const yo = op.yo();
     if (!yo || S.eligiendoOrigen || (S.origen && !S.origen.gps)) return;
     S.origen = { nombre: 'Tu ubicación', lat: yo.lat, lon: yo.lon, gps: true };
+    notificarOrigen();
     // Retrabajo H-1 (renglón 3 y respuesta 6 de D-84): solo escribir o elegir un destino quita la ruta de Rutas. Si hay una ruta
     // elegida en Rutas, actualizar tu ubicación recalcula la consulta por dentro (se ve al volver a Calcula) sin tocar el mapa.
     if (S.destinoLugar) calcular(!op.hayRutaEnRutas());
+    todo();
+  }
+
+  function volverAGps(): void {
+    const yo = op.yo();
+    S.eligiendoOrigen = false;
+    S.origenPrevio = null;
+    S.destinoLugar = null;
+    S.texto = '';
+    S.plan = null;
+    S.elegida = null;
+    S.origen = yo ? { nombre: 'Tu ubicación', lat: yo.lat, lon: yo.lon, gps: true } : null;
+    limpiarMapa();
+    notificarOrigen();
     todo();
   }
 
@@ -744,7 +790,7 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
   // D-84 renglón 3: elegir otra ruta en Rutas quita del mapa lo de la consulta (la consulta sigue en el menú; «Ver en el mapa» la vuelve
   // a dibujar).
   const quitarDelMapa = (): void => limpiarMapa();
-  return { refrescarSiguiente, usarYo, quitarDelMapa, estado: () => S };
+  return { refrescarSiguiente, usarYo, volverAGps, quitarDelMapa, estado: () => S };
 }
 
 export type Calcula = ReturnType<typeof montarCalcula>;

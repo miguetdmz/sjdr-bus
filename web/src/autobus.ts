@@ -13,15 +13,10 @@
 import L from 'leaflet';
 import type { Config } from './config';
 import { posicionesBuses, type Sentido } from './estimador';
-import { ICONO_BUS_PROXIMO } from './proximo';
+import { LOGO_BUS, tonoLogo } from './transit-ui';
 import type { ParadaTrazo } from './trazos';
 
-const rad = Math.PI / 180;
-function metros(a: [number, number], b: [number, number]): number {
-  const dLa = (b[0] - a[0]) * rad, dLo = (b[1] - a[1]) * rad;
-  const h = Math.sin(dLa / 2) ** 2 + Math.cos(a[0] * rad) * Math.cos(b[0] * rad) * Math.sin(dLo / 2) ** 2;
-  return 12742000 * Math.asin(Math.sqrt(h));
-}
+import { distanciaTuplas as metros } from './geo';
 
 interface Ancla {
   tf: number;
@@ -110,6 +105,7 @@ interface Contexto {
   route_id: string;
   sentido: Sentido;
   insignia: string;
+  color: string;
   camino: Camino;
   nParadas: number;
 }
@@ -122,12 +118,13 @@ export function montarAutobus({ mapa, config, ahora, alToque }: Montaje) {
   let raf = 0;
   let ultimoCambio = 0;
 
-  function icono(insignia: string): L.DivIcon {
+  function icono(color: string): L.DivIcon {
+    const tono = tonoLogo(color);
     return L.divIcon({
-      className: 'bus-mapa',
+      className: 'bus-mapa bus86-mapa',
       iconSize: [44, 44],
       iconAnchor: [22, 22],
-      html: `<span class="bus-mosaico bus-mosaico-mapa" aria-hidden="true">${ICONO_BUS_PROXIMO}</span><span class="bus-rotulo">${insignia} · ESTIMADO</span>`,
+      html: `<span class="bus86" style="--cl:${tono}" aria-hidden="true">${LOGO_BUS}</span><span class="bus-rotulo bus86-rotulo">ESTIMADO</span>`,
     });
   }
   function info(b: Bus): InfoBus {
@@ -139,7 +136,7 @@ export function montarAutobus({ mapa, config, ahora, alToque }: Montaje) {
   }
   function nuevo(f: number): Bus {
     const m = L.marker(posicion(ctx!.camino, f), {
-      icon: icono(ctx!.insignia),
+      icon: icono(ctx!.color),
       keyboard: true,
       zIndexOffset: 800,
       title: `Autobús ESTIMADO de la ruta ${ctx!.insignia}`,
@@ -205,14 +202,14 @@ export function montarAutobus({ mapa, config, ahora, alToque }: Montaje) {
 
   return {
     // trazo = [[lat,lon]...]; paradas = las de ese sentido (para ubicar las anclas por tramos).
-    mostrar({ route_id, sentido, insignia, trazo, paradas }: { route_id: string; sentido: Sentido; insignia: string; trazo: [number, number][] | null; paradas: ParadaTrazo[] }): void {
+    mostrar({ route_id, sentido, insignia, color = '#0d7a72', trazo, paradas }: { route_id: string; sentido: Sentido; insignia: string; color?: string; trazo: [number, number][] | null; paradas: ParadaTrazo[] }): void {
       limpiar();
       cancelAnimationFrame(raf);
       if (!trazo || trazo.length < 2) {
         ctx = null;
         return;
       }
-      ctx = { route_id, sentido, insignia, camino: armarCamino(trazo, paradas), nParadas: paradas.length };
+      ctx = { route_id, sentido, insignia, color, camino: armarCamino(trazo, paradas), nParadas: paradas.length };
       ultimoCambio = 0;
       raf = requestAnimationFrame(cuadro);
     },
