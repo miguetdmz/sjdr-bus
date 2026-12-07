@@ -50,7 +50,7 @@ test('recorrido A: filtrar y elegir R1, ver salidas Transit, cambiar sentido, to
   expect(errores, `errores en consola/página: ${errores.join(' | ')}`).toEqual([]);
 });
 
-test('layout móvil: sin desbordes horizontales a 320 px ni a 390 px en Bottom Sheet de detalle', async ({ page }) => {
+test('layout móvil: sin desbordes horizontales a 320 px ni a 390 px en Bottom Sheet de detalle y 1 sola ×', async ({ page }) => {
   await bloquearTeselas(page);
   await fijarHora(page, '10:10');
 
@@ -59,6 +59,8 @@ test('layout móvil: sin desbordes horizontales a 320 px ni a 390 px en Bottom S
     await page.goto('/');
     await elegirRuta(page, 'U-001');
     await expect(page.locator('#detalle-transit')).toBeVisible();
+    await expect(page.locator('#cerrar-detalle')).toBeVisible();
+    await expect(page.locator('.hoja-cabeza')).toBeHidden();
 
     const desborde = await page.evaluate(() => {
       const hoja = document.querySelector('#hoja');
@@ -72,5 +74,8 @@ test('layout móvil: sin desbordes horizontales a 320 px ni a 390 px en Bottom S
     expect(desborde.doc, `desborde de documento a ${ancho}px`).toBeLessThanOrEqual(1);
     expect(desborde.hoja, `desborde de hoja a ${ancho}px`).toBeLessThanOrEqual(1);
     expect(desborde.cuerpo, `desborde interno de detalle a ${ancho}px`).toBeLessThanOrEqual(1);
+
+    await page.locator('#cerrar-detalle').click();
+    await expect(page.locator('#hoja')).toHaveClass(/cerrada/);
   }
 });

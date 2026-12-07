@@ -35,6 +35,7 @@ export function montarPanelNav(op: PanelNavOpciones) {
   const { app, hoja } = op;
   const botonMenu = document.querySelector<HTMLButtonElement>('#boton-menu')!;
   const cerrarMenu = document.querySelector<HTMLButtonElement>('#cerrar-menu')!;
+  const cerrarDetalle = document.querySelector<HTMLButtonElement>('#cerrar-detalle')!;
   const manija = document.querySelector<HTMLButtonElement>('#hoja-manija')!;
   const velo = document.querySelector<HTMLElement>('#velo')!;
   const modoRutas = document.querySelector<HTMLElement>('#modo-rutas')!;
@@ -50,6 +51,7 @@ export function montarPanelNav(op: PanelNavOpciones) {
 
   botonMenu.innerHTML = ICONO_MENU;
   cerrarMenu.innerHTML = ICONO_CERRAR;
+  cerrarDetalle.innerHTML = ICONO_CERRAR;
   pestanaRutas.insertAdjacentHTML('afterbegin', ICONO_RUTAS);
   pestanaCalcula.insertAdjacentHTML('afterbegin', ICONO_CALCULA);
 
@@ -84,7 +86,10 @@ export function montarPanelNav(op: PanelNavOpciones) {
     botonMenu.setAttribute('aria-expanded', String(abierto));
     actualizarVelo();
     op.alCambiarPanel(abierto);
-    if (abierto && enfocar) cerrarMenu.focus({ preventScroll: true });
+    if (abierto && enfocar) {
+      const destinoFoco = modoDetalleHoja && !op.escritorio() && !modoRutas.hidden ? cerrarDetalle : cerrarMenu;
+      destinoFoco.focus({ preventScroll: true });
+    }
   }
 
   function ponerModo(modo: 'rutas' | 'calcula'): void {
@@ -154,6 +159,11 @@ export function montarPanelNav(op: PanelNavOpciones) {
   botonMenu.addEventListener('click', () => ponerPanel(!panelAbierto()));
   cerrarMenu.addEventListener('click', () => {
     if (modoDetalleHoja && !modoRutas.hidden) op.alCerrarDetalleEnMapa();
+    ponerPanel(false);
+    botonMenu.focus();
+  });
+  cerrarDetalle.addEventListener('click', () => {
+    op.alCerrarDetalleEnMapa();
     ponerPanel(false);
     botonMenu.focus();
   });

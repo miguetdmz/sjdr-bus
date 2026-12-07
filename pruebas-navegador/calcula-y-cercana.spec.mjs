@@ -35,7 +35,7 @@ test('recorrido B1: planear viaje Granjas Banthí → Centro en «Calcula tu rut
   expect(errores).toEqual([]);
 });
 
-test('recorrido B2: Bottom Sheet A1 «Cerca de ti» con GPS simulado, cambio de sentido y sin desborde a 320 px', async ({ browser }) => {
+test('recorrido B2: Bottom Sheet A1 «Cerca de ti» sin recortes ni desbordes a 390 px y 320 px, giro de sentido y apertura directa del detalle', async ({ browser }) => {
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
     hasTouch: true,
@@ -56,25 +56,66 @@ test('recorrido B2: Bottom Sheet A1 «Cerca de ti» con GPS simulado, cambio de 
   await expect(hojaCerca.locator('.fila-cerca').first()).toContainText(/ESTIMADO|EJEMPLO/);
   await expect(hojaCerca.locator('.fila-cerca').first()).toContainText(/min|llegando/);
 
+  // Helper geométrico: comprueba que ningún hijo (.fc-pie, .puntos-sentido, .fc-destino, .fc-der) se sale de su .fila-cerca ni del #hoja-cerca.
+  const revisarContencion = async (etiqueta) => {
+    const reporte = await page.evaluate(() => {
+      const hoja = document.querySelector('#hoja-cerca');
+      const rHoja = hoja?.getBoundingClientRect();
+      const filasVisibles = [...document.querySelectorAll('#hoja-cerca .fila-cerca')].filter(
+        (el) => getComputedStyle(el).display !== 'none' && el.getBoundingClientRect().height > 0,
+      );
+      const fallos = [];
+      for (const fila of filasVisibles) {
+        const rf = fila.getBoundingClientRect();
+        for (const sel of ['.fc-destino', '.fc-pie', '.puntos-sentido', '.fc-der']) {
+          const hijo = fila.querySelector(sel);
+          if (!hijo || getComputedStyle(hijo).display === 'none') continue;
+          const rh = hijo.getBoundingClientRect();
+          if (rh.height === 0 || rh.width === 0) continue;
+          if (rh.left < rf.left - 1 || rh.right > rf.right + 1 || rh.top < rf.top - 1 || rh.bottom > rf.bottom + 1) {
+            fallos.push(`${sel} fuera de .fila-cerca (${Math.round(rh.bottom - rf.bottom)}px abajo, ${Math.round(rh.right - rf.right)}px der)`);
+          }
+        }
+      }
+      return {
+        visibles: filasVisibles.length,
+        fallos,
+        doc: document.documentElement.scrollWidth - window.innerWidth,
+        hojaDer: rHoja ? Math.round(rHoja.right - window.innerWidth) : 0,
+        hojaAbajo: rHoja ? Math.round(rHoja.bottom - window.innerHeight) : 0,
+      };
+    });
+    expect(reporte.fallos, `hijos recortados en ${etiqueta}: ${reporte.fallos.join('; ')}`).toEqual([]);
+    expect(reporte.doc, `desborde doc en ${etiqueta}`).toBeLessThanOrEqual(1);
+    expect(reporte.hojaDer, `desborde der hoja en ${etiqueta}`).toBeLessThanOrEqual(1);
+    expect(reporte.hojaAbajo, `desborde inf hoja en ${etiqueta}`).toBeLessThanOrEqual(1);
+    return reporte.visibles;
+  };
+
+  // Plegada: exactamente 1 fila completa, sin segunda fila cortada ni texto salido del borde.
+  const visiblesPlegada = await revisarContencion('390px plegada');
+  expect(visiblesPlegada).toBe(1);
+
   // Expandir el Bottom Sheet y probar el botón de 2 puntos para alternar sentido.
   await hojaCerca.locator('.cerca-manija').click();
   await expect(hojaCerca).toHaveAttribute('data-abierta', 'true');
+  await page.waitForTimeout(360);
+  await revisarContencion('390px expandida');
+
   const filaConPuntos = hojaCerca.locator('.fila-cerca:has(.puntos-sentido)').first();
   const destinoAntes = await filaConPuntos.locator('.fc-destino').textContent();
   await filaConPuntos.locator('.puntos-sentido').click();
   await expect(filaConPuntos.locator('.fc-destino')).not.toHaveText(destinoAntes ?? '');
 
-  // Verificar sin desborde a 320 px con el Bottom Sheet abierto.
+  // Verificar contención estricta también a 320 px (iPhone SE / Android compacto).
   await page.setViewportSize({ width: 320, height: 664 });
-  const desborde = await page.evaluate(() => {
-    const h = document.querySelector('#hoja-cerca');
-    return {
-      doc: document.documentElement.scrollWidth - window.innerWidth,
-      hoja: h ? Math.round(h.getBoundingClientRect().right - window.innerWidth) : 0,
-    };
-  });
-  expect(desborde.doc).toBeLessThanOrEqual(1);
-  expect(desborde.hoja).toBeLessThanOrEqual(1);
+  await page.waitForTimeout(100);
+  await revisarContencion('320px expandida');
+
+  // Tocar una fila debe abrir directo el Bottom Sheet de detalle (#detalle-transit), no la ficha aislada.
+  await hojaCerca.locator('.fila-cerca').first().click();
+  await expect(page.locator('#detalle-transit')).toBeVisible();
+  await expect(page.locator('#ficha-est')).toBeHidden();
 
   expect(externas).toEqual([]);
   expect(errores).toEqual([]);

@@ -13,6 +13,7 @@ import { montarFicha } from './ficha-est';
 import type { Punto } from './geo';
 import { ahoraSJR } from './hora';
 import { ICONO_LUPA, camioncito, iconoBus } from './iconos';
+import { activarMagnetico, activarSpotlight, animarContador, animarDecode, pulsarConfirmacion } from './lab-motion';
 import { crearMapaBase, escritorio, leerUbicacion } from './mapa-base';
 import { montarPanelNav } from './panel-nav';
 import { cargarParadas, type Parada } from './paradas';
@@ -62,6 +63,9 @@ const cuerpoHoja = hoja.querySelector<HTMLElement>('.hoja-cuerpo')!;
 const botonFijar = document.querySelector<HTMLButtonElement>('#fijar-ruta')!;
 
 botonDestino.innerHTML = `${ICONO_LUPA}<span>¿A dónde quieres ir?</span>`;
+activarSpotlight(botonDestino);
+activarMagnetico(botonDestino, 5);
+activarMagnetico(botonFijar, 5);
 
 // --- Estado compartido -------------------------------------------------------
 const estado: { ruta: Ruta | null; sentido: NombreSentido; yo: Punto | null } = { ruta: null, sentido: 'ida', yo: null };
@@ -180,7 +184,7 @@ function pintarBotonParadas(): void {
   botonParadas.hidden = hayRutaConTrazo;
   const activo = mapa.hasLayer(mapaBase.capaParadas);
   botonParadas.setAttribute('aria-pressed', String(activo));
-  botonParadas.innerHTML = iconoBus(escritorio() ? '#b8934b' : activo ? '#0d7a72' : '#fbf8f1');
+  botonParadas.innerHTML = iconoBus(escritorio() ? '#0d7a72' : activo ? '#0d7a72' : '#ffffff');
   avisoParadas.hidden = hayRutaConTrazo || !activo;
   avisoParadas.textContent = !hayRutaConTrazo && activo ? `${paradas.length} paradas de referencia (OpenStreetMap)` : '';
 }
@@ -216,15 +220,23 @@ botonFijar.addEventListener('click', () => {
   if (!estado.ruta) return;
   alternarFijada(estado.ruta.route_id);
   pintarBotonFijar();
+  pulsarConfirmacion(botonFijar);
   nav.pintarRecientes();
   cercana?.pintar();
 });
 
+function leerMinutoActual(): number | undefined {
+  const txt = detalleTransit.querySelector<HTMLElement>('.prox86-1 .prox86-min')?.textContent ?? '';
+  const m = txt.match(/\d+/);
+  return m ? Number(m[0]) : undefined;
+}
+
 function cambiarSentido(nuevo: NombreSentido, acercarParada = false): void {
   if (!estado.ruta) return;
+  const minPrevio = leerMinutoActual();
   estado.sentido = nuevo;
   segmento.querySelector<HTMLInputElement>(`input[value="${nuevo}"]`)!.checked = true;
-  mostrarRuta(acercarParada);
+  mostrarRuta(acercarParada, { animarSentido: true, minPrevio });
 }
 
 segmento.addEventListener('change', () => {
@@ -233,7 +245,7 @@ segmento.addEventListener('change', () => {
 });
 
 // Tarjeta principal estilo Transit (D-86): insignia B2, → destino, 2 puntos + swipe y próximas 3 salidas.
-function pintarTarjetaTransit(ruta: Ruta): void {
+function pintarTarjetaTransit(ruta: Ruta, opciones?: { animarSentido?: boolean; minPrevio?: number }): void {
   detalleTransit.replaceChildren();
   const key = claveSentido();
   const otro = otroSentido(key);
@@ -254,7 +266,10 @@ function pintarTarjetaTransit(ruta: Ruta): void {
   }
 
   const txt = el('div', 'det86-txt');
-  txt.append(el('h2', 'det86-destino', `→ ${destinoDe(ruta.nombre, key)}`));
+  const textoDestino = `→ ${destinoDe(ruta.nombre, key)}`;
+  const destEl = el('h2', 'det86-destino', textoDestino);
+  if (opciones?.animarSentido) animarDecode(destEl, textoDestino);
+  txt.append(destEl);
 
   const cercanaParada = d ? paradaMasCercanaDeSentido(d.paradas, estado.yo) : null;
   if (cercanaParada) {
@@ -286,9 +301,12 @@ function pintarTarjetaTransit(ruta: Ruta): void {
   if (salidas.length) {
     salidas.forEach((sal, idx) => {
       const card = el('div', idx === 0 ? 'prox86 prox86-1' : 'prox86');
+      if (idx === 0) activarSpotlight(card);
       card.append(el('span', 'prox86-rotulo', idx === 0 ? 'Próximo' : idx === 1 ? 'Siguiente' : 'Después'));
       const llega = esLlegando(sal.min);
-      card.append(el('strong', 'prox86-min', llega ? TEXTO_LLEGANDO : `≈ ${Math.round(sal.min)} min`));
+      const minEl = el('strong', 'prox86-min', llega ? TEXTO_LLEGANDO : `≈ ${Math.round(sal.min)} min`);
+      if (idx === 0 && !llega) animarContador(minEl, opciones?.minPrevio ?? 0, sal.min, '≈ ', ' min');
+      card.append(minEl);
       card.append(el('span', 'prox86-hora', sal.hora));
       if (!cercanaParada && idx === 0) card.append(el('span', 'prox86-desde', 'desde el inicio'));
       const chips = el('span', 'chips86');
@@ -422,7 +440,7 @@ window.setInterval(() => estUI.actualizarBus(bus.infos()), 500);
 // --- Selección y pintado de ruta ---------------------------------------------
 let osmEstabaActiva = false;
 
-function mostrarRuta(acercarParada = false): void {
+function mostrarRuta(acercarParada = false, animar?: { animarSentido?: boolean; minPrevio?: number }): void {
   const ruta = estado.ruta;
   estUI.cerrarSinAviso();
   mapaBase.limpiarCaja();
@@ -490,7 +508,7 @@ function mostrarRuta(acercarParada = false): void {
     return;
   }
 
-  pintarTarjetaTransit(ruta);
+  pintarTarjetaTransit(ruta, animar);
   rutasUI.pintarDetalle(
     datosDetalle,
     { route_id: ruta.route_id, tipo: ruta.tipo, nombre: ruta.nombre, insignia: insignia(ruta) },

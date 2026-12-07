@@ -7,6 +7,7 @@ import { el } from './dom';
 import { esFueraDeHorario, esLlegando, estimar, horarioDeMotivo, TEXTO_LLEGANDO, type Estimado, type Sentido } from './estimador';
 import { RADIO_SALIDA_M } from './calcula-plan';
 import { distanciaMetros, type Punto } from './geo';
+import { animarContador, animarDecode } from './lab-motion';
 import {
   destinoDe,
   deslizable,
@@ -153,7 +154,19 @@ export function montarCercana(op: MontajeCercana) {
     abierta = valor;
     hoja.dataset.abierta = String(abierta);
     manija.setAttribute('aria-expanded', String(abierta));
-    if (abierta) op.cerrarPanel?.();
+    if (abierta) {
+      op.cerrarPanel?.();
+      lista.querySelectorAll<HTMLElement>('.fila-cerca').forEach((fila, idx) => {
+        fila.classList.remove('lab-stagger');
+        if (idx < 6) {
+          fila.style.setProperty('--i', String(idx));
+          void fila.offsetWidth;
+          fila.classList.add('lab-stagger');
+        }
+      });
+    } else {
+      lista.querySelectorAll<HTMLElement>('.fila-cerca.lab-stagger').forEach((fila) => fila.classList.remove('lab-stagger'));
+    }
     op.alCambiar?.();
   }
 
@@ -249,7 +262,7 @@ export function montarCercana(op: MontajeCercana) {
     return { items, paradaPrincipal };
   }
 
-  function construirFila(item: ItemRutaCerca): HTMLElement {
+  function construirFila(item: ItemRutaCerca, animarCambio?: { minPrevio: number | null }): HTMLElement {
     const s = item.sentidos[item.activo]!;
     const otro = otroSentido(item.activo);
     const tieneOtro = !!item.sentidos[otro];
@@ -260,16 +273,22 @@ export function montarCercana(op: MontajeCercana) {
     fila.setAttribute('role', 'button');
     fila.tabIndex = 0;
 
+    const girarSentido = (): HTMLElement => {
+      const minPrevio = s.conNumero && s.n != null ? s.n : null;
+      sentidoElegido.set(item.route_id, otro);
+      item.activo = otro;
+      const nueva = construirFila(item, { minPrevio });
+      fila.replaceWith(nueva);
+      return nueva;
+    };
+
     // Lado izquierdo: insignia B2 + control de 2 puntos si tiene ambos sentidos.
     const izq = el('div', 'fc-izq');
     izq.append(insigniaRuta(item.insignia, 'm', op.colorRuta(item.route_id)));
     if (tieneOtro) {
       izq.append(
         puntosSentido(item.activo, destinoDe(item.nombre, otro), () => {
-          sentidoElegido.set(item.route_id, otro);
-          item.activo = otro;
-          const nueva = construirFila(item);
-          fila.replaceWith(nueva);
+          const nueva = girarSentido();
           entrar(nueva, -1);
         }),
       );
@@ -277,8 +296,12 @@ export function montarCercana(op: MontajeCercana) {
 
     // Centro: → destino, parada, tiempo a pie y marca fijada.
     const centro = el('div', 'fc-centro');
-    const dest = el('b', 'fc-destino', `→ ${destinoDe(item.nombre, item.activo)}`);
+    const textoDestino = `→ ${destinoDe(item.nombre, item.activo)}`;
+    const dest = el('b', 'fc-destino');
+    const destTxt = el('span', 'fc-dest-txt', textoDestino);
+    dest.append(destTxt);
     if (item.fijada) dest.append(el('span', 'fc-pin-badge', 'Fijada'));
+    if (animarCambio) animarDecode(destTxt, textoDestino);
     const parada = el('span', 'fc-parada', s.entrada.nombre);
     const pie = el('span', 'fc-pie');
     pie.innerHTML = `${SVG_PIE}<span>a pie ${minAPie(s.metros)} min · ${textoMetros(s.metros)}</span>`;
@@ -289,6 +312,7 @@ export function montarCercana(op: MontajeCercana) {
     if (s.conNumero && s.n != null) {
       const llega = esLlegando(s.n);
       const num = el('span', `fc-min${llega ? ' llegando' : ''}`, llega ? TEXTO_LLEGANDO : String(Math.round(s.n)));
+      if (animarCambio && !llega) animarContador(num, animarCambio.minPrevio ?? 0, s.n);
       der.append(num);
       if (!llega) der.append(el('span', 'fc-u', 'min'));
       const chips = el('span', 'fc-chips');
@@ -304,10 +328,11 @@ export function montarCercana(op: MontajeCercana) {
 
     fila.append(izq, centro, der);
 
+    // Al tocar una fila abrimos directo el Bottom Sheet de detalle de la ruta (orden = 0).
     const abrir = () => {
       if (recienDeslizado()) return;
       ponerAbierta(false);
-      op.irARuta(item.route_id, item.activo, s.entrada.orden);
+      op.irARuta(item.route_id, item.activo, 0);
     };
     fila.addEventListener('click', abrir);
     fila.addEventListener('keydown', (e) => {
@@ -318,13 +343,7 @@ export function montarCercana(op: MontajeCercana) {
     });
 
     if (tieneOtro) {
-      deslizable(fila, () => {
-        sentidoElegido.set(item.route_id, otro);
-        item.activo = otro;
-        const nueva = construirFila(item);
-        fila.replaceWith(nueva);
-        return nueva;
-      });
+      deslizable(fila, () => girarSentido());
     }
 
     return fila;

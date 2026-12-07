@@ -344,6 +344,16 @@ export function montarRutas({ mapa, config, trazos, alParada }: Montaje) {
       listaAbierta = !listaAbierta;
       caja.hidden = !listaAbierta;
       bl.setAttribute('aria-expanded', String(listaAbierta));
+      if (listaAbierta) {
+        ol.querySelectorAll<HTMLLIElement>(':scope > li').forEach((li, idx) => {
+          li.classList.remove('lab-stagger');
+          if (idx < 9) {
+            li.style.setProperty('--i', String(idx));
+            void li.offsetWidth;
+            li.classList.add('lab-stagger');
+          }
+        });
+      }
     });
 
     cont.append(bl, caja, bloqueInfoTecnica(d, entrada, key));

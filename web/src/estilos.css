@@ -1,32 +1,35 @@
-/* SJDR Bus · Hoja de estilos única v0.11 · Sistema visual Muse (Marfil + Obsidiana Dorada + Teal SJDR 60-30-10).
+/* SJDR Bus · Hoja de estilos única v0.11 · Paleta Blanco + Teal limpio + Laboratorio 05 de Muse.
    Fuentes del sistema: cero descargas externas. Colores propios: sin escudo ni colores oficiales. */
 :root {
-  /* Marca y acentos (10 % acento) */
+  /* Marca y acentos (Blanco + Teal limpio) */
   --primario: #0d7a72;
-  --primario-suave: #e2f1ee;
-  --oro: #b8934b;
-  --oro-texto: #7d5c1c;
-  --oro-suave: #f5ebd4;
-  --acento: #b8934b;
-  --acento-suave: #f5ebd4;
+  --primario-suave: #e3f2ef;
+  --oro: #0d7a72;
+  --oro-texto: #0a5f59;
+  --oro-suave: #e3f2ef;
+  --acento: #c48a24;
+  --acento-suave: #fdf3df;
   --peligro: #a8432a;
 
-  /* Superficies Marfil y tinta Obsidiana (60 % / 30 %) */
-  --tinta: #15171a;
-  --suave: #5e5b52;
-  --fondo: #f2ead9;
-  --superficie-rec: #e8dfd0;
-  --tarjeta: #fbf8f1;
-  --borde: #ddd3bc;
+  /* Superficies limpias y tinta profunda */
+  --tinta: #12262d;
+  --suave: #566870;
+  --fondo: #f3f6f6;
+  --superficie-rec: #e7eeee;
+  --tarjeta: #ffffff;
+  --borde: #dbe3e5;
 
-  /* Elevación suave estilo Muse (bordes hairline 1px + sombra difusa) */
-  --sombra: 0 10px 28px rgba(21, 23, 26, 0.14), 0 1px 3px rgba(21, 23, 26, 0.06);
-  --sombra-suave: 0 2px 8px rgba(21, 23, 26, 0.08);
-  --halo: 0 0 2px #fbf8f1, 0 0 3px #fbf8f1, 0 0 4px #fbf8f1;
+  /* Elevación suave (bordes hairline 1px + sombra difusa) */
+  --sombra: 0 10px 28px rgba(18, 38, 45, 0.13), 0 1px 3px rgba(18, 38, 45, 0.06);
+  --sombra-suave: 0 2px 8px rgba(18, 38, 45, 0.08);
+  --halo: 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff;
   --radio-sm: 12px;
   --radio-md: 18px;
   --radio-lg: 24px;
   --radio-pill: 9999px;
+
+  /* Curva física del Laboratorio 05 (easeOutExpo) */
+  --ease-fisico: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Tipografía y áreas seguras móviles */
   --fuente: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -1326,10 +1329,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 
 /* ════════════════════════════════════════════════════════════════════════════
-   v0.11 · Rediseño Transit (A1 + B2) + Sistema Visual Muse (Marfil / Obsidiana Dorada)
+   v0.11 · Rediseño Transit (A1 + B2) · Paleta Blanco + Teal limpio + Laboratorio 05 de Muse
    ════════════════════════════════════════════════════════════════════════════ */
 
-/* Bordes finos hairline estilo Muse en barra superior y controles flotantes */
 .redondo, .buscar, .ubicame, .chip-ruta, .ficha-est {
   border: 1px solid var(--borde);
 }
@@ -1338,7 +1340,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--oro-texto);
+  color: var(--primario);
 }
 
 /* En teléfonos táctiles ocultamos el zoom + / − (el pellizco es universal y despeja el mapa) */
@@ -1346,7 +1348,46 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .leaflet-control-zoom { display: none !important; }
 }
 
-/* Pestañas y selector de sentido estilo píldora segmentada de Muse */
+/* ── Laboratorio 05 de Muse: animaciones físicas GPU (transform/opacity) ── */
+.lab-spotlight { position: relative; overflow: hidden; }
+.lab-spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms var(--ease-fisico);
+  background: radial-gradient(190px circle at var(--mx, 50%) var(--my, 50%), rgba(13, 122, 114, 0.16), transparent 70%);
+}
+.prox86-1.lab-spotlight::before {
+  background: radial-gradient(190px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.24), transparent 70%);
+}
+.lab-spotlight:hover::before { opacity: 1; }
+
+.lab-mag, .btn-volver-rutas, .btn-fijar-ruta, .redondo, .buscar, .ubicame, .pestanas button {
+  transition: transform 220ms var(--ease-fisico), background-color 180ms ease, color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+.btn-volver-rutas:active, .btn-fijar-ruta:active, .redondo:active, .ubicame:active {
+  transform: scale(0.96);
+}
+
+@keyframes labPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.09); }
+  100% { transform: scale(1); }
+}
+.lab-pop { animation: labPop 240ms var(--ease-fisico); }
+
+@keyframes labEntrar {
+  from { opacity: 0; transform: translate3d(0, 12px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.lab-stagger {
+  animation: labEntrar 340ms var(--ease-fisico) both;
+  animation-delay: calc(var(--i, 0) * 48ms);
+}
+
+/* Pestañas y selector de sentido en píldora limpia */
 .pestanas {
   margin: 0 0 12px;
   padding: 4px;
@@ -1360,11 +1401,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   border-radius: var(--radio-pill);
   border-bottom: 0 !important;
   color: var(--suave);
-  transition: background 180ms ease, color 180ms ease;
 }
 .pestanas button.activo {
-  background: var(--oro);
-  color: var(--tinta);
+  background: var(--primario);
+  color: #fff;
   box-shadow: var(--sombra-suave);
 }
 .segmento {
@@ -1397,10 +1437,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
   width: 42px;
   height: 4.5px;
   border-radius: var(--radio-pill);
-  background: #c7bca5;
+  background: #c2ced0;
 }
 
-/* En móvil, al ver el detalle de una ruta, #hoja se vuelve Bottom Sheet dejando el mapa visible arriba */
+/* En móvil, al ver el detalle de una ruta, #hoja se vuelve Bottom Sheet compacto dejando el mapa libre arriba */
+.btn-cerrar-detalle { display: none; }
 @media (max-width: 767px) {
   .hoja.modo-hoja-detalle {
     top: auto;
@@ -1408,18 +1449,30 @@ button { font: inherit; color: inherit; cursor: pointer; }
     right: max(8px, env(safe-area-inset-right));
     bottom: calc(var(--abajo) + 22px);
     width: auto;
-    height: 54vh;
+    height: 52vh;
     max-height: calc(100% - var(--arriba) - 66px - var(--abajo));
     border-radius: var(--radio-lg);
     border: 1px solid var(--borde);
     padding: 4px 14px 14px;
-    transition: height 280ms cubic-bezier(.2, .8, .2, 1), transform 280ms cubic-bezier(.2, .8, .2, 1), opacity 220ms ease;
+    transition: height 280ms var(--ease-fisico), transform 280ms var(--ease-fisico), opacity 220ms ease;
   }
   .hoja.modo-hoja-detalle[data-altura="alta"] { height: 84vh; }
   .hoja.modo-hoja-detalle.cerrada { transform: translateY(calc(100% + 40px)); }
   .hoja.modo-hoja-detalle .hoja-manija { display: grid; }
-  .hoja.modo-hoja-detalle .hoja-cabeza { padding-bottom: 6px; }
-  .hoja.modo-hoja-detalle .pestanas { margin-bottom: 8px; }
+  .hoja.modo-hoja-detalle .hoja-cabeza,
+  .hoja.modo-hoja-detalle .pestanas { display: none; }
+  .hoja.modo-hoja-detalle .btn-cerrar-detalle {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--borde);
+    border-radius: 50%;
+    background: var(--fondo);
+    color: var(--tinta);
+  }
 }
 
 /* Filtro instantáneo de rutas + leyenda semántica */
@@ -1475,9 +1528,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ley-chip .dot-int { background: #4b3f8f; }
 .filtro-vacio { margin: 8px 0 12px; font-size: 13px; color: var(--suave); text-align: center; }
 
-/* Cabecera limpia del detalle: «← Todas las rutas» + «Fijar» (sin 3 botones ×) */
+/* Cabecera limpia del detalle: «← Todas las rutas» + «Fijar» + 1 sola × */
+.det-acciones-der { display: inline-flex; align-items: center; gap: 6px; }
 .btn-volver-rutas {
-  min-height: 44px;
+  min-height: 40px;
   padding: 0 12px;
   border: 1px solid var(--borde);
   border-radius: var(--radio-pill);
@@ -1490,8 +1544,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 44px;
-  padding: 0 14px;
+  min-height: 40px;
+  padding: 0 13px;
   border: 1px solid var(--borde);
   border-radius: var(--radio-pill);
   background: var(--fondo);
@@ -1500,9 +1554,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-weight: 700;
 }
 .btn-fijar-ruta[aria-pressed="true"] {
-  background: var(--oro);
-  border-color: var(--oro);
-  color: var(--tinta);
+  background: var(--primario);
+  border-color: var(--primario);
+  color: #fff;
 }
 
 /* Insignia unificada B2 (color de la ruta + chapa blanca con logo propio) */
@@ -1525,28 +1579,28 @@ button { font: inherit; color: inherit; cursor: pointer; }
   color: var(--cl, var(--primario));
   flex: none;
 }
-.ins86-g { min-height: 54px; padding: 6px 14px 6px 7px; border-radius: 18px; gap: 9px; }
-.ins86-g .ins86-chapa { width: 40px; height: 40px; }
-.ins86-g .logo-bus { width: 24px; height: 24px; }
-.ins86-g .ins86-txt { font-size: 23px; letter-spacing: -0.02em; }
-.ins86-m { min-height: 40px; padding: 4px 10px 4px 5px; border-radius: 14px; }
-.ins86-m .ins86-chapa { width: 30px; height: 30px; }
-.ins86-m .logo-bus { width: 18px; height: 18px; }
-.ins86-m .ins86-txt { font-size: 16px; }
+.ins86-g { min-height: 52px; padding: 5px 13px 5px 6px; border-radius: 18px; gap: 8px; }
+.ins86-g .ins86-chapa { width: 38px; height: 38px; }
+.ins86-g .logo-bus { width: 22px; height: 22px; }
+.ins86-g .ins86-txt { font-size: 22px; letter-spacing: -0.02em; }
+.ins86-m { min-height: 38px; padding: 4px 10px 4px 5px; border-radius: 13px; }
+.ins86-m .ins86-chapa { width: 28px; height: 28px; }
+.ins86-m .logo-bus { width: 17px; height: 17px; }
+.ins86-m .ins86-txt { font-size: 15px; }
 .ins86-c { min-height: 24px; padding: 2px 7px 2px 3px; border-radius: 999px; gap: 4px; }
 .ins86-c .ins86-chapa { width: 18px; height: 18px; }
 .ins86-c .logo-bus { width: 12px; height: 12px; }
 .ins86-c .ins86-txt { font-size: 11px; }
 
-/* Control de dos puntos (44 × 44 px táctil) */
+/* Control de dos puntos (alineado 100 % dentro de su tarjeta) */
 .puntos-sentido {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
   min-width: 44px;
-  min-height: 36px;
-  padding: 6px;
+  min-height: 28px;
+  padding: 4px 6px;
   border: 0;
   border-radius: var(--radio-pill);
   background: none;
@@ -1559,8 +1613,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background: transparent;
 }
 .puntos-sentido i.lleno {
-  background: var(--oro-texto);
-  border-color: var(--oro-texto);
+  background: var(--primario);
+  border-color: var(--primario);
 }
 
 /* Autobús en el mapa (D-86 B2): círculo blanco + logo en color de la ruta + ESTIMADO */
@@ -1572,7 +1626,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background: #fff;
   color: var(--cl, var(--primario));
   border: 2.5px solid var(--cl, var(--primario));
-  box-shadow: 0 3px 10px rgba(21, 23, 26, 0.28);
+  box-shadow: 0 3px 10px rgba(18, 38, 45, 0.25);
   display: grid;
   place-items: center;
 }
@@ -1593,7 +1647,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   white-space: nowrap;
 }
 
-/* Bottom Sheet A1 «Cerca de ti» + filas grandes estilo Transit */
+/* Bottom Sheet A1 «Cerca de ti» — sin recortes ni filas partidas */
 .cercana-raiz { pointer-events: none; }
 .cercana-raiz > * { pointer-events: auto; }
 .cn-pedir {
@@ -1622,7 +1676,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   left: max(8px, env(safe-area-inset-left));
   right: max(8px, env(safe-area-inset-right));
   bottom: calc(var(--abajo) + 26px);
-  height: 174px;
+  height: auto;
   max-height: calc(100% - var(--arriba) - 68px - var(--abajo));
   display: flex;
   flex-direction: column;
@@ -1631,16 +1685,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
   border: 1px solid var(--borde);
   background: var(--tarjeta);
   box-shadow: var(--sombra);
-  transition: height 300ms cubic-bezier(.2, .8, .2, 1);
+  transition: max-height 300ms var(--ease-fisico), height 300ms var(--ease-fisico);
 }
 .hoja-cerca[data-abierta="true"] { height: 60%; }
 .cerca-manija {
   flex: none;
   display: grid;
   justify-items: center;
-  gap: 4px;
+  gap: 3px;
   width: 100%;
-  min-height: 52px;
+  min-height: 50px;
   padding: 8px 16px 6px;
   border: 0;
   background: none;
@@ -1653,7 +1707,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-size: 10.5px;
   font-weight: 800;
   letter-spacing: 0.11em;
-  color: var(--oro-texto);
+  color: var(--primario);
 }
 .cerca-sub {
   max-width: 100%;
@@ -1664,62 +1718,68 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-weight: 600;
   color: var(--suave);
 }
+/* Flex column + flex-shrink: 0 evita que cualquier navegador comprima o corte una fila */
 .cerca-lista {
-  flex: 1;
+  flex: 1 1 auto;
   min-height: 0;
-  overflow: hidden;
-  display: grid;
-  align-content: start;
+  display: flex;
+  flex-direction: column;
   gap: 8px;
-  padding: 2px 10px 10px;
+  padding: 2px 10px 12px;
+  overflow: hidden;
 }
-.hoja-cerca[data-abierta="true"] .cerca-lista { overflow-y: auto; overscroll-behavior: contain; }
+.hoja-cerca[data-abierta="true"] .cerca-lista {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.hoja-cerca[data-abierta="false"] .fila-cerca:nth-child(n + 2) { display: none; }
 .fila-cerca {
+  flex: 0 0 auto;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 10px;
-  min-height: 76px;
-  padding: 10px 12px;
+  padding: 11px 12px;
   border-radius: var(--radio-md);
   border: 1px solid var(--borde);
   background: var(--fondo);
   cursor: pointer;
   touch-action: pan-y;
 }
-.fc-izq { display: grid; justify-items: center; gap: 2px; }
-.fc-centro { display: grid; gap: 2px; min-width: 0; }
+.fc-izq { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.fc-centro { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .fc-destino { font-size: 14.5px; font-weight: 800; line-height: 1.2; color: var(--tinta); overflow-wrap: anywhere; }
 .fc-pin-badge {
   display: inline-block;
   margin-left: 6px;
   padding: 1px 6px;
   border-radius: var(--radio-pill);
-  background: var(--oro-suave);
-  border: 1px solid var(--oro);
-  color: var(--oro-texto);
+  background: var(--primario-suave);
+  border: 1px solid var(--primario);
+  color: var(--primario);
   font-size: 10px;
   font-weight: 800;
   vertical-align: middle;
 }
 .fc-parada { font-size: 12px; font-weight: 600; color: var(--suave); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hoja-cerca[data-abierta="false"] .fc-parada { display: none; }
-.fc-pie { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 700; color: var(--suave); }
-.fc-der { display: grid; justify-items: end; align-content: center; gap: 2px; }
+.fc-pie { display: inline-flex; align-items: flex-start; gap: 4px; font-size: 11.5px; font-weight: 700; line-height: 1.25; color: var(--suave); }
+.fc-pie svg { flex: none; margin-top: 1px; }
+.fc-der { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 2px; }
 .fc-min {
-  font-size: 34px;
+  font-size: 32px;
   font-weight: 800;
-  line-height: 0.95;
+  line-height: 1;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
   color: var(--primario);
 }
-.fc-min.llegando { font-size: 17px; letter-spacing: 0; color: var(--oro-texto); }
-.fc-u { font-size: 11px; font-weight: 800; color: var(--suave); text-transform: uppercase; letter-spacing: 0.06em; }
-.fc-chips { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 3px; }
+.fc-min.llegando { font-size: 16px; letter-spacing: 0; color: var(--primario); }
+.fc-u { font-size: 10.5px; font-weight: 800; color: var(--suave); text-transform: uppercase; letter-spacing: 0.06em; }
+.fc-chips { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 3px; margin-top: 2px; }
 .fc-chips span { font-size: 9px; font-weight: 800; letter-spacing: 0.05em; padding: 1px 5px; border-radius: var(--radio-pill); }
-.fc-chips .est { background: var(--oro-suave); color: var(--oro-texto); border: 1px solid #dec791; }
-.fc-chips .eje { background: var(--tarjeta); color: var(--oro-texto); border: 1px dashed var(--oro); }
+.fc-chips .est { background: var(--acento-suave); color: #8a5a00; border: 1px solid #efd59a; }
+.fc-chips .eje { background: var(--tarjeta); color: #8a5a00; border: 1px dashed #c48a24; }
 .fc-sin { max-width: 96px; font-size: 12px; font-weight: 700; line-height: 1.25; color: var(--suave); text-align: right; }
 .cerca-nota { flex: none; margin: 0; padding: 0 14px 10px; font-size: 11px; font-weight: 600; color: var(--suave); text-align: center; }
 .hoja-cerca[data-abierta="false"] .cerca-nota { display: none; }
@@ -1730,19 +1790,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .hoja-cerca[data-abierta="true"] { height: min(60%, 560px); }
 }
 
-/* Tarjeta principal del detalle (D-86 + Muse) */
+/* Tarjeta principal del detalle (D-86 + Blanco/Teal limpio) */
 .det86 {
   display: grid;
   gap: 12px;
-  padding: 14px;
-  margin-bottom: 12px;
+  padding: 13px;
+  margin-bottom: 10px;
   border-radius: var(--radio-md);
   border: 1px solid var(--borde);
   background: var(--fondo);
   touch-action: pan-y;
 }
 .det86-cab { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 4px 12px; }
-.det86-lado { display: grid; justify-items: center; }
+.det86-lado { display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .det86-txt { display: grid; gap: 4px; min-width: 0; }
 .det86-destino { margin: 0; font-size: 19px; font-weight: 800; line-height: 1.18; letter-spacing: -0.02em; color: var(--tinta); overflow-wrap: anywhere; }
 .det86-parada { font-size: 13px; font-weight: 600; color: var(--suave); overflow-wrap: anywhere; }
@@ -1805,16 +1865,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .prox86-1 .prox86-rotulo, .prox86-1 .prox86-hora, .prox86-1 .prox86-desde { color: rgba(255, 255, 255, 0.92); }
 .prox86-1 .prox86-min { font-size: 32px; letter-spacing: -0.03em; }
 .prox86-1 .px-estimado { background: rgba(255, 255, 255, 0.18); color: #fff; border-color: rgba(255, 255, 255, 0.35); }
-.prox86-1 .px-ejemplo { background: #fff; color: var(--oro-texto); }
+.prox86-1 .px-ejemplo { background: #fff; color: #8a5a00; }
 .prox86-sin { grid-column: 1 / -1; padding: 12px 14px; }
 .prox86-titular { font-size: 15px; font-weight: 800; color: var(--tinta); }
 
 @media (max-width: 359px) {
   .det86-cab { grid-template-columns: minmax(0, 1fr); }
-  .det86-lado { grid-auto-flow: column; justify-content: start; align-items: center; gap: 8px; }
+  .det86-lado { flex-direction: row; align-items: center; gap: 8px; }
 }
 
-/* Resumen compacto, paradas legibles (>= 13 px) con hora estimada y conexiones, e info técnica tras ⓘ */
+/* Resumen compacto, paradas legibles (>= 13.5 px) con hora estimada y conexiones, e info técnica tras ⓘ */
 .det-resumen {
   display: flex;
   flex-wrap: wrap;
@@ -1839,9 +1899,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   justify-self: start;
   padding: 2px 8px;
   border-radius: var(--radio-pill);
-  background: var(--oro-suave);
-  border: 1px solid var(--oro);
-  color: var(--oro-texto);
+  background: var(--primario-suave);
+  border: 1px solid var(--primario);
+  color: var(--primario);
   font-size: 11px;
   font-weight: 800;
 }
@@ -1861,8 +1921,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-size: 12px;
   font-weight: 700;
 }
-.btn-info-discreto:hover, .btn-info-discreto:focus-visible { color: var(--tinta); border-color: var(--oro); }
+.btn-info-discreto:hover, .btn-info-discreto:focus-visible { color: var(--tinta); border-color: var(--primario); }
 
 @media (prefers-reduced-motion: reduce) {
-  .hoja-cerca, .hoja.modo-hoja-detalle { transition: none; }
+  .hoja-cerca, .hoja.modo-hoja-detalle, .lab-mag, .lab-spotlight::before { transition: none !important; }
+  .lab-pop, .lab-stagger { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .lab-spotlight::before { display: none; }
 }
