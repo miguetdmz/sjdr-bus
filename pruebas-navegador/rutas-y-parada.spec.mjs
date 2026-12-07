@@ -1,10 +1,8 @@
-// Pilar 5A del Plan de Control: recorrido principal del pasajero en «Rutas».
-// Verifica en móvil (390 × 844): abrir app, elegir ruta, cambiar de sentido (Ida/Vuelta),
-// abrir paradas, tocar una parada y ver el tiempo ESTIMADO y el camión en el mapa, sin errores JS ni red externa.
+// Pilar 5A del Plan de Control: recorrido principal en «Rutas» + verificación de layout a 320 px y 390 px.
 import { test, expect } from '@playwright/test';
 import { bloquearTeselas, elegirRuta, fijarHora, vigilarSalud } from './ayuda.mjs';
 
-test('recorrido A: elegir R1, cambiar sentido, tocar parada y ver estimado sin errores', async ({ page }) => {
+test('recorrido A: filtrar y elegir R1, ver salidas Transit, cambiar sentido, tocar parada y ver estimado', async ({ page }) => {
   await bloquearTeselas(page);
   await fijarHora(page, '11:55');
   const { errores, externas } = vigilarSalud(page);
@@ -12,31 +10,67 @@ test('recorrido A: elegir R1, cambiar sentido, tocar parada y ver estimado sin e
   await page.goto('/');
   await expect(page.locator('#mapa')).toBeVisible();
   await expect(page.locator('#pie')).toContainText('OpenStreetMap');
+  // En móvil táctil no hay botones + / − saturando el mapa.
+  await expect(page.locator('.leaflet-control-zoom')).toBeHidden();
 
-  // 1. Elegir ruta R1 y verificar que se dibuja el trazo y su detalle.
+  // 1. Abrir menú, filtrar por «R1» y elegir U-001.
+  await page.locator('#boton-menu').click();
+  await page.locator('#filtro-rutas').fill('R1');
+  await expect(page.locator('#tarjetas .tarjeta-ruta[data-ruta="U-001"]')).toBeVisible();
+  await page.locator('#filtro-limpiar').click();
   await elegirRuta(page, 'U-001');
-  await expect(page.locator('#ruta-elegida')).toBeVisible();
-  await expect(page.locator('#encabezado-ruta')).toContainText('R1');
-  await expect(page.locator('#detalle-datos')).toContainText('ESTIMADO');
 
-  // 2. Cambiar a Vuelta y regresar a Ida.
+  // 2. Bottom Sheet de detalle con tarjeta Transit (B2 + próximas salidas + Fijar).
+  await expect(page.locator('#ruta-elegida')).toBeVisible();
+  await expect(page.locator('#detalle-transit .ins86')).toContainText('R1');
+  await expect(page.locator('#detalle-transit .prox86').first()).toContainText('ESTIMADO');
+  await page.locator('#fijar-ruta').click();
+  await expect(page.locator('#fijar-ruta')).toHaveAttribute('aria-pressed', 'true');
+
+  // 3. Cambiar a Vuelta y regresar a Ida.
   await page.locator('#segmento label').nth(1).click();
   await expect(page.locator('#segmento input[value="vuelta"]')).toBeChecked();
   await page.locator('#segmento label').nth(0).click();
   await expect(page.locator('#segmento input[value="ida"]')).toBeChecked();
 
-  // 3. Abrir la lista plegable de paradas y tocar la parada 5.
+  // 4. Abrir paradas plegables (con horas estimadas y conexiones) y tocar parada 5.
   const btnParadas = page.locator('#detalle-datos button[aria-controls="lista-paradas"]');
   await btnParadas.click();
   await expect(page.locator('.linea-paradas')).toBeVisible();
+  await expect(page.locator('.linea-paradas .pf-hora').first()).toBeVisible();
   await page.locator('.linea-paradas button').nth(4).click();
 
-  // 4. Ficha de parada con estimado (14 min a las 11:55 en R1 ida parada 5/29) y camión en el mapa.
+  // 5. Ficha de parada (14 min a las 11:55 en R1 ida parada 5/29) y camión B2 en círculo blanco.
   await expect(page.locator('#ficha-est')).toBeVisible();
   await expect(page.locator('#ficha-est')).toContainText('14');
   await expect(page.locator('#ficha-est')).toContainText('ESTIMADO');
-  await expect(page.locator('.leaflet-marker-pane .bus-mapa').first()).toBeVisible();
+  await expect(page.locator('.leaflet-marker-pane .bus86-mapa').first()).toBeVisible();
 
   expect(externas, `peticiones externas inesperadas: ${externas.join(', ')}`).toEqual([]);
   expect(errores, `errores en consola/página: ${errores.join(' | ')}`).toEqual([]);
+});
+
+test('layout móvil: sin desbordes horizontales a 320 px ni a 390 px en Bottom Sheet de detalle', async ({ page }) => {
+  await bloquearTeselas(page);
+  await fijarHora(page, '10:10');
+
+  for (const ancho of [320, 390]) {
+    await page.setViewportSize({ width: ancho, height: 664 });
+    await page.goto('/');
+    await elegirRuta(page, 'U-001');
+    await expect(page.locator('#detalle-transit')).toBeVisible();
+
+    const desborde = await page.evaluate(() => {
+      const hoja = document.querySelector('#hoja');
+      const cuerpo = document.querySelector('#cuerpo');
+      return {
+        doc: document.documentElement.scrollWidth - window.innerWidth,
+        hoja: hoja ? Math.round(hoja.getBoundingClientRect().right - window.innerWidth) : 0,
+        cuerpo: cuerpo ? cuerpo.scrollWidth - cuerpo.clientWidth : 0,
+      };
+    });
+    expect(desborde.doc, `desborde de documento a ${ancho}px`).toBeLessThanOrEqual(1);
+    expect(desborde.hoja, `desborde de hoja a ${ancho}px`).toBeLessThanOrEqual(1);
+    expect(desborde.cuerpo, `desborde interno de detalle a ${ancho}px`).toBeLessThanOrEqual(1);
+  }
 });

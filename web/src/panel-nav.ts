@@ -1,11 +1,20 @@
-// Navegación del panel lateral, pestañas, foco accesible, bienvenida y lista/recientes de rutas.
+// Navegación unificada: cajón lateral en computadora y Bottom Sheet (media / alta) en móvil,
+// pestañas Rutas / Calcula, filtro instantáneo de rutas, favoritas/recientes y foco accesible.
 import type { Ruta } from './datos';
 import { ICONO_CALCULA, ICONO_CERRAR, ICONO_MENU, ICONO_RUTAS } from './iconos';
 import { tarjetaPartida, vigiaLetra } from './tarjeta-ruta';
-import { AVISO_COLORES, CLAVE_BIENVENIDA, CLAVE_RECIENTES, agregarReciente, insignia, leerRecientes, type ColorTarjeta } from './tarjetas';
+import { CLAVE_RECIENTES, agregarReciente, insignia, leerRecientes, type ColorTarjeta } from './tarjetas';
+import { leerFijadas } from './transit-ui';
 
 const FOCALIZABLES =
   'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
+
+const normTexto = (t: string): string =>
+  t
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
 
 export function nombreAccesible(ruta: Ruta): string {
   return `${insignia(ruta)}: ${ruta.nombre}${ruta.tipo === 'intermunicipal' ? ' · Intermunicipal' : ''}`;
@@ -14,43 +23,66 @@ export function nombreAccesible(ruta: Ruta): string {
 export interface PanelNavOpciones {
   app: HTMLElement;
   hoja: HTMLElement;
+  escritorio: () => boolean;
   alCambiarPanel: (abierto: boolean) => void;
   hayFichaAbierta: () => boolean;
   cerrarFicha: () => void;
   alElegirRuta: (id: string) => void;
-  alAbrirDestino: () => void;
+  alCerrarDetalleEnMapa: () => void;
 }
 
 export function montarPanelNav(op: PanelNavOpciones) {
   const { app, hoja } = op;
   const botonMenu = document.querySelector<HTMLButtonElement>('#boton-menu')!;
   const cerrarMenu = document.querySelector<HTMLButtonElement>('#cerrar-menu')!;
+  const manija = document.querySelector<HTMLButtonElement>('#hoja-manija')!;
   const velo = document.querySelector<HTMLElement>('#velo')!;
   const modoRutas = document.querySelector<HTMLElement>('#modo-rutas')!;
   const modoCalcula = document.querySelector<HTMLElement>('#modo-calcula')!;
   const pestanaRutas = document.querySelector<HTMLButtonElement>('#pestana-rutas')!;
   const pestanaCalcula = document.querySelector<HTMLButtonElement>('#pestana-calcula')!;
-  const bienvenida = document.querySelector<HTMLElement>('#bienvenida')!;
   const contTarjetas = document.querySelector<HTMLElement>('#tarjetas')!;
   const seccionRecientes = document.querySelector<HTMLElement>('#recientes')!;
   const listaRecientes = document.querySelector<HTMLElement>('#lista-recientes')!;
+  const filtroInput = document.querySelector<HTMLInputElement>('#filtro-rutas')!;
+  const filtroLimpiar = document.querySelector<HTMLButtonElement>('#filtro-limpiar')!;
+  const filtroVacio = document.querySelector<HTMLElement>('#filtro-vacio')!;
 
   botonMenu.innerHTML = ICONO_MENU;
   cerrarMenu.innerHTML = ICONO_CERRAR;
   pestanaRutas.insertAdjacentHTML('afterbegin', ICONO_RUTAS);
   pestanaCalcula.insertAdjacentHTML('afterbegin', ICONO_CALCULA);
-  document.querySelector<HTMLElement>('#aviso-colores')!.textContent = AVISO_COLORES;
 
   const panelAbierto = (): boolean => !hoja.classList.contains('cerrada');
   let panelAbiertoEn = 0;
+  let modoDetalleHoja = false;
+
+  function actualizarVelo(): void {
+    // En móvil viendo una ruta (Bottom Sheet a media altura), el mapa queda libre e interactivo arriba sin velo.
+    const ocultarVelo = !panelAbierto() || (modoDetalleHoja && !op.escritorio() && hoja.dataset.altura !== 'alta');
+    velo.hidden = ocultarVelo;
+  }
+
+  function ponerAlturaHoja(altura: 'media' | 'alta'): void {
+    hoja.dataset.altura = altura;
+    actualizarVelo();
+    op.alCambiarPanel(panelAbierto());
+  }
+
+  function ponerModoDetalle(activo: boolean): void {
+    modoDetalleHoja = activo;
+    hoja.classList.toggle('modo-hoja-detalle', activo);
+    hoja.dataset.altura = activo ? 'media' : 'alta';
+    actualizarVelo();
+  }
 
   function ponerPanel(abierto: boolean, enfocar = true): void {
     if (abierto && !panelAbierto()) panelAbiertoEn = performance.now();
     hoja.classList.toggle('cerrada', !abierto);
     app.classList.toggle('menu-abierto', abierto);
     hoja.toggleAttribute('inert', !abierto);
-    velo.hidden = !abierto;
     botonMenu.setAttribute('aria-expanded', String(abierto));
+    actualizarVelo();
     op.alCambiarPanel(abierto);
     if (abierto && enfocar) cerrarMenu.focus({ preventScroll: true });
   }
@@ -63,7 +95,40 @@ export function montarPanelNav(op: PanelNavOpciones) {
     pestanaCalcula.classList.toggle('activo', calcula);
     pestanaRutas.setAttribute('aria-pressed', String(!calcula));
     pestanaCalcula.setAttribute('aria-pressed', String(calcula));
+    if (calcula) {
+      hoja.classList.remove('modo-hoja-detalle');
+      hoja.dataset.altura = 'alta';
+    } else if (modoDetalleHoja) {
+      hoja.classList.add('modo-hoja-detalle');
+      hoja.dataset.altura = 'media';
+    }
+    actualizarVelo();
   }
+
+  // Manija táctil para expandir/contraer el Bottom Sheet en móvil.
+  let y0 = 0;
+  let arrastro = false;
+  manija.addEventListener('pointerdown', (e) => {
+    if (!e.isPrimary) return;
+    y0 = e.clientY;
+    arrastro = false;
+  });
+  manija.addEventListener('pointerup', (e) => {
+    const dy = e.clientY - y0;
+    if (Math.abs(dy) >= 28) {
+      arrastro = true;
+      if (dy < 0) ponerAlturaHoja('alta');
+      else if (hoja.dataset.altura === 'alta') ponerAlturaHoja('media');
+      else ponerPanel(false, false);
+    }
+  });
+  manija.addEventListener('click', () => {
+    if (arrastro) {
+      arrastro = false;
+      return;
+    }
+    ponerAlturaHoja(hoja.dataset.altura === 'alta' ? 'media' : 'alta');
+  });
 
   function atraparFoco(e: KeyboardEvent, caja: HTMLElement): void {
     const lista = [...caja.querySelectorAll<HTMLElement>(FOCALIZABLES)].filter(
@@ -85,42 +150,10 @@ export function montarPanelNav(op: PanelNavOpciones) {
     }
   }
 
-  // Bienvenida de primera vez (se reemplazará en Paso 3).
-  function bienvenidaVista(): boolean {
-    try {
-      return localStorage.getItem(CLAVE_BIENVENIDA) === '1';
-    } catch {
-      return false;
-    }
-  }
-  function cerrarBienvenida(): void {
-    bienvenida.hidden = true;
-    try {
-      localStorage.setItem(CLAVE_BIENVENIDA, '1');
-    } catch {
-      // Navegación privada sin almacenamiento.
-    }
-  }
-
-  bienvenida.hidden = bienvenidaVista();
-  if (!bienvenida.hidden) bienvenida.focus({ preventScroll: true });
-  document.querySelector<HTMLButtonElement>('#bienvenida-cerrar')!.addEventListener('click', () => {
-    cerrarBienvenida();
-    botonMenu.focus({ preventScroll: true });
-  });
-  document.querySelector<HTMLButtonElement>('#bienvenida-rutas')!.addEventListener('click', () => {
-    cerrarBienvenida();
-    ponerModo('rutas');
-    ponerPanel(true);
-  });
-  document.querySelector<HTMLButtonElement>('#bienvenida-destino')!.addEventListener('click', () => {
-    cerrarBienvenida();
-    op.alAbrirDestino();
-  });
-
   hoja.toggleAttribute('inert', true);
   botonMenu.addEventListener('click', () => ponerPanel(!panelAbierto()));
   cerrarMenu.addEventListener('click', () => {
+    if (modoDetalleHoja && !modoRutas.hidden) op.alCerrarDetalleEnMapa();
     ponerPanel(false);
     botonMenu.focus();
   });
@@ -135,19 +168,16 @@ export function montarPanelNav(op: PanelNavOpciones) {
     if (e.key === 'Escape' && panelAbierto()) {
       ponerPanel(false);
       botonMenu.focus();
-    } else if (e.key === 'Escape' && !bienvenida.hidden) {
-      cerrarBienvenida();
-      botonMenu.focus({ preventScroll: true });
     } else if (e.key === 'Escape' && op.hayFichaAbierta()) {
       op.cerrarFicha();
     }
-    if (e.key === 'Tab') {
-      const caja = !bienvenida.hidden ? bienvenida : panelAbierto() ? hoja : null;
-      if (caja) atraparFoco(e, caja);
+    if (e.key === 'Tab' && panelAbierto() && !velo.hidden) {
+      atraparFoco(e, hoja);
     }
   });
 
-  // Tarjetas de rutas y recientes en localStorage.
+  // Tarjetas de rutas, filtro instantáneo y frecuentes (fijadas + recientes).
+  let todasLasRutas: Ruta[] = [];
   let rutasPorId = new Map<string, Ruta>();
   let colores = new Map<string, ColorTarjeta>();
 
@@ -162,6 +192,25 @@ export function montarPanelNav(op: PanelNavOpciones) {
     t.addEventListener('click', () => op.alElegirRuta(ruta.route_id));
     return t;
   }
+
+  function pintarTarjetasFiltradas(): void {
+    const q = normTexto(filtroInput.value);
+    filtroLimpiar.hidden = !q;
+    const filtradas = q
+      ? todasLasRutas.filter((r) => normTexto(`${insignia(r)} ${r.numero} ${r.nombre}`).includes(q))
+      : todasLasRutas;
+    contTarjetas.querySelectorAll('.tarjeta-nombre').forEach((n) => vigiaLetra.unobserve(n));
+    contTarjetas.replaceChildren(...filtradas.map((r) => crearTarjeta(r)));
+    filtroVacio.hidden = filtradas.length > 0;
+    seccionRecientes.hidden = !!q || listaRecientes.childElementCount === 0;
+  }
+
+  filtroInput.addEventListener('input', pintarTarjetasFiltradas);
+  filtroLimpiar.addEventListener('click', () => {
+    filtroInput.value = '';
+    pintarTarjetasFiltradas();
+    filtroInput.focus();
+  });
 
   function recientesGuardadas(): string[] {
     try {
@@ -181,10 +230,12 @@ export function montarPanelNav(op: PanelNavOpciones) {
   }
 
   function pintarRecientes(): void {
-    const lista = recientesGuardadas();
-    seccionRecientes.hidden = lista.length === 0;
+    const fijadas = leerFijadas().filter((id) => rutasPorId.has(id));
+    const recientes = recientesGuardadas();
+    const combinadas = [...new Set([...fijadas, ...recientes])].slice(0, 6);
     listaRecientes.querySelectorAll('.tarjeta-nombre').forEach((n) => vigiaLetra.unobserve(n));
-    listaRecientes.replaceChildren(...lista.map((id) => crearTarjeta(rutasPorId.get(id)!)));
+    listaRecientes.replaceChildren(...combinadas.map((id) => crearTarjeta(rutasPorId.get(id)!)));
+    seccionRecientes.hidden = combinadas.length === 0 || !!normTexto(filtroInput.value);
   }
 
   function registrarReciente(id: string): void {
@@ -192,10 +243,11 @@ export function montarPanelNav(op: PanelNavOpciones) {
   }
 
   function cargarCatalogo(rutas: Ruta[], mapaIds: Map<string, Ruta>, mapaColores: Map<string, ColorTarjeta>): void {
+    todasLasRutas = rutas;
     rutasPorId = mapaIds;
     colores = mapaColores;
-    contTarjetas.replaceChildren(...rutas.map((r) => crearTarjeta(r)));
     pintarRecientes();
+    pintarTarjetasFiltradas();
   }
 
   document.querySelector<HTMLButtonElement>('#borrar-recientes')!.addEventListener('click', () => {
@@ -207,6 +259,8 @@ export function montarPanelNav(op: PanelNavOpciones) {
     panelAbierto,
     ponerPanel,
     ponerModo,
+    ponerModoDetalle,
+    ponerAlturaHoja,
     cargarCatalogo,
     pintarRecientes,
     registrarReciente,

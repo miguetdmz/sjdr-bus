@@ -25,9 +25,12 @@ function ajustarLetra(n: HTMLElement): void {
   n.dataset.letra = String(f);
 }
 
-// Se ajusta cuando la tarjeta toma su tamaño: al dibujarse, al mostrarse y al cambiar de teléfono a computadora.
 export const vigiaLetra = new ResizeObserver((cambios) => {
-  for (const c of cambios) if (c.contentRect.width > 0) ajustarLetra(c.target as HTMLElement);
+  const pendientes = cambios.filter((c) => c.contentRect.width > 0).map((c) => c.target as HTMLElement);
+  if (!pendientes.length) return;
+  window.requestAnimationFrame(() => {
+    for (const nodo of pendientes) ajustarLetra(nodo);
+  });
 });
 
 export interface DatosTarjeta {

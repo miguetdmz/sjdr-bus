@@ -6,13 +6,12 @@
 // - Duración y horario salen de la configuración del estimador, cada uno con su tipo (POR CAPTURAR / EJEMPLO / DATO).
 import L from 'leaflet';
 import type { Config, Valor } from './config';
-import { sentidoDe, type DatosTrazos, type NombreSentidoDatos, type ParadaTrazo, type SentidoTrazo } from './trazos';
 import { el } from './dom';
+import { estimar } from './estimador';
 import { distanciaMetros } from './geo';
-import { ICONO_BUS_CHICO, ICONO_PARADAS_DETALLE, ICONO_RELOJ } from './iconos';
+import { conexionesParada, horaEn, ICONO_INFO, insigniaRuta, paradaMasCercanaDeSentido } from './transit-ui';
+import { sentidoDe, type DatosTrazos, type NombreSentidoDatos, type ParadaTrazo, type SentidoTrazo } from './trazos';
 
-// D-84 renglón 14: el aviso de datos de las paradas (antes, suelto al fondo del detalle). Lo usan el detalle (tras ESTIMADO) y
-// «¿Qué lo mueve?» (ficha-est.ts).
 export const AVISO_PARADAS = 'Paradas oficiales por sentido; el punto en el mapa es ESTIMADO (OpenStreetMap). Las de círculo hueco gris (sin punto) no se dibujan.';
 
 export interface EntradaRuta {
@@ -29,20 +28,12 @@ export interface Dibujo {
   origen: string | null;
 }
 
-function icono(svg: string): HTMLElement {
-  const s = el('span', 'icono');
-  s.innerHTML = svg;
-  return s;
-}
-
 // Etiqueta del tipo de un dato de configuración: POR CAPTURAR / EJEMPLO / DATO.
 export function etiquetaTipo(tipo: string): HTMLElement {
   const clase = tipo === 'EJEMPLO' ? 'ejemplo' : tipo === 'DATO' ? 'dato' : 'captura';
   return el('span', `etiqueta ${clase}`, tipo);
 }
 
-// Escala visual de la duración (D-52): 3 puntos hasta 29 min, 4 desde 30 y uno más cada 10 min.
-const puntosDuracion = (min: number) => Math.max(3, Math.floor(min / 10) + 1);
 const TIPOS = { urbana: 'Urbana', intermunicipal: 'Intermunicipal' } as const;
 const ESTADO_CLASE = { UBICADO: 'ubicado', APROXIMADO: 'aprox', 'SIN PUNTO': 'sinpunto' } as const;
 const ESTADO_TXT = { UBICADO: 'en el mapa', APROXIMADO: 'ubicación aproximada', 'SIN PUNTO': 'sin punto en el mapa' } as const;
@@ -232,184 +223,182 @@ export function montarRutas({ mapa, config, trazos, alParada }: Montaje) {
   const puntoParada = (orden: number) => marcadores.get(orden)?.getLatLng() ?? null;
 
   // ── Detalle en el menú ────────────────────────────────────────────────
-  function filaDetalle(clase: string, dato: string, contenido: (Node | string)[]): HTMLElement {
-    const grupo = el('div', `fila ${clase}`);
-    const dd = el('dd');
-    dd.append(...contenido);
-    grupo.append(el('dt', 'solo-lector', dato), dd);
-    return grupo;
-  }
 
-  function pintarDetalle(cont: HTMLElement, entrada: EntradaRuta, key: NombreSentidoDatos): void {
+  function pintarDetalle(
+    cont: HTMLElement,
+    entrada: EntradaRuta,
+    key: NombreSentidoDatos,
+    extras?: {
+      ahora?: () => Date;
+      yo?: { lat: number; lon: number } | null;
+      colorRuta?: (route_id: string) => { fondo: string; texto: string } | undefined;
+      alConexion?: (route_id: string) => void;
+    },
+  ): void {
     cont.replaceChildren();
-    const lista = el('dl', 'detalle-filas');
     const d = sentido(entrada.route_id, key);
-    const fila1 = el('div', 'fila-doble');
-    fila1.append(filaDetalle('fila-tipo', 'Tipo', [el('span', 'chip-tipo', TIPOS[entrada.tipo])]));
-    // D-84 renglón 15: junto al número de paradas, cuántas están en el mapa (las que tienen punto: las mismas que se dibujan).
-    if (d) fila1.append(filaDetalle('fila-paradas', 'Paradas', [icono(ICONO_PARADAS_DETALLE), el('span', 'valor', String(d.paradas.length)), ' paradas', el('span', 'en-mapa84', `· ${d.paradas.filter((p) => p.lat != null && p.lon != null).length} en el mapa`)]));
-    lista.append(fila1);
-
     const c = config[entrada.route_id];
     const dur = c?.[key]?.duracion_min;
-    const durFila: (Node | string)[] = [];
-    if (conValor(dur)) {
-      const linea = el('span', 'linea-duracion');
-      linea.append(icono(ICONO_BUS_CHICO));
-      for (let i = 0; i < puntosDuracion(dur.valor); i++) linea.append(el('span', 'punto'));
-      linea.append(icono(ICONO_BUS_CHICO));
-      durFila.push(linea, el('span', 'valor', `${dur.valor} min`), etiquetaTipo(dur.tipo));
-    } else {
-      durFila.push(icono(ICONO_BUS_CHICO), el('span', 'valor', 'Duración: dato por capturar'), etiquetaTipo('POR CAPTURAR'));
-    }
-    lista.append(filaDetalle('fila-duracion', 'Duración del recorrido en este sentido', durFila));
-
     const h = c?.horario;
-    const hFila: (Node | string)[] = [icono(ICONO_RELOJ)];
-    if (conValor(h)) hFila.push(el('span', 'valor', `${h.valor.inicio} a ${h.valor.fin}`), etiquetaTipo(h.tipo));
-    else hFila.push(el('span', 'valor', 'Horario: dato por capturar'), etiquetaTipo('POR CAPTURAR'));
-    lista.append(filaDetalle('fila-horario', 'Horario de servicio', hFila));
-    cont.append(lista);
+
+    // Resumen compacto para el pasajero (sin jerga interna).
+    const resumen = el('div', 'det-resumen');
+    resumen.append(el('span', 'chip-tipo', TIPOS[entrada.tipo]));
+    if (d) {
+      const conPunto = d.paradas.filter((p) => p.lat != null && p.lon != null).length;
+      resumen.append(el('span', 'det-meta', `${d.paradas.length} paradas (${conPunto} en mapa)`));
+    }
+    if (conValor(dur)) resumen.append(el('span', 'det-meta', `~${dur.valor} min de recorrido`));
+    if (conValor(h)) resumen.append(el('span', 'det-meta', `${h.valor.inicio}–${h.valor.fin}`));
+    cont.append(resumen);
 
     if (!d) {
       const aviso = el('div', 'en-verificacion');
       aviso.append(el('b', undefined, 'Recorrido en verificación'));
-      aviso.append(el('p', undefined, 'Todavía no hay paradas ni trazo de esta ruta. No se dibuja nada hasta tener el dato: no se inventa.'));
-      cont.append(aviso, pie(null));
+      aviso.append(el('p', undefined, 'Todavía no hay paradas mapeadas para esta ruta. Cuando se midan en campo aparecerán aquí.'));
+      cont.append(aviso, bloqueInfoTecnica(null, entrada, key));
       return;
     }
 
-    // Trazo (ajuste 3): una mini pastilla con la palabra ESTIMADO siempre a la vista y un enlace discreto que
-    // despliega el nivel, el origen y la explicación (reglas 2 y 8). El «N de M paradas con punto» va ahí, no en el mapa.
-    const traz = el('div', 'trazo-info');
-    const fila = el('div', 'trazo-fila');
-    const conTrazo = d.estado === 'con trazo';
-    const esq = d.trazo_origen === 'ESQUEMÁTICO';
-    fila.append(el('span', `etiqueta trazo-pill${conTrazo && esq ? ' esq' : ''}`, !conTrazo ? 'Sin trazo' : esq ? 'Trazo ESQUEMÁTICO' : 'Trazo ESTIMADO'));
-    const bt = el('button', 'enlace');
-    bt.type = 'button';
-    bt.id = 'boton-trazo';
-    bt.textContent = '¿Cómo obtenemos el trazo?';
-    bt.setAttribute('aria-expanded', String(trazoAbierto));
-    bt.setAttribute('aria-controls', 'trazo-texto');
-    fila.append(bt);
-    const expl = el('div', 'trazo-explica');
-    expl.id = 'trazo-texto';
-    expl.hidden = !trazoAbierto;
-    const e1 = el('div', 'trazo-etiquetas');
-    e1.append(el('span', 'etiqueta', 'ESTIMADO · Nivel C'));
-    if (conTrazo) e1.append(el('span', `etiqueta ${esq ? 'esq' : 'osrm'}`, esq ? 'ESQUEMÁTICO' : 'calles OSM (OSRM)'));
-    expl.append(e1);
-    const con = d.paradas.filter((p) => p.lat != null).length;
-    let txt: string;
-    // D-80 O-07: con 0 paradas con punto no se dice «solo 0 …»; y no se repite «Sin trazo» (ya lo dice la pastilla de al lado).
-    if (!conTrazo) txt = con === 0 ? `Ninguna de sus ${d.paradas.length} paradas tiene punto aún: no hay con qué trazar (sin punto no se inventa).` : `Sin trazo: ${d.motivo || 'falta el dato'}.`;
-    else if (esq) txt = `Trazo punteado ESQUEMÁTICO: ${d.motivo}. No sigue las calles ni es el recorrido real.`;
-    else txt = `Trazo punteado ESTIMADO sobre calles de OpenStreetMap, calculado al construir el dato (no durante el uso). El trazo pasa por ${con} de las ${d.paradas.length} paradas de este sentido, las que tienen punto; las SIN PUNTO no entran al trazo.`;
-    expl.append(el('p', undefined, txt));
-    bt.addEventListener('click', () => {
-      trazoAbierto = !trazoAbierto;
-      expl.hidden = !trazoAbierto;
-      bt.setAttribute('aria-expanded', String(trazoAbierto));
-    });
-    traz.append(fila, expl);
-    cont.append(traz);
-
-    // Paradas en orden (ajuste 1.5 y 2.3): línea de tiempo vertical, círculos unidos por una línea y el nombre a la
-    // derecha; sin código de parada y sin encabezado repetido. El estado se ve en el círculo (lleno / punteado / hueco
-    // gris); inicio y fin con iconos grandes; nombres y círculos intermedios 25 % más chicos.
+    // Línea vertical de paradas plegable con hora estimada, «tu parada» y conexiones (D-86 renglón 4).
     const n = d.paradas.length;
-    const ol = el('ol', 'linea-paradas');
+    const fecha = extras?.ahora?.() ?? null;
+    const cercanaUsuario = extras?.yo ? paradaMasCercanaDeSentido(d.paradas, extras.yo) : null;
+    const baseTrazos = trazos();
+
+    const ol = el('ol', 'linea-paradas linea86');
     for (const p of d.paradas) {
-      const li = el('li', p.orden === 1 ? 'primera' : p.orden === n ? 'ultima' : '');
+      const esTuya = cercanaUsuario?.parada.orden === p.orden && cercanaUsuario.metros <= 1500;
+      const li = el('li', [p.orden === 1 ? 'primera' : p.orden === n ? 'ultima' : '', esTuya ? 'es-tuya' : ''].filter(Boolean).join(' '));
       const b = el('button', 'parada-fila');
       b.type = 'button';
       b.dataset.orden = String(p.orden);
-      b.dataset.codigo = p.numero; // solo para pruebas: nunca visible
+      b.dataset.codigo = p.numero;
       b.dataset.estado = p.estado;
       b.setAttribute('aria-label', `Parada ${p.orden}: ${p.nombre}, ${ESTADO_TXT[p.estado] ?? p.estado}`);
+
       const nodo = el('span', `pf-nodo ${ESTADO_CLASE[p.estado] ?? 'sinpunto'}`);
       nodo.setAttribute('aria-hidden', 'true');
-      b.append(nodo, el('span', 'pf-nombre', p.nombre));
+
+      const cuerpo = el('span', 'pf-cuerpo');
+      const lineaTop = el('span', 'pf-top');
+      lineaTop.append(el('span', 'pf-nombre', p.nombre));
+
+      // Hora estimada del próximo camión en esta parada.
+      if (fecha && c) {
+        const est = estimar({ config, route_id: entrada.route_id, sentido: key, paradasTotal: n, ordenMiParada: p.orden, ahora: fecha });
+        if (est.mostrable && est.proximo_min != null) {
+          lineaTop.append(el('span', 'pf-hora', `≈ ${horaEn(fecha, est.proximo_min)}`));
+        }
+      }
+      cuerpo.append(lineaTop);
+
+      if (esTuya && cercanaUsuario) {
+        cuerpo.append(el('span', 'pf-tuya', `Tu parada · a pie ${Math.max(1, Math.round(cercanaUsuario.metros / 80))} min`));
+      }
+
+      // Conexiones con otras rutas a <= 20 m.
+      const conx = conexionesParada(baseTrazos, entrada.route_id, p, MISMO_PUNTO_M);
+      if (conx.length) {
+        const filaConx = el('span', 'pf-conexiones');
+        for (const cx of conx.slice(0, 6)) {
+          const badge = insigniaRuta(cx.insignia, 'c', extras?.colorRuta?.(cx.route_id));
+          badge.title = `Conecta con ${cx.insignia}`;
+          filaConx.append(badge);
+        }
+        cuerpo.append(filaConx);
+      }
+
+      b.append(nodo, cuerpo);
       b.addEventListener('click', () => alParada?.(p.orden));
       li.append(b);
       ol.append(li);
     }
+
     const ley = el('p', 'lp-leyenda');
-    for (const [clase, txt2] of [['ubicado', 'En el mapa'], ['aprox', 'Aproximado'], ['sinpunto', 'Sin punto']]) {
+    for (const [clase, txt2] of [
+      ['ubicado', 'En el mapa'],
+      ['aprox', 'Aproximado'],
+      ['sinpunto', 'Sin punto'],
+    ]) {
       const it = el('span', 'lp-ley-item');
       it.append(el('span', `pf-nodo ${clase}`), txt2);
       ley.append(it);
     }
-    // D-84 renglón 13: la lista (con su leyenda) va plegada bajo «Paradas (N)» con flecha; un toque la abre y otro la cierra.
+
     const caja = el('div', 'lista84');
     caja.id = 'lista-paradas';
     caja.hidden = !listaAbierta;
     caja.append(ol, ley);
+
     const bl = el('button', 'lista84-boton');
     bl.type = 'button';
     bl.setAttribute('aria-controls', 'lista-paradas');
     bl.setAttribute('aria-expanded', String(listaAbierta));
     bl.append(el('span', undefined, `Paradas (${n})`));
-    bl.insertAdjacentHTML('beforeend', '<svg class="lista84-flecha" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>');
+    bl.insertAdjacentHTML(
+      'beforeend',
+      '<svg class="lista84-flecha" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+    );
     bl.addEventListener('click', () => {
       listaAbierta = !listaAbierta;
       caja.hidden = !listaAbierta;
       bl.setAttribute('aria-expanded', String(listaAbierta));
     });
-    cont.append(bl, caja);
-    cont.append(pie(d));
+
+    cont.append(bl, caja, bloqueInfoTecnica(d, entrada, key));
   }
 
-  // D-84 renglón 14: el aviso de datos ya no va suelto al fondo: pasa a «¿Qué lo mueve?» (ficha-est.ts). Aquí se queda la etiqueta
-  // ESTIMADO a la vista; su detalle aparece al pasar el cursor (computadora) o al tocarla (teléfono). La leyenda general «datos en
-  // proceso de validación» del pie de la app sigue igual (D-52).
-  function pie(d: SentidoTrazo | null): HTMLElement {
-    const p = el('div', 'detalle-pie');
-    const b = el('button', 'etiqueta est84', 'ESTIMADO');
-    b.type = 'button';
-    b.setAttribute('aria-expanded', 'false');
-    b.setAttribute('aria-controls', 'est84-detalle');
-    const det = el('span', 'est84-detalle');
-    det.id = 'est84-detalle';
-    det.setAttribute('role', 'note');
-    det.hidden = true;
-    det.append(el('b', undefined, 'Datos en proceso de validación'));
-    if (d) det.append(el('span', undefined, AVISO_PARADAS));
-    let fijo = false;
-    let encima = false;
-    const ver = () => {
-      det.hidden = !(fijo || encima);
-      b.setAttribute('aria-expanded', String(!det.hidden));
-    };
-    // Tocar fija o quita el detalle; si ya se ve por el cursor, el clic lo deja fijo.
-    b.addEventListener('click', () => {
-      fijo = encima && !fijo ? true : !fijo;
-      ver();
+  // Jerga técnica, trazado y fuentes guardados detrás de un botón discreto «ⓘ Cómo se estima».
+  function bloqueInfoTecnica(d: SentidoTrazo | null, entrada: EntradaRuta, key: NombreSentidoDatos): HTMLElement {
+    const wrap = el('div', 'info-tecnica');
+    const fila = el('div', 'info-tecnica-fila');
+    fila.append(el('span', 'etiqueta trazo-pill', 'ESTIMADO'));
+
+    const btn = el('button', 'btn-info-discreto');
+    btn.type = 'button';
+    btn.id = 'boton-trazo';
+    btn.innerHTML = `${ICONO_INFO}<span>Cómo se estima</span>`;
+    btn.setAttribute('aria-expanded', String(trazoAbierto));
+    btn.setAttribute('aria-controls', 'trazo-texto');
+    fila.append(btn);
+
+    const expl = el('div', 'trazo-explica');
+    expl.id = 'trazo-texto';
+    expl.hidden = !trazoAbierto;
+
+    const c = config[entrada.route_id];
+    const conTrazo = d?.estado === 'con trazo';
+    const esq = d?.trazo_origen === 'ESQUEMÁTICO';
+    const tags = el('div', 'trazo-etiquetas');
+    tags.append(el('span', 'etiqueta', 'ESTIMADO · Nivel C'));
+    if (conTrazo) tags.append(el('span', `etiqueta ${esq ? 'esq' : 'osrm'}`, esq ? 'ESQUEMÁTICO' : 'Calles OpenStreetMap'));
+    expl.append(tags);
+
+    if (d) {
+      const con = d.paradas.filter((p) => p.lat != null).length;
+      const txt = !conTrazo
+        ? `Todavía no hay suficientes paradas con punto (${con} de ${d.paradas.length}) para trazar esta ruta.`
+        : esq
+          ? `Trazo esquemático provisional: ${d.motivo}.`
+          : `Trazo estimado sobre calles de OpenStreetMap pasando por ${con} de ${d.paradas.length} paradas. ${AVISO_PARADAS}`;
+      expl.append(el('p', undefined, txt));
+    }
+    if (c) {
+      const dur = c[key]?.duracion_min;
+      const h = c.horario;
+      const resumenDatos = `Horario: ${conValor(h) ? `${h.valor.inicio}–${h.valor.fin} (${h.tipo})` : 'por capturar'} · Duración: ${conValor(dur) ? `${dur.valor} min (${dur.tipo})` : 'por capturar'}.`;
+      expl.append(el('p', undefined, resumenDatos));
+    }
+
+    btn.addEventListener('click', () => {
+      trazoAbierto = !trazoAbierto;
+      expl.hidden = !trazoAbierto;
+      btn.setAttribute('aria-expanded', String(trazoAbierto));
     });
-    b.addEventListener('pointerenter', (e) => {
-      if (e.pointerType === 'mouse') {
-        encima = true;
-        ver();
-      }
-    });
-    b.addEventListener('pointerleave', (e) => {
-      if (e.pointerType === 'mouse') {
-        encima = false;
-        ver();
-      }
-    });
-    b.addEventListener('focus', () => {
-      if (!b.matches(':focus-visible')) return; // con teclado (Tab) se ve como con el cursor; un toque no cuenta como «encima»
-      encima = true;
-      ver();
-    });
-    b.addEventListener('blur', () => {
-      encima = false;
-      ver();
-    });
-    p.append(b, det);
-    return p;
+
+    wrap.append(fila, expl);
+    return wrap;
   }
 
   return {

@@ -98,19 +98,21 @@ export function crearMapaBase(op: MapaBaseOpciones) {
     popupAnchor: [0, -32],
   });
 
+  function altoHojaMovil(): number {
+    if (escritorio() || !op.panelAbierto() || !hoja.classList.contains('modo-hoja-detalle')) return 0;
+    return hoja.getBoundingClientRect().height;
+  }
+
   function margenesFicha(): { arriba: L.Point; abajo: L.Point } {
     const m = lienzo.getBoundingClientRect();
     const b = barra.getBoundingClientRect();
-    let arriba = b.bottom > m.top ? b.bottom - m.top : 0;
+    const arriba = b.bottom > m.top ? b.bottom - m.top : 0;
+    const izquierda = escritorio() && op.panelAbierto() ? Math.max(0, hoja.getBoundingClientRect().right - m.left) : 0;
     const oc = op.ocupacionCercana();
-    if (oc && !acostado.matches) arriba = Math.max(arriba, oc.abajo + 8);
-    const izquierda = op.panelAbierto() ? Math.max(0, hoja.getBoundingClientRect().right - m.left) : 0;
-    const abajo = !fichaEl.hidden
+    const abajoBase = !fichaEl.hidden
       ? m.bottom - fichaEl.getBoundingClientRect().top
-      : chip.hidden
-        ? 40
-        : m.bottom - chip.getBoundingClientRect().top;
-    return { arriba: L.point(izquierda + 16, arriba + 16), abajo: L.point(16, abajo + 16) };
+      : altoHojaMovil() || (oc && !escritorio() ? oc.abajo + 28 : chip.hidden ? 40 : m.bottom - chip.getBoundingClientRect().top);
+    return { arriba: L.point(izquierda + 16, arriba + 16), abajo: L.point(16, abajoBase + 16) };
   }
 
   function fichaConMargenes(ancho: number): L.Popup {
@@ -151,15 +153,13 @@ export function crearMapaBase(op: MapaBaseOpciones) {
       mapa.invalidateSize();
       const m = margenesFicha();
       if (acostado.matches) {
-        const oc = op.ocupacionCercana();
-        const izquierda = Math.max((parseFloat(getComputedStyle(chip).maxWidth) || 190) + 24, oc && oc.abierto ? oc.derecha + 12 : 0);
-        const arriba = Math.max(m.arriba.y + 4, oc && !oc.abierto ? oc.abajo + 8 : 0);
-        mapa.fitBounds(todo, { paddingTopLeft: L.point(izquierda, arriba), paddingBottomRight: L.point(70, 34), maxZoom: 16 });
+        mapa.fitBounds(todo, { paddingTopLeft: L.point(24, m.arriba.y + 4), paddingBottomRight: L.point(70, 34), maxZoom: 16 });
         return;
       }
+      const abajo = Math.min(m.abajo.y + 12, Math.round(lienzo.clientHeight * 0.62));
       mapa.fitBounds(todo, {
-        paddingTopLeft: L.point(44 + (escritorio() && op.panelAbierto() ? PANEL_ANCHO : 0), m.arriba.y + 30),
-        paddingBottomRight: L.point(44, Math.max(m.abajo.y, 100) + 20),
+        paddingTopLeft: L.point(36 + (escritorio() && op.panelAbierto() ? PANEL_ANCHO : 0), m.arriba.y + 20),
+        paddingBottomRight: L.point(36, Math.max(abajo, 90)),
         maxZoom: 16,
       });
     };

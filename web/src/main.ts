@@ -1,27 +1,45 @@
-// SJDR Bus · Orquestador principal de la aplicación.
-// Conecta el mapa base, navegación, rutas, ficha de estimados, autobuses, parada cercana y planeador.
+// SJDR Bus · Orquestador principal de la aplicación (v0.11 · Rediseño Transit A1+B2 + Muse).
 import 'leaflet/dist/leaflet.css';
 import './estilos.css';
 import L from 'leaflet';
 import { montarAutobus } from './autobus';
 import { montarCalcula, type Calcula } from './calcula';
-import { montarCercana, type Cercana } from './cercana';
+import { minAPie, montarCercana, type Cercana } from './cercana';
 import { cargarEstimador, type Config } from './config';
 import { cargarDatos, cargarLugares, catalogoZonas, type NombreSentido, type Ruta } from './datos';
 import { el } from './dom';
-import { insumos, posicionesBuses } from './estimador';
+import { esFueraDeHorario, esLlegando, horarioDeMotivo, insumos, posicionesBuses, TEXTO_LLEGANDO } from './estimador';
 import { montarFicha } from './ficha-est';
 import type { Punto } from './geo';
 import { ahoraSJR } from './hora';
-import { ICONO_LUPA, ICONO_QUITAR, camioncito, iconoBus } from './iconos';
+import { ICONO_LUPA, camioncito, iconoBus } from './iconos';
 import { crearMapaBase, escritorio, leerUbicacion } from './mapa-base';
-import { montarPanelNav, nombreAccesible } from './panel-nav';
+import { montarPanelNav } from './panel-nav';
 import { cargarParadas, type Parada } from './paradas';
 import { montarRutas } from './rutas-mapa';
 import { ponerColor } from './tarjeta-ruta';
 import { colorTarjeta, insignia, type ColorTarjeta } from './tarjetas';
+import {
+  ICONO_FIJAR,
+  ICONO_INFO,
+  alternarFijada,
+  deslizable,
+  destinoDe,
+  entrar,
+  esFijada,
+  insigniaRuta,
+  otroSentido,
+  paradaMasCercanaDeSentido,
+  proximasSalidas,
+  puntosSentido,
+} from './transit-ui';
 import { cargarTrazos, type DatosTrazos, type NombreSentidoDatos } from './trazos';
 import { zonasRuta } from './zonas';
+
+const SVG_PIE =
+  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.5" r="1.8"/><path d="M12 8.5 9 12l3 3-1 6M12 8.5l3 3 3 1M9 12l-3 2"/></svg>';
+const SVG_UBIC =
+  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>';
 
 // --- Referencias de elementos raíz -------------------------------------------
 const app = document.querySelector<HTMLElement>('.app')!;
@@ -35,17 +53,14 @@ const botonParadas = document.querySelector<HTMLButtonElement>('#boton-paradas')
 const botonDestino = document.querySelector<HTMLButtonElement>('#boton-destino')!;
 const selectorVisual = document.querySelector<HTMLElement>('#selector-visual')!;
 const rutaElegida = document.querySelector<HTMLElement>('#ruta-elegida')!;
-const encabezado = document.querySelector<HTMLElement>('#encabezado-ruta')!;
+const detalleTransit = document.querySelector<HTMLElement>('#detalle-transit')!;
 const datosDetalle = document.querySelector<HTMLElement>('#detalle-datos')!;
 const segmento = document.querySelector<HTMLElement>('#segmento')!;
 const subIda = document.querySelector<HTMLElement>('#sub-ida')!;
 const subVuelta = document.querySelector<HTMLElement>('#sub-vuelta')!;
-const cabFija = document.querySelector<HTMLElement>('#cab-ruta')!;
-const filaTituloRuta = cabFija.querySelector<HTMLElement>('.fila-titulo')!;
 const cuerpoHoja = hoja.querySelector<HTMLElement>('.hoja-cuerpo')!;
-const quitarRutaBtn = document.querySelector<HTMLButtonElement>('#quitar-ruta')!;
+const botonFijar = document.querySelector<HTMLButtonElement>('#fijar-ruta')!;
 
-quitarRutaBtn.innerHTML = ICONO_QUITAR.replace('width="16" height="16"', 'width="20" height="20"');
 botonDestino.innerHTML = `${ICONO_LUPA}<span>¿A dónde quieres ir?</span>`;
 
 // --- Estado compartido -------------------------------------------------------
@@ -67,16 +82,18 @@ const entradaFicha = (r: Ruta) => ({ route_id: r.route_id, insignia: insignia(r)
 const nav = montarPanelNav({
   app,
   hoja,
+  escritorio,
   alCambiarPanel: (abierto) => {
     window.setTimeout(() => mapaBase.mapa.invalidateSize(), 320);
     chip.hidden = !chipVisible();
-    if (abierto && escritorio() && estado.ruta) mapaBase.reencuadrar();
+    cercana?.pintar();
+    if (abierto && estado.ruta) mapaBase.reencuadrar();
     window.requestAnimationFrame(mapaBase.acomodarEncimados);
   },
   hayFichaAbierta: () => estUI.abierta(),
   cerrarFicha: () => estUI.cerrar(),
   alElegirRuta: (id) => elegirRuta(id),
-  alAbrirDestino: () => abrirDestino(),
+  alCerrarDetalleEnMapa: () => elegirRuta(null),
 });
 
 const quitarPanelEnTelefono = (): void => {
@@ -112,8 +129,7 @@ const bus = montarAutobus({
     quitarPanelEnTelefono();
     chip.hidden = true;
     estUI.abrirBus(entradaFicha(ruta), claveSentido(), d, info);
-    const punto = L.latLng(info.ll[0], info.ll[1]);
-    window.requestAnimationFrame(() => mapaBase.asegurarVisible(punto));
+    window.requestAnimationFrame(() => mapaBase.asegurarVisible(L.latLng(info.ll[0], info.ll[1])));
   },
 });
 
@@ -125,6 +141,7 @@ const estUI = montarFicha({
   alCerrar: () => {
     rutasUI.resaltar(null);
     chip.hidden = !chipVisible();
+    cercana?.pintar();
     window.requestAnimationFrame(mapaBase.acomodarEncimados);
   },
   volver: () => {
@@ -144,12 +161,12 @@ const estUI = montarFicha({
     }
     if (!ruta || s.entrada.route_id !== ruta.route_id) return null;
     return {
-      texto: 'Ver detalle',
+      texto: 'Ver ruta',
       etiqueta: `Ver detalle de la ruta ${insignia(ruta)}`,
       ir: () => {
         estUI.cerrar();
         nav.ponerModo('rutas');
-        nav.ponerPanel(true);
+        nav.ponerPanel(true, false);
       },
     };
   },
@@ -157,19 +174,19 @@ const estUI = montarFicha({
 
 const chipVisible = (): boolean => !!(estado.ruta || viajeCalcula) && !nav.panelAbierto() && !estUI.abierta();
 
-// --- Botón de paradas OSM / de ruta ------------------------------------------
+// --- Botón de paradas de referencia (un solo significado predecible) ---------
 function pintarBotonParadas(): void {
-  const deRuta = rutaConTrazo();
-  const activo = deRuta ? rutasUI.paradasVisibles() : mapa.hasLayer(mapaBase.capaParadas);
+  const hayRutaConTrazo = rutaConTrazo();
+  botonParadas.hidden = hayRutaConTrazo;
+  const activo = mapa.hasLayer(mapaBase.capaParadas);
   botonParadas.setAttribute('aria-pressed', String(activo));
-  botonParadas.innerHTML = iconoBus(escritorio() ? '#f0a032' : activo ? '#0d7a72' : '#fff');
-  avisoParadas.hidden = deRuta || !activo;
-  avisoParadas.textContent = !deRuta && activo ? `${paradas.length} paradas de OpenStreetMap · por verificar en campo` : '';
+  botonParadas.innerHTML = iconoBus(escritorio() ? '#b8934b' : activo ? '#0d7a72' : '#fbf8f1');
+  avisoParadas.hidden = hayRutaConTrazo || !activo;
+  avisoParadas.textContent = !hayRutaConTrazo && activo ? `${paradas.length} paradas de referencia (OpenStreetMap)` : '';
 }
 
 botonParadas.addEventListener('click', () => {
-  if (rutaConTrazo()) rutasUI.alternarParadas();
-  else if (mapa.hasLayer(mapaBase.capaParadas)) mapaBase.capaParadas.remove();
+  if (mapa.hasLayer(mapaBase.capaParadas)) mapaBase.capaParadas.remove();
   else mapaBase.capaParadas.addTo(mapa);
   pintarBotonParadas();
 });
@@ -183,30 +200,126 @@ cargarParadas()
   })
   .catch((error: unknown) => console.error(error));
 
-// --- Cabecera fija, sentido y chip inferior ----------------------------------
-const altoFijo = (): number => (getComputedStyle(cabFija).display === 'contents' ? filaTituloRuta.offsetHeight : cabFija.offsetHeight);
-const vigiaCab = new ResizeObserver(() => cuerpoHoja.style.setProperty('--cab84', `${altoFijo()}px`));
-vigiaCab.observe(cabFija);
-vigiaCab.observe(filaTituloRuta);
-
+// --- Controles de detalle: volver, fijar y cambiar sentido -------------------
 document.querySelector<HTMLButtonElement>('#cambiar-ruta')!.addEventListener('click', () => elegirRuta(null));
-quitarRutaBtn.addEventListener('click', () => elegirRuta(null));
-document.querySelector<HTMLButtonElement>('#ver-mapa')!.addEventListener('click', () => nav.ponerPanel(false, false));
+
+function pintarBotonFijar(): void {
+  const ruta = estado.ruta;
+  if (!ruta) return;
+  const fija = esFijada(ruta.route_id);
+  botonFijar.setAttribute('aria-pressed', String(fija));
+  botonFijar.innerHTML = `${ICONO_FIJAR}<span>${fija ? 'Fijada' : 'Fijar'}</span>`;
+  botonFijar.setAttribute('aria-label', fija ? `Quitar ${insignia(ruta)} de fijadas` : `Fijar ${insignia(ruta)} como favorita`);
+}
+
+botonFijar.addEventListener('click', () => {
+  if (!estado.ruta) return;
+  alternarFijada(estado.ruta.route_id);
+  pintarBotonFijar();
+  nav.pintarRecientes();
+  cercana?.pintar();
+});
+
+function cambiarSentido(nuevo: NombreSentido, acercarParada = false): void {
+  if (!estado.ruta) return;
+  estado.sentido = nuevo;
+  segmento.querySelector<HTMLInputElement>(`input[value="${nuevo}"]`)!.checked = true;
+  mostrarRuta(acercarParada);
+}
 
 segmento.addEventListener('change', () => {
   const marcado = segmento.querySelector<HTMLInputElement>('input[name="sentido"]:checked');
-  estado.sentido = marcado?.value === 'vuelta' ? 'vuelta' : 'ida';
-  mostrarRuta();
+  cambiarSentido(marcado?.value === 'vuelta' ? 'vuelta' : 'ida', true);
 });
 
-function ponerEncabezado(ruta: Ruta): void {
-  const color = colores.get(ruta.route_id);
-  if (color) ponerColor(encabezado, color);
-  encabezado.innerHTML = camioncito(insignia(ruta));
-  encabezado.append(el('span', 'enc-nombre', ruta.nombre));
-  encabezado.setAttribute('aria-label', nombreAccesible(ruta));
+// Tarjeta principal estilo Transit (D-86): insignia B2, → destino, 2 puntos + swipe y próximas 3 salidas.
+function pintarTarjetaTransit(ruta: Ruta): void {
+  detalleTransit.replaceChildren();
+  const key = claveSentido();
+  const otro = otroSentido(key);
+  const otroNombreSentido: NombreSentido = otro === 'IDA' ? 'ida' : 'vuelta';
+  const d = rutasUI.sentido(ruta.route_id, key);
+  const tieneOtro = !!rutasUI.sentido(ruta.route_id, otro);
+
+  const cab = el('div', 'det86-cab');
+  const lado = el('div', 'det86-lado');
+  lado.append(insigniaRuta(insignia(ruta), 'g', colores.get(ruta.route_id)));
+  if (tieneOtro) {
+    lado.append(
+      puntosSentido(key, destinoDe(ruta.nombre, otro), () => {
+        cambiarSentido(otroNombreSentido, true);
+        entrar(detalleTransit, -1);
+      }),
+    );
+  }
+
+  const txt = el('div', 'det86-txt');
+  txt.append(el('h2', 'det86-destino', `→ ${destinoDe(ruta.nombre, key)}`));
+
+  const cercanaParada = d ? paradaMasCercanaDeSentido(d.paradas, estado.yo) : null;
+  if (cercanaParada) {
+    txt.append(el('span', 'det86-parada', cercanaParada.parada.nombre));
+    const pie = el('span', 'det86-pie');
+    pie.innerHTML = `${SVG_PIE}<span>a pie ${minAPie(cercanaParada.metros)} min</span>`;
+    txt.append(pie);
+  } else if (!estado.yo) {
+    const btnUbic = el('button', 'det86-ubic');
+    btnUbic.type = 'button';
+    btnUbic.innerHTML = `${SVG_UBIC}<span>Activa tu ubicación</span>`;
+    btnUbic.addEventListener('click', () => mapaBase.ubicarmeEnMapa());
+    txt.append(btnUbic);
+  } else if (d?.paradas.length) {
+    txt.append(el('span', 'det86-parada', `Desde ${d.paradas[0].nombre}`));
+  }
+
+  cab.append(lado, txt);
+  detalleTransit.append(cab);
+
+  // Tarjetas horizontales de próximas salidas (hasta 3).
+  const proxWrap = el('div', 'proximos86');
+  const nParadas = d?.paradas.length ?? 0;
+  const ordenBase = cercanaParada ? cercanaParada.parada.orden : 1;
+  const { base, salidas } = nParadas
+    ? proximasSalidas(config, ruta.route_id, key, nParadas, ordenBase, ahoraSJR(), 3)
+    : { base: null, salidas: [] };
+
+  if (salidas.length) {
+    salidas.forEach((sal, idx) => {
+      const card = el('div', idx === 0 ? 'prox86 prox86-1' : 'prox86');
+      card.append(el('span', 'prox86-rotulo', idx === 0 ? 'Próximo' : idx === 1 ? 'Siguiente' : 'Después'));
+      const llega = esLlegando(sal.min);
+      card.append(el('strong', 'prox86-min', llega ? TEXTO_LLEGANDO : `≈ ${Math.round(sal.min)} min`));
+      card.append(el('span', 'prox86-hora', sal.hora));
+      if (!cercanaParada && idx === 0) card.append(el('span', 'prox86-desde', 'desde el inicio'));
+      const chips = el('span', 'chips86');
+      chips.append(el('span', 'px-chip px-estimado', 'ESTIMADO'));
+      if (sal.tipo === 'EJEMPLO') chips.append(el('span', 'px-chip px-ejemplo', 'EJEMPLO'));
+      card.append(chips);
+      proxWrap.append(card);
+    });
+  } else {
+    const sin = el('div', 'prox86 prox86-sin');
+    const titulo = esFueraDeHorario(base) ? 'Fuera de horario' : 'Sin horarios aún';
+    const sub = esFueraDeHorario(base)
+      ? `Servicio estimado ${horarioDeMotivo(base) ?? ''}`.trim()
+      : 'Aún estamos midiendo tiempos de esta ruta en campo.';
+    sin.append(el('b', 'prox86-titular', titulo), el('span', 'prox86-desde', sub));
+    proxWrap.append(sin);
+  }
+  detalleTransit.append(proxWrap);
 }
 
+// Swipe horizontal sobre la tarjeta del detalle para cambiar Ida/Vuelta.
+deslizable(detalleTransit, () => {
+  const ruta = estado.ruta;
+  if (!ruta) return;
+  const otro = otroSentido(claveSentido());
+  if (!rutasUI.sentido(ruta.route_id, otro)) return;
+  cambiarSentido(otro === 'IDA' ? 'ida' : 'vuelta', true);
+  return detalleTransit;
+});
+
+// --- Chip inferior compacto (cuando el usuario cierra la hoja) ---------------
 function crearChipBase(route_id: string, ins: string, titulo: string, subtexto: string, btnId: string, btnTxt: string, alVer: () => void): void {
   const placa = el('span', 'placa');
   const color = colores.get(route_id);
@@ -247,17 +360,17 @@ function ponerChip(ruta: Ruta | null): void {
     ruta.route_id,
     insignia(ruta),
     ruta.nombre,
-    `${estado.sentido === 'ida' ? 'Ida' : 'Vuelta'} · ${rutaConTrazo() ? 'ESTIMADO' : 'zonas aproximadas (estimado)'}`,
+    `${estado.sentido === 'ida' ? 'Ida' : 'Vuelta'} · ESTIMADO`,
     'ver-detalle',
-    'Ver detalle',
+    'Ver ruta',
     () => {
       nav.ponerModo('rutas');
-      nav.ponerPanel(true);
+      nav.ponerPanel(true, false);
     },
   );
 }
 
-// --- Bloque de estado del autobús estimado -----------------------------------
+// --- Bloque de estado del autobús (sin jerga técnica en primera línea) -------
 let estadoBus: HTMLElement | null = null;
 
 function textoEstadoBus(): string {
@@ -266,12 +379,12 @@ function textoEstadoBus(): string {
   const d = rutasUI.sentido(ruta.route_id, claveSentido());
   if (!d || d.estado !== 'con trazo') return '';
   const ahora = ahoraSJR();
-  const n = posicionesBuses({ config, route_id: ruta.route_id, sentido: claveSentido(), ahora }).length;
   const ins = insumos(config, ruta.route_id, claveSentido());
-  if (ins.falta && ins.falta.length) return `Dato por capturar: ${ins.falta.join(', ')}`;
-  if (n === 0) return 'Ningún autobús ESTIMADO en este momento (fuera del horario o entre salidas).';
+  if (ins.falta?.length) return '';
+  const n = posicionesBuses({ config, route_id: ruta.route_id, sentido: claveSentido(), ahora }).length;
+  if (n === 0) return 'Sin autobuses estimados en ruta en este momento.';
   const hhmm = `${String(ahora.getHours()).padStart(2, '0')}:${String(ahora.getMinutes()).padStart(2, '0')}`;
-  return `${n === 1 ? '1 autobús ESTIMADO' : `${n} autobuses ESTIMADOS`} en este sentido a las ${hhmm}${ins.tipo === 'EJEMPLO' ? ' (con valores EJEMPLO)' : ''}.`;
+  return `${n === 1 ? '1 autobús estimado' : `${n} autobuses estimados`} en ruta (${hhmm}).`;
 }
 
 function pintarEstadoBus(): void {
@@ -279,16 +392,7 @@ function pintarEstadoBus(): void {
   const texto = textoEstadoBus();
   estadoBus.hidden = !texto;
   const span = estadoBus.querySelector('span')!;
-  const falta = /^Dato por capturar: /.test(texto);
-  const clave = `${falta ? 'falta' : 'texto'}|${texto}`;
-  if (span.dataset.pintado === clave) return;
-  span.dataset.pintado = clave;
-  estadoBus.classList.toggle('bus-falta84', falta);
-  if (!falta) {
-    span.textContent = texto;
-    return;
-  }
-  span.replaceChildren(el('b', 'bus-titular84', 'Sin tiempo estimado todavía'), el('small', 'bus-detalle84', texto));
+  if (span.textContent !== texto) span.textContent = texto;
 }
 
 function bloqueBus(): HTMLElement {
@@ -297,9 +401,10 @@ function bloqueBus(): HTMLElement {
   estadoBus.id = 'bus-estado';
   estadoBus.append(el('span'));
   if (d && d.estado === 'con trazo') {
-    const b = el('button', 'enlace', '¿Qué lo mueve?');
+    const b = el('button', 'btn-info-discreto');
     b.type = 'button';
     b.id = 'detalle-mueve';
+    b.innerHTML = `${ICONO_INFO}<span>Fórmula</span>`;
     b.addEventListener('click', () => {
       quitarPanelEnTelefono();
       chip.hidden = true;
@@ -311,18 +416,19 @@ function bloqueBus(): HTMLElement {
   return estadoBus;
 }
 
-window.setInterval(pintarEstadoBus, 1000);
+window.setInterval(pintarEstadoBus, 5000);
 window.setInterval(() => estUI.actualizarBus(bus.infos()), 500);
 
 // --- Selección y pintado de ruta ---------------------------------------------
 let osmEstabaActiva = false;
 
-function mostrarRuta(): void {
+function mostrarRuta(acercarParada = false): void {
   const ruta = estado.ruta;
   estUI.cerrarSinAviso();
   mapaBase.limpiarCaja();
   rutasUI.limpiar();
   bus.detener();
+  nav.ponerModoDetalle(!!ruta);
   ponerChip(ruta);
   chip.hidden = !chipVisible();
   selectorVisual.hidden = !!ruta;
@@ -340,39 +446,68 @@ function mostrarRuta(): void {
     mapaBase.capaZonas.clearLayers();
     const dib = rutasUI.dibujar(ruta!.route_id, claveSentido());
     if (dib) {
-      mapaBase.encuadrar([L.latLngBounds(dib.limites)]);
-      bus.mostrar({ route_id: ruta!.route_id, sentido: claveSentido(), insignia: insignia(ruta!), trazo: dib.trazo, paradas: dib.paradas });
+      const cercanaParada = acercarParada ? paradaMasCercanaDeSentido(dib.paradas, estado.yo) : null;
+      if (cercanaParada && cercanaParada.parada.lat != null && cercanaParada.parada.lon != null) {
+        const sig = dib.paradas.find((p) => p.orden > cercanaParada.parada.orden && p.lat != null && p.lon != null);
+        const pts: [number, number][] = [[cercanaParada.parada.lat, cercanaParada.parada.lon]];
+        if (sig?.lat != null && sig.lon != null) pts.push([sig.lat, sig.lon]);
+        mapaBase.encuadrar([L.latLngBounds(pts)]);
+      } else {
+        mapaBase.encuadrar([L.latLngBounds(dib.limites)]);
+      }
+      bus.mostrar({
+        route_id: ruta!.route_id,
+        sentido: claveSentido(),
+        insignia: insignia(ruta!),
+        color: colores.get(ruta!.route_id)?.fondo,
+        trazo: dib.trazo,
+        paradas: dib.paradas,
+      });
     }
   } else {
     mapaBase.dibujarZonas(ruta, estado.sentido);
   }
+
   pintarBotonParadas();
+  cercana?.pintar();
   window.requestAnimationFrame(mapaBase.acomodarEncimados);
 
   if (!ruta) {
-    encabezado.replaceChildren();
+    detalleTransit.replaceChildren();
     datosDetalle.replaceChildren();
     nav.pintarRecientes();
     return;
   }
 
-  ponerEncabezado(ruta);
+  pintarBotonFijar();
   const { origen, destino } = ruta.extremos;
   subIda.textContent = `${origen.lugar} → ${destino.lugar}`;
   subVuelta.textContent = `${destino.lugar} → ${origen.lugar}`;
 
   if (!trazos) {
+    detalleTransit.replaceChildren();
     datosDetalle.replaceChildren();
     return;
   }
-  rutasUI.pintarDetalle(datosDetalle, { route_id: ruta.route_id, tipo: ruta.tipo, nombre: ruta.nombre, insignia: insignia(ruta) }, claveSentido());
+
+  pintarTarjetaTransit(ruta);
+  rutasUI.pintarDetalle(
+    datosDetalle,
+    { route_id: ruta.route_id, tipo: ruta.tipo, nombre: ruta.nombre, insignia: insignia(ruta) },
+    claveSentido(),
+    {
+      ahora: ahoraSJR,
+      yo: estado.yo,
+      colorRuta: (id) => colores.get(id),
+    },
+  );
   datosDetalle.append(bloqueBus());
   pintarEstadoBus();
 
   if (!rutaConTrazo()) {
-    const pie = datosDetalle.querySelector<HTMLElement>('.detalle-pie');
+    const pie = datosDetalle.querySelector<HTMLElement>('.info-tecnica');
     for (const f of zonasRuta(ruta, estado.sentido).faltantes) {
-      pie?.append(el('p', 'detalle-aviso', f.replace(' · FALTANTE', ': sin punto todavía (FALTANTE).')));
+      pie?.append(el('p', 'detalle-aviso', f.replace(' · FALTANTE', ': ubicación pendiente de levantar en campo.')));
     }
   }
 }
@@ -393,8 +528,6 @@ function elegirRuta(id: string | null, sentido?: NombreSentido): void {
     nav.ponerModo('rutas');
     nav.ponerPanel(true, false);
     cuerpoHoja.scrollTop = 0;
-    encabezado.tabIndex = -1;
-    encabezado.focus({ preventScroll: true });
   }
 }
 
@@ -407,6 +540,7 @@ function abrirParada(orden: number): void {
   mapaBase.cancelarEncuadre();
   estUI.abrirParada(entradaFicha(ruta), claveSentido(), d, orden);
   rutasUI.resaltar(orden);
+  cercana?.pintar();
   const punto = rutasUI.puntoParada(orden);
   window.requestAnimationFrame(() => {
     if (punto) mapaBase.asegurarVisible(punto);
@@ -421,6 +555,7 @@ function abrirParadaDe(route_id: string, key: NombreSentidoDatos, orden: number,
   chip.hidden = true;
   mapaBase.cancelarEncuadre();
   estUI.abrirParada(entradaFicha(ruta), key, d, orden);
+  cercana?.pintar();
   window.requestAnimationFrame(() => mapaBase.asegurarVisible(L.latLng(punto.lat, punto.lon)));
 }
 
@@ -446,6 +581,7 @@ function ponerYo(yo: Punto, opciones?: { centrar?: boolean }): void {
   mapaBase.ponerMarcadorYo(yo);
   calcula?.usarYo();
   cercana?.ponerYo(yo, opciones);
+  if (estado.ruta) mostrarRuta();
   window.requestAnimationFrame(mapaBase.acomodarEncimados);
 }
 
@@ -458,7 +594,7 @@ mapaBase.acostado.addEventListener('change', () => {
   }, 350);
 });
 
-// --- Parada más cercana y permiso de ubicación ya concedido ------------------
+// --- Parada más cercana (Bottom Sheet A1) y permiso de ubicación -------------
 cercana = montarCercana({
   mapa,
   app,
@@ -476,7 +612,7 @@ cercana = montarCercana({
   escritorio,
   acostado: mapaBase.acostado,
   ficha: fichaEl,
-  hayRuta: () => !!estado.ruta,
+  hayRuta: () => !!estado.ruta || nav.panelAbierto(),
   alCambiar: () => {
     if (estado.ruta) mapaBase.reencuadrar();
     window.requestAnimationFrame(mapaBase.acomodarEncimados);

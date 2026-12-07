@@ -1,6 +1,4 @@
-// Pilar 5B del Plan de Control: «Calcula tu ruta» y «Tu parada más cercana».
-// Verifica en móvil (390 × 844): planear un viaje directo y verlo en el mapa, y consultar
-// llegadas cercanas con GPS simulado sin errores JS ni red externa.
+// Pilar 5B del Plan de Control: «Calcula tu ruta» y Bottom Sheet A1 «Cerca de ti» (320 px y 390 px).
 import { test, expect } from '@playwright/test';
 import { bloquearTeselas, fijarHora, vigilarSalud } from './ayuda.mjs';
 
@@ -24,7 +22,7 @@ test('recorrido B1: planear viaje Granjas Banthí → Centro en «Calcula tu rut
   await page.locator('#calc-destino').fill('Centro');
   await page.locator('#calcula-contenedor .calc-lugares button').first().click();
 
-  // Elegir la ruta directa recomendada (p. ej. R14) y verificar detalle + trazo en el mapa.
+  // Elegir la ruta directa recomendada y verificar detalle + trazo en el mapa.
   const primeraDirecta = page.locator('[data-r="r-directas"] button').first();
   await expect(primeraDirecta).toBeVisible();
   await primeraDirecta.click();
@@ -37,7 +35,7 @@ test('recorrido B1: planear viaje Granjas Banthí → Centro en «Calcula tu rut
   expect(errores).toEqual([]);
 });
 
-test('recorrido B2: «Tu parada más cercana» con GPS simulado muestra llegadas ESTIMADO', async ({ browser }) => {
+test('recorrido B2: Bottom Sheet A1 «Cerca de ti» con GPS simulado, cambio de sentido y sin desborde a 320 px', async ({ browser }) => {
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
     hasTouch: true,
@@ -45,10 +43,6 @@ test('recorrido B2: «Tu parada más cercana» con GPS simulado muestra llegadas
     locale: 'es-MX',
     permissions: ['geolocation'],
     geolocation: UBICACION_PEDREGOSO,
-    storageState: {
-      cookies: [],
-      origins: [{ origin: 'http://localhost:4317', localStorage: [{ name: 'sjdrbus.bienvenida', value: '1' }] }],
-    },
   });
   const page = await context.newPage();
   await bloquearTeselas(page);
@@ -56,10 +50,31 @@ test('recorrido B2: «Tu parada más cercana» con GPS simulado muestra llegadas
   const { errores, externas } = vigilarSalud(page);
 
   await page.goto('/');
-  const cercana = page.locator('#cercana');
-  await expect(cercana).toBeVisible();
-  await expect(cercana).toContainText(/ESTIMADO|EJEMPLO/);
-  await expect(cercana).toContainText(/min|llegando/);
+  const hojaCerca = page.locator('#hoja-cerca');
+  await expect(hojaCerca).toBeVisible();
+  await expect(hojaCerca).toContainText('CERCA DE TI');
+  await expect(hojaCerca.locator('.fila-cerca').first()).toContainText(/ESTIMADO|EJEMPLO/);
+  await expect(hojaCerca.locator('.fila-cerca').first()).toContainText(/min|llegando/);
+
+  // Expandir el Bottom Sheet y probar el botón de 2 puntos para alternar sentido.
+  await hojaCerca.locator('.cerca-manija').click();
+  await expect(hojaCerca).toHaveAttribute('data-abierta', 'true');
+  const filaConPuntos = hojaCerca.locator('.fila-cerca:has(.puntos-sentido)').first();
+  const destinoAntes = await filaConPuntos.locator('.fc-destino').textContent();
+  await filaConPuntos.locator('.puntos-sentido').click();
+  await expect(filaConPuntos.locator('.fc-destino')).not.toHaveText(destinoAntes ?? '');
+
+  // Verificar sin desborde a 320 px con el Bottom Sheet abierto.
+  await page.setViewportSize({ width: 320, height: 664 });
+  const desborde = await page.evaluate(() => {
+    const h = document.querySelector('#hoja-cerca');
+    return {
+      doc: document.documentElement.scrollWidth - window.innerWidth,
+      hoja: h ? Math.round(h.getBoundingClientRect().right - window.innerWidth) : 0,
+    };
+  });
+  expect(desborde.doc).toBeLessThanOrEqual(1);
+  expect(desborde.hoja).toBeLessThanOrEqual(1);
 
   expect(externas).toEqual([]);
   expect(errores).toEqual([]);
