@@ -1219,23 +1219,37 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ── Renglón 9: las rutas de Calcula con la MISMA tarjeta de Rutas (tarjeta partida de D-55), en grupos de 3; abajo, «te deja a N m»
    y la marca de recomendada. Las reglas de abajo solo deshacen lo que el estilo viejo de .calc-ruta y de «.calc button» le ponían. ── */
-.calc .calc-rejilla { gap: 6px; }
+.calc .calc-rejilla { gap: 6px; grid-auto-rows: 1fr; }
 .calc .tarjeta-ruta.calc-ruta {
+  position: relative;
   display: grid; grid-template-columns: 36px minmax(0, 1fr); grid-template-rows: 54px auto; align-items: center; justify-items: stretch;
-  gap: 0 3px; width: auto; height: auto; min-height: 0; padding: 4px 4px 6px;
+  gap: 0 3px; width: auto; height: 100%; min-height: 0; padding: 4px 4px 6px;
   background: var(--c); color: var(--ct); text-align: left; box-shadow: 0 1px 4px rgba(18, 38, 45, 0.14);
 }
-.calc .tarjeta-ruta.calc-ruta.sel { background: var(--c); box-shadow: 0 0 0 2px #fff, 0 0 0 5px var(--tinta); }
+.calc .tarjeta-ruta.calc-ruta.sel { background: var(--c); box-shadow: 0 0 0 1px #fff, 0 0 0 2.5px var(--tinta); }
 .calc .tarjeta-ruta .insignia { font-weight: 800; }
 .calc .tarjeta-ruta.calc-ruta .tarjeta-nombre { align-self: stretch; }
+.calc .tarjeta-ruta.calc-ruta:has(.calc-recom) .tarjeta-nombre { padding-right: 18px; }
 .calc-tr-pie {
   grid-column: 1 / -1; display: grid; justify-items: start; gap: 2px; margin-top: 2px; padding: 3px 2px 0;
   border-top: 1px solid rgba(255, 255, 255, .45); font-size: 10px; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere;
 }
-/* La marca cabe en la tarjeta más angosta (320 px): letra de 9 px y, si no cabe, «★» y «Recomendada» en dos renglones (nunca cortada). */
+/* Estrellita discreta dentro del mismo recuadro para marcar la recomendada sin agrandar ni desalinear la tarjeta. */
 .calc-recom {
-  justify-self: start; max-width: 100%; padding: 0 4px; border-radius: 8px; background: #fff; color: var(--ci);
-  font-size: 9px; font-weight: 800; line-height: 1.4; letter-spacing: 0; white-space: normal;
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ci);
+  display: grid;
+  place-items: center;
+  font-size: 9px;
+  line-height: 1;
+  pointer-events: none;
+  box-shadow: 0 1px 2px rgba(18, 38, 45, 0.16);
 }
 
 /* ── Renglón 8: «Tu parada» ya no se despliega (las rutas se ven sin tocarla): es una tarjeta, no un botón. ── */

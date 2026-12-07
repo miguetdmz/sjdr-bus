@@ -330,9 +330,17 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
     if (incierta) b.classList.add('incierta');
     b.dataset.ruta = String(i);
     b.setAttribute('aria-pressed', String(sel));
+    if (reco) {
+      const estrella = document.createElement('span');
+      estrella.className = 'calc-recom';
+      estrella.title = 'Ruta recomendada';
+      estrella.setAttribute('aria-hidden', 'true');
+      estrella.textContent = '★';
+      b.append(estrella);
+    }
     const pie = document.createElement('span');
     pie.className = `calc-tr-pie ${o.directa ? 'si' : incierta ? 'incierta' : 'nope'}`;
-    pie.innerHTML = `${reco ? '<span class="calc-recom">★ Recomendada</span>' : ''}<span>${esc(texto)}</span>`;
+    pie.innerHTML = `<span>${esc(texto)}</span>`;
     b.append(pie);
     return b;
   }
