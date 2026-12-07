@@ -12,6 +12,7 @@ import {
   destinoDe,
   deslizable,
   entrar,
+  estaDeslizando,
   insigniaRuta,
   leerFijadas,
   otroSentido,
@@ -154,6 +155,7 @@ export function montarCercana(op: MontajeCercana) {
     abierta = valor;
     hoja.dataset.abierta = String(abierta);
     manija.setAttribute('aria-expanded', String(abierta));
+    lista.scrollTop = 0;
     if (abierta) {
       op.cerrarPanel?.();
       lista.querySelectorAll<HTMLElement>('.fila-cerca').forEach((fila, idx) => {
@@ -162,6 +164,7 @@ export function montarCercana(op: MontajeCercana) {
           fila.style.setProperty('--i', String(idx));
           void fila.offsetWidth;
           fila.classList.add('lab-stagger');
+          fila.addEventListener('animationend', () => fila.classList.remove('lab-stagger'), { once: true });
         }
       });
     } else {
@@ -233,29 +236,43 @@ export function montarCercana(op: MontajeCercana) {
       }
     }
 
+    // Por defecto todas las rutas nacen en sentido IDA (si existe); solo cambian si el usuario las voltea.
     const items = [...porRuta.values()].map((item) => {
       const pref = sentidoElegido.get(item.route_id);
       if (pref && item.sentidos[pref]) {
         item.activo = pref;
-      } else if (item.sentidos.IDA && item.sentidos.REGRESO) {
-        const a = item.sentidos.IDA;
-        const b = item.sentidos.REGRESO;
-        if (a.conNumero && b.conNumero) item.activo = a.n! <= b.n! ? 'IDA' : 'REGRESO';
-        else if (b.conNumero) item.activo = 'REGRESO';
-        else item.activo = a.metros <= b.metros ? 'IDA' : 'REGRESO';
+      } else if (item.sentidos.IDA) {
+        item.activo = 'IDA';
       } else {
-        item.activo = item.sentidos.IDA ? 'IDA' : 'REGRESO';
+        item.activo = 'REGRESO';
       }
       return item;
     });
 
+    // Orden estable por ruta (independiente de qué sentido esté volteado), para que deslizar nunca desaparezca ni mueva una fila.
+    const mejorMin = (it: ItemRutaCerca): number | null => {
+      const mins = (['IDA', 'REGRESO'] as const)
+        .map((k) => it.sentidos[k])
+        .filter((s): s is NonNullable<typeof s> => !!s && s.conNumero && s.n != null)
+        .map((s) => s.n!);
+      return mins.length ? Math.min(...mins) : null;
+    };
+    const mejorMetros = (it: ItemRutaCerca): number =>
+      Math.min(
+        ...(['IDA', 'REGRESO'] as const)
+          .map((k) => it.sentidos[k]?.metros)
+          .filter((m): m is number => m != null),
+      );
+
     items.sort((a, b) => {
       if (a.fijada !== b.fijada) return a.fijada ? -1 : 1;
-      const sa = a.sentidos[a.activo]!;
-      const sb = b.sentidos[b.activo]!;
-      if (sa.conNumero !== sb.conNumero) return sa.conNumero ? -1 : 1;
-      if (sa.conNumero && sb.conNumero && sa.n !== sb.n) return sa.n! - sb.n!;
-      if (sa.metros !== sb.metros) return sa.metros - sb.metros;
+      const ma = mejorMin(a);
+      const mb = mejorMin(b);
+      if ((ma != null) !== (mb != null)) return ma != null ? -1 : 1;
+      if (ma != null && mb != null && ma !== mb) return ma - mb;
+      const da = mejorMetros(a);
+      const db = mejorMetros(b);
+      if (da !== db) return da - db;
       return a.idxRuta - b.idxRuta;
     });
 
@@ -363,6 +380,7 @@ export function montarCercana(op: MontajeCercana) {
     hoja.hidden = ocultar;
     if (ocultar) return;
 
+    const scrollPrevio = abierta ? lista.scrollTop : 0;
     const { items, paradaPrincipal } = calcularRutasCerca();
     lista.replaceChildren();
 
@@ -376,6 +394,7 @@ export function montarCercana(op: MontajeCercana) {
     titSub.textContent = `${paradaPrincipal.nombre} · a pie ${minAPie(paradaPrincipal.metros)} min`;
     nota.hidden = false;
     for (const item of items) lista.append(construirFila(item));
+    lista.scrollTop = abierta ? scrollPrevio : 0;
   }
 
   function refrescar(): void {
@@ -387,7 +406,9 @@ export function montarCercana(op: MontajeCercana) {
     yo = punto;
     pintar();
     window.clearInterval(reloj);
-    reloj = window.setInterval(pintar, PERIODO_MS);
+    reloj = window.setInterval(() => {
+      if (!estaDeslizando()) pintar();
+    }, PERIODO_MS);
   }
 
   // Ocupación del Bottom Sheet para encuadres del mapa.

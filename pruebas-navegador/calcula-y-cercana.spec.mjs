@@ -92,17 +92,40 @@ test('recorrido B2: Bottom Sheet A1 «Cerca de ti» sin recortes ni desbordes a 
     return reporte.visibles;
   };
 
-  // Plegada: exactamente 1 fila completa, sin segunda fila cortada ni texto salido del borde.
+  // Plegada: exactamente 1 fila completa, en sentido IDA, sin segunda fila cortada ni texto salido del borde.
   const visiblesPlegada = await revisarContencion('390px plegada');
   expect(visiblesPlegada).toBe(1);
+  const primeraRutaId = await hojaCerca.locator('.fila-cerca').first().getAttribute('data-ruta');
+  expect(await hojaCerca.locator('.fila-cerca').first().getAttribute('data-sentido')).toBe('IDA');
 
-  // Expandir el Bottom Sheet y probar el botón de 2 puntos para alternar sentido.
+  // Voltear sentido en la ruta #1 estando plegada, luego expandir y verificar que NO desaparece ni salta de lugar.
+  await hojaCerca.locator('.fila-cerca').first().locator('.puntos-sentido').click();
+  await expect(hojaCerca.locator('.fila-cerca').first()).toHaveAttribute('data-sentido', 'REGRESO');
+
+  // Expandir el Bottom Sheet: todas las demás rutas con ambos sentidos deben nacer en IDA y la #1 debe seguir siendo la misma.
   await hojaCerca.locator('.cerca-manija').click();
   await expect(hojaCerca).toHaveAttribute('data-abierta', 'true');
-  await page.waitForTimeout(360);
+  await page.waitForTimeout(420);
   await revisarContencion('390px expandida');
+  expect(await hojaCerca.locator('.fila-cerca').first().getAttribute('data-ruta')).toBe(primeraRutaId);
 
-  const filaConPuntos = hojaCerca.locator('.fila-cerca:has(.puntos-sentido)').first();
+  const sentidosRestantes = await page.evaluate((idPrimera) => {
+    return [...document.querySelectorAll('#hoja-cerca .fila-cerca:has(.puntos-sentido)')]
+      .filter((el) => el.getAttribute('data-ruta') !== idPrimera)
+      .map((el) => el.getAttribute('data-sentido'));
+  }, primeraRutaId);
+  expect(sentidosRestantes.length).toBeGreaterThan(0);
+  expect(sentidosRestantes.every((s) => s === 'IDA')).toBe(true);
+
+  // Al volver a plegar, la ruta #1 sigue siendo exactamente la misma (nunca desaparece).
+  await hojaCerca.locator('.cerca-manija').click();
+  await expect(hojaCerca).toHaveAttribute('data-abierta', 'false');
+  expect(await hojaCerca.locator('.fila-cerca').first().getAttribute('data-ruta')).toBe(primeraRutaId);
+
+  // Reabrir para probar cambio de sentido en otra fila y contención a 320 px.
+  await hojaCerca.locator('.cerca-manija').click();
+  await expect(hojaCerca).toHaveAttribute('data-abierta', 'true');
+  const filaConPuntos = hojaCerca.locator('.fila-cerca:has(.puntos-sentido)').nth(1);
   const destinoAntes = await filaConPuntos.locator('.fc-destino').textContent();
   await filaConPuntos.locator('.puntos-sentido').click();
   await expect(filaConPuntos.locator('.fc-destino')).not.toHaveText(destinoAntes ?? '');

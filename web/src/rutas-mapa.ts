@@ -1,8 +1,7 @@
-// D-77 v0.9 parte 1 (maqueta aprobada: docs/maquetas/integral/modulos/rutas.js): ruta y sentido en el
-// mapa y en el detalle.
-// - Trazo siempre PUNTEADO (verde azulado #0d7a72 con borde blanco), nunca continuo (regla 8), con el origen
-//   dicho tal cual en «¿Cómo obtenemos el trazo?» (ESTIMADO · Nivel C).
-// - Cada sentido trae SU conteo, SU duración y SU trazo (regla 10); cambiar de sentido reemplaza todo.
+// Rutas y sentido en el mapa y en el detalle (v0.11 · Rediseño Transit).
+// - Trazo CONTINUO y ancho estilo Transit (color de la ruta con halo blanco), manteniendo la etiqueta
+//   ESTIMADO en las tarjetas, el autobús y «ⓘ Cómo se estima».
+// - Cada sentido trae SU conteo, SU duración y SU trazo; cambiar de sentido reemplaza todo.
 // - Duración y horario salen de la configuración del estimador, cada uno con su tipo (POR CAPTURAR / EJEMPLO / DATO).
 import L from 'leaflet';
 import type { Config, Valor } from './config';
@@ -114,7 +113,14 @@ export interface Viaje {
   marcadores: Map<number, L.Marker>;
   limites: [number, number][];
 }
-export function dibujarViaje(capa: L.LayerGroup, s: SentidoTrazo, desde: number, hasta: number, alParada?: (orden: number) => void): Viaje {
+export function dibujarViaje(
+  capa: L.LayerGroup,
+  s: SentidoTrazo,
+  desde: number,
+  hasta: number,
+  alParada?: (orden: number) => void,
+  color = '#0d7a72',
+): Viaje {
   const marcadores = new Map<number, L.Marker>();
   const limites: [number, number][] = [];
   const conPunto = s.paradas.filter((p): p is ParadaTrazo & { lat: number; lon: number } => p.lat != null && p.lon != null);
@@ -123,8 +129,24 @@ export function dibujarViaje(capa: L.LayerGroup, s: SentidoTrazo, desde: number,
     const i = idx.get(desde) ?? 0;
     const j = Math.max(i, idx.get(hasta) ?? s.trazo.length - 1);
     const linea = (puntos: [number, number][], tenue: boolean) => {
-      L.polyline(puntos, { color: '#ffffff', weight: tenue ? 7 : 10, opacity: tenue ? 0.6 : 1, dashArray: '10 9', lineCap: 'butt', interactive: false, className: `trazo-borde ${tenue ? 'viaje-tenue' : 'viaje-tramo'}` }).addTo(capa);
-      L.polyline(puntos, { color: '#0d7a72', weight: tenue ? 4 : 6, opacity: tenue ? 0.38 : 1, dashArray: '10 9', lineCap: 'butt', interactive: false, className: `trazo-punteado ${tenue ? 'viaje-tenue' : 'viaje-tramo'}` }).addTo(capa);
+      L.polyline(puntos, {
+        color: '#ffffff',
+        weight: tenue ? 8 : 12,
+        opacity: tenue ? 0.68 : 0.96,
+        lineCap: 'round',
+        lineJoin: 'round',
+        interactive: false,
+        className: `trazo-borde ${tenue ? 'viaje-tenue' : 'viaje-tramo'}`,
+      }).addTo(capa);
+      L.polyline(puntos, {
+        color,
+        weight: tenue ? 4.5 : 7,
+        opacity: tenue ? 0.36 : 1,
+        lineCap: 'round',
+        lineJoin: 'round',
+        interactive: false,
+        className: `trazo-linea ${tenue ? 'viaje-tenue' : 'viaje-tramo'}`,
+      }).addTo(capa);
     };
     linea(s.trazo, true);
     linea(s.trazo.slice(i, j + 1), false);
@@ -176,8 +198,8 @@ export function montarRutas({ mapa, config, trazos, alParada }: Montaje) {
     actual = null;
   }
 
-  // Dibuja el trazo punteado y las paradas con punto de ese sentido. Devuelve los límites o null.
-  function dibujar(route_id: string, key: NombreSentidoDatos): Dibujo | null {
+  // Dibuja el trazo continuo y ancho estilo Transit (con halo blanco) y las paradas con punto de ese sentido.
+  function dibujar(route_id: string, key: NombreSentidoDatos, color = '#0d7a72'): Dibujo | null {
     limpiar();
     trazoAbierto = false;
     const d = sentido(route_id, key);
@@ -185,9 +207,24 @@ export function montarRutas({ mapa, config, trazos, alParada }: Montaje) {
     if (!d) return null;
     const limites: [number, number][] = [];
     if (d.estado === 'con trazo' && d.trazo && d.trazo.length > 1) {
-      // Borde blanco y encima el trazo verde azulado, los dos PUNTEADOS (nunca línea continua).
-      L.polyline(d.trazo, { color: '#ffffff', weight: 9, opacity: 1, dashArray: '10 9', lineCap: 'butt', interactive: false, className: 'trazo-borde' }).addTo(capaTrazo);
-      L.polyline(d.trazo, { color: '#0d7a72', weight: 5, opacity: 1, dashArray: '10 9', lineCap: 'butt', interactive: false, className: 'trazo-punteado' }).addTo(capaTrazo);
+      L.polyline(d.trazo, {
+        color: '#ffffff',
+        weight: 12,
+        opacity: 0.96,
+        lineCap: 'round',
+        lineJoin: 'round',
+        interactive: false,
+        className: 'trazo-borde',
+      }).addTo(capaTrazo);
+      L.polyline(d.trazo, {
+        color,
+        weight: 7,
+        opacity: 1,
+        lineCap: 'round',
+        lineJoin: 'round',
+        interactive: false,
+        className: 'trazo-linea',
+      }).addTo(capaTrazo);
       d.trazo.forEach((p) => limites.push(p));
     }
     const n = d.paradas.length;

@@ -462,7 +462,7 @@ function mostrarRuta(acercarParada = false, animar?: { animarSentido?: boolean; 
 
   if (rutaConTrazo()) {
     mapaBase.capaZonas.clearLayers();
-    const dib = rutasUI.dibujar(ruta!.route_id, claveSentido());
+    const dib = rutasUI.dibujar(ruta!.route_id, claveSentido(), colores.get(ruta!.route_id)?.fondo);
     if (dib) {
       const cercanaParada = acercarParada ? paradaMasCercanaDeSentido(dib.paradas, estado.yo) : null;
       if (cercanaParada && cercanaParada.parada.lat != null && cercanaParada.parada.lon != null) {

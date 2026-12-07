@@ -183,7 +183,9 @@ const EASE = 'cubic-bezier(.2,.8,.2,1)';
 const UMBRAL_PX = 40;
 const TOPE_PX = 72;
 let ultimoArrastre = 0;
+let deslizandoActivo = false;
 export const recienDeslizado = (): boolean => performance.now() - ultimoArrastre < 400;
+export const estaDeslizando = (): boolean => deslizandoActivo;
 const reducir = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function entrar(nodo: HTMLElement, dir: -1 | 1): void {
@@ -194,7 +196,7 @@ export function entrar(nodo: HTMLElement, dir: -1 | 1): void {
   });
 }
 
-export function deslizable(nodo: HTMLElement, cambiar: (dir: -1 | 1) => HTMLElement | void): void {
+export function deslizable(nodo: HTMLElement, cambiar: (dir: -1 | 1) => HTMLElement | undefined): void {
   let x0 = 0;
   let y0 = 0;
   let id: number | null = null;
@@ -206,6 +208,7 @@ export function deslizable(nodo: HTMLElement, cambiar: (dir: -1 | 1) => HTMLElem
     id = null;
     modo = 'nada';
     dx = 0;
+    deslizandoActivo = false;
   };
   nodo.addEventListener('pointerdown', (e) => {
     if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
@@ -222,6 +225,7 @@ export function deslizable(nodo: HTMLElement, cambiar: (dir: -1 | 1) => HTMLElem
     if (modo === 'nada') {
       if (Math.abs(mx) > 8 && Math.abs(mx) > Math.abs(my)) {
         modo = 'x';
+        deslizandoActivo = true;
         try {
           nodo.setPointerCapture(e.pointerId);
         } catch {
@@ -255,6 +259,7 @@ export function deslizable(nodo: HTMLElement, cambiar: (dir: -1 | 1) => HTMLElem
       anim.onfinish = () => {
         limpiar();
         anim.cancel();
+        if (!nodo.isConnected) return;
         const nuevo = cambiar(dir) || nodo;
         entrar(nuevo, dir);
       };

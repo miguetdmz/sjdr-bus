@@ -191,10 +191,17 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
       const o = elegida as Opcion;
       const s = o.ruta.sentidos[o.sentido];
       const hasta = o.directa && o.bajada ? o.bajada.orden : s.paradas[s.paradas.length - 1].orden;
-      dibujarViaje(c, s, o.subida.orden, hasta, (orden) => {
-        const p = s.paradas.find((x) => x.orden === orden);
-        if (p && p.lat != null && p.lon != null) op.alParadaViaje(o.ruta.route_id, o.sentido, orden, { lat: p.lat, lon: p.lon });
-      });
+      dibujarViaje(
+        c,
+        s,
+        o.subida.orden,
+        hasta,
+        (orden) => {
+          const p = s.paradas.find((x) => x.orden === orden);
+          if (p && p.lat != null && p.lon != null) op.alParadaViaje(o.ruta.route_id, o.sentido, orden, { lat: p.lat, lon: p.lon });
+        },
+        op.colorRuta?.(o.ruta.route_id)?.fondo,
+      );
       S.dibujado = true;
       op.alViaje({ route_id: o.ruta.route_id, sentido: o.sentido, insignia: o.ruta.insignia, nombre: o.ruta.nombre });
     }

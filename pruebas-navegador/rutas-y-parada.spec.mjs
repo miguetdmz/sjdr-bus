@@ -20,10 +20,18 @@ test('recorrido A: filtrar y elegir R1, ver salidas Transit, cambiar sentido, to
   await page.locator('#filtro-limpiar').click();
   await elegirRuta(page, 'U-001');
 
-  // 2. Bottom Sheet de detalle con tarjeta Transit (B2 + próximas salidas + Fijar).
+  // 2. Bottom Sheet de detalle con tarjeta Transit (B2 + próximas salidas + Fijar) y línea continua ancha en mapa.
   await expect(page.locator('#ruta-elegida')).toBeVisible();
   await expect(page.locator('#detalle-transit .ins86')).toContainText('R1');
   await expect(page.locator('#detalle-transit .prox86').first()).toContainText('ESTIMADO');
+  const lineaTrazo = page.locator('.leaflet-overlay-pane path.trazo-linea').first();
+  await expect(lineaTrazo).toBeVisible();
+  const estiloLinea = await lineaTrazo.evaluate((el) => ({
+    dash: el.getAttribute('stroke-dasharray'),
+    ancho: Number(el.getAttribute('stroke-width') || 0),
+  }));
+  expect(estiloLinea.dash).toBeNull();
+  expect(estiloLinea.ancho).toBeGreaterThanOrEqual(7);
   await page.locator('#fijar-ruta').click();
   await expect(page.locator('#fijar-ruta')).toHaveAttribute('aria-pressed', 'true');
 
