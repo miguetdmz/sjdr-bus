@@ -13,9 +13,21 @@ test('recorrido A: filtrar y elegir R1, ver salidas Transit, cambiar sentido, to
   // En móvil táctil no hay botones + / − saturando el mapa.
   await expect(page.locator('.leaflet-control-zoom')).toBeHidden();
 
-  // 1. Abrir menú, filtrar por «R1» y elegir U-001.
+  // 1. Abrir menú, filtrar por «R1» (con font-size >= 16 px para cero auto-zoom en iPhone) y elegir U-001.
   await page.locator('#boton-menu').click();
-  await page.locator('#filtro-rutas').fill('R1');
+  const filtro = page.locator('#filtro-rutas');
+  await filtro.click();
+  const filtroMetricas = await filtro.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    const c = document.querySelector('#cuerpo').getBoundingClientRect();
+    return {
+      fontPx: parseFloat(getComputedStyle(el).fontSize),
+      cabeHoriz: r.left >= c.left - 1 && r.right <= c.right + 1,
+    };
+  });
+  expect(filtroMetricas.fontPx).toBeGreaterThanOrEqual(16);
+  expect(filtroMetricas.cabeHoriz).toBe(true);
+  await filtro.fill('R1');
   await expect(page.locator('#tarjetas .tarjeta-ruta[data-ruta="U-001"]')).toBeVisible();
   await page.locator('#filtro-limpiar').click();
   await elegirRuta(page, 'U-001');

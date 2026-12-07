@@ -114,7 +114,11 @@ const mapaBase = crearMapaBase({
   panelAbierto: nav.panelAbierto,
   cerrarPanelEnTelefono: quitarPanelEnTelefono,
   ocupacionCercana: () => cercana?.ocupa() ?? null,
-  alUbicar: (yo) => ponerYo(yo),
+  alUbicar: (yo) => {
+    cercana?.ponerReferencia(null);
+    calcula?.volverAGps();
+    ponerYo(yo);
+  },
 });
 const { mapa } = mapaBase;
 
@@ -630,12 +634,17 @@ cercana = montarCercana({
   escritorio,
   acostado: mapaBase.acostado,
   ficha: fichaEl,
-  hayRuta: () => !!estado.ruta || nav.panelAbierto(),
+  hayRuta: () => !!estado.ruta || !!viajeCalcula || nav.panelAbierto(),
   alCambiar: () => {
     if (estado.ruta) mapaBase.reencuadrar();
     window.requestAnimationFrame(mapaBase.acomodarEncimados);
   },
   cerrarPanel: () => nav.ponerPanel(false, false),
+  alVolverAGps: () => {
+    calcula?.volverAGps();
+    cercana?.ponerReferencia(null);
+    if (estado.yo) mapa.setView([estado.yo.lat, estado.yo.lon], Math.max(mapa.getZoom(), 15));
+  },
   pedir: mapaBase.ubicarmeEnMapa,
   ahora: ahoraSJR,
 });
@@ -692,7 +701,11 @@ cargarDatos()
             viajeCalcula = v;
             if (!estado.ruta) ponerChip(null);
             chip.hidden = !chipVisible();
+            cercana?.pintar();
             window.requestAnimationFrame(mapaBase.acomodarEncimados);
+          },
+          alOrigen: (origen) => {
+            cercana?.ponerReferencia(origen);
           },
           relleno: mapaBase.rellenoCalcula,
           ubicar: async () => {

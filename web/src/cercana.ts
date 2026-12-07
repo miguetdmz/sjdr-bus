@@ -59,6 +59,12 @@ interface ItemRutaCerca {
   activo: Sentido;
 }
 
+export interface ReferenciaCerca {
+  nombre: string;
+  lat: number;
+  lon: number;
+}
+
 export interface MontajeCercana {
   mapa: L.Map;
   app: HTMLElement;
@@ -73,6 +79,7 @@ export interface MontajeCercana {
   hayRuta: () => boolean;
   alCambiar?: () => void;
   cerrarPanel?: () => void;
+  alVolverAGps?: () => void;
   pedir: () => void;
   ahora: () => Date;
 }
@@ -107,6 +114,7 @@ export function montarCercana(op: MontajeCercana) {
   const { app, config, ahora } = op;
 
   let yo: Punto | null = null;
+  let referencia: ReferenciaCerca | null = null;
   let abierta = false;
   let entradas: Entrada[] | null = null;
   let reloj: number | undefined;
@@ -125,7 +133,7 @@ export function montarCercana(op: MontajeCercana) {
   pastillaUbic.innerHTML = `${SVG_UBIC}<span>Activa tu ubicación</span>`;
   pastillaUbic.addEventListener('click', () => op.pedir());
 
-  // Estado con ubicación: Bottom Sheet (Opción A1).
+  // Estado con ubicación o referencia manual: Bottom Sheet (Opción A1).
   const hoja = el('div', 'hoja-cerca');
   hoja.id = 'hoja-cerca';
   hoja.dataset.abierta = 'false';
@@ -143,12 +151,21 @@ export function montarCercana(op: MontajeCercana) {
   titWrap.append(titEyebrow, titSub);
   manija.append(barraManija, titWrap);
 
+  const barRef = el('div', 'cerca-ref-bar');
+  barRef.hidden = true;
+  const btnVolverGps = el('button', 'cerca-volver-gps');
+  btnVolverGps.type = 'button';
+  btnVolverGps.id = 'cerca-volver-gps';
+  btnVolverGps.textContent = '↺ Volver a mi GPS';
+  btnVolverGps.addEventListener('click', () => op.alVolverAGps?.());
+  barRef.append(btnVolverGps);
+
   const lista = el('div', 'cerca-lista');
   lista.id = 'cerca-lista';
   lista.setAttribute('aria-live', 'polite');
 
   const nota = el('p', 'cerca-nota', 'Desliza una fila para ver el otro sentido · tiempos ESTIMADOS');
-  hoja.append(manija, lista, nota);
+  hoja.append(manija, barRef, lista, nota);
   raiz.append(pastillaUbic, hoja);
 
   function ponerAbierta(valor: boolean): void {
@@ -198,7 +215,8 @@ export function montarCercana(op: MontajeCercana) {
 
   function calcularRutasCerca(): { items: ItemRutaCerca[]; paradaPrincipal: { nombre: string; metros: number } | null } {
     const t = op.trazos();
-    if (!yo || !t) return { items: [], paradaPrincipal: null };
+    const base = referencia ?? yo;
+    if (!base || !t) return { items: [], paradaPrincipal: null };
     if (!entradas) entradas = indiceParadas(t);
 
     const fijadas = new Set(leerFijadas());
@@ -207,7 +225,7 @@ export function montarCercana(op: MontajeCercana) {
     const fecha = ahora();
 
     for (const ent of entradas) {
-      const m = distanciaMetros(yo, { lat: ent.lat, lon: ent.lon });
+      const m = distanciaMetros(base, { lat: ent.lat, lon: ent.lon });
       if (m > RADIO_SALIDA_M) continue;
       if (!paradaPrincipal || m < paradaPrincipal.metros) paradaPrincipal = { nombre: ent.nombre, metros: m };
 
@@ -367,10 +385,11 @@ export function montarCercana(op: MontajeCercana) {
   }
 
   function pintar(): void {
+    const base = referencia ?? yo;
     const ocultar = op.hayRuta() || !op.ficha.hidden;
-    app.classList.toggle('cercana-con', !!yo && !ocultar);
+    app.classList.toggle('cercana-con', !!base && !ocultar);
 
-    if (!yo) {
+    if (!base) {
       pastillaUbic.hidden = ocultar;
       hoja.hidden = true;
       return;
@@ -380,13 +399,17 @@ export function montarCercana(op: MontajeCercana) {
     hoja.hidden = ocultar;
     if (ocultar) return;
 
+    titEyebrow.textContent = referencia ? `CERCA DE ${referencia.nombre.toUpperCase()}` : 'CERCA DE TI';
+    barRef.hidden = !referencia;
+    btnVolverGps.textContent = yo ? '↺ Volver a mi GPS' : '× Quitar punto elegido';
+
     const scrollPrevio = abierta ? lista.scrollTop : 0;
     const { items, paradaPrincipal } = calcularRutasCerca();
     lista.replaceChildren();
 
     if (!paradaPrincipal || !items.length) {
       titSub.textContent = 'Sin paradas cercanas registradas';
-      lista.append(el('p', 'cerca-lejos', 'No hay paradas con punto a menos de 1.5 km de tu ubicación.'));
+      lista.append(el('p', 'cerca-lejos', 'No hay paradas con punto a menos de 1.5 km de este punto.'));
       nota.hidden = true;
       return;
     }
@@ -402,13 +425,24 @@ export function montarCercana(op: MontajeCercana) {
     pintar();
   }
 
-  function ponerYo(punto: Punto, _opciones?: { centrar?: boolean }): void {
-    yo = punto;
-    pintar();
+  function iniciarReloj(): void {
     window.clearInterval(reloj);
     reloj = window.setInterval(() => {
       if (!estaDeslizando()) pintar();
     }, PERIODO_MS);
+  }
+
+  function ponerYo(punto: Punto, _opciones?: { centrar?: boolean }): void {
+    yo = punto;
+    pintar();
+    iniciarReloj();
+  }
+
+  function ponerReferencia(ref: ReferenciaCerca | null): void {
+    referencia = ref;
+    sentidoElegido.clear();
+    pintar();
+    if (ref || yo) iniciarReloj();
   }
 
   // Ocupación del Bottom Sheet para encuadres del mapa.
@@ -420,6 +454,7 @@ export function montarCercana(op: MontajeCercana) {
 
   return {
     ponerYo,
+    ponerReferencia,
     refrescar,
     pintar,
     ocupa,

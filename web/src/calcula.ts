@@ -97,6 +97,8 @@ export interface MontajeCalcula {
   verViaje: () => void;
   // D-84 renglón 4: qué viaje queda en el mapa (para la barra de abajo); null = ninguno.
   alViaje: (v: { route_id: string; sentido: Clave; insignia: string; nombre: string } | null) => void;
+  // v0.11: notifica si el usuario eligió un origen manual distinto a su GPS (para contextualizar «Cerca de …»).
+  alOrigen?: (origen: { nombre: string; lat: number; lon: number } | null) => void;
   // Pide tu ubicación (la misma del círculo «mi ubicación»); rechaza si no hay permiso o GPS.
   ubicar: () => Promise<{ lat: number; lon: number }>;
   yo: () => { lat: number; lon: number } | null;
@@ -565,6 +567,7 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
       S.origen = { nombre: e.A.lugar, lat: e.A.lat, lon: e.A.lon, ejemplo: true };
       S.destinoLugar = { nombre: e.B.lugar, lat: e.B.lat, lon: e.B.lon, tipo: '', fuente: '' };
       S.texto = e.B.lugar;
+      notificarOrigen();
       calcular();
       todo();
       return;
@@ -602,7 +605,10 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
       S.origen = S.origenPrevio;
       S.origenPrevio = null;
       if (!S.origen) usarYo();
-      else if (S.destinoLugar && !S.plan) calcular();
+      else {
+        notificarOrigen();
+        if (S.destinoLugar && !S.plan) calcular();
+      }
       todo();
       (zonaSalida.querySelector('[data-acc="otro"]') as HTMLElement | null)?.focus({ preventScroll: true });
       return;
@@ -643,6 +649,7 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
         (pos) => {
           S.origen = { nombre: 'Tu ubicación', lat: pos.lat, lon: pos.lon, gps: true };
           S.eligiendoOrigen = false;
+          notificarOrigen();
           calcular();
           todo();
         },
@@ -695,6 +702,7 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
       const l = catalogo[+(b.dataset.o as string)];
       S.origen = { nombre: l.nombre, lat: l.lat, lon: l.lon };
       S.eligiendoOrigen = false;
+      notificarOrigen();
       calcular();
       todo();
     });
@@ -720,14 +728,33 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
     }
   });
 
+  function notificarOrigen(): void {
+    op.alOrigen?.(S.origen && !S.origen.gps ? { nombre: S.origen.nombre, lat: S.origen.lat, lon: S.origen.lon } : null);
+  }
+
   // Tu ubicación ya dada (círculo «mi ubicación», pastilla de D-79 o este mismo botón) es la salida, si no elegiste otra.
   function usarYo(): void {
     const yo = op.yo();
     if (!yo || S.eligiendoOrigen || (S.origen && !S.origen.gps)) return;
     S.origen = { nombre: 'Tu ubicación', lat: yo.lat, lon: yo.lon, gps: true };
+    notificarOrigen();
     // Retrabajo H-1 (renglón 3 y respuesta 6 de D-84): solo escribir o elegir un destino quita la ruta de Rutas. Si hay una ruta
     // elegida en Rutas, actualizar tu ubicación recalcula la consulta por dentro (se ve al volver a Calcula) sin tocar el mapa.
     if (S.destinoLugar) calcular(!op.hayRutaEnRutas());
+    todo();
+  }
+
+  function volverAGps(): void {
+    const yo = op.yo();
+    S.eligiendoOrigen = false;
+    S.origenPrevio = null;
+    S.destinoLugar = null;
+    S.texto = '';
+    S.plan = null;
+    S.elegida = null;
+    S.origen = yo ? { nombre: 'Tu ubicación', lat: yo.lat, lon: yo.lon, gps: true } : null;
+    limpiarMapa();
+    notificarOrigen();
     todo();
   }
 
@@ -751,7 +778,7 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
   // D-84 renglón 3: elegir otra ruta en Rutas quita del mapa lo de la consulta (la consulta sigue en el menú; «Ver en el mapa» la vuelve
   // a dibujar).
   const quitarDelMapa = (): void => limpiarMapa();
-  return { refrescarSiguiente, usarYo, quitarDelMapa, estado: () => S };
+  return { refrescarSiguiente, usarYo, volverAGps, quitarDelMapa, estado: () => S };
 }
 
 export type Calcula = ReturnType<typeof montarCalcula>;

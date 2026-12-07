@@ -1485,14 +1485,21 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .filtro-rutas {
   width: 100%;
   min-height: 44px;
-  padding: 0 40px 0 14px;
-  border: 1px solid var(--borde);
+  padding: 0 42px 0 16px;
+  border: 1.5px solid var(--borde);
   border-radius: var(--radio-pill);
   background: var(--fondo);
   color: var(--tinta);
-  font: 600 14px/1 var(--fuente);
+  font: 600 16px/1.2 var(--fuente);
+  -webkit-appearance: none;
+  appearance: none;
 }
-.filtro-rutas:focus { outline: 3px solid var(--primario); outline-offset: 1px; background: var(--tarjeta); }
+.filtro-rutas:focus {
+  outline: none;
+  border-color: var(--primario);
+  box-shadow: inset 0 0 0 1.5px var(--primario);
+  background: var(--tarjeta);
+}
 .filtro-limpiar {
   position: absolute;
   right: 4px;
@@ -1718,6 +1725,26 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-weight: 600;
   color: var(--suave);
 }
+.cerca-ref-bar {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  padding: 0 12px 6px;
+}
+.cerca-volver-gps {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--primario);
+  border-radius: var(--radio-pill);
+  background: var(--primario-suave);
+  color: var(--primario);
+  font-size: 11.5px;
+  font-weight: 800;
+}
+.cerca-volver-gps:active { transform: scale(0.96); }
 /* Flex column + flex-shrink: 0 evita que cualquier navegador comprima o corte una fila */
 .cerca-lista {
   flex: 1 1 auto;

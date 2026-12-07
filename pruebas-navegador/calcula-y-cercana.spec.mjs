@@ -22,14 +22,30 @@ test('recorrido B1: planear viaje Granjas Banthí → Centro en «Calcula tu rut
   await page.locator('#calc-destino').fill('Centro');
   await page.locator('#calcula-contenedor .calc-lugares button').first().click();
 
-  // Elegir la ruta directa recomendada y verificar detalle + trazo en el mapa.
+  // Elegir la ruta directa recomendada y verificar detalle + trazo continuo en el mapa.
   const primeraDirecta = page.locator('[data-r="r-directas"] button').first();
   await expect(primeraDirecta).toBeVisible();
   await primeraDirecta.click();
 
   await expect(page.locator('[data-r="ruta-recomendada"]')).toBeVisible();
   await expect(page.locator('[data-r="ruta-recomendada"]')).toContainText('ESTIMADO');
-  await expect(page.locator('.leaflet-overlay-pane path').first()).toBeVisible();
+  await expect(page.locator('.leaflet-overlay-pane path.trazo-linea').first()).toBeVisible();
+
+  // Al ver el viaje en el mapa, #hoja-cerca NO compite con el chip del viaje planeado.
+  await page.locator('#calcula-contenedor button[data-acc="mapa"]').click();
+  await expect(page.locator('#chip-ruta')).toBeVisible();
+  await expect(page.locator('#hoja-cerca')).toBeHidden();
+
+  // Al quitar destino (sin viaje elegido pero manteniendo origen manual Granjas Banthí) y cerrar panel,
+  // la hoja inferior muestra «CERCA DE GRANJAS BANTHÍ» + botón para quitar/volver a GPS.
+  await page.locator('#ver-indicaciones').click();
+  await page.locator('#calcula-contenedor button[data-acc="quitar"]').click();
+  await page.locator('#cerrar-menu').click();
+  await expect(page.locator('#hoja-cerca')).toBeVisible();
+  await expect(page.locator('#hoja-cerca .cerca-eyebrow')).toContainText('CERCA DE GRANJAS BANTHÍ');
+  await expect(page.locator('#cerca-volver-gps')).toBeVisible();
+  await page.locator('#cerca-volver-gps').click();
+  await expect(page.locator('#hoja-cerca')).toBeHidden();
 
   expect(externas).toEqual([]);
   expect(errores).toEqual([]);
