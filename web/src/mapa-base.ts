@@ -1,10 +1,9 @@
-// Mapa base de Leaflet, controles (zoom y ubicación), capas de paradas OSM / zonas
+// Mapa base de Leaflet, controles (zoom y ubicación), capas de zonas
 // y utilidades de encuadre y posicionamiento en pantalla.
 import L from 'leaflet';
 import type { NombreSentido, Ruta } from './datos';
 import type { Punto } from './geo';
-import { ICONO_MI_UBICACION, PARADA_CIRCULO } from './iconos';
-import { fichaParada, type Parada } from './paradas';
+import { ICONO_MI_UBICACION } from './iconos';
 import { zonasRuta } from './zonas';
 
 const VISTA_CIUDAD: L.LatLngTuple = [20.389, -99.975];
@@ -87,16 +86,8 @@ export function crearMapaBase(op: MapaBaseOpciones) {
   mapa.createPane('etiquetas-zona');
   mapa.getPane('etiquetas-zona')!.style.zIndex = '650';
 
-  const capaParadas = L.layerGroup();
   const capaZonas = L.layerGroup().addTo(mapa);
   const capaUbicacion = L.layerGroup().addTo(mapa);
-  const iconoParadaOSM = L.divIcon({
-    className: 'parada-toque',
-    html: PARADA_CIRCULO,
-    iconSize: [26, 44],
-    iconAnchor: [13, 41.5],
-    popupAnchor: [0, -32],
-  });
 
   function altoHojaMovil(): number {
     if (escritorio() || !op.panelAbierto() || !hoja.classList.contains('modo-hoja-detalle')) return 0;
@@ -120,18 +111,6 @@ export function crearMapaBase(op: MapaBaseOpciones) {
     Object.defineProperty(ficha.options, 'autoPanPaddingTopLeft', { get: () => margenesFicha().arriba });
     Object.defineProperty(ficha.options, 'autoPanPaddingBottomRight', { get: () => margenesFicha().abajo });
     return ficha;
-  }
-
-  function dibujarParadas(lista: Parada[]): void {
-    for (const p of lista) {
-      const nombre = p.nombre ?? 'Parada sin nombre';
-      const f = fichaParada(p);
-      const ficha = fichaConMargenes(260);
-      ficha.setContent(() => cajaFicha(f.nombre, f.lineas, (_, l) => l === f.lineas[2]));
-      L.marker([p.lat, p.lon], { icon: iconoParadaOSM, title: nombre, alt: `Parada: ${nombre}`, keyboard: true })
-        .bindPopup(ficha)
-        .addTo(capaParadas);
-    }
   }
 
   let encuadrePendiente: number | undefined;
@@ -385,9 +364,7 @@ export function crearMapaBase(op: MapaBaseOpciones) {
   return {
     mapa,
     acostado,
-    capaParadas,
     capaZonas,
-    dibujarParadas,
     dibujarZonas,
     encuadrar,
     reencuadrar,

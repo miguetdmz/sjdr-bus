@@ -1,6 +1,6 @@
 // Íconos SVG propios (sin fuentes ni imágenes externas). Tomados de la muestra patrón (D-30).
 export const ICONO_CERRAR =
-  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#12262d" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
 
 // Botón de menú (E-02): tres líneas.
 export const ICONO_MENU =
@@ -52,7 +52,7 @@ export const PARADA_CIRCULO =
 
 // «¿A dónde quieres ir?» (D-53, 7): lupa del botón de arriba.
 export const ICONO_LUPA =
-  '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0d7a72" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>';
+  '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primario, #0d7a72)" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>';
 
 // Ícono de paradas del detalle (D-52 en la maqueta): dos puntos unidos.
 export const ICONO_PARADAS_DETALLE =

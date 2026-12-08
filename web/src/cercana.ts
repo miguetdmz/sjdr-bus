@@ -33,8 +33,8 @@ export const minAPie = (m: number): number => Math.max(1, Math.round(m / M_POR_M
 
 const SVG_PIE =
   '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.5" r="1.8"/><path d="M12 8.5 9 12l3 3-1 6M12 8.5l3 3 3 1M9 12l-3 2"/></svg>';
-const SVG_UBIC =
-  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>';
+const SVG_PIN_CTA =
+  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>';
 
 interface Entrada {
   numero: string;
@@ -126,12 +126,22 @@ export function montarCercana(op: MontajeCercana) {
   raiz.setAttribute('aria-label', 'Rutas cerca de ti');
   app.append(raiz);
 
-  // Estado sin ubicación: pastilla discreta bajo el buscador (nunca pide permiso sola).
-  const pastillaUbic = el('button', 'cn-pedir');
-  pastillaUbic.type = 'button';
-  pastillaUbic.id = 'cercana-pedir';
-  pastillaUbic.innerHTML = `${SVG_UBIC}<span>Activa tu ubicación</span>`;
-  pastillaUbic.addEventListener('click', () => op.pedir());
+  // Estado sin ubicación: hoja inferior compacta orientada al beneficio (v0.12 · Propuesta A).
+  const tarjetaCta = el('div', 'hoja-cerca hoja-cerca-cta');
+  tarjetaCta.id = 'cercana-pedir';
+  const barraCta = el('span', 'manija-barra');
+  barraCta.setAttribute('aria-hidden', 'true');
+  const headCta = el('div', 'cerca-cta-head');
+  headCta.append(
+    el('span', 'cerca-eyebrow', 'RUTAS CERCA DE TI'),
+    el('span', 'cerca-sub', 'Encuentra tu parada y próximos camiones'),
+  );
+  const btnCta = el('button', 'cerca-cta-btn');
+  btnCta.type = 'button';
+  btnCta.id = 'cercana-btn-ubic';
+  btnCta.innerHTML = `${SVG_PIN_CTA}<span>Ver camiones cerca de mí</span>`;
+  btnCta.addEventListener('click', () => op.pedir());
+  tarjetaCta.append(barraCta, headCta, btnCta);
 
   // Estado con ubicación o referencia manual: Bottom Sheet (Opción A1).
   const hoja = el('div', 'hoja-cerca');
@@ -166,7 +176,7 @@ export function montarCercana(op: MontajeCercana) {
 
   const nota = el('p', 'cerca-nota', 'Desliza una fila para ver el otro sentido · tiempos ESTIMADOS');
   hoja.append(manija, barRef, lista, nota);
-  raiz.append(pastillaUbic, hoja);
+  raiz.append(tarjetaCta, hoja);
 
   function ponerAbierta(valor: boolean): void {
     abierta = valor;
@@ -390,12 +400,12 @@ export function montarCercana(op: MontajeCercana) {
     app.classList.toggle('cercana-con', !!base && !ocultar);
 
     if (!base) {
-      pastillaUbic.hidden = ocultar;
+      tarjetaCta.hidden = ocultar;
       hoja.hidden = true;
       return;
     }
 
-    pastillaUbic.hidden = true;
+    tarjetaCta.hidden = true;
     hoja.hidden = ocultar;
     if (ocultar) return;
 
@@ -445,11 +455,12 @@ export function montarCercana(op: MontajeCercana) {
     if (ref || yo) iniciarReloj();
   }
 
-  // Ocupación del Bottom Sheet para encuadres del mapa.
+  // Ocupación del Bottom Sheet (o tarjeta CTA) para encuadres del mapa.
   function ocupa(): { abierto: boolean; abajo: number; derecha: number } | null {
-    if (hoja.hidden) return null;
-    const r = hoja.getBoundingClientRect();
-    return { abierto: abierta, abajo: r.height, derecha: r.right };
+    const activo = !hoja.hidden ? hoja : !tarjetaCta.hidden ? tarjetaCta : null;
+    if (!activo) return null;
+    const r = activo.getBoundingClientRect();
+    return { abierto: !hoja.hidden && abierta, abajo: r.height, derecha: r.right };
   }
 
   return {
