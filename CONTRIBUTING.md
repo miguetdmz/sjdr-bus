@@ -13,7 +13,7 @@ y **trabajo de campo**.
 2. **Reportar un dato incorrecto.** Una parada que no existe, un nombre mal
    escrito o un trazo que no sigue la calle real: plantilla «Dato de ruta».
 3. **Reportar un error de la app:** plantilla «Error en la app».
-4. **Código.** Lee `CLAUDE.md` y `docs/PLAN.md` antes de proponer cambios.
+4. **Código.** Lee `CLAUDE.md` y `STATE.md` antes de proponer cambios.
 
 ## Reglas para cualquier cambio
 
