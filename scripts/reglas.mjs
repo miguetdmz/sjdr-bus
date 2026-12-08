@@ -83,7 +83,7 @@ if (!soloApp) {
   }
 
   // 3. Archivos que no pueden faltar.
-  for (const f of ['CLAUDE.md', 'README.md', 'LICENSE', 'datos/LICENSE', 'docs/PLAN.md', 'docs/DECISIONES.md', 'docs/HANDOFF.md', 'docs/REVISION-HANDOFF.md']) {
+  for (const f of ['CLAUDE.md', 'README.md', 'LICENSE', 'datos/LICENSE', 'AGENTS.md', 'STATE.md', 'LESSONS.md', 'docs/DECISIONES.md', 'docs/HANDOFF.md', 'docs/REVISION-HANDOFF.md']) {
     if (!existsSync(join(raiz, f))) falla(f, 'falta este archivo');
   }
 

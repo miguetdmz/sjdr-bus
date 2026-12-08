@@ -525,8 +525,8 @@ principal `[→ D-03]`; Traccar autoalojado solo si el piloto lo justifica.
 
 ## 13. Plan de trabajo por fases (de la práctica)
 
-> El orden de construcción vigente está en `docs/PLAN.md`, que reorganiza
-> estas fases en bloques. Los criterios de aceptación de abajo se conservan.
+> El estado vigente está en `STATE.md`. El plan histórico por bloques, que
+> reorganizó estas fases, está en `docs/archivo/PLAN.md`. Los criterios de aceptación de abajo se conservan.
 
 - **Fase 0 · Decisiones y gestiones.** Nombre de la app, alcance del piloto,
   quién firma ante la AMEQ; presentar solicitud de transparencia y carta de

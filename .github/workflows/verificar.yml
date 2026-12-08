@@ -2,7 +2,7 @@ name: Puerta de calidad
 
 on:
   push:
-    branches: [main, 'v0.11/**']
+    branches: [main]
   pull_request:
 
 permissions:
@@ -10,32 +10,65 @@ permissions:
   pull-requests: read
 
 jobs:
+  # El job se llama «verificar» porque la protección de main exige ese check.
+  # Siempre corre y siempre reporta; si el cambio toca solo documentos
+  # (**/*.md o docs/**) salta Java, build y Playwright, y deja reglas + gitleaks.
   verificar:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
+      - name: ¿El cambio toca solo documentos?
+        id: cambios
+        env:
+          EVENTO: ${{ github.event_name }}
+          ANTES: ${{ github.event.before }}
+          BASE_PR: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ "$EVENTO" = "pull_request" ]; then
+            # En un PR, HEAD es el commit de mezcla: su primer padre es la base.
+            base="$(git rev-parse --verify -q 'HEAD^2' >/dev/null && git rev-parse 'HEAD^1' || echo "$BASE_PR")"
+          else
+            base="$ANTES"
+          fi
+          solo_docs="$(bash scripts/ci-solo-docs.sh "$base" HEAD)"
+          echo "solo_docs=$solo_docs" >> "$GITHUB_OUTPUT"
+          if [ "$solo_docs" = "true" ]; then
+            echo "Cambio solo de documentos: corren reglas y gitleaks; se saltan Java, build y Playwright." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Cambio con código o datos: corre la inspección completa." >> "$GITHUB_STEP_SUMMARY"
+          fi
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+      - name: Reglas del proyecto
+        run: npm run reglas
       - name: Dependencias (solo open source)
+        if: steps.cambios.outputs.solo_docs != 'true'
         run: npm ci
-      - name: Reglas, licencias y linter (Biome)
-        run: npm run reglas && npm run licencias && npm run lint
+      - name: Licencias y linter (Biome)
+        if: steps.cambios.outputs.solo_docs != 'true'
+        run: npm run licencias && npm run lint
       - name: Pruebas unitarias (Plan de Control)
+        if: steps.cambios.outputs.solo_docs != 'true'
         run: npm test
       - uses: actions/setup-java@v4
+        if: steps.cambios.outputs.solo_docs != 'true'
         with:
           distribution: temurin
           java-version: 21
       - name: Validación oficial GTFS (MobilityData)
+        if: steps.cambios.outputs.solo_docs != 'true'
         run: npm run test:gtfs
       - name: Compilación de la app y revisión PWA
+        if: steps.cambios.outputs.solo_docs != 'true'
         run: npm run build && node scripts/revisar-compilacion.mjs
       - name: Instalar Chromium y WebKit (Safari iOS) de Playwright
+        if: steps.cambios.outputs.solo_docs != 'true'
         run: npx playwright install --with-deps chromium webkit
       - name: Recorridos E2E en móvil (Chrome + Safari iOS a 390 px)
+        if: steps.cambios.outputs.solo_docs != 'true'
         run: npm run navegador:todo
       - name: Gitleaks (secretos)
         uses: gitleaks/gitleaks-action@v2

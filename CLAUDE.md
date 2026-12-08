@@ -1,5 +1,7 @@
 # SJDR Bus · Guía del repositorio (Claude Code / Antigravity / contribuidores)
 
+> Reglas globales en `AGENTS.md` (cargadas en Claude Code vía `~/.claude/standards.md`; no usar `@AGENTS.md` para no duplicar contexto). Estado vigente en `STATE.md` y lecciones activas en `LESSONS.md`.
+
 App ciudadana y de código abierto para consultar rutas y tiempos **estimados** de autobús urbano en San Juan del Río, Querétaro.
 
 ## 1. Stack real y arquitectura
@@ -54,4 +56,6 @@ No agregues pruebas por número de ticket ni atadas a `docs/maquetas/` ni a clas
 
 - Trabajar siempre en ramas (`git checkout -b ...`) e integrar a `main` mediante Pull Request revisado por Miguel.
 - No hace falta llevar archivos de relevo ni duplicar `web/src/` dentro de `docs/maquetas/`: usa ramas de Git y commits pequeños y claros.
-- Antes de abrir PR, confirmar que `npm run verificar` y `npm run navegador:todo` pasen en verde.
+- **En local corre solo `npm run verificar` (~8 s):** lo dispara `.githooks/pre-push`; `.githooks/pre-commit` revisa secretos con `gitleaks` (< 1 s). Ambos se activan una vez con `git config core.hooksPath .githooks`.
+- **La suite completa de navegadores (`npm run navegador:todo`) y el validador GTFS corren en GitHub Actions**, no en la Mac. Antes de pedir revisión, confirmar que la CI del PR esté en verde.
+- Los cambios solo de `**/*.md` o `docs/**` saltan en la CI Java, build y Playwright; siempre corren `gitleaks` y `npm run reglas`.

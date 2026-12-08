@@ -38,7 +38,7 @@ versionado y validado. La app es la forma de usarlo.
 
 ## Estado
 
-Ver [`docs/PLAN.md`](docs/PLAN.md).
+Ver [`STATE.md`](STATE.md). El plan histórico está en [`docs/archivo/PLAN.md`](docs/archivo/PLAN.md).
 
 ## Contribuir
 
