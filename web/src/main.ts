@@ -12,14 +12,14 @@ import { esFueraDeHorario, esLlegando, horarioDeMotivo, insumos, posicionesBuses
 import { montarFicha } from './ficha-est';
 import type { Punto } from './geo';
 import { ahoraSJR } from './hora';
-import { ICONO_LUPA, camioncito, iconoBus } from './iconos';
+import { ICONO_LUPA, camioncito } from './iconos';
 import { activarMagnetico, activarSpotlight, animarContador, animarDecode, pulsarConfirmacion } from './lab-motion';
 import { crearMapaBase, escritorio, leerUbicacion } from './mapa-base';
 import { montarPanelNav } from './panel-nav';
-import { cargarParadas, type Parada } from './paradas';
 import { montarRutas } from './rutas-mapa';
 import { ponerColor } from './tarjeta-ruta';
 import { colorTarjeta, insignia, type ColorTarjeta } from './tarjetas';
+import { montarTema } from './tema';
 import {
   ICONO_FIJAR,
   ICONO_INFO,
@@ -49,8 +49,7 @@ const hoja = document.querySelector<HTMLElement>('#hoja')!;
 const chip = document.querySelector<HTMLElement>('#chip-ruta')!;
 const fichaEl = document.querySelector<HTMLElement>('#ficha-est')!;
 const avisoUbicacion = document.querySelector<HTMLElement>('#aviso-ubicacion')!;
-const avisoParadas = document.querySelector<HTMLElement>('#aviso-paradas')!;
-const botonParadas = document.querySelector<HTMLButtonElement>('#boton-paradas')!;
+const botonTema = document.querySelector<HTMLButtonElement>('#boton-tema')!;
 const botonDestino = document.querySelector<HTMLButtonElement>('#boton-destino')!;
 const selectorVisual = document.querySelector<HTMLElement>('#selector-visual')!;
 const rutaElegida = document.querySelector<HTMLElement>('#ruta-elegida')!;
@@ -66,6 +65,7 @@ botonDestino.innerHTML = `${ICONO_LUPA}<span>¿A dónde quieres ir?</span>`;
 activarSpotlight(botonDestino);
 activarMagnetico(botonDestino, 5);
 activarMagnetico(botonFijar, 5);
+activarMagnetico(botonTema, 4);
 
 // --- Estado compartido -------------------------------------------------------
 const estado: { ruta: Ruta | null; sentido: NombreSentido; yo: Punto | null } = { ruta: null, sentido: 'ida', yo: null };
@@ -74,7 +74,6 @@ let rutasPorId = new Map<string, Ruta>();
 const colores = new Map<string, ColorTarjeta>();
 let trazos: DatosTrazos | null = null;
 const config: Config = {};
-let paradas: Parada[] = [];
 let viajeCalcula: { route_id: string; sentido: 'IDA' | 'REGRESO'; insignia: string; nombre: string } | null = null;
 let cercana: Cercana | null = null;
 let calcula: Calcula | null = null;
@@ -182,31 +181,11 @@ const estUI = montarFicha({
 
 const chipVisible = (): boolean => !!(estado.ruta || viajeCalcula) && !nav.panelAbierto() && !estUI.abierta();
 
-// --- Botón de paradas de referencia (un solo significado predecible) ---------
-function pintarBotonParadas(): void {
-  const hayRutaConTrazo = rutaConTrazo();
-  botonParadas.hidden = hayRutaConTrazo;
-  const activo = mapa.hasLayer(mapaBase.capaParadas);
-  botonParadas.setAttribute('aria-pressed', String(activo));
-  botonParadas.innerHTML = iconoBus(escritorio() ? '#0d7a72' : activo ? '#0d7a72' : '#ffffff');
-  avisoParadas.hidden = hayRutaConTrazo || !activo;
-  avisoParadas.textContent = !hayRutaConTrazo && activo ? `${paradas.length} paradas de referencia (OpenStreetMap)` : '';
-}
-
-botonParadas.addEventListener('click', () => {
-  if (mapa.hasLayer(mapaBase.capaParadas)) mapaBase.capaParadas.remove();
-  else mapaBase.capaParadas.addTo(mapa);
-  pintarBotonParadas();
+// --- Botón de Modo Claro / Oscuro (Pizarra Teal) -----------------------------
+montarTema(botonTema, () => {
+  pulsarConfirmacion(botonTema);
+  if (estado.ruta) mostrarRuta();
 });
-pintarBotonParadas();
-
-cargarParadas()
-  .then((d) => {
-    paradas = d.paradas;
-    mapaBase.dibujarParadas(paradas);
-    pintarBotonParadas();
-  })
-  .catch((error: unknown) => console.error(error));
 
 // --- Controles de detalle: volver, fijar y cambiar sentido -------------------
 document.querySelector<HTMLButtonElement>('#cambiar-ruta')!.addEventListener('click', () => elegirRuta(null));
@@ -284,7 +263,7 @@ function pintarTarjetaTransit(ruta: Ruta, opciones?: { animarSentido?: boolean; 
   } else if (!estado.yo) {
     const btnUbic = el('button', 'det86-ubic');
     btnUbic.type = 'button';
-    btnUbic.innerHTML = `${SVG_UBIC}<span>Activa tu ubicación</span>`;
+    btnUbic.innerHTML = `${SVG_UBIC}<span>Ver mi parada cercana</span>`;
     btnUbic.addEventListener('click', () => mapaBase.ubicarmeEnMapa());
     txt.append(btnUbic);
   } else if (d?.paradas.length) {
@@ -442,8 +421,6 @@ window.setInterval(pintarEstadoBus, 5000);
 window.setInterval(() => estUI.actualizarBus(bus.infos()), 500);
 
 // --- Selección y pintado de ruta ---------------------------------------------
-let osmEstabaActiva = false;
-
 function mostrarRuta(acercarParada = false, animar?: { animarSentido?: boolean; minPrevio?: number }): void {
   const ruta = estado.ruta;
   estUI.cerrarSinAviso();
@@ -455,14 +432,6 @@ function mostrarRuta(acercarParada = false, animar?: { animarSentido?: boolean; 
   chip.hidden = !chipVisible();
   selectorVisual.hidden = !!ruta;
   rutaElegida.hidden = !ruta;
-
-  if (rutaConTrazo() && mapa.hasLayer(mapaBase.capaParadas)) {
-    osmEstabaActiva = true;
-    mapaBase.capaParadas.remove();
-  } else if (!rutaConTrazo() && osmEstabaActiva) {
-    osmEstabaActiva = false;
-    mapaBase.capaParadas.addTo(mapa);
-  }
 
   if (rutaConTrazo()) {
     mapaBase.capaZonas.clearLayers();
@@ -490,7 +459,6 @@ function mostrarRuta(acercarParada = false, animar?: { animarSentido?: boolean; 
     mapaBase.dibujarZonas(ruta, estado.sentido);
   }
 
-  pintarBotonParadas();
   cercana?.pintar();
   window.requestAnimationFrame(mapaBase.acomodarEncimados);
 
@@ -679,7 +647,6 @@ cargarDatos()
         trazos = t;
         Object.assign(config, c);
         if (estado.ruta) mostrarRuta();
-        pintarBotonParadas();
         cercana?.refrescar();
         calcula = montarCalcula(document.querySelector<HTMLElement>('#calcula-contenedor')!, {
           mapa,

@@ -10,8 +10,22 @@ test('recorrido A: filtrar y elegir R1, ver salidas Transit, cambiar sentido, to
   await page.goto('/');
   await expect(page.locator('#mapa')).toBeVisible();
   await expect(page.locator('#pie')).toContainText('OpenStreetMap');
-  // En móvil táctil no hay botones + / − saturando el mapa.
+  // En móvil táctil no hay botones + / − ni el antiguo botón de paradas OSM.
   await expect(page.locator('.leaflet-control-zoom')).toBeHidden();
+  await expect(page.locator('#boton-paradas')).toHaveCount(0);
+  // Nuevo CTA inferior orientado al beneficio antes de activar GPS.
+  await expect(page.locator('#cercana-btn-ubic')).toBeVisible();
+  await expect(page.locator('#cercana-btn-ubic')).toContainText('Ver camiones cerca de mí');
+  // Botón Modo Oscuro Pizarra Teal: alterna data-tema y theme-color y persiste al recargar.
+  const btnTema = page.locator('#boton-tema');
+  await expect(btnTema).toBeVisible();
+  await btnTema.click();
+  await expect(page.locator('html')).toHaveAttribute('data-tema', 'oscuro');
+  expect(await page.locator('meta[name="theme-color"]').getAttribute('content')).toBe('#0e171b');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-tema', 'oscuro');
+  await btnTema.click();
+  await expect(page.locator('html')).toHaveAttribute('data-tema', 'claro');
 
   // 1. Abrir menú, filtrar por «R1» (con font-size >= 16 px para cero auto-zoom en iPhone) y elegir U-001.
   await page.locator('#boton-menu').click();

@@ -1968,8 +1968,210 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .btn-info-discreto:hover, .btn-info-discreto:focus-visible { color: var(--tinta); border-color: var(--primario); }
 
+/* ════════════════════════════════════════════════════════════════════════════
+   v0.12 · Botón de tema (#boton-tema), tarjeta inferior CTA «Ver camiones cerca de mí»
+   y Modo Oscuro Pizarra Teal (costo $0 sobre teselas OpenStreetMap).
+   ════════════════════════════════════════════════════════════════════════════ */
+.boton-tema {
+  color: var(--primario);
+  border: 1px solid var(--borde);
+}
+.hoja-cerca-cta {
+  padding: 10px 14px 14px;
+  gap: 10px;
+  align-items: center;
+  text-align: center;
+}
+.cerca-cta-head {
+  display: grid;
+  gap: 2px;
+  max-width: 100%;
+}
+.cerca-cta-btn {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--radio-pill);
+  background: var(--primario);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 6px 16px rgba(13, 122, 114, 0.24);
+  transition: transform 180ms var(--ease-fisico), background-color 180ms ease;
+}
+.cerca-cta-btn:active { transform: scale(0.97); }
+.cerca-cta-btn:focus-visible { outline: 3px solid var(--primario); outline-offset: 2px; }
+
+/* ── Modo Oscuro Pizarra Teal (estilo Transit / Apple Maps Nocturno) ── */
+html[data-tema="oscuro"] {
+  color-scheme: dark;
+  --primario: #1fb6aa;
+  --primario-suave: #123638;
+  --oro: #1fb6aa;
+  --oro-texto: #6de0d6;
+  --oro-suave: #123638;
+  --acento: #e2a93b;
+  --acento-suave: #312510;
+  --peligro: #e06a4f;
+
+  --tinta: #edf4f5;
+  --suave: #96adb6;
+  --fondo: #0e171b;
+  --superficie-rec: #1c2c33;
+  --tarjeta: #152228;
+  --borde: #263942;
+
+  --sombra: 0 12px 30px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.32);
+  --sombra-suave: 0 3px 10px rgba(0, 0, 0, 0.35);
+  --halo: 0 0 3px #0e171b, 0 0 5px #0e171b;
+}
+
+/* Mapa nocturno a costo $0 usando las mismas teselas gratuitas de OpenStreetMap */
+html[data-tema="oscuro"] .mapa,
+html[data-tema="oscuro"] .leaflet-container {
+  background: #111c21;
+}
+html[data-tema="oscuro"] .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.86) contrast(0.92) saturate(0.75);
+}
+html[data-tema="oscuro"] .velo {
+  background: rgba(4, 10, 13, 0.58);
+}
+
+/* Bordes hairline y controles flotantes sobre mapa oscuro */
+html[data-tema="oscuro"] .redondo,
+html[data-tema="oscuro"] .buscar,
+html[data-tema="oscuro"] .ubicame,
+html[data-tema="oscuro"] .chip-ruta,
+html[data-tema="oscuro"] .leaflet-control-zoom.leaflet-bar {
+  border: 1px solid var(--borde);
+}
+html[data-tema="oscuro"] .manija-barra {
+  background: #39505c;
+}
+
+/* Chips ESTIMADO / EJEMPLO con contraste nocturno suave y legible */
+html[data-tema="oscuro"] .fc-chips .est,
+html[data-tema="oscuro"] .cn-chips .est,
+html[data-tema="oscuro"] .px-estimado,
+html[data-tema="oscuro"] .etiqueta.ejemplo,
+html[data-tema="oscuro"] .calc-etq {
+  background: #312510;
+  color: #f7c768;
+  border-color: #6b4d18;
+}
+html[data-tema="oscuro"] .fc-chips .eje,
+html[data-tema="oscuro"] .cn-chips .eje,
+html[data-tema="oscuro"] .px-ejemplo,
+html[data-tema="oscuro"] .calc-etq.ej {
+  background: #1f190c;
+  color: #f7c768;
+  border-color: #8f6720;
+}
+html[data-tema="oscuro"] .calc-etq.dato {
+  background: var(--primario-suave);
+  color: #6de0d6;
+  border-color: var(--primario);
+}
+
+/* Botones principales y tarjeta Próximo con contraste WCAG AA/AAA en oscuro */
+html[data-tema="oscuro"] .cerca-cta-btn,
+html[data-tema="oscuro"] .pestanas button.activo,
+html[data-tema="oscuro"] .btn-fijar-ruta[aria-pressed="true"],
+html[data-tema="oscuro"] .ver,
+html[data-tema="oscuro"] .calc .calc-usar-gps,
+html[data-tema="oscuro"] .calc-redondo {
+  background: #0d7a72;
+  color: #ffffff;
+}
+html[data-tema="oscuro"] .prox86-1 {
+  background: #0d7a72;
+  border-color: #1fb6aa;
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
+}
+html[data-tema="oscuro"] .prox86-1 .px-estimado {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+html[data-tema="oscuro"] .prox86-1 .px-ejemplo {
+  background: #102426;
+  color: #f7c768;
+  border-color: #f7c768;
+}
+
+/* «Calcula tu ruta» adaptado al tema oscuro (sin fondos #fff fijos) */
+html[data-tema="oscuro"] .calc {
+  --calc-tinta: var(--tinta);
+  --calc-pri: var(--primario);
+  --calc-pri-s: var(--primario-suave);
+  --calc-acento-s: var(--acento-suave);
+  --calc-fondo: var(--fondo);
+  --calc-suave: var(--suave);
+  --calc-borde: var(--borde);
+  --calc-dest: #e06a4f;
+  --calc-dest-s: #341d18;
+}
+html[data-tema="oscuro"] .calc-campo,
+html[data-tema="oscuro"] .calc-ruta,
+html[data-tema="oscuro"] .calc-ejemplo,
+html[data-tema="oscuro"] .calc-redondo.borde,
+html[data-tema="oscuro"] .calc-lugar-ic {
+  background: var(--tarjeta);
+}
+html[data-tema="oscuro"] .calc-campo {
+  border-color: var(--primario);
+}
+html[data-tema="oscuro"] .calc .tarjeta-ruta.calc-ruta.sel {
+  box-shadow: 0 0 0 1px var(--tarjeta), 0 0 0 2.5px var(--tinta);
+}
+
+/* Ficha de parada, popups de Leaflet y pines de mapa en modo oscuro */
+html[data-tema="oscuro"] .ficha-est {
+  border: 1px solid var(--borde);
+}
+html[data-tema="oscuro"] .ficha-est > .ficha-cuerpo {
+  background:
+    linear-gradient(var(--tarjeta) 30%, rgba(21, 34, 40, 0)) 0 0 / 100% 22px no-repeat local,
+    linear-gradient(rgba(21, 34, 40, 0), var(--tarjeta) 70%) 0 100% / 100% 22px no-repeat local,
+    radial-gradient(farthest-side at 50% 0, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0)) 0 0 / 100% 7px no-repeat scroll,
+    radial-gradient(farthest-side at 50% 100%, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0)) 0 100% / 100% 7px no-repeat scroll;
+}
+html[data-tema="oscuro"] .leaflet-popup-content-wrapper,
+html[data-tema="oscuro"] .leaflet-popup-tip {
+  background: var(--tarjeta);
+  color: var(--tinta);
+  border: 1px solid var(--borde);
+}
+html[data-tema="oscuro"] .parada-num .pin84 {
+  --pv: #152228;
+  color: #6de0d6;
+  border-color: #2dd4bf;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+html[data-tema="oscuro"] .parada-num.inicio .pin84 { --pv: #0d7a72; color: #ffffff; border-color: #0b1317; }
+html[data-tema="oscuro"] .parada-num.fin .pin84 { --pv: #c94f34; color: #ffffff; border-color: #0b1317; }
+html[data-tema="oscuro"] .parada-num.elegida .pin84 { --pv: #edf4f5; color: #0e171b; border-color: #0b1317; }
+html[data-tema="oscuro"] .bus86 {
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+}
+html[data-tema="oscuro"] .bus86-rotulo {
+  background: var(--tarjeta);
+  border-color: var(--borde);
+  color: var(--tinta);
+}
+html[data-tema="oscuro"] .ley-chip .dot-urb { background: #1fb6aa; }
+html[data-tema="oscuro"] .ley-chip .dot-int { background: #8d82f0; }
+
 @media (prefers-reduced-motion: reduce) {
-  .hoja-cerca, .hoja.modo-hoja-detalle, .lab-mag, .lab-spotlight::before { transition: none !important; }
+  .hoja-cerca, .hoja.modo-hoja-detalle, .lab-mag, .lab-spotlight::before, .cerca-cta-btn { transition: none !important; }
   .lab-pop, .lab-stagger { animation: none !important; opacity: 1 !important; transform: none !important; }
   .lab-spotlight::before { display: none; }
 }

@@ -5,6 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <meta name="description" content="SJDR Bus: tiempos estimados de autobús para San Juan del Río, Qro. Iniciativa ciudadana independiente." />
     <meta name="theme-color" content="#0d7a72" />
+    <script>
+      try {
+        var t = localStorage.getItem('sjdr-bus-tema');
+        var osc = t ? t === 'oscuro' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.tema = osc ? 'oscuro' : 'claro';
+        if (osc) document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0e171b');
+      } catch (e) {}
+    </script>
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./iconos/icono.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./iconos/apple-touch-icon.png" />
@@ -14,20 +22,19 @@
     <div class="app">
       <main id="mapa" class="mapa" aria-label="Mapa de San Juan del Río"></main>
 
-      <!-- Barra superior: menú de rutas · buscador «¿A dónde quieres ir?» · paradas de referencia -->
+      <!-- Barra superior: menú de rutas · buscador «¿A dónde quieres ir?» · modo claro/oscuro -->
       <header class="barra" id="barra">
         <button type="button" class="redondo boton-menu" id="boton-menu" aria-label="Menú de rutas" aria-expanded="false" aria-controls="hoja"></button>
         <span class="marca-barra"><img src="./iconos/icono-sjdr-bus.svg" alt="" width="32" height="32" />SJDR Bus</span>
         <button type="button" class="buscar" id="boton-destino" aria-controls="hoja"></button>
-        <button type="button" class="redondo boton-paradas" id="boton-paradas" aria-label="Mostrar paradas de referencia en el mapa" aria-pressed="false"></button>
+        <button type="button" class="redondo boton-tema" id="boton-tema" aria-label="Cambiar a modo oscuro" aria-pressed="false"></button>
       </header>
 
       <!-- Con la hoja cerrada: resumen compacto de ruta o viaje de Calcula -->
       <div class="chip-ruta" id="chip-ruta" hidden></div>
 
-      <!-- Avisos discretos sobre el mapa -->
+      <!-- Aviso discreto de ubicación sobre el mapa -->
       <p class="aviso-mapa" id="aviso-ubicacion" role="status" hidden></p>
-      <p class="aviso-mapa" id="aviso-paradas" hidden></p>
 
       <!-- Ficha de parada o de autobús estimado -->
       <section class="ficha-est" id="ficha-est" aria-live="polite" aria-label="Estimado de la parada" hidden></section>

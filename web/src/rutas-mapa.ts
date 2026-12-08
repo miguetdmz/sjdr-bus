@@ -8,8 +8,15 @@ import type { Config, Valor } from './config';
 import { el } from './dom';
 import { estimar } from './estimador';
 import { distanciaMetros } from './geo';
+import { esTemaOscuro } from './tema';
 import { conexionesParada, horaEn, ICONO_INFO, insigniaRuta, paradaMasCercanaDeSentido } from './transit-ui';
 import { sentidoDe, type DatosTrazos, type NombreSentidoDatos, type ParadaTrazo, type SentidoTrazo } from './trazos';
+
+function estiloTrazoTema(color: string): { halo: string; linea: string } {
+  if (!esTemaOscuro()) return { halo: '#ffffff', linea: color };
+  const esIndigo = color.toLowerCase().includes('4b3f') || color.toLowerCase().includes('5244');
+  return { halo: '#0b1317', linea: esIndigo ? '#8d82f0' : '#2dd4bf' };
+}
 
 export const AVISO_PARADAS = 'Paradas oficiales por sentido; el punto en el mapa es ESTIMADO (OpenStreetMap). Las de círculo hueco gris (sin punto) no se dibujan.';
 
@@ -128,9 +135,10 @@ export function dibujarViaje(
     const idx = indicesEnTrazo(s.trazo, conPunto);
     const i = idx.get(desde) ?? 0;
     const j = Math.max(i, idx.get(hasta) ?? s.trazo.length - 1);
+    const { halo, linea: colorLinea } = estiloTrazoTema(color);
     const linea = (puntos: [number, number][], tenue: boolean) => {
       L.polyline(puntos, {
-        color: '#ffffff',
+        color: halo,
         weight: tenue ? 8 : 12,
         opacity: tenue ? 0.68 : 0.96,
         lineCap: 'round',
@@ -139,7 +147,7 @@ export function dibujarViaje(
         className: `trazo-borde ${tenue ? 'viaje-tenue' : 'viaje-tramo'}`,
       }).addTo(capa);
       L.polyline(puntos, {
-        color,
+        color: colorLinea,
         weight: tenue ? 4.5 : 7,
         opacity: tenue ? 0.36 : 1,
         lineCap: 'round',
@@ -198,7 +206,7 @@ export function montarRutas({ mapa, config, trazos, alParada }: Montaje) {
     actual = null;
   }
 
-  // Dibuja el trazo continuo y ancho estilo Transit (con halo blanco) y las paradas con punto de ese sentido.
+  // Dibuja el trazo continuo y ancho estilo Transit (con halo adaptado al tema) y las paradas con punto de ese sentido.
   function dibujar(route_id: string, key: NombreSentidoDatos, color = '#0d7a72'): Dibujo | null {
     limpiar();
     trazoAbierto = false;
@@ -207,8 +215,9 @@ export function montarRutas({ mapa, config, trazos, alParada }: Montaje) {
     if (!d) return null;
     const limites: [number, number][] = [];
     if (d.estado === 'con trazo' && d.trazo && d.trazo.length > 1) {
+      const { halo, linea: colorLinea } = estiloTrazoTema(color);
       L.polyline(d.trazo, {
-        color: '#ffffff',
+        color: halo,
         weight: 12,
         opacity: 0.96,
         lineCap: 'round',
@@ -217,7 +226,7 @@ export function montarRutas({ mapa, config, trazos, alParada }: Montaje) {
         className: 'trazo-borde',
       }).addTo(capaTrazo);
       L.polyline(d.trazo, {
-        color,
+        color: colorLinea,
         weight: 7,
         opacity: 1,
         lineCap: 'round',
