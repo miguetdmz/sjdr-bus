@@ -6,21 +6,29 @@ Foto actual del proyecto. Se sobrescribe al cerrar cada tarea; el historial lo g
 Decisiones: `docs/DECISIONES.md`. Plan y relevos anteriores: `docs/archivo/` (no se lee salvo que se pida).
 
 ## Estado actual
-- **En `main`:** `v0.12` (PR #15, Modo Oscuro + limpieza de barra + CTA inferior) y migración Lean (PR #16 `a67c795`: `AGENTS.md`, `STATE.md`, `LESSONS.md`, `pre-commit` con gitleaks).
-- **En curso (Draft PR #17 · rama `v0.13/look-midot`):** rediseño completo **MIDOT Lab × SJR Bus** (Claro y Oscuro) en todas las pantallas (pantalla principal, Menú de Rutas, Detalle de Ruta, Calcula tu ruta, Ficha de parada/autobús, Chip inferior y Bienvenida), manteniendo geometría moderna redondeada (`pill style`), 5 franjas de marca MIDOT, tipografía local SIL OFL (`Fraunces`, `Instrument Sans`, `Space Mono`), colores de rutas SJR Bus y pie `developed by MIDOT Lab`.
-- **Preview en vivo:** https://sjdrbus-sjr-git-v013-look-midot-miguetdmz.vercel.app
+- **v0.13 publicada en `main`** (PR #17 «Look & Feel MIDOT Lab completo · Claro y Oscuro · Pill Style»):
+  paleta papel `#e4e1d6` / carbón `#171613`, geometría redondeada / pill style en toda la app, 5 franjas
+  de marca MIDOT, CTA principal mostaza `#e2b100`, 12 fuentes locales SIL OFL (`Fraunces`, `Instrument Sans`,
+  `Space Mono`) cacheadas en `sw.js`, colores de rutas SJR Bus intactos y pie `developed by MIDOT Lab`.
+- **Versiones previas en `main`:** `chore/migrar-lean` (PR #16 `a67c795`), `v0.12` (PR #15 `05d461b`),
+  `v0.11` (PR #14 `3189c25`).
+- **Sitio publicado:** https://sjdrbus-sjr.vercel.app (despliegue automático de Vercel desde `main`).
 
 ## Cómo se inspecciona hoy (presupuesto \$0)
-- **GitHub Actions:** minutos mensuales de cómputo temporalmente agotados; las corridas en GitHub quedan `pending` hasta renovación o cambio a repo público.
-- **Equivalente 100 % CI en Antigravity (sin costo):** `npm run verificar` (reglas, licencias, Biome, 19/19 unitarias, build Vite, PWA/SW) + `npm run test:gtfs` (validador oficial MobilityData si hay Java) + `npm run navegador:todo` (8/8 E2E en Chrome Móvil y Safari iPhone WebKit) + revisión visual real en `390×664` y `1280×800`.
+- **GitHub Actions:** minutos mensuales de cómputo temporalmente agotados (repo privado).
+- **Equivalente 100 % CI en Antigravity (verificado antes de liberar v0.13):**
+  `npm run verificar` (6/6: reglas, licencias, Biome, 19/19 unitarias, build Vite, PWA/SW),
+  `npm run test:gtfs` (2/2 validador oficial MobilityData) y `npm run navegador:todo`
+  (8/8 en Chrome Móvil y Safari iPhone WebKit) + auditoría visual real en `390×664` y `1280×800`.
 
 ## Siguiente paso
-1. Miguel valida el **Vercel Preview** completo de `v0.13/look-midot` (todas las pantallas en Claro y Oscuro en iPhone).
-2. Con el sí de Miguel, sacar PR #17 de Draft e integrar a `main` (Vercel publica producción automático).
-3. Siguiente bloque pendiente de datos: D-82 (tiempos reales de choferes, empezando por R24) y decisión sobre actualizar `docs/DECISIONES.md` y ramas viejas.
+1. Recibir datos reales de tiempos de choferes (D-82, empezando por R24) y cargarlos en `estimador.json`.
+2. Definir alcance de `v0.14` (p. ej. B13/datos de campo o mejoras que surjan del uso diario en producción).
 
 ## Bloqueos / Decisiones pendientes
-- **Minutos de GitHub Actions agotados:** mientras no se renueven (o el repo sea público), el check obligatorio `verificar` puede requerir validación local + bypass de administrador al integrar a `main`.
+- **Minutos de GitHub Actions agotados:** se renuevan al inicio del ciclo mensual (o son ilimitados gratis
+  si Miguel decide hacer público el repositorio open source).
 - **`docs/DECISIONES.md`:** última entrada D-84 (v0.10–v0.13 pendientes de registrar si Miguel decide hacerlo).
 - **D-82 (datos de choferes, ruta 24):** esperando respuestas de campo `[sin verificar si ya llegaron]`.
 - **`docs/FALLAS-PENDIENTES.md` (F-01 a F-04):** activas en `LESSONS.md` hasta cierre de Miguel.
+- **Ramas viejas en remoto/local:** limpieza solo con el sí de Miguel.
