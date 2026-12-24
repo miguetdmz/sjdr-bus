@@ -13,7 +13,7 @@ Cómo se agrega una: la registra un subagente, con fecha y hora sacadas de `TZ=A
 - **Lección relacionada en CLAUDE.md:** ninguna numerada (D-54 y la memoria «maqueta primero»).
 - **Regla propuesta:** toda aprobación de algo que se ve en un mapa o en pantalla lleva su visual (capturas a 390 y 1280 px), aunque no cambie la app.
 - **Control posible:** en el prompt de aprobación, revisar que el mensaje que pide el sí traiga capturas cuando la decisión mueve puntos o pantallas.
-- **Estado:** PENDIENTE (domingo 29 nov).
+- **Estado:** REVISADA (24 dic 2026) — se conserva como lección activa en `LESSONS.md`.
 
 ## F-02 · El guion de validación restauró en orden equivocado y dejó un defecto puesto
 
@@ -24,7 +24,7 @@ Cómo se agrega una: la registra un subagente, con fecha y hora sacadas de `TZ=A
 - **Lección relacionada en CLAUDE.md:** 17 (validación con el defecto puesto que corrió contra otro estado) y 15.
 - **Regla propuesta:** todo guion que pone defectos a propósito restaura en orden inverso y termina comparando la huella sha256 de cada archivo tocado contra la de antes; si no coincide, lo dice fuerte.
 - **Control posible:** `scripts/validar-defecto.mjs` (ya propuesto en la lección 17) con esa comparación incluida.
-- **Estado:** PENDIENTE (domingo 29 nov).
+- **Estado:** REVISADA (24 dic 2026) — se conserva como lección activa en `LESSONS.md`.
 
 ## F-03 · Una prueba de «10 de 10» se hizo en el arnés y no en la app que usará Miguel
 
@@ -37,7 +37,7 @@ Cómo se agrega una: la registra un subagente, con fecha y hora sacadas de `TZ=A
 - **Lección relacionada en CLAUDE.md:** 5 (se probó un camino que no es el del usuario).
 - **Regla propuesta:** todo reporte de pruebas de una pieza dice en qué archivo se corrieron; solo cuentan las hechas en la app integrada (`app.html`), no en un arnés aparte.
 - **Control posible:** que la prueba de usuario de la fase C corra antes de aceptar el reporte de cualquier subagente de pantalla.
-- **Estado:** PENDIENTE (domingo 29 nov).
+- **Estado:** RESUELTA EN CI (24 dic 2026) — cubierta por `pruebas-navegador/*.spec.mjs` sobre la app compilada real (`web/dist`) en Chrome Móvil y Safari iPhone WebKit; retirada de `LESSONS.md`.
 
 ## F-04 · Una medida de alto se tomó en el tamaño de captura y no en el teléfono real
 
@@ -47,4 +47,4 @@ Cómo se agrega una: la registra un subagente, con fecha y hora sacadas de `TZ=A
 - **Causa raíz:** se midió en un tamaño de captura (390×844) y no en el alto visible real del teléfono (iPhone 13 en Playwright: 390×664), y la medida se hizo en el arnés de captura, no recorriendo el flujo como usuario.
 - **Cómo se detectó:** la prueba de usuario del orquestador (`docs/evidencia/d77/probar-iphone.mjs`, capturas `iphone/17` y `iphone/18`) antes de mostrarle nada a Miguel.
 - **Arreglo:** en curso en la misma sesión.
-- **Estado:** PENDIENTE (se presenta el domingo 29 nov).
+- **Estado:** RESUELTA EN CI (24 dic 2026) — cubierta por `pruebas-navegador/*.spec.mjs` a `320×664` y `390×664` en Chrome Móvil y Safari iPhone WebKit; retirada de `LESSONS.md`.

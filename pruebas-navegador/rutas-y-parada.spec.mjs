@@ -117,3 +117,44 @@ test('layout móvil: sin desbordes horizontales a 320 px ni a 390 px en Bottom S
     await expect(page.locator('#hoja')).toHaveClass(/cerrada/);
   }
 });
+
+test('v0.15: enlace directo ?ruta=U-001&sentido=vuelta, botón Compartir y modal Acerca de sin desbordes', async ({ page }) => {
+  await bloquearTeselas(page);
+  await fijarHora(page, '11:55');
+  const { errores, externas } = vigilarSalud(page);
+
+  // 1. Abrir enlace directo compartido: aterriza en R1 en sentido Vuelta automáticamente.
+  await page.goto('/?ruta=U-001&sentido=vuelta');
+  await expect(page.locator('#ruta-elegida')).toBeVisible();
+  await expect(page.locator('#detalle-transit .ins86')).toContainText('R1');
+  await expect(page.locator('#segmento input[value="vuelta"]')).toBeChecked();
+
+  // 2. Probar botón Compartir (en entorno sin navigator.share muestra confirmación ✓ Copiado).
+  await page.locator('#compartir-ruta').click();
+  await expect(page.locator('#compartir-ruta')).toContainText('Copiado');
+
+  // 3. Cerrar detalle y abrir modal «Acerca de» desde el pie legal; verificar contenido y cierre.
+  await page.locator('#cerrar-detalle').click();
+  await page.locator('#boton-acerca').click();
+  await expect(page.locator('#modal-acerca')).toBeVisible();
+  await expect(page.locator('#modal-acerca')).toContainText('Privacidad total');
+  await expect(page.locator('#modal-acerca .midot-mark')).toHaveText('MIDOT Lab');
+
+  // Verificar cero desborde horizontal del modal a 320 px.
+  await page.setViewportSize({ width: 320, height: 664 });
+  const desbordeModal = await page.evaluate(() => {
+    const caja = document.querySelector('#modal-acerca .acerca-caja');
+    return {
+      doc: document.documentElement.scrollWidth - window.innerWidth,
+      cajaDer: caja ? Math.round(caja.getBoundingClientRect().right - window.innerWidth) : 0,
+    };
+  });
+  expect(desbordeModal.doc).toBeLessThanOrEqual(1);
+  expect(desbordeModal.cajaDer).toBeLessThanOrEqual(1);
+
+  await page.locator('#cerrar-acerca').click();
+  await expect(page.locator('#modal-acerca')).toBeHidden();
+
+  expect(externas).toEqual([]);
+  expect(errores).toEqual([]);
+});
