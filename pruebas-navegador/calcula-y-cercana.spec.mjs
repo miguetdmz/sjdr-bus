@@ -86,6 +86,7 @@ test('recorrido B2: Bottom Sheet A1 «Cerca de ti» sin recortes ni desbordes a 
   await page.goto('/');
   const hojaCerca = page.locator('#hoja-cerca');
   await expect(hojaCerca).toBeVisible();
+  await expect(hojaCerca.locator('.midot-franjas i')).toHaveCount(5);
   await expect(hojaCerca).toContainText('CERCA DE TI');
   await expect(hojaCerca.locator('.fila-cerca').first()).toContainText(/ESTIMADO|EJEMPLO/);
   await expect(hojaCerca.locator('.fila-cerca').first()).toContainText(/min|llegando/);

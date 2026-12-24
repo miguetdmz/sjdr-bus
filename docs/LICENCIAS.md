@@ -33,3 +33,11 @@ Servicios y datos de terceros (no son dependencias de código):
 | OSRM público | Servicio de cortesía, sin garantía | Solo al construir el dato (HANDOFF §11.6) |
 | Nominatim | Política de uso: máximo 1 petición por segundo | Solo al construir el dato |
 | Overpass API | Política de uso justa | Solo al construir el dato |
+
+Tipografías locales empaquetadas en `web/src/fuentes/` (archivos `.woff2`, cero peticiones a Google Fonts en vivo; aprobadas por Miguel para el look MIDOT Lab v0.13):
+
+| Tipografía | Peso(s) | Licencia | Uso |
+|---|---|---|---|
+| Fraunces (Undercase Type) | 900 | SIL OFL 1.1 | Títulos y cifras destacadas (minutos) |
+| Instrument Sans (Rodrigo Fuenzalida / Instrument) | 400, 600, 700 | SIL OFL 1.1 | Texto general e interfaz |
+| Space Mono (Colophon Foundry) | 400, 700 | SIL OFL 1.1 | Etiquetas técnicas, botones y chips (`ESTIMADO`, `EJEMPLO`) |

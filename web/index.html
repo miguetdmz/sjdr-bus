@@ -4,13 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <meta name="description" content="SJDR Bus: tiempos estimados de autobús para San Juan del Río, Qro. Iniciativa ciudadana independiente." />
-    <meta name="theme-color" content="#0d7a72" />
+    <meta name="theme-color" content="#e4e1d6" />
     <script>
       try {
         var t = localStorage.getItem('sjdr-bus-tema');
         var osc = t ? t === 'oscuro' : window.matchMedia('(prefers-color-scheme: dark)').matches;
         document.documentElement.dataset.tema = osc ? 'oscuro' : 'claro';
-        if (osc) document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0e171b');
+        if (osc) document.querySelector('meta[name="theme-color"]').setAttribute('content', '#171613');
       } catch (e) {}
     </script>
     <link rel="manifest" href="./manifest.webmanifest" />
@@ -39,13 +39,14 @@
       <!-- Ficha de parada o de autobús estimado -->
       <section class="ficha-est" id="ficha-est" aria-live="polite" aria-label="Estimado de la parada" hidden></section>
 
-      <!-- Pie legal único con atribución de Leaflet y OpenStreetMap -->
-      <p class="pie" id="pie">Iniciativa ciudadana independiente · no oficial · tiempos estimados · <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a> | © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a></p>
+      <!-- Pie legal único con atribución de MIDOT Lab, Leaflet y OpenStreetMap -->
+      <p class="pie" id="pie">Iniciativa ciudadana independiente · no oficial · tiempos estimados · <strong>developed by MIDOT Lab</strong> · <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a> | © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a></p>
 
       <div class="velo" id="velo" hidden></div>
 
       <!-- Panel unificado: cajón en escritorio / Bottom Sheet en móvil -->
       <aside class="hoja cerrada" id="hoja" data-altura="media" aria-label="Menú de SJDR Bus">
+        <div class="midot-franjas hoja-franjas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
         <button type="button" class="hoja-manija" id="hoja-manija" aria-label="Expandir o contraer panel">
           <span class="manija-barra" aria-hidden="true"></span>
         </button>

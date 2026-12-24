@@ -126,24 +126,31 @@ export function montarCercana(op: MontajeCercana) {
   raiz.setAttribute('aria-label', 'Rutas cerca de ti');
   app.append(raiz);
 
-  // Estado sin ubicación: hoja inferior compacta orientada al beneficio (v0.12 · Propuesta A).
+  const franjasMidot = (): HTMLElement => {
+    const f = el('div', 'midot-franjas');
+    f.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < 5; i++) f.append(el('i'));
+    return f;
+  };
+
+  // Estado sin ubicación: hoja inferior impresa orientada al beneficio (look MIDOT Lab).
   const tarjetaCta = el('div', 'hoja-cerca hoja-cerca-cta');
   tarjetaCta.id = 'cercana-pedir';
-  const barraCta = el('span', 'manija-barra');
-  barraCta.setAttribute('aria-hidden', 'true');
+  const cuerpoCta = el('div', 'cerca-cta-cuerpo');
   const headCta = el('div', 'cerca-cta-head');
   headCta.append(
     el('span', 'cerca-eyebrow', 'RUTAS CERCA DE TI'),
-    el('span', 'cerca-sub', 'Encuentra tu parada y próximos camiones'),
+    el('span', 'cerca-cta-titulo', 'Encuentra tu parada y próximos camiones'),
   );
   const btnCta = el('button', 'cerca-cta-btn');
   btnCta.type = 'button';
   btnCta.id = 'cercana-btn-ubic';
   btnCta.innerHTML = `${SVG_PIN_CTA}<span>Ver camiones cerca de mí</span>`;
   btnCta.addEventListener('click', () => op.pedir());
-  tarjetaCta.append(barraCta, headCta, btnCta);
+  cuerpoCta.append(headCta, btnCta);
+  tarjetaCta.append(franjasMidot(), cuerpoCta);
 
-  // Estado con ubicación o referencia manual: Bottom Sheet (Opción A1).
+  // Estado con ubicación o referencia manual: Bottom Sheet (Opción A1 · hoja de papel MIDOT).
   const hoja = el('div', 'hoja-cerca');
   hoja.id = 'hoja-cerca';
   hoja.dataset.abierta = 'false';
@@ -175,7 +182,7 @@ export function montarCercana(op: MontajeCercana) {
   lista.setAttribute('aria-live', 'polite');
 
   const nota = el('p', 'cerca-nota', 'Desliza una fila para ver el otro sentido · tiempos ESTIMADOS');
-  hoja.append(manija, barRef, lista, nota);
+  hoja.append(franjasMidot(), manija, barRef, lista, nota);
   raiz.append(tarjetaCta, hoja);
 
   function ponerAbierta(valor: boolean): void {
