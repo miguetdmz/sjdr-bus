@@ -2173,10 +2173,10 @@ html[data-tema="oscuro"] .ley-chip .dot-int { background: #8e82f0; }
 /* ════════════════════════════════════════════════════════════════════════════
    v0.13 · Look & Feel MIDOT Lab × SJR Bus (Paso 1: Pantalla principal)
    Papel impreso (#e4e1d6 / #efede4) y carbón cálido (#171613 / #201f1b),
-   tinta (#151412 / #ece8dc), líneas de 1 px, sombras duras, puntos de esquina,
-   franjas de marca en orden estricto (cian · verde · mostaza · naranja · rosa)
-   y tipografía local OFL (Fraunces 900 · Instrument Sans · Space Mono).
-   Cero grano sobre el mapa; colores SJR Bus de rutas intactos.
+   tinta (#151412 / #ece8dc), bordes 1 px, sombras táctiles, geometría moderna
+   redondeada (círculos, píldoras y hojas con esquinas suaves), franjas de marca
+   en orden estricto (cian · verde · mostaza · naranja · rosa) y tipografía local
+   OFL (Fraunces 900 · Instrument Sans · Space Mono). Cero grano sobre el mapa.
    ════════════════════════════════════════════════════════════════════════════ */
 :root {
   /* Tokens MIDOT Lab (Claro) */
@@ -2278,14 +2278,13 @@ html[data-tema="oscuro"] .leaflet-tile-pane {
   filter: invert(1) hue-rotate(180deg) sepia(0.18) brightness(0.84) contrast(0.95) saturate(0.68);
 }
 
-/* ── Barra superior (bloques rectos, 1px solid --ink, sombra dura 0 3px 0 --ink) ── */
+/* ── Barra superior (círculos y píldoras modernas con borde 1px --ink y sombra táctil MIDOT) ── */
 .barra {
   gap: 8px;
 }
 .redondo,
 .buscar,
 .marca-barra {
-  border-radius: 0;
   border: 1px solid var(--ink);
   background: var(--panel) var(--grain);
   color: var(--ink);
@@ -2295,10 +2294,12 @@ html[data-tema="oscuro"] .leaflet-tile-pane {
 .redondo {
   width: 50px;
   height: 50px;
+  border-radius: 50%;
 }
 .buscar {
   height: 50px;
-  padding: 0 14px;
+  border-radius: 999px;
+  padding: 0 16px;
   font-family: var(--fuente);
   font-size: 15px;
   font-weight: 600;
@@ -2311,10 +2312,10 @@ html[data-tema="oscuro"] .leaflet-tile-pane {
   background: var(--ink);
   color: var(--bg);
   border-color: var(--ink);
-  box-shadow: inset 0 -1px 0 var(--bg), var(--sombra);
+  box-shadow: inset 0 -2px 0 var(--bg), var(--sombra);
 }
 .boton-tema:hover {
-  box-shadow: inset 0 -1px 0 var(--bg), 0 5px 0 var(--ink);
+  box-shadow: inset 0 -2px 0 var(--bg), 0 5px 0 var(--ink);
 }
 .redondo:hover,
 .buscar:hover,
@@ -2340,13 +2341,14 @@ html[data-tema="oscuro"] .leaflet-tile-pane {
 }
 .marca-barra {
   height: 50px;
-  padding: 0 18px 0 10px;
+  border-radius: 999px;
+  padding: 0 20px 0 10px;
   font-family: var(--fuente-titulo);
   font-weight: 900;
   letter-spacing: -0.025em;
 }
 
-/* ── Controles del mapa (#ubicame circular + zoom en escritorio) ── */
+/* ── Controles del mapa (#ubicame circular + zoom en píldora vertical en escritorio) ── */
 .ubicame {
   width: 46px;
   height: 46px;
@@ -2357,7 +2359,8 @@ html[data-tema="oscuro"] .leaflet-tile-pane {
   box-shadow: var(--sombra);
 }
 .leaflet-control-zoom.leaflet-bar {
-  border-radius: 0;
+  border-radius: 999px;
+  overflow: hidden;
   border: 1px solid var(--ink);
   background: var(--panel);
   box-shadow: var(--sombra);
@@ -2391,34 +2394,19 @@ html[data-tema="oscuro"] .leaflet-tile-pane {
 .midot-franjas i:nth-child(4) { flex: 2; background: var(--or); }
 .midot-franjas i:nth-child(5) { flex: 1; background: var(--pk); }
 
-/* ── Hoja inferior impresa («Cerca de ti» y CTA sin ubicación) ── */
+/* ── Hoja inferior moderna redondeada («Cerca de ti» y CTA sin ubicación) ── */
 .hoja-cerca {
   left: max(10px, env(safe-area-inset-left));
   right: max(10px, env(safe-area-inset-right));
-  bottom: calc(var(--abajo) + 32px);
-  border-radius: 0;
+  bottom: calc(var(--abajo) + 34px);
+  border-radius: 24px;
   border: 1px solid var(--ink);
   background: var(--panel) var(--grain);
-  box-shadow: var(--sombra-hoja);
-  overflow: visible;
+  box-shadow: 0 4px 0 var(--ink);
+  overflow: hidden;
 }
-/* Puntos de registro editorial en las dos esquinas superiores (4 px dentro del margen de 10 px → cero desborde) */
-.hoja-cerca::before,
-.hoja-cerca::after {
-  content: '';
-  position: absolute;
-  top: -5px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--ink);
-  pointer-events: none;
-  z-index: 2;
-}
-.hoja-cerca::before { left: -5px; }
-.hoja-cerca::after { right: -5px; }
 
-/* CTA sin ubicación: franjas a todo lo ancho + único bloque grande en mostaza */
+/* CTA sin ubicación: franjas a todo lo ancho + píldora principal en mostaza */
 .hoja-cerca-cta {
   padding: 0;
   gap: 0;
@@ -2445,8 +2433,8 @@ html[data-tema="oscuro"] .leaflet-tile-pane {
 html[data-tema="oscuro"] .cerca-cta-btn {
   width: 100%;
   min-height: 46px;
-  padding: 0 16px;
-  border-radius: 0;
+  padding: 0 18px;
+  border-radius: 999px;
   border: 1px solid var(--ink);
   background: var(--mu);
   color: var(--sobre);
@@ -2479,11 +2467,11 @@ html[data-tema="oscuro"] .cerca-cta-btn:active {
 }
 .manija-barra,
 html[data-tema="oscuro"] .manija-barra {
-  width: 38px;
-  height: 3px;
-  border-radius: 0;
+  width: 40px;
+  height: 4px;
+  border-radius: 999px;
   background: var(--ink);
-  opacity: 0.4;
+  opacity: 0.38;
 }
 .cerca-eyebrow {
   font-family: var(--fuente-mono);
@@ -2515,13 +2503,13 @@ html[data-tema="oscuro"] .manija-barra {
   color: var(--sobre);
 }
 
-/* Filas de «Cerca de ti»: tarjetas editoriales con borde 1 px y minutos en Fraunces 900 */
+/* Filas de «Cerca de ti»: tarjetas redondeadas con borde 1 px y minutos en Fraunces 900 */
 .cerca-lista {
   padding: 4px 12px 12px;
   gap: 8px;
 }
 .fila-cerca {
-  border-radius: 0;
+  border-radius: 18px;
   border: 1px solid var(--ink);
   background: var(--bg);
   padding: 10px 11px;
@@ -2536,7 +2524,7 @@ html[data-tema="oscuro"] .manija-barra {
   box-shadow: none;
 }
 .ins86-m {
-  border-radius: 0;
+  border-radius: 13px;
   border: 1px solid var(--ink);
   padding: 4px 9px 4px 5px;
 }
