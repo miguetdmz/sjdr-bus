@@ -2167,11 +2167,517 @@ html[data-tema="oscuro"] .bus86-rotulo {
   border-color: var(--borde);
   color: var(--tinta);
 }
-html[data-tema="oscuro"] .ley-chip .dot-urb { background: #1fb6aa; }
-html[data-tema="oscuro"] .ley-chip .dot-int { background: #8d82f0; }
+html[data-tema="oscuro"] .ley-chip .dot-urb { background: #24c6be; }
+html[data-tema="oscuro"] .ley-chip .dot-int { background: #8e82f0; }
+
+/* ════════════════════════════════════════════════════════════════════════════
+   v0.13 · Look & Feel MIDOT Lab × SJR Bus (Paso 1: Pantalla principal)
+   Papel impreso (#e4e1d6 / #efede4) y carbón cálido (#171613 / #201f1b),
+   tinta (#151412 / #ece8dc), líneas de 1 px, sombras duras, puntos de esquina,
+   franjas de marca en orden estricto (cian · verde · mostaza · naranja · rosa)
+   y tipografía local OFL (Fraunces 900 · Instrument Sans · Space Mono).
+   Cero grano sobre el mapa; colores SJR Bus de rutas intactos.
+   ════════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* Tokens MIDOT Lab (Claro) */
+  --bg: #e4e1d6;
+  --panel: #efede4;
+  --ink: #151412;
+  --mute: #57544b;
+  --soft: #cfcabb;
+  --sobre: #151412;
+  --mu: #e2b100;
+  --cy: #2aa7c4;
+  --gr: #2e8d64;
+  --or: #ea6f2d;
+  --pk: #e2438e;
+  --rd: #dc4a35;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .42 0 0 0 0 .36 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* Mapeo a variables existentes de SJR Bus */
+  --fondo: var(--bg);
+  --tarjeta: var(--panel);
+  --superficie-rec: #dad6c8;
+  --tinta: var(--ink);
+  --suave: var(--mute);
+  --borde: var(--ink);
+  --primario: #0b837d;
+  --primario-suave: #d8eae6;
+  --oro: var(--primario);
+  --oro-texto: #085f5a;
+  --oro-suave: #d8eae6;
+  --acento: var(--mu);
+  --acento-suave: #f7ebc0;
+  --peligro: var(--rd);
+
+  --sombra: 0 3px 0 var(--ink);
+  --sombra-suave: 0 2px 0 var(--ink);
+  --sombra-hoja: 0 -4px 0 var(--ink);
+  --halo: 0 1px 0 rgba(239, 237, 228, 0.96), 0 0 4px rgba(239, 237, 228, 0.96);
+
+  /* Tipografía local OFL (cero descargas externas) */
+  --fuente: 'Instrument Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --fuente-titulo: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --fuente-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  font-family: var(--fuente);
+  color: var(--ink);
+  background: var(--bg);
+}
+
+html[data-tema="oscuro"] {
+  color-scheme: dark;
+  --bg: #171613;
+  --panel: #201f1b;
+  --ink: #ece8dc;
+  --mute: #a9a496;
+  --soft: #3a3833;
+  --sobre: #151412;
+  --mu: #e2b100;
+  --cy: #5bc6e0;
+  --gr: #4eb887;
+  --or: #f3884d;
+  --pk: #f06ba8;
+  --rd: #eb6652;
+
+  --fondo: var(--bg);
+  --tarjeta: var(--panel);
+  --superficie-rec: #2b2924;
+  --tinta: var(--ink);
+  --suave: var(--mute);
+  --borde: var(--ink);
+  --primario: #24c6be;
+  --primario-suave: #183230;
+  --oro: var(--primario);
+  --oro-texto: #72e5de;
+  --oro-suave: #183230;
+  --acento: var(--mu);
+  --acento-suave: #342b0f;
+  --peligro: var(--rd);
+
+  --sombra: 0 3px 0 var(--ink);
+  --sombra-suave: 0 2px 0 var(--ink);
+  --sombra-hoja: 0 -4px 0 var(--ink);
+  --halo: 0 1px 0 rgba(23, 22, 19, 0.95), 0 0 5px rgba(23, 22, 19, 0.95);
+}
+
+/* ── Mapa: papel cálido en claro, carbón cálido en oscuro (NUNCA grano encima) ── */
+.mapa,
+.leaflet-container {
+  background: var(--bg);
+}
+.leaflet-tile-pane {
+  filter: sepia(0.24) saturate(0.74) contrast(0.96) brightness(1.01);
+}
+html[data-tema="oscuro"] .mapa,
+html[data-tema="oscuro"] .leaflet-container {
+  background: #171613;
+}
+html[data-tema="oscuro"] .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) sepia(0.18) brightness(0.84) contrast(0.95) saturate(0.68);
+}
+
+/* ── Barra superior (bloques rectos, 1px solid --ink, sombra dura 0 3px 0 --ink) ── */
+.barra {
+  gap: 8px;
+}
+.redondo,
+.buscar,
+.marca-barra {
+  border-radius: 0;
+  border: 1px solid var(--ink);
+  background: var(--panel) var(--grain);
+  color: var(--ink);
+  box-shadow: var(--sombra);
+  transition: transform 220ms var(--ease), box-shadow 220ms var(--ease), background-color 200ms ease, color 200ms ease;
+}
+.redondo {
+  width: 50px;
+  height: 50px;
+}
+.buscar {
+  height: 50px;
+  padding: 0 14px;
+  font-family: var(--fuente);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--mute);
+}
+.buscar svg {
+  color: var(--ink);
+}
+.boton-tema {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+  box-shadow: inset 0 -1px 0 var(--bg), var(--sombra);
+}
+.boton-tema:hover {
+  box-shadow: inset 0 -1px 0 var(--bg), 0 5px 0 var(--ink);
+}
+.redondo:hover,
+.buscar:hover,
+.ubicame:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 var(--ink);
+}
+.redondo:active,
+.buscar:active,
+.ubicame:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--ink);
+  transition-duration: 80ms;
+}
+.redondo:focus-visible,
+.buscar:focus-visible,
+.ubicame:focus-visible,
+.cerca-cta-btn:focus-visible,
+.cerca-manija:focus-visible,
+.cerca-volver-gps:focus-visible {
+  outline: 2.5px solid var(--mu);
+  outline-offset: 2px;
+}
+.marca-barra {
+  height: 50px;
+  padding: 0 18px 0 10px;
+  font-family: var(--fuente-titulo);
+  font-weight: 900;
+  letter-spacing: -0.025em;
+}
+
+/* ── Controles del mapa (#ubicame circular + zoom en escritorio) ── */
+.ubicame {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--ink);
+  background: var(--panel) var(--grain);
+  color: var(--ink);
+  box-shadow: var(--sombra);
+}
+.leaflet-control-zoom.leaflet-bar {
+  border-radius: 0;
+  border: 1px solid var(--ink);
+  background: var(--panel);
+  box-shadow: var(--sombra);
+}
+.leaflet-control-zoom.leaflet-bar a {
+  background: var(--panel);
+  color: var(--ink);
+  font-family: var(--fuente-mono);
+  font-weight: 700;
+}
+.leaflet-control-zoom.leaflet-bar a:first-child {
+  border-bottom: 1px solid var(--ink);
+}
+.leaflet-control-zoom.leaflet-bar a:hover {
+  background: var(--mu);
+  color: var(--sobre);
+}
+
+/* ── Franjas de marca MIDOT Lab (siempre cian · verde · mostaza · naranja · rosa) ── */
+.midot-franjas {
+  flex: none;
+  display: flex;
+  width: 100%;
+  height: 6px;
+  border-bottom: 1px solid var(--ink);
+}
+.midot-franjas i { display: block; height: 100%; }
+.midot-franjas i:nth-child(1) { flex: 5; background: var(--cy); }
+.midot-franjas i:nth-child(2) { flex: 3; background: var(--gr); }
+.midot-franjas i:nth-child(3) { flex: 4; background: var(--mu); }
+.midot-franjas i:nth-child(4) { flex: 2; background: var(--or); }
+.midot-franjas i:nth-child(5) { flex: 1; background: var(--pk); }
+
+/* ── Hoja inferior impresa («Cerca de ti» y CTA sin ubicación) ── */
+.hoja-cerca {
+  left: max(10px, env(safe-area-inset-left));
+  right: max(10px, env(safe-area-inset-right));
+  bottom: calc(var(--abajo) + 32px);
+  border-radius: 0;
+  border: 1px solid var(--ink);
+  background: var(--panel) var(--grain);
+  box-shadow: var(--sombra-hoja);
+  overflow: visible;
+}
+/* Puntos de registro editorial en las dos esquinas superiores (4 px dentro del margen de 10 px → cero desborde) */
+.hoja-cerca::before,
+.hoja-cerca::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ink);
+  pointer-events: none;
+  z-index: 2;
+}
+.hoja-cerca::before { left: -5px; }
+.hoja-cerca::after { right: -5px; }
+
+/* CTA sin ubicación: franjas a todo lo ancho + único bloque grande en mostaza */
+.hoja-cerca-cta {
+  padding: 0;
+  gap: 0;
+  align-items: stretch;
+  text-align: center;
+}
+.cerca-cta-cuerpo {
+  display: grid;
+  gap: 10px;
+  padding: 12px 14px 14px;
+}
+.cerca-cta-head {
+  gap: 4px;
+}
+.cerca-cta-titulo {
+  font-family: var(--fuente-titulo);
+  font-size: 16.5px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.cerca-cta-btn,
+html[data-tema="oscuro"] .cerca-cta-btn {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 16px;
+  border-radius: 0;
+  border: 1px solid var(--ink);
+  background: var(--mu);
+  color: var(--sobre);
+  font-family: var(--fuente-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: var(--sombra);
+  transition: transform 220ms var(--ease), box-shadow 220ms var(--ease), background-color 180ms ease, color 180ms ease;
+}
+.cerca-cta-btn:hover,
+html[data-tema="oscuro"] .cerca-cta-btn:hover {
+  background: var(--ink);
+  color: var(--mu);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 var(--ink);
+}
+.cerca-cta-btn:active,
+html[data-tema="oscuro"] .cerca-cta-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--ink);
+  transition-duration: 80ms;
+}
+
+/* Cabecera de «Cerca de ti» (con GPS o referencia) */
+.cerca-manija {
+  min-height: 48px;
+  padding: 8px 14px 6px;
+}
+.manija-barra,
+html[data-tema="oscuro"] .manija-barra {
+  width: 38px;
+  height: 3px;
+  border-radius: 0;
+  background: var(--ink);
+  opacity: 0.4;
+}
+.cerca-eyebrow {
+  font-family: var(--fuente-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.cerca-sub {
+  font-family: var(--fuente);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mute);
+}
+.cerca-volver-gps {
+  border-radius: 999px;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--fuente-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.cerca-volver-gps:hover {
+  background: var(--mu);
+  color: var(--sobre);
+}
+
+/* Filas de «Cerca de ti»: tarjetas editoriales con borde 1 px y minutos en Fraunces 900 */
+.cerca-lista {
+  padding: 4px 12px 12px;
+  gap: 8px;
+}
+.fila-cerca {
+  border-radius: 0;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  padding: 10px 11px;
+  transition: transform 200ms var(--ease), box-shadow 200ms var(--ease), background-color 160ms ease;
+}
+.fila-cerca:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 3px 0 var(--ink);
+}
+.fila-cerca:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+.ins86-m {
+  border-radius: 0;
+  border: 1px solid var(--ink);
+  padding: 4px 9px 4px 5px;
+}
+.ins86-m .ins86-txt {
+  font-family: var(--fuente-mono);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.puntos-sentido i {
+  border-color: var(--ink);
+}
+.puntos-sentido i.lleno {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.fc-destino {
+  font-family: var(--fuente-titulo);
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.fc-pin-badge {
+  border-radius: 999px;
+  border: 1px solid var(--ink);
+  background: var(--mu);
+  color: var(--sobre);
+  font-family: var(--fuente-mono);
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.fc-parada {
+  font-family: var(--fuente);
+  font-size: 12px;
+  color: var(--mute);
+}
+.fc-pie {
+  font-family: var(--fuente-mono);
+  font-size: 10.5px;
+  font-weight: 400;
+  color: var(--mute);
+}
+.fc-min {
+  font-family: var(--fuente-titulo);
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.fc-min.llegando {
+  font-family: var(--fuente-titulo);
+  font-size: 16px;
+  color: var(--primario);
+}
+.fc-u {
+  font-family: var(--fuente-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--mute);
+}
+.fc-chips span {
+  border-radius: 999px;
+  font-family: var(--fuente-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 1.5px 6px;
+}
+.fc-chips .est,
+html[data-tema="oscuro"] .fc-chips .est {
+  background: var(--mu);
+  color: var(--sobre);
+  border: 1px solid var(--ink);
+}
+.fc-chips .eje,
+html[data-tema="oscuro"] .fc-chips .eje {
+  background: transparent;
+  color: var(--ink);
+  border: 1px dashed var(--ink);
+}
+.cerca-nota {
+  font-family: var(--fuente-mono);
+  font-size: 9.5px;
+  font-weight: 400;
+  color: var(--mute);
+}
+
+/* ── Pie legal + «developed by MIDOT Lab» siempre legible ── */
+.pie {
+  padding: 3px 10px 4px;
+  font-family: var(--fuente-mono);
+  font-size: 8.5px;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  background: rgba(239, 237, 228, 0.9);
+  border-top: 1px solid var(--soft);
+  text-shadow: none;
+}
+html[data-tema="oscuro"] .pie {
+  color: var(--ink);
+  background: rgba(23, 22, 19, 0.9);
+  border-top: 1px solid var(--soft);
+}
+.pie strong {
+  font-weight: 700;
+}
+.pie a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 374px) {
+  .buscar { font-size: 12.5px; gap: 7px; padding: 0 10px; }
+  .cerca-cta-titulo { font-size: 15px; }
+  .cerca-cta-btn, html[data-tema="oscuro"] .cerca-cta-btn { font-size: 11.5px; padding: 0 12px; }
+  .fc-min { font-size: 28px; }
+  .pie { font-size: 7.8px; padding: 3px 6px 4px; }
+}
+
+@media (min-width: 768px) and (min-height: 501px) {
+  .hoja-cerca {
+    left: 16px;
+    right: auto;
+    width: 400px;
+    bottom: 36px;
+  }
+  .pie {
+    text-align: right;
+    font-size: 9.5px;
+    padding: 4px 14px;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .hoja-cerca, .hoja.modo-hoja-detalle, .lab-mag, .lab-spotlight::before, .cerca-cta-btn { transition: none !important; }
+  .hoja-cerca, .hoja.modo-hoja-detalle, .lab-mag, .lab-spotlight::before, .cerca-cta-btn, .redondo, .buscar, .ubicame, .fila-cerca { transition: none !important; }
   .lab-pop, .lab-stagger { animation: none !important; opacity: 1 !important; transform: none !important; }
   .lab-spotlight::before { display: none; }
 }

@@ -1,5 +1,6 @@
-// SJDR Bus · Orquestador principal de la aplicación (v0.11 · Rediseño Transit A1+B2 + Muse).
+// SJDR Bus · Orquestador principal de la aplicación (v0.13 · Look & Feel MIDOT Lab).
 import 'leaflet/dist/leaflet.css';
+import './fuentes.css';
 import './estilos.css';
 import L from 'leaflet';
 import { montarAutobus } from './autobus';

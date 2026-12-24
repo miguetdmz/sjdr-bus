@@ -4,8 +4,8 @@
 export type Tema = 'claro' | 'oscuro';
 
 const CLAVE_TEMA = 'sjdr-bus-tema';
-const COLOR_CLARO = '#0d7a72';
-const COLOR_OSCURO = '#0e171b';
+const COLOR_CLARO = '#e4e1d6';
+const COLOR_OSCURO = '#171613';
 
 const ICONO_LUNA =
   '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>';

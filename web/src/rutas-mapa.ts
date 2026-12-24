@@ -13,9 +13,9 @@ import { conexionesParada, horaEn, ICONO_INFO, insigniaRuta, paradaMasCercanaDeS
 import { sentidoDe, type DatosTrazos, type NombreSentidoDatos, type ParadaTrazo, type SentidoTrazo } from './trazos';
 
 function estiloTrazoTema(color: string): { halo: string; linea: string } {
-  if (!esTemaOscuro()) return { halo: '#ffffff', linea: color };
   const esIndigo = color.toLowerCase().includes('4b3f') || color.toLowerCase().includes('5244');
-  return { halo: '#0b1317', linea: esIndigo ? '#8d82f0' : '#2dd4bf' };
+  if (!esTemaOscuro()) return { halo: '#efede4', linea: color };
+  return { halo: '#171613', linea: esIndigo ? '#8e82f0' : '#24c6be' };
 }
 
 export const AVISO_PARADAS = 'Paradas oficiales por sentido; el punto en el mapa es ESTIMADO (OpenStreetMap). Las de círculo hueco gris (sin punto) no se dibujan.';
