@@ -11,6 +11,7 @@ test('recorrido A: filtrar y elegir R1, ver salidas Transit, cambiar sentido, to
   await expect(page.locator('#mapa')).toBeVisible();
   await expect(page.locator('#pie')).toContainText('OpenStreetMap');
   await expect(page.locator('#pie')).toContainText('developed by MIDOT Lab');
+  await expect(page.locator('#pie .midot-badge .midot-mark')).toHaveText('MIDOT Lab');
   // En móvil táctil no hay botones + / − ni el antiguo botón de paradas OSM.
   await expect(page.locator('.leaflet-control-zoom')).toBeHidden();
   await expect(page.locator('#boton-paradas')).toHaveCount(0);
