@@ -2262,20 +2262,20 @@ html[data-tema="oscuro"] {
   --halo: 0 1px 0 rgba(23, 22, 19, 0.95), 0 0 5px rgba(23, 22, 19, 0.95);
 }
 
-/* ── Mapa: papel cálido en claro, carbón cálido en oscuro (NUNCA grano encima) ── */
+/* ── Mapa: gris piedra neutro en claro, carbón neutro en oscuro (separa figura-fondo frente al papel MIDOT Lab) ── */
 .mapa,
 .leaflet-container {
-  background: var(--bg);
+  background: #e8eaed;
 }
 .leaflet-tile-pane {
-  filter: sepia(0.24) saturate(0.74) contrast(0.96) brightness(1.01);
+  filter: grayscale(0.92) contrast(1.06) brightness(1.04);
 }
 html[data-tema="oscuro"] .mapa,
 html[data-tema="oscuro"] .leaflet-container {
-  background: #171613;
+  background: #1a1b1d;
 }
 html[data-tema="oscuro"] .leaflet-tile-pane {
-  filter: invert(1) hue-rotate(180deg) sepia(0.18) brightness(0.84) contrast(0.95) saturate(0.68);
+  filter: invert(1) hue-rotate(180deg) grayscale(0.9) brightness(0.84) contrast(1.08);
 }
 
 /* ── Barra superior (círculos y píldoras modernas con borde 1px --ink y sombra táctil MIDOT) ── */
@@ -3473,13 +3473,13 @@ html[data-tema="oscuro"] .bus86-rotulo {
   color: var(--ink);
   background: none;
   border-top: 0;
-  text-shadow: 0 1px 2px rgba(239, 237, 228, 0.96), 0 0 5px rgba(239, 237, 228, 0.96);
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.96), 0 0 5px rgba(255, 255, 255, 0.96);
 }
 html[data-tema="oscuro"] .pie {
   color: var(--ink);
   background: none;
   border-top: 0;
-  text-shadow: 0 1px 2px rgba(23, 22, 19, 0.96), 0 0 5px rgba(23, 22, 19, 0.96);
+  text-shadow: 0 1px 2px rgba(26, 27, 29, 0.96), 0 0 5px rgba(26, 27, 29, 0.96);
 }
 .pie-legal {
   color: inherit;
