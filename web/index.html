@@ -42,9 +42,9 @@
       <!-- Ficha de parada o de autobús estimado -->
       <section class="ficha-est" id="ficha-est" aria-live="polite" aria-label="Estimado de la parada" hidden></section>
 
-      <!-- Pie legal único con enlace Acerca de y atribución de MIDOT Lab (insignia retro), Leaflet y OpenStreetMap -->
+      <!-- Pie legal único con enlace Acerca de y atribución de MIDOT Lab (insignia retro), Leaflet, OpenFreeMap y OpenStreetMap -->
       <footer class="pie" id="pie">
-        <span class="pie-legal"><button type="button" class="pie-acerca" id="boton-acerca" aria-haspopup="dialog" aria-controls="modal-acerca">Acerca de</button> · Iniciativa ciudadana independiente · no oficial · tiempos estimados · <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a> | © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a></span>
+        <span class="pie-legal"><button type="button" class="pie-acerca" id="boton-acerca" aria-haspopup="dialog" aria-controls="modal-acerca">Acerca de</button> · Iniciativa ciudadana · no oficial · tiempos estimados · <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a> · <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> | © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></span>
         <span class="pie-midot"><span class="pie-dev">developed by</span> <strong class="midot-badge"><span class="midot-mark">MIDOT Lab</span></strong></span>
       </footer>
 
@@ -100,7 +100,7 @@
             <div class="ruta-elegida" id="ruta-elegida" hidden>
               <div class="cab84" id="cab-ruta">
                 <div class="fila-titulo">
-                  <button type="button" class="btn-volver-rutas" id="cambiar-ruta" aria-label="Volver a todas las rutas">← <span class="volver-largo">Todas las </span>rutas</button>
+                  <button type="button" class="btn-volver-rutas" id="cambiar-ruta" aria-label="Volver a todas las rutas">← Rutas</button>
                   <div class="det-acciones-der">
                     <button type="button" class="btn-compartir-ruta" id="compartir-ruta" aria-label="Compartir enlace directo de esta ruta"></button>
                     <button type="button" class="btn-fijar-ruta" id="fijar-ruta" aria-pressed="false" aria-label="Fijar esta ruta como favorita"></button>
@@ -108,18 +108,20 @@
                   </div>
                 </div>
               </div>
-              <!-- Tarjeta principal estilo Transit (D-86): insignia B2, → destino, swipe/2 puntos y próximas 3 salidas -->
-              <div class="det86" id="detalle-transit"></div>
-              <section id="detalle" class="detalle" aria-live="polite" aria-label="Detalle de la ruta">
-                <fieldset class="sentido" id="sentido">
-                  <legend>Sentido</legend>
-                  <div class="segmento" id="segmento">
-                    <label><input type="radio" name="sentido" value="ida" checked /><span>Ida<small id="sub-ida"></small></span></label>
-                    <label><input type="radio" name="sentido" value="vuelta" /><span>Vuelta<small id="sub-vuelta"></small></span></label>
-                  </div>
-                </fieldset>
-                <div id="detalle-datos"></div>
-              </section>
+              <div class="ruta-scroll" id="ruta-scroll">
+                <!-- Tarjeta principal estilo Transit (D-86): insignia B2, → destino, swipe/2 puntos y próximas 3 salidas -->
+                <div class="det86" id="detalle-transit"></div>
+                <section id="detalle" class="detalle" aria-live="polite" aria-label="Detalle de la ruta">
+                  <fieldset class="sentido" id="sentido">
+                    <legend>Sentido</legend>
+                    <div class="segmento" id="segmento">
+                      <label><input type="radio" name="sentido" value="ida" checked /><span>Ida<small id="sub-ida"></small></span></label>
+                      <label><input type="radio" name="sentido" value="vuelta" /><span>Vuelta<small id="sub-vuelta"></small></span></label>
+                    </div>
+                  </fieldset>
+                  <div id="detalle-datos"></div>
+                </section>
+              </div>
             </div>
           </div>
 
@@ -160,7 +162,7 @@
               </article>
             </div>
             <div class="acerca-pie">
-              <span class="acerca-fuentes">Mapa: OpenStreetMap + Leaflet · Tipografías locales SIL OFL 1.1</span>
+              <span class="acerca-fuentes">Mapa vectorial: OpenFreeMap (OpenStreetMap) + Leaflet/MapLibre · Tipografías SIL OFL 1.1</span>
               <span class="pie-midot"><span class="pie-dev">developed by</span> <strong class="midot-badge"><span class="midot-mark">MIDOT Lab</span></strong></span>
             </div>
           </div>

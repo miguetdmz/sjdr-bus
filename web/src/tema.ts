@@ -29,6 +29,10 @@ function guardar(tema: Tema): void {
   }
 }
 
+export function temaInicial(): Tema {
+  return leerGuardado() ?? (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro');
+}
+
 export function temaActual(): Tema {
   return document.documentElement.dataset.tema === 'oscuro' ? 'oscuro' : 'claro';
 }

@@ -14,6 +14,8 @@ columna, con el nombre exacto del paquete).
 | @types/leaflet | 1.9.22 | MIT | Tipos de Leaflet para TypeScript (solo desarrollo) |
 | @playwright/test | 1.63.0 | Apache-2.0 | Pruebas en navegador a 390 px (M-08) y conversión de los íconos a PNG (M-07). Solo desarrollo. Trae `playwright` y `playwright-core` (Apache-2.0) |
 | @biomejs/biome | 2.6.10 | MIT OR Apache-2.0 | Linter y formateador de código TypeScript/JS/CSS (solo desarrollo) |
+| maplibre-gl | 6.23.1 | BSD-3-Clause | Motor vectorial WebGL para mapas nítidos 3× Retina (Camino 1 · OpenFreeMap) |
+| @maplibre/maplibre-gl-leaflet | 0.1.4 | ISC | Capa de enlace para montar teselas vectoriales MapLibre dentro de Leaflet |
 
 Herramientas que no son dependencias de `package.json` (se descargan o instalan
 aparte; no se suben al repositorio):
@@ -29,7 +31,8 @@ Servicios y datos de terceros (no son dependencias de código):
 
 | Servicio | Licencia o política | Uso |
 |---|---|---|
-| OpenStreetMap (datos y teselas) | ODbL; política de uso de teselas | Mapa de la app; base de los trazos |
+| OpenFreeMap (`tiles.openfreemap.org`) | MIT (servidor y estilos); datos OpenStreetMap (ODbL); gratuito sin API key con atribución | Teselas vectoriales `positron` (claro) y `dark` (oscuro) para nitidez Retina y carga rápida |
+| OpenStreetMap (datos y teselas) | ODbL; política de uso de teselas | Base de datos y trazos; respaldo automático raster si el navegador no tiene WebGL |
 | OSRM público | Servicio de cortesía, sin garantía | Solo al construir el dato (HANDOFF §11.6) |
 | Nominatim | Política de uso: máximo 1 petición por segundo | Solo al construir el dato |
 | Overpass API | Política de uso justa | Solo al construir el dato |

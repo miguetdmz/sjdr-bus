@@ -1,14 +1,34 @@
-// Mapa base de Leaflet, controles (zoom y ubicación), capas de zonas
-// y utilidades de encuadre y posicionamiento en pantalla.
+// Mapa base de Leaflet con teselas vectoriales OpenFreeMap (Positron/Dark) vía MapLibre GL,
+// controles (zoom y ubicación), capas de zonas y respaldo automático a OSM raster si no hay WebGL.
 import L from 'leaflet';
+import { maplibreGL } from '@maplibre/maplibre-gl-leaflet';
+import { setWorkerUrl } from 'maplibre-gl';
+import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
+import 'maplibre-gl/dist/maplibre-gl.css';
 import type { NombreSentido, Ruta } from './datos';
 import type { Punto } from './geo';
 import { ICONO_MI_UBICACION } from './iconos';
+import type { Tema } from './tema';
 import { zonasRuta } from './zonas';
+
+setWorkerUrl(new URL(maplibreWorkerUrl, window.location.href).href);
 
 const VISTA_CIUDAD: L.LatLngTuple = [20.389, -99.975];
 const ZOOM_NUMEROS = 16;
 const PANEL_ANCHO = 416;
+const ESTILOS_VECTORIALES: Record<Tema, string> = {
+  claro: 'https://tiles.openfreemap.org/styles/positron',
+  oscuro: 'https://tiles.openfreemap.org/styles/dark',
+};
+
+function soportaWebGL(): boolean {
+  try {
+    const c = document.createElement('canvas');
+    return !!(c.getContext('webgl2') || c.getContext('webgl'));
+  } catch {
+    return false;
+  }
+}
 
 export const ACOSTADO = '(max-height: 500px) and (orientation: landscape)';
 export const escritorio = (): boolean => window.matchMedia('(min-width: 768px) and (min-height: 501px)').matches;
@@ -20,6 +40,7 @@ export interface MapaBaseOpciones {
   chip: HTMLElement;
   fichaEl: HTMLElement;
   avisoUbicacion: HTMLElement;
+  temaInicial: Tema;
   panelAbierto: () => boolean;
   cerrarPanelEnTelefono: () => void;
   ocupacionCercana: () => { abierto: boolean; abajo: number; derecha: number } | null;
@@ -68,9 +89,65 @@ export function crearMapaBase(op: MapaBaseOpciones) {
     document.addEventListener(ev, (e) => e.preventDefault(), { passive: false });
   }
 
-  const mapa = L.map('mapa', { zoomControl: false, attributionControl: false }).setView(VISTA_CIUDAD, escritorio() ? 14 : 13);
+  const mapa = L.map('mapa', { zoomControl: false, attributionControl: false, minZoom: 2 }).setView(VISTA_CIUDAD, escritorio() ? 14 : 13);
   const controlZoom = L.control.zoom({ position: 'bottomright', zoomInTitle: 'Acercar', zoomOutTitle: 'Alejar' }).addTo(mapa);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(mapa);
+
+  let capaVectorial: L.MaplibreGL | null = null;
+  let respaldoActivo = false;
+  let temaMapa: Tema = op.temaInicial;
+
+  function activarRespaldoOSM(): void {
+    if (respaldoActivo) return;
+    respaldoActivo = true;
+    if (capaVectorial) {
+      try {
+        mapa.removeLayer(capaVectorial);
+      } catch {
+        // Ignorar si ya fue removida.
+      }
+      capaVectorial = null;
+    }
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      className: 'mapa-osm-respaldo',
+    }).addTo(mapa);
+  }
+
+  if (soportaWebGL()) {
+    try {
+      capaVectorial = maplibreGL({
+        style: ESTILOS_VECTORIALES[temaMapa],
+        interactive: false,
+        attributionControl: false,
+        // @ts-expect-error updateInterval es opción propia de @maplibre/maplibre-gl-leaflet (60 fps al arrastrar)
+        updateInterval: 16,
+      }).addTo(mapa);
+      const gl = capaVectorial.getMaplibreMap();
+      let estiloListo = false;
+      gl.once('load', () => {
+        estiloListo = true;
+      });
+      gl.on('error', () => {
+        if (!estiloListo) activarRespaldoOSM();
+      });
+    } catch {
+      activarRespaldoOSM();
+    }
+  } else {
+    activarRespaldoOSM();
+  }
+
+  function ponerTema(tema: Tema): void {
+    if (tema === temaMapa) return;
+    temaMapa = tema;
+    if (capaVectorial) {
+      try {
+        capaVectorial.getMaplibreMap()?.setStyle(ESTILOS_VECTORIALES[tema]);
+      } catch {
+        activarRespaldoOSM();
+      }
+    }
+  }
 
   const claseZoom = () => lienzo.classList.toggle('zoom-lejos', mapa.getZoom() < ZOOM_NUMEROS);
   mapa.on('zoomend', claseZoom);
@@ -376,5 +453,6 @@ export function crearMapaBase(op: MapaBaseOpciones) {
     ubicarmeEnMapa,
     verEnMapa,
     acomodarEncimados,
+    ponerTema,
   };
 }

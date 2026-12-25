@@ -21,7 +21,7 @@ import { montarPanelNav } from './panel-nav';
 import { montarRutas } from './rutas-mapa';
 import { ponerColor } from './tarjeta-ruta';
 import { colorTarjeta, insignia, type ColorTarjeta } from './tarjetas';
-import { montarTema } from './tema';
+import { montarTema, temaInicial } from './tema';
 import {
   ICONO_FIJAR,
   ICONO_INFO,
@@ -122,6 +122,7 @@ const mapaBase = crearMapaBase({
   chip,
   fichaEl,
   avisoUbicacion,
+  temaInicial: temaInicial(),
   panelAbierto: nav.panelAbierto,
   cerrarPanelEnTelefono: quitarPanelEnTelefono,
   ocupacionCercana: () => cercana?.ocupa() ?? null,
@@ -194,7 +195,8 @@ const estUI = montarFicha({
 const chipVisible = (): boolean => !!(estado.ruta || viajeCalcula) && !nav.panelAbierto() && !estUI.abierta();
 
 // --- Botón de Modo Claro / Oscuro (Pizarra Teal) -----------------------------
-montarTema(botonTema, () => {
+montarTema(botonTema, (tema) => {
+  mapaBase.ponerTema(tema);
   pulsarConfirmacion(botonTema);
   if (estado.ruta) mostrarRuta();
 });
@@ -618,6 +620,8 @@ function elegirRuta(id: string | null, sentido?: NombreSentido): void {
     nav.ponerModo('rutas');
     nav.ponerPanel(true, false);
     cuerpoHoja.scrollTop = 0;
+    const rutaScroll = document.querySelector<HTMLElement>('#ruta-scroll');
+    if (rutaScroll) rutaScroll.scrollTop = 0;
   }
 }
 

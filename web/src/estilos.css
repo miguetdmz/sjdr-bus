@@ -2262,20 +2262,30 @@ html[data-tema="oscuro"] {
   --halo: 0 1px 0 rgba(23, 22, 19, 0.95), 0 0 5px rgba(23, 22, 19, 0.95);
 }
 
-/* ── Mapa: papel cálido en claro, carbón cálido en oscuro (NUNCA grano encima) ── */
+/* ── Mapa vectorial OpenFreeMap (Positron claro / Dark oscuro) sin filtros CSS encima ── */
 .mapa,
 .leaflet-container {
-  background: var(--bg);
+  background: #f2f3f0;
 }
 .leaflet-tile-pane {
-  filter: sepia(0.24) saturate(0.74) contrast(0.96) brightness(1.01);
+  filter: none;
+}
+.leaflet-gl-layer,
+.leaflet-gl-layer canvas {
+  pointer-events: none;
+}
+.mapa-osm-respaldo {
+  filter: grayscale(0.92) contrast(1.06) brightness(1.04);
 }
 html[data-tema="oscuro"] .mapa,
 html[data-tema="oscuro"] .leaflet-container {
-  background: #171613;
+  background: #141517;
 }
 html[data-tema="oscuro"] .leaflet-tile-pane {
-  filter: invert(1) hue-rotate(180deg) sepia(0.18) brightness(0.84) contrast(0.95) saturate(0.68);
+  filter: none;
+}
+html[data-tema="oscuro"] .mapa-osm-respaldo {
+  filter: invert(1) hue-rotate(180deg) grayscale(0.9) brightness(0.84) contrast(1.08);
 }
 
 /* ── Barra superior (círculos y píldoras modernas con borde 1px --ink y sombra táctil MIDOT) ── */
@@ -3473,13 +3483,13 @@ html[data-tema="oscuro"] .bus86-rotulo {
   color: var(--ink);
   background: none;
   border-top: 0;
-  text-shadow: 0 1px 2px rgba(239, 237, 228, 0.96), 0 0 5px rgba(239, 237, 228, 0.96);
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.96), 0 0 5px rgba(255, 255, 255, 0.96);
 }
 html[data-tema="oscuro"] .pie {
   color: var(--ink);
   background: none;
   border-top: 0;
-  text-shadow: 0 1px 2px rgba(23, 22, 19, 0.96), 0 0 5px rgba(23, 22, 19, 0.96);
+  text-shadow: 0 1px 2px rgba(26, 27, 29, 0.96), 0 0 5px rgba(26, 27, 29, 0.96);
 }
 .pie-legal {
   color: inherit;
@@ -3527,6 +3537,14 @@ html[data-tema="oscuro"] .pie {
 }
 .midot-canvas {
   display: block;
+  width: 98px;
+  height: 19px;
+  max-width: 114px;
+  max-height: 22px;
+}
+.modal-acerca .midot-canvas {
+  width: 114px;
+  height: 22px;
 }
 .midot-badge[data-midot-montada="1"] .midot-mark {
   position: absolute;
@@ -3808,8 +3826,263 @@ html[data-tema="oscuro"] .btn-compartir-ruta.copiado {
   color: var(--mute);
 }
 
+/* ════════════════════════════════════════════════════════════════════════════
+   v0.16 · Pulido móvil: simetría de botones en cabecera de ruta, hoja compacta
+   para dar más protagonismo al mapa vectorial y tarjeta «Próximo» proporcionada.
+   ════════════════════════════════════════════════════════════════════════════ */
+@media (min-width: 768px) and (min-height: 501px) {
+  .midot-canvas {
+    width: 114px;
+    height: 22px;
+  }
+}
+
+/* Contenedor de scroll independiente (.ruta-scroll) debajo de .cab84 fija:
+   imposible cualquier fuga visual arriba de los botones al hacer scroll en iOS Safari */
+.hoja-cuerpo:has(#modo-rutas:not([hidden]) #ruta-elegida:not([hidden])) {
+  overflow: hidden;
+}
+.hoja-cuerpo:has(#modo-rutas:not([hidden]) #ruta-elegida:not([hidden])) #modo-rutas {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.ruta-elegida {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.ruta-elegida .cab84 {
+  position: static;
+  flex: none;
+  margin: 0 0 6px;
+  padding: 2px 0 4px;
+  background: transparent;
+  box-shadow: none;
+}
+.ruta-scroll {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding-bottom: 6px;
+}
+.ruta-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Barra superior del detalle 100 % simétrica: los 3 botones de texto con el mismo ancho + × circular */
+.cab84 > .fila-titulo {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) 36px;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 0;
+}
+@media (max-height: 560px) {
+  .ruta-elegida .cab84 {
+    display: block;
+  }
+  .ruta-elegida .cab84 > .fila-titulo {
+    position: static;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+}
+@media (min-width: 768px) and (min-height: 501px) {
+  .cab84 > .fila-titulo {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.det-acciones-der {
+  display: contents;
+}
+.btn-volver-rutas,
+.btn-compartir-ruta,
+.btn-fijar-ruta {
+  width: 100%;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0 8px;
+  font-size: 10.5px;
+  line-height: 1;
+  white-space: nowrap;
+}
+@media (max-width: 767px) {
+  .hoja.modo-hoja-detalle {
+    height: 44vh;
+    min-height: 292px;
+    padding: 0 12px calc(10px + var(--abajo));
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+    transition: height 320ms var(--ease-fisico), transform 320ms var(--ease-fisico), opacity 240ms ease, visibility 0s linear 0s;
+  }
+  .hoja.modo-hoja-detalle.cerrada {
+    transform: translateY(calc(100% + 72px));
+    opacity: 0;
+    visibility: hidden;
+    transition: height 320ms var(--ease-fisico), transform 320ms var(--ease-fisico), opacity 220ms ease, visibility 0s linear 320ms;
+  }
+  .hoja.modo-hoja-detalle .hoja-franjas {
+    margin: 0 -12px 2px;
+  }
+  .hoja.modo-hoja-detalle .hoja-manija {
+    position: relative;
+    z-index: 6;
+    width: auto;
+    background: transparent;
+    margin: 0 -12px;
+    padding: 6px 12px 4px;
+  }
+  .hoja.modo-hoja-detalle .btn-cerrar-detalle {
+    width: 36px;
+    height: 36px;
+  }
+}
+@keyframes chip-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes chip-entrar-desk {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+.chip-ruta:not([hidden]) {
+  animation: chip-entrar 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (min-width: 768px) and (min-height: 501px) {
+  .chip-ruta:not([hidden]) {
+    animation: chip-entrar-desk 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+@media (max-width: 360px) {
+  .cab84 > .fila-titulo {
+    grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr) 36px;
+  }
+  .btn-volver-rutas,
+  .btn-fijar-ruta {
+    padding: 0 8px;
+    font-size: 10px;
+  }
+  .btn-compartir-ruta {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+  }
+  .btn-compartir-ruta:not(.copiado) span {
+    display: none;
+  }
+}
+
+/* Tarjeta de detalle y salidas «Próximo» más compactas para ver el mapa y el menú Ida/Vuelta */
+.det86 {
+  gap: 8px;
+  padding: 10px 11px;
+  margin-bottom: 8px;
+  border-radius: 18px;
+}
+.det86-cab {
+  align-items: center;
+  gap: 2px 10px;
+}
+.det86-destino {
+  font-size: 17px;
+  line-height: 1.15;
+}
+.det86-ubic {
+  min-height: 34px;
+  padding: 0 11px;
+  font-size: 10px;
+}
+.prox86 {
+  min-width: 100px;
+  gap: 2px;
+  padding: 7px 10px;
+  border-radius: 14px;
+}
+.prox86-1 {
+  min-width: 136px;
+  padding: 8px 11px;
+}
+.prox86-min {
+  font-size: 19px;
+}
+.prox86-1 .prox86-min {
+  font-size: 24px;
+}
+.prox86-hora {
+  font-size: 11px;
+}
+.prox86-desde {
+  font-size: 10px;
+}
+
+/* Cuando solo hay 1 salida próxima, se despliega en barra horizontal compacta sin hueco vacío */
+.proximos86:has(> .prox86:only-child) {
+  grid-auto-flow: row;
+  grid-template-columns: minmax(0, 1fr);
+}
+.proximos86 > .prox86:only-child:not(.prox86-sin) {
+  width: 100%;
+  min-width: 0;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 1px;
+  padding: 8px 12px;
+}
+.proximos86 > .prox86:only-child:not(.prox86-sin) .prox86-rotulo {
+  grid-column: 1;
+  grid-row: 1;
+}
+.proximos86 > .prox86:only-child:not(.prox86-sin) .prox86-min {
+  grid-column: 1;
+  grid-row: 2 / span 2;
+  font-size: 25px;
+}
+.proximos86 > .prox86:only-child:not(.prox86-sin) .prox86-hora {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+}
+.proximos86 > .prox86:only-child:not(.prox86-sin) .prox86-desde {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: end;
+}
+.proximos86 > .prox86:only-child:not(.prox86-sin) .chips86 {
+  grid-column: 2;
+  grid-row: 3;
+  justify-self: end;
+  justify-content: flex-end;
+  margin-top: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .hoja-cerca, .hoja.modo-hoja-detalle, .lab-mag, .lab-spotlight::before, .cerca-cta-btn, .redondo, .buscar, .ubicame, .fila-cerca, .cerrar, .quitar-ruta, #selector-visual .tarjeta-ruta.partida, .btn-compartir-ruta { transition: none !important; }
-  .lab-pop, .lab-stagger { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .hoja-cerca, .hoja.modo-hoja-detalle, .hoja.modo-hoja-detalle.cerrada, .lab-mag, .lab-spotlight::before, .cerca-cta-btn, .redondo, .buscar, .ubicame, .fila-cerca, .cerrar, .quitar-ruta, #selector-visual .tarjeta-ruta.partida, .btn-compartir-ruta { transition: none !important; }
+  .lab-pop, .lab-stagger, .chip-ruta:not([hidden]) { animation: none !important; opacity: 1 !important; transform: none !important; }
   .lab-spotlight::before { display: none; }
 }
