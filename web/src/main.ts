@@ -16,6 +16,7 @@ import { ahoraSJR } from './hora';
 import { ICONO_LUPA, camioncito } from './iconos';
 import { activarMagnetico, activarSpotlight, animarContador, animarDecode, pulsarConfirmacion } from './lab-motion';
 import { crearMapaBase, escritorio, leerUbicacion } from './mapa-base';
+import { montarMarcasMidot } from './midot-marca';
 import { montarPanelNav } from './panel-nav';
 import { montarRutas } from './rutas-mapa';
 import { ponerColor } from './tarjeta-ruta';
@@ -42,6 +43,8 @@ const SVG_PIE =
   '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.5" r="1.8"/><path d="M12 8.5 9 12l3 3-1 6M12 8.5l3 3 3 1M9 12l-3 2"/></svg>';
 const SVG_UBIC =
   '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>';
+const SVG_COMPARTIR =
+  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>';
 
 // --- Referencias de elementos raíz -------------------------------------------
 const app = document.querySelector<HTMLElement>('.app')!;
@@ -50,6 +53,7 @@ const hoja = document.querySelector<HTMLElement>('#hoja')!;
 const chip = document.querySelector<HTMLElement>('#chip-ruta')!;
 const fichaEl = document.querySelector<HTMLElement>('#ficha-est')!;
 const avisoUbicacion = document.querySelector<HTMLElement>('#aviso-ubicacion')!;
+const avisoOffline = document.querySelector<HTMLElement>('#aviso-offline')!;
 const botonTema = document.querySelector<HTMLButtonElement>('#boton-tema')!;
 const botonDestino = document.querySelector<HTMLButtonElement>('#boton-destino')!;
 const selectorVisual = document.querySelector<HTMLElement>('#selector-visual')!;
@@ -61,12 +65,19 @@ const subIda = document.querySelector<HTMLElement>('#sub-ida')!;
 const subVuelta = document.querySelector<HTMLElement>('#sub-vuelta')!;
 const cuerpoHoja = hoja.querySelector<HTMLElement>('.hoja-cuerpo')!;
 const botonFijar = document.querySelector<HTMLButtonElement>('#fijar-ruta')!;
+const botonCompartir = document.querySelector<HTMLButtonElement>('#compartir-ruta')!;
+const botonAcerca = document.querySelector<HTMLButtonElement>('#boton-acerca')!;
+const modalAcerca = document.querySelector<HTMLElement>('#modal-acerca')!;
+const cerrarAcerca = document.querySelector<HTMLButtonElement>('#cerrar-acerca')!;
 
 botonDestino.innerHTML = `${ICONO_LUPA}<span>¿A dónde quieres ir?</span>`;
+botonCompartir.innerHTML = `${SVG_COMPARTIR}<span>Compartir</span>`;
 activarSpotlight(botonDestino);
 activarMagnetico(botonDestino, 5);
 activarMagnetico(botonFijar, 5);
+activarMagnetico(botonCompartir, 4);
 activarMagnetico(botonTema, 4);
+montarMarcasMidot();
 
 // --- Estado compartido -------------------------------------------------------
 const estado: { ruta: Ruta | null; sentido: NombreSentido; yo: Punto | null } = { ruta: null, sentido: 'ida', yo: null };
@@ -208,6 +219,93 @@ botonFijar.addEventListener('click', () => {
   nav.pintarRecientes();
   cercana?.pintar();
 });
+
+// --- Enlace compartible (?ruta=U-001&sentido=ida) y botón Compartir ----------
+const urlDeRuta = (ruta: Ruta, sentido: NombreSentido): string => {
+  const u = new URL(window.location.href);
+  u.searchParams.set('ruta', ruta.route_id);
+  u.searchParams.set('sentido', sentido);
+  return u.toString();
+};
+
+let urlLista = false;
+function sincronizarUrlRuta(ruta: Ruta | null, sentido: NombreSentido): void {
+  if (!urlLista) return;
+  try {
+    const u = new URL(window.location.href);
+    if (ruta) {
+      u.searchParams.set('ruta', ruta.route_id);
+      u.searchParams.set('sentido', sentido);
+    } else {
+      u.searchParams.delete('ruta');
+      u.searchParams.delete('sentido');
+    }
+    window.history.replaceState(null, '', u.pathname + u.search + u.hash);
+  } catch {
+    // En entornos sin History API mutable, no interrumpir.
+  }
+}
+
+let timerCompartir: number | undefined;
+function avisarCopiado(): void {
+  window.clearTimeout(timerCompartir);
+  botonCompartir.classList.add('copiado');
+  botonCompartir.innerHTML = '<span>✓ Copiado</span>';
+  pulsarConfirmacion(botonCompartir);
+  timerCompartir = window.setTimeout(() => {
+    botonCompartir.classList.remove('copiado');
+    botonCompartir.innerHTML = `${SVG_COMPARTIR}<span>Compartir</span>`;
+  }, 1800);
+}
+
+botonCompartir.addEventListener('click', async () => {
+  const ruta = estado.ruta;
+  if (!ruta) return;
+  const url = urlDeRuta(ruta, estado.sentido);
+  const titulo = `SJDR Bus · ${insignia(ruta)} (${ruta.nombre})`;
+  const texto = `Mira la ruta ${insignia(ruta)} (${estado.sentido === 'ida' ? 'Ida' : 'Vuelta'}) en SJDR Bus:`;
+  if (typeof navigator.share === 'function') {
+    try {
+      await navigator.share({ title: titulo, text: texto, url });
+      return;
+    } catch (err) {
+      if ((err as { name?: string })?.name === 'AbortError') return;
+    }
+  }
+  try {
+    if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(url);
+  } catch {
+    // Fallback silencioso si el navegador restringe el portapapeles en HTTP local.
+  }
+  avisarCopiado();
+});
+
+// --- Modal «Acerca de SJDR Bus» ----------------------------------------------
+function abrirAcerca(): void {
+  modalAcerca.hidden = false;
+  cerrarAcerca.focus();
+}
+function cerrarModalAcerca(): void {
+  if (modalAcerca.hidden) return;
+  modalAcerca.hidden = true;
+  botonAcerca.focus();
+}
+botonAcerca.addEventListener('click', abrirAcerca);
+cerrarAcerca.addEventListener('click', cerrarModalAcerca);
+modalAcerca.addEventListener('click', (e) => {
+  if (e.target === modalAcerca) cerrarModalAcerca();
+});
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !modalAcerca.hidden) cerrarModalAcerca();
+});
+
+// --- Aviso discreto cuando el teléfono se queda sin señal (PWA offline) ------
+const actualizarRed = (): void => {
+  avisoOffline.hidden = navigator.onLine !== false;
+};
+actualizarRed();
+window.addEventListener('online', actualizarRed);
+window.addEventListener('offline', actualizarRed);
 
 function leerMinutoActual(): number | undefined {
   const txt = detalleTransit.querySelector<HTMLElement>('.prox86-1 .prox86-min')?.textContent ?? '';
@@ -433,6 +531,7 @@ function mostrarRuta(acercarParada = false, animar?: { animarSentido?: boolean; 
   chip.hidden = !chipVisible();
   selectorVisual.hidden = !!ruta;
   rutaElegida.hidden = !ruta;
+  sincronizarUrlRuta(ruta, estado.sentido);
 
   if (rutaConTrazo()) {
     mapaBase.capaZonas.clearLayers();
@@ -647,7 +746,15 @@ cargarDatos()
       .then(([t, c, osm]) => {
         trazos = t;
         Object.assign(config, c);
-        if (estado.ruta) mostrarRuta();
+        const qs = new URLSearchParams(window.location.search);
+        const rutaParam = qs.get('ruta')?.trim();
+        const rutaInicial =
+          rutaParam && (rutasPorId.get(rutaParam) ?? rutas.find((r) => r.route_id.toUpperCase() === rutaParam.toUpperCase()));
+        const sentidoParam = qs.get('sentido')?.trim().toLowerCase();
+        const sentidoInicial: NombreSentido | undefined = sentidoParam === 'vuelta' ? 'vuelta' : sentidoParam === 'ida' ? 'ida' : undefined;
+        urlLista = true;
+        if (rutaInicial && !estado.ruta) elegirRuta(rutaInicial.route_id, sentidoInicial);
+        else if (estado.ruta) mostrarRuta();
         cercana?.refrescar();
         calcula = montarCalcula(document.querySelector<HTMLElement>('#calcula-contenedor')!, {
           mapa,

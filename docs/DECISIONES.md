@@ -2901,7 +2901,7 @@ Miguel).
   `verificar-mac-final.txt` y `linux-final.txt`). Subido con el sí de Miguel (2 dic, 10:10 pm); «verificar» en verde en el PR y en `main`.
   **Miguel integró el PR 12 el 2 dic a las 10:39 pm (`e461e42`): v0.9 publicada.**
 
-## D-84 · 2 dic 2026 · Recorrido de Miguel como usuario sanjuanense (v0.9 publicada) y prueba de usuario con Fable · PROPUESTA (sin construir)
+## D-84 · 2 dic 2026 · Recorrido de Miguel como usuario sanjuanense (v0.9 publicada) y prueba de usuario con Fable · VIGENTE (integrada en v0.10, PR #13)
 - **Origen (Miguel, 2 dic, 11:03 pm), antes de seguir con la R24:** contó cómo usa la app hoy y qué se le dificultó. Pide que un
   agente Fable repita el uso como usuario sanjuanense, con su experiencia de referencia (y capturas que adjuntará), y que proponga
   más mejoras, sobre todo en la pestaña Rutas. Prueba manual primero (en Second Brain esto iba a ser «el MVP»).
@@ -2989,3 +2989,40 @@ Miguel).
   caminos A y B de H-1 (cambiar la salida dentro de Calcula quita la ruta de Rutas) y el permiso de push.
 - **Respuestas de Miguel (anotadas a las 5:55 pm):** caminos A y B de H-1: se dejan así (lo que se hace dentro de Calcula dibuja el viaje y
   reemplaza la ruta de Rutas). Da permiso de subir `b4/d84-recorrido` y abrir el PR de v0.10 hacia `main`; Miguel integra.
+
+## D-85 · 6 dic 2026 · Plan de Control Pragmático, Biome y rediseño Transit A1+B2 + Lab 05 (v0.11) · VIGENTE (PR #14 `3189c25`)
+- **Decisión:** sustituir la suite lenta heredada por el Plan de Control Pragmático (Biome, 19 pruebas unitarias rápidas en `node --test`, build Vite + revisión PWA, y pruebas E2E rápidas en Chrome Móvil y Safari iPhone WebKit), junto con el rediseño visual Transit (Bottom Sheet «Cerca de ti» A1, insignias B2, trazos continuos anchos, sentido IDA por defecto y orden estable, tarjetas de Calcula uniformes de 86 px con `★` interior y micro-movimientos GPU del Laboratorio 05).
+- **Por qué:** reducir la verificación de ~43 min a segundos sin perder cobertura real de usuario y acercar la claridad visual a Transit/Citymapper.
+- **Decidió:** Miguel (aprobó propuesta interactiva, validó en iPhone y autorizó merge de PR #14).
+- **Impacta:** `web/src/`, `pruebas-navegador/`, `scripts/`, `package.json`, `CLAUDE.md`.
+
+## D-86 · 7 dic 2026 · Modo Oscuro, limpieza de barra superior y CTA inferior «Ver camiones cerca de mí» (v0.12) · VIGENTE (PR #15 `05d461b`)
+- **Decisión:** eliminar el botón obsoleto de paradas OSM (`#boton-paradas` y `web/src/paradas.ts`), agregar el alternador de Modo Claro / Oscuro (`#boton-tema`, `web/src/tema.ts`) con persistencia local y mapa nocturno sobre las mismas teselas gratuitas de OpenStreetMap (\$0), y reemplazar la cápsula superior por una tarjeta CTA inferior orientada al beneficio («Ver camiones cerca de mí»).
+- **Por qué:** quitar controles redundantes en móvil y ofrecer lectura cómoda de noche sin costo de proveedores externos.
+- **Decidió:** Miguel (aprobó propuesta de barra y modo oscuro e integró PR #15).
+- **Impacta:** `web/index.html`, `web/src/tema.ts`, `web/src/cercana.ts`, `web/src/estilos.css`, `web/src/rutas-mapa.ts`.
+
+## D-87 · 7 dic 2026 · Migración a forma de trabajo Lean (AGENTS.md, STATE.md, LESSONS.md) · VIGENTE (PR #16 `a67c795`)
+- **Decisión:** adoptar `AGENTS.md`, `STATE.md` (máx. 60 líneas, sobrescritura por cierre) y `LESSONS.md` (máx. 60 líneas con contador `[N/3]`), hook `pre-commit` con gitleaks y salto de pasos pesados de CI en cambios exclusivos de documentación (`scripts/ci-solo-docs.sh`); archivar `PLAN.md`, `RELEVO.md` y `COLA-NOCTURNA.md` en `docs/archivo/`.
+- **Por qué:** mantener la memoria viva ligera y alinear la operación entre Claude Code, Antigravity, GitHub Actions y Vercel.
+- **Decidió:** Miguel (integró PR #16).
+- **Impacta:** `AGENTS.md`, `STATE.md`, `LESSONS.md`, `.githooks/`, `.github/workflows/verificar.yml`.
+
+## D-88 · 24 dic 2026 · Look & Feel MIDOT Lab × SJR Bus en Claro y Oscuro con geometría pill (v0.13) · VIGENTE (PR #17 `c76e2d0`)
+- **Decisión:** adoptar la identidad visual de **MIDOT Lab** (paleta papel `#e4e1d6` / `#efede4` y carbón cálido `#171613` / `#201f1b`, tinta `#151412` / `#ece8dc`, bordes `1px`, sombras táctiles, 5 franjas de marca en orden `cian → verde → mostaza → naranja → rosa`, bloque principal en mostaza `#e2b100`, 12 fuentes locales SIL OFL 1.1 `Fraunces` / `Instrument Sans` / `Space Mono` cacheadas offline en `sw.js`, y pie `developed by MIDOT Lab`), conservando **geometría moderna redondeada / pill style** y los colores de ruta SJR Bus (teal urbano `#0b837d` / `#24c6be` e índigo intermunicipal `#4b3f8f` / `#8e82f0`).
+- **Por qué:** unificar SJR Bus con su marca de origen MIDOT Lab manteniendo modernidad, legibilidad en campo, costo \$0 y cero Google Fonts en vivo.
+- **Decidió:** Miguel (aprobó paleta mixta, fuentes locales OFL, ajuste pill y merge de PR #17).
+- **Impacta:** `web/src/fuentes/`, `web/src/fuentes.css`, `web/src/estilos.css`, `web/index.html`, `web/src/cercana.ts`, `web/src/tema.ts`, `web/src/rutas-mapa.ts`, `docs/LICENCIAS.md`.
+
+## D-89 · 24 dic 2026 · Pulido MIDOT Lab: rutas en 2 columnas, detalle limpio y firma retro Apple (v0.14) · VIGENTE (PR #18 `5e9e417`)
+- **Decisión:** rediseñar «Todas las rutas» de 3 columnas verde sólido a **2 columnas editoriales** (tarjeta papel/carbón + placa de color SJR Bus solo en el número), retirar el fondo verdoso heredado de `.detalle`, y estilizar el pie legal con mayor legibilidad y la insignia **`DEVELOPED BY [MIDOT Lab]`** en píldora mostaza con `Fraunces 900` rayado horizontal retro estilo Apple (referencia proyecto Tiny).
+- **Por qué:** alinear al 100 % las vistas secundarias y la firma de marca con la estética MIDOT Lab.
+- **Decidió:** Miguel (aprobó maqueta interactiva `propuesta_v014_midot.html` e integró PR #18).
+- **Impacta:** `web/index.html`, `web/src/estilos.css`, `pruebas-navegador/rutas-y-parada.spec.mjs`.
+
+## D-90 · 24 dic 2026 · Enlaces compartibles de ruta, modal «Acerca de», aviso offline e higiene (v0.15) · VIGENTE
+- **Decisión:** incorporar enlaces directos compartibles (`?ruta=U-001&sentido=ida`) con botón `Compartir` en el detalle de ruta (hoja nativa móvil o copia al portapapeles), modal **«Acerca de SJDR Bus»** (iniciativa ciudadana, tiempos estimados, privacidad local y uso sin internet) abierto desde el pie legal, aviso automático **`Sin conexión · usando datos guardados`** para modo offline PWA, actualización de `DECISIONES.md`, cierre de `F-03`/`F-04` (ya cubiertas en CI) y borrado de ramas obsoletas (`origin/b4/d86-maqueta-transit` y `v0.14/pulido-midot`).
+- **Por qué:** hacer la app compartible por WhatsApp y transparente para nuevos usuarios mientras llegan los datos reales de campo de D-82, manteniendo limpio el repositorio.
+- **Decidió:** Miguel (aprobó maqueta interactiva `propuesta_v015_bloque_2_y_3.html` y borrado de ramas).
+- **Impacta:** `web/index.html`, `web/src/main.ts`, `web/src/estilos.css`, `pruebas-navegador/rutas-y-parada.spec.mjs`, `docs/DECISIONES.md`, `docs/FALLAS-PENDIENTES.md`, `LESSONS.md`, `STATE.md`.
+

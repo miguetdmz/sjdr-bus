@@ -36,12 +36,15 @@
       <!-- Aviso discreto de ubicación sobre el mapa -->
       <p class="aviso-mapa" id="aviso-ubicacion" role="status" hidden></p>
 
+      <!-- Aviso discreto cuando el teléfono pierde señal (PWA offline) -->
+      <p class="aviso-offline" id="aviso-offline" role="status" hidden><i class="offline-dot" aria-hidden="true"></i>Sin conexión · usando datos guardados</p>
+
       <!-- Ficha de parada o de autobús estimado -->
       <section class="ficha-est" id="ficha-est" aria-live="polite" aria-label="Estimado de la parada" hidden></section>
 
-      <!-- Pie legal único con atribución de MIDOT Lab (insignia retro), Leaflet y OpenStreetMap -->
+      <!-- Pie legal único con enlace Acerca de y atribución de MIDOT Lab (insignia retro), Leaflet y OpenStreetMap -->
       <footer class="pie" id="pie">
-        <span class="pie-legal">Iniciativa ciudadana independiente · no oficial · tiempos estimados · <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a> | © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a></span>
+        <span class="pie-legal"><button type="button" class="pie-acerca" id="boton-acerca" aria-haspopup="dialog" aria-controls="modal-acerca">Acerca de</button> · Iniciativa ciudadana independiente · no oficial · tiempos estimados · <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a> | © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a></span>
         <span class="pie-midot"><span class="pie-dev">developed by</span> <strong class="midot-badge"><span class="midot-mark">MIDOT Lab</span></strong></span>
       </footer>
 
@@ -97,8 +100,9 @@
             <div class="ruta-elegida" id="ruta-elegida" hidden>
               <div class="cab84" id="cab-ruta">
                 <div class="fila-titulo">
-                  <button type="button" class="btn-volver-rutas" id="cambiar-ruta" aria-label="Volver a todas las rutas">← Todas las rutas</button>
+                  <button type="button" class="btn-volver-rutas" id="cambiar-ruta" aria-label="Volver a todas las rutas">← <span class="volver-largo">Todas las </span>rutas</button>
                   <div class="det-acciones-der">
+                    <button type="button" class="btn-compartir-ruta" id="compartir-ruta" aria-label="Compartir enlace directo de esta ruta"></button>
                     <button type="button" class="btn-fijar-ruta" id="fijar-ruta" aria-pressed="false" aria-label="Fijar esta ruta como favorita"></button>
                     <button type="button" class="btn-cerrar-detalle" id="cerrar-detalle" aria-label="Cerrar ruta"></button>
                   </div>
@@ -124,6 +128,44 @@
           </section>
         </div>
       </aside>
+
+      <!-- Modal «Acerca de SJDR Bus» (privacidad, tiempos estimados y uso sin internet) -->
+      <div class="modal-acerca" id="modal-acerca" role="dialog" aria-modal="true" aria-labelledby="acerca-titulo" hidden>
+        <div class="acerca-caja">
+          <div class="midot-franjas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="acerca-cuerpo">
+            <div class="acerca-cab">
+              <div>
+                <p class="acerca-eyebrow">SAN JUAN DEL RÍO · QRO</p>
+                <h2 class="acerca-titulo" id="acerca-titulo">Acerca de SJDR Bus</h2>
+              </div>
+              <button type="button" class="cerrar" id="cerrar-acerca" aria-label="Cerrar información">×</button>
+            </div>
+            <div class="acerca-rejilla">
+              <article class="acerca-bloque">
+                <h3>Iniciativa ciudadana</h3>
+                <p>Proyecto independiente, gratuito y de código abierto para ayudar a moverse en transporte público en San Juan del Río. No es una app oficial ni pertenece al gobierno o concesionarios.</p>
+              </article>
+              <article class="acerca-bloque">
+                <h3>Tiempos estimados</h3>
+                <p>Sin GPS en los camiones, los minutos son un cálculo aproximado marcado como <strong>ESTIMADO</strong> (y <strong>EJEMPLO</strong> mientras medimos cada ruta en campo).</p>
+              </article>
+              <article class="acerca-bloque">
+                <h3>Privacidad total</h3>
+                <p>Tu ubicación se calcula solo dentro de tu teléfono para hallar tu parada cercana. Nunca se envía a servidores externos ni usamos cuentas o rastreadores.</p>
+              </article>
+              <article class="acerca-bloque">
+                <h3>Funciona sin internet</h3>
+                <p>Puedes agregar SJDR Bus a tu pantalla de inicio (PWA) para consultar las 42 rutas y paradas incluso cuando te quedas sin datos móviles.</p>
+              </article>
+            </div>
+            <div class="acerca-pie">
+              <span class="acerca-fuentes">Mapa: OpenStreetMap + Leaflet · Tipografías locales SIL OFL 1.1</span>
+              <span class="pie-midot"><span class="pie-dev">developed by</span> <strong class="midot-badge"><span class="midot-mark">MIDOT Lab</span></strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
     <script type="module" src="./src/main.ts"></script>
   </body>

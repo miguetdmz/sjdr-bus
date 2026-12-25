@@ -6,26 +6,20 @@ Foto actual del proyecto. Se sobrescribe al cerrar cada tarea; el historial lo g
 Decisiones: `docs/DECISIONES.md`. Plan y relevos anteriores: `docs/archivo/` (no se lee salvo que se pida).
 
 ## Estado actual
-- **v0.14 publicada en `main`** (PR #18 «Pulido MIDOT Lab»):
-  «Todas las rutas» en 2 columnas editoriales limpias (papel/carbón + placa de color SJR Bus por ruta),
-  bloque de paradas `.detalle` armonizado en carbón/papel MIDOT (sin caja verdosa), pie legal más legible
-  y firma retro Apple rayada `DEVELOPED BY [MIDOT Lab]` en píldora mostaza (ref. Tiny).
-- **Versiones previas en `main`:** `v0.13` Look & Feel MIDOT Lab completo (PR #17 `c76e2d0`),
-  `chore/migrar-lean` (PR #16 `a67c795`), `v0.12` (PR #15 `05d461b`), `v0.11` (PR #14 `3189c25`).
+- **v0.15 publicada en `main`** (PR #19 «Enlaces compartibles, Acerca de, pie transparente, logo MIDOT Lab en puntitos e higiene»):
+  - Enlaces compartibles de ruta (`?ruta=U-001&sentido=ida`) + botón `Compartir` en el detalle (menú nativo móvil o copia al portapapeles).
+  - Modal **«Acerca de SJDR Bus»** (iniciativa ciudadana, tiempos estimados, privacidad total y uso offline) desde el pie legal 100 % transparente + logo interactivo **`MIDOT Lab`** en puntitos finos estilo Apple 80s (se descompone al pasar el cursor y se vuelve a unir al retirarlo) + aviso automático **`Sin conexión · usando datos guardados`**.
+  - Higiene completada: `docs/DECISIONES.md` al día (`D-84` a `D-90`), `F-03`/`F-04` cerradas en CI y retiradas de `LESSONS.md`, y ramas viejas borradas (`origin/b4/d86-maqueta-transit`, `v0.14/pulido-midot`).
+- **Versiones previas en `main`:** `v0.14` (PR #18 `5e9e417`), `v0.13` MIDOT Lab (PR #17 `c76e2d0`), `chore/migrar-lean` (PR #16), `v0.12` (PR #15), `v0.11` (PR #14).
 - **Sitio publicado:** https://sjdrbus-sjr.vercel.app (despliegue automático de Vercel desde `main`).
 
 ## Cómo se inspecciona hoy
-- **En local / Antigravity:** `npm run verificar` (6/6: reglas, licencias, Biome, 19/19 unitarias, build Vite,
-  PWA/SW), `npm run navegador:todo` (8/8 Chrome Móvil + Safari iPhone WebKit) y auditoría visual real.
-- **En GitHub Actions (`verificar`):** suite completa (~1 min 42 s) incluyendo MobilityData GTFS, Playwright
-  Chrome + Safari iPhone y Gitleaks.
+- **En local / Antigravity:** `npm run verificar` (6/6: reglas, licencias, Biome, 19/19 unitarias, build Vite, PWA/SW), `npm run navegador:todo` (10/10 Chrome Móvil + Safari iPhone WebKit) y auditoría visual real.
+- **En GitHub Actions (`verificar`):** suite completa (~1 min 45 s) incluyendo MobilityData GTFS, Playwright Chrome + Safari iPhone y Gitleaks.
 
 ## Siguiente paso
-1. Recibir datos reales de tiempos de choferes (D-82, empezando por R24) y cargarlos en `estimador.json`.
-2. Definir alcance de `v0.15` (datos de campo o mejoras que surjan del uso diario en producción).
+1. Al recibir datos reales de choferes (D-82, empezando por R24), cargar horarios y frecuencias reales en `estimador.json` para pasar de `EJEMPLO` a `DATO`.
+2. Prueba real en calle en San Juan del Río (iPhone + Android como PWA instalada).
 
 ## Bloqueos / Decisiones pendientes
-- **`docs/DECISIONES.md`:** última entrada D-84 (v0.10–v0.14 pendientes de registrar si Miguel decide hacerlo).
 - **D-82 (datos de choferes, ruta 24):** esperando respuestas de campo `[sin verificar si ya llegaron]`.
-- **`docs/FALLAS-PENDIENTES.md` (F-01 a F-04):** activas en `LESSONS.md` hasta cierre de Miguel.
-- **Ramas viejas en remoto/local:** limpieza solo con el sí de Miguel.
