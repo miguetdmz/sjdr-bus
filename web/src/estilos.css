@@ -3537,6 +3537,14 @@ html[data-tema="oscuro"] .pie {
 }
 .midot-canvas {
   display: block;
+  width: 98px;
+  height: 19px;
+  max-width: 114px;
+  max-height: 22px;
+}
+.modal-acerca .midot-canvas {
+  width: 114px;
+  height: 22px;
 }
 .midot-badge[data-midot-montada="1"] .midot-mark {
   position: absolute;
@@ -3816,6 +3824,161 @@ html[data-tema="oscuro"] .btn-compartir-ruta.copiado {
   font-size: 11px;
   font-weight: 600;
   color: var(--mute);
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   v0.16 · Pulido móvil: simetría de botones en cabecera de ruta, hoja compacta
+   para dar más protagonismo al mapa vectorial y tarjeta «Próximo» proporcionada.
+   ════════════════════════════════════════════════════════════════════════════ */
+@media (min-width: 768px) and (min-height: 501px) {
+  .midot-canvas {
+    width: 114px;
+    height: 22px;
+  }
+}
+
+/* Barra superior del detalle 100 % simétrica en 1 sola línea */
+.cab84 > .fila-titulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.det-acciones-der {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+.btn-volver-rutas,
+.btn-compartir-ruta,
+.btn-fijar-ruta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0 11px;
+  font-size: 10.5px;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+@media (max-width: 767px) {
+  .hoja.modo-hoja-detalle {
+    height: 44vh;
+    min-height: 292px;
+    padding: 2px 12px calc(10px + var(--abajo));
+  }
+  .hoja.modo-hoja-detalle .hoja-manija {
+    padding: 5px 0 4px;
+  }
+  .hoja.modo-hoja-detalle .btn-cerrar-detalle {
+    width: 36px;
+    height: 36px;
+  }
+}
+@media (max-width: 360px) {
+  .btn-volver-rutas,
+  .btn-fijar-ruta {
+    padding: 0 9px;
+    font-size: 10px;
+  }
+  .btn-compartir-ruta {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+  }
+  .btn-compartir-ruta:not(.copiado) span {
+    display: none;
+  }
+}
+
+/* Tarjeta de detalle y salidas «Próximo» más compactas para ver el mapa y el menú Ida/Vuelta */
+.det86 {
+  gap: 8px;
+  padding: 10px 11px;
+  margin-bottom: 8px;
+  border-radius: 18px;
+}
+.det86-cab {
+  align-items: center;
+  gap: 2px 10px;
+}
+.det86-destino {
+  font-size: 17px;
+  line-height: 1.15;
+}
+.det86-ubic {
+  min-height: 34px;
+  padding: 0 11px;
+  font-size: 10px;
+}
+.prox86 {
+  min-width: 100px;
+  gap: 2px;
+  padding: 7px 10px;
+  border-radius: 14px;
+}
+.prox86-1 {
+  min-width: 136px;
+  padding: 8px 11px;
+}
+.prox86-min {
+  font-size: 19px;
+}
+.prox86-1 .prox86-min {
+  font-size: 24px;
+}
+.prox86-hora {
+  font-size: 11px;
+}
+.prox86-desde {
+  font-size: 10px;
+}
+
+/* Cuando solo hay 1 salida próxima, se despliega en barra horizontal compacta sin hueco vacío */
+.proximos86:has(> .prox86:only-child) {
+  grid-auto-flow: row;
+  grid-template-columns: minmax(0, 1fr);
+}
+.proximos86 > .prox86:only-child:not(.prox86-sin) {
+  width: 100%;
+  min-width: 0;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 1px;
+  padding: 8px 12px;
+}
+.proximos86 > .prox86:only-child:not(.prox86-sin) .prox86-rotulo {
+  grid-column: 1;
+  grid-row: 1;
+}
+.proximos86 > .prox86:only-child:not(.prox86-sin) .prox86-min {
+  grid-column: 1;
+  grid-row: 2 / span 2;
+  font-size: 25px;
+}
+.proximos86 > .prox86:only-child:not(.prox86-sin) .prox86-hora {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+}
+.proximos86 > .prox86:only-child:not(.prox86-sin) .prox86-desde {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: end;
+}
+.proximos86 > .prox86:only-child:not(.prox86-sin) .chips86 {
+  grid-column: 2;
+  grid-row: 3;
+  justify-self: end;
+  justify-content: flex-end;
+  margin-top: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {

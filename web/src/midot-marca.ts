@@ -110,26 +110,40 @@ function muestrearPuntos(w: number, h: number, fontPx: number, paso: number): Pu
 }
 
 function montarInsignia(badge: HTMLElement): void {
-  if (badge.dataset.midotMontada === '1') return;
-  badge.dataset.midotMontada = '1';
+  if (badge.dataset.midotIniciada === '1') return;
+  badge.dataset.midotIniciada = '1';
 
-  const canvas = document.createElement('canvas');
-  canvas.className = 'midot-canvas';
-  canvas.setAttribute('aria-hidden', 'true');
-  badge.append(canvas);
+  const medidas = () => {
+    const esChica = window.innerWidth < 768 && !badge.closest('.modal-acerca');
+    return {
+      w: esChica ? 98 : 114,
+      h: esChica ? 19 : 22,
+      fontPx: esChica ? 13.8 : 16,
+      paso: esChica ? 0.95 : 1.05,
+      radio: esChica ? 0.39 : 0.43,
+    };
+  };
 
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-
-  let w = 112;
-  let h = 22;
-  let dpr = 2;
-  let radio = 0.42;
+  let { w, h, radio } = medidas();
+  let dpr = Math.min(window.devicePixelRatio || 1, 3);
   let pts: Punto[] = [];
   let raf = 0;
   let modo: 'reposo' | 'dispersando' | 'disperso' | 'uniendo' = 'reposo';
   let tInicio = 0;
   let timerToque: number | undefined;
+
+  const canvas = document.createElement('canvas');
+  canvas.className = 'midot-canvas';
+  canvas.setAttribute('aria-hidden', 'true');
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  canvas.style.width = `${w}px`;
+  canvas.style.height = `${h}px`;
+  canvas.hidden = true;
+  badge.append(canvas);
+
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
 
   function dibujar(): void {
     if (!ctx) return;
@@ -144,19 +158,21 @@ function montarInsignia(badge: HTMLElement): void {
   }
 
   function construir(): void {
-    const esChica = window.innerWidth < 768 && !badge.closest('.modal-acerca');
-    w = esChica ? 98 : 114;
-    h = esChica ? 19 : 22;
-    const fontPx = esChica ? 13.8 : 16;
-    const paso = esChica ? 0.95 : 1.05;
-    radio = esChica ? 0.39 : 0.43;
+    const m = medidas();
+    w = m.w;
+    h = m.h;
+    radio = m.radio;
     dpr = Math.min(window.devicePixelRatio || 1, 3);
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
     canvas.style.width = `${w}px`;
     canvas.style.height = `${h}px`;
     ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
-    pts = muestrearPuntos(w, h, fontPx, paso);
+    pts = muestrearPuntos(w, h, m.fontPx, m.paso);
+    if (pts.length) {
+      canvas.hidden = false;
+      badge.dataset.midotMontada = '1';
+    }
     if (modo === 'reposo') dibujar();
   }
 
