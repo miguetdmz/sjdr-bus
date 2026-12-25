@@ -2262,19 +2262,29 @@ html[data-tema="oscuro"] {
   --halo: 0 1px 0 rgba(23, 22, 19, 0.95), 0 0 5px rgba(23, 22, 19, 0.95);
 }
 
-/* ── Mapa: gris piedra neutro en claro, carbón neutro en oscuro (separa figura-fondo frente al papel MIDOT Lab) ── */
+/* ── Mapa vectorial OpenFreeMap (Positron claro / Dark oscuro) sin filtros CSS encima ── */
 .mapa,
 .leaflet-container {
-  background: #e8eaed;
+  background: #f2f3f0;
 }
 .leaflet-tile-pane {
+  filter: none;
+}
+.leaflet-gl-layer,
+.leaflet-gl-layer canvas {
+  pointer-events: none;
+}
+.mapa-osm-respaldo {
   filter: grayscale(0.92) contrast(1.06) brightness(1.04);
 }
 html[data-tema="oscuro"] .mapa,
 html[data-tema="oscuro"] .leaflet-container {
-  background: #1a1b1d;
+  background: #141517;
 }
 html[data-tema="oscuro"] .leaflet-tile-pane {
+  filter: none;
+}
+html[data-tema="oscuro"] .mapa-osm-respaldo {
   filter: invert(1) hue-rotate(180deg) grayscale(0.9) brightness(0.84) contrast(1.08);
 }
 

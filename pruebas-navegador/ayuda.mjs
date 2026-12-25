@@ -4,7 +4,16 @@ const PNG_1X1 = Buffer.from(
   'base64',
 );
 
+const ESTILO_PRUEBA = JSON.stringify({
+  version: 8,
+  sources: {},
+  layers: [{ id: 'fondo', type: 'background', paint: { 'background-color': '#f2f3f0' } }],
+});
+
 export async function bloquearTeselas(page) {
+  await page.route('https://tiles.openfreemap.org/**', (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: ESTILO_PRUEBA }),
+  );
   await page.route('https://tile.openstreetmap.org/**', (route) =>
     route.fulfill({ status: 200, contentType: 'image/png', body: PNG_1X1 }),
   );
@@ -40,7 +49,13 @@ export function vigilarSalud(page) {
   });
   page.on('request', (req) => {
     const url = req.url();
-    if (!url.startsWith('http://localhost:') && !url.startsWith('data:') && !url.startsWith('https://tile.openstreetmap.org/')) {
+    if (
+      !url.startsWith('http://localhost:') &&
+      !url.startsWith('data:') &&
+      !url.startsWith('blob:') &&
+      !url.startsWith('https://tiles.openfreemap.org/') &&
+      !url.startsWith('https://tile.openstreetmap.org/')
+    ) {
       externas.push(url);
     }
   });
