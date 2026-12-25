@@ -3456,35 +3456,36 @@ html[data-tema="oscuro"] .bus86-rotulo {
   box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--primario);
 }
 
-/* 3. Pie legal más legible + firma «DEVELOPED BY [MIDOT Lab]» estilo Apple retro (Tiny) */
+/* 3. Pie legal 100 % transparente (sin fondo) + insignia interactiva de puntitos finos «MIDOT Lab» */
 .pie {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 3px 10px;
-  padding: 4px 10px calc(5px + var(--abajo));
+  padding: 3px 10px calc(4px + var(--abajo));
   bottom: 0;
   font-family: var(--fuente);
   font-size: 9.5px;
   font-weight: 600;
   line-height: 1.35;
   letter-spacing: 0;
-  color: var(--mute);
-  background: rgba(239, 237, 228, 0.94);
-  border-top: 1px solid var(--ink);
-  text-shadow: none;
+  color: var(--ink);
+  background: none;
+  border-top: 0;
+  text-shadow: 0 1px 2px rgba(239, 237, 228, 0.96), 0 0 5px rgba(239, 237, 228, 0.96);
 }
 html[data-tema="oscuro"] .pie {
-  color: var(--mute);
-  background: rgba(23, 22, 19, 0.94);
-  border-top: 1px solid var(--soft);
+  color: var(--ink);
+  background: none;
+  border-top: 0;
+  text-shadow: 0 1px 2px rgba(23, 22, 19, 0.96), 0 0 5px rgba(23, 22, 19, 0.96);
 }
 .pie-legal {
-  color: var(--mute);
+  color: inherit;
 }
 .pie-legal a {
-  color: var(--ink);
+  color: inherit;
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -3492,8 +3493,9 @@ html[data-tema="oscuro"] .pie {
 .pie-midot {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   white-space: nowrap;
+  pointer-events: auto;
 }
 .pie-dev {
   font-family: var(--fuente-mono);
@@ -3504,14 +3506,38 @@ html[data-tema="oscuro"] .pie {
   color: var(--ink);
 }
 .midot-badge {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  padding: 3px 10px 2.5px;
+  justify-content: center;
+  padding: 2px 9px;
   border-radius: 999px;
   border: 1.35px solid #151412;
   background: var(--mu);
   box-shadow: 0 1.5px 0 var(--ink);
   line-height: 1;
+  text-shadow: none;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: transform 200ms var(--ease), box-shadow 200ms var(--ease);
+}
+.midot-badge:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2.5px 0 var(--ink);
+}
+.midot-canvas {
+  display: block;
+}
+.midot-badge[data-midot-montada="1"] .midot-mark {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 .midot-mark {
   display: inline-block;
@@ -3520,18 +3546,10 @@ html[data-tema="oscuro"] .pie {
   font-size: 13px;
   line-height: 1;
   letter-spacing: 0.03em;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    #151412 0 1.55px,
-    transparent 1.55px 2.55px
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
+  color: #151412;
 }
 
-/* Aire inferior para que las hojas flotantes nunca toquen el nuevo pie legible */
+/* Aire inferior para que las hojas flotantes nunca toquen el pie transparente */
 .hoja-cerca {
   bottom: calc(var(--abajo) + 64px);
 }
@@ -3550,39 +3568,30 @@ html[data-tema="oscuro"] .pie {
 @media (max-width: 374px) {
   .pie {
     font-size: 8.8px;
-    padding: 4px 6px calc(4px + var(--abajo));
+    padding: 3px 6px calc(4px + var(--abajo));
     gap: 2px 6px;
   }
   .pie-dev { font-size: 7.8px; }
-  .midot-mark { font-size: 11.5px; }
-  .midot-badge { padding: 2.5px 8px 2px; }
+  .midot-badge { padding: 1.5px 7px; }
 }
 @media (min-width: 768px) and (min-height: 501px) {
   .pie {
     justify-content: flex-end;
     font-size: 10.5px;
     gap: 4px 12px;
-    padding: 5px 16px;
+    padding: 4px 16px 6px;
   }
   .pie-dev { font-size: 9.5px; }
-  .midot-badge { padding: 3.5px 12px 3px; }
-  .midot-mark {
-    font-size: 14.5px;
-    background-image: repeating-linear-gradient(
-      to bottom,
-      #151412 0 1.7px,
-      transparent 1.7px 2.8px
-    );
-  }
+  .midot-badge { padding: 2px 10px; }
   .hoja {
-    bottom: 48px;
+    bottom: 44px;
   }
   .hoja-cerca {
-    bottom: 48px;
+    bottom: 44px;
   }
   .chip-ruta,
   .ficha-est {
-    bottom: 48px;
+    bottom: 44px;
   }
 }
 

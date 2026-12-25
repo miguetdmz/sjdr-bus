@@ -16,6 +16,7 @@ import { ahoraSJR } from './hora';
 import { ICONO_LUPA, camioncito } from './iconos';
 import { activarMagnetico, activarSpotlight, animarContador, animarDecode, pulsarConfirmacion } from './lab-motion';
 import { crearMapaBase, escritorio, leerUbicacion } from './mapa-base';
+import { montarMarcasMidot } from './midot-marca';
 import { montarPanelNav } from './panel-nav';
 import { montarRutas } from './rutas-mapa';
 import { ponerColor } from './tarjeta-ruta';
@@ -76,6 +77,7 @@ activarMagnetico(botonDestino, 5);
 activarMagnetico(botonFijar, 5);
 activarMagnetico(botonCompartir, 4);
 activarMagnetico(botonTema, 4);
+montarMarcasMidot();
 
 // --- Estado compartido -------------------------------------------------------
 const estado: { ruta: Ruta | null; sentido: NombreSentido; yo: Punto | null } = { ruta: null, sentido: 'ida', yo: null };
