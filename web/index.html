@@ -108,18 +108,20 @@
                   </div>
                 </div>
               </div>
-              <!-- Tarjeta principal estilo Transit (D-86): insignia B2, → destino, swipe/2 puntos y próximas 3 salidas -->
-              <div class="det86" id="detalle-transit"></div>
-              <section id="detalle" class="detalle" aria-live="polite" aria-label="Detalle de la ruta">
-                <fieldset class="sentido" id="sentido">
-                  <legend>Sentido</legend>
-                  <div class="segmento" id="segmento">
-                    <label><input type="radio" name="sentido" value="ida" checked /><span>Ida<small id="sub-ida"></small></span></label>
-                    <label><input type="radio" name="sentido" value="vuelta" /><span>Vuelta<small id="sub-vuelta"></small></span></label>
-                  </div>
-                </fieldset>
-                <div id="detalle-datos"></div>
-              </section>
+              <div class="ruta-scroll" id="ruta-scroll">
+                <!-- Tarjeta principal estilo Transit (D-86): insignia B2, → destino, swipe/2 puntos y próximas 3 salidas -->
+                <div class="det86" id="detalle-transit"></div>
+                <section id="detalle" class="detalle" aria-live="polite" aria-label="Detalle de la ruta">
+                  <fieldset class="sentido" id="sentido">
+                    <legend>Sentido</legend>
+                    <div class="segmento" id="segmento">
+                      <label><input type="radio" name="sentido" value="ida" checked /><span>Ida<small id="sub-ida"></small></span></label>
+                      <label><input type="radio" name="sentido" value="vuelta" /><span>Vuelta<small id="sub-vuelta"></small></span></label>
+                    </div>
+                  </fieldset>
+                  <div id="detalle-datos"></div>
+                </section>
+              </div>
             </div>
           </div>
 

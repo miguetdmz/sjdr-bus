@@ -3837,64 +3837,86 @@ html[data-tema="oscuro"] .btn-compartir-ruta.copiado {
   }
 }
 
-/* Barra superior del detalle 100 % simétrica en 1 sola línea y sin fugas al hacer scroll */
-.hoja.modo-hoja-detalle .hoja-cuerpo {
-  overflow-x: hidden;
+/* Contenedor de scroll independiente (.ruta-scroll) debajo de .cab84 fija:
+   imposible cualquier fuga visual arriba de los botones al hacer scroll en iOS Safari */
+.hoja-cuerpo:has(#modo-rutas:not([hidden]) #ruta-elegida:not([hidden])) {
+  overflow: hidden;
+}
+.hoja-cuerpo:has(#modo-rutas:not([hidden]) #ruta-elegida:not([hidden])) #modo-rutas {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.ruta-elegida {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
 }
 .ruta-elegida .cab84 {
-  position: sticky;
-  top: -1px;
-  z-index: 5;
-  margin: -1px 0 6px;
-  padding: 4px 0 8px;
-  background: var(--panel) var(--grain);
-  box-shadow: 0 8px 10px -8px rgba(21, 20, 18, 0.25);
+  position: static;
+  flex: none;
+  margin: 0 0 6px;
+  padding: 2px 0 4px;
+  background: transparent;
+  box-shadow: none;
 }
-.ruta-elegida .cab84::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -10px;
-  height: 11px;
-  background: var(--panel) var(--grain);
-  pointer-events: none;
+.ruta-scroll {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding-bottom: 6px;
 }
+.ruta-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Barra superior del detalle 100 % simétrica: los 3 botones de texto con el mismo ancho + × circular */
 .cab84 > .fila-titulo {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) 36px;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: nowrap;
   gap: 6px;
   margin-bottom: 0;
 }
 @media (max-height: 560px) {
+  .ruta-elegida .cab84 {
+    display: block;
+  }
   .ruta-elegida .cab84 > .fila-titulo {
-    top: -1px;
-    padding-top: 4px;
-    background: var(--panel) var(--grain);
+    position: static;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+}
+@media (min-width: 768px) and (min-height: 501px) {
+  .cab84 > .fila-titulo {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 .det-acciones-der {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: nowrap;
-  gap: 6px;
+  display: contents;
 }
 .btn-volver-rutas,
 .btn-compartir-ruta,
 .btn-fijar-ruta {
+  width: 100%;
+  min-width: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 5px;
   height: 36px;
   min-height: 36px;
-  padding: 0 11px;
+  padding: 0 8px;
   font-size: 10.5px;
   line-height: 1;
   white-space: nowrap;
-  flex-shrink: 0;
 }
 @media (max-width: 767px) {
   .hoja.modo-hoja-detalle {
@@ -3919,7 +3941,7 @@ html[data-tema="oscuro"] .btn-compartir-ruta.copiado {
     position: relative;
     z-index: 6;
     width: auto;
-    background: var(--panel) var(--grain);
+    background: transparent;
     margin: 0 -12px;
     padding: 6px 12px 4px;
   }
@@ -3957,9 +3979,12 @@ html[data-tema="oscuro"] .btn-compartir-ruta.copiado {
   }
 }
 @media (max-width: 360px) {
+  .cab84 > .fila-titulo {
+    grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr) 36px;
+  }
   .btn-volver-rutas,
   .btn-fijar-ruta {
-    padding: 0 9px;
+    padding: 0 8px;
     font-size: 10px;
   }
   .btn-compartir-ruta {

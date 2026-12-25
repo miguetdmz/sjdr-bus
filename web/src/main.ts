@@ -620,6 +620,8 @@ function elegirRuta(id: string | null, sentido?: NombreSentido): void {
     nav.ponerModo('rutas');
     nav.ponerPanel(true, false);
     cuerpoHoja.scrollTop = 0;
+    const rutaScroll = document.querySelector<HTMLElement>('#ruta-scroll');
+    if (rutaScroll) rutaScroll.scrollTop = 0;
   }
 }
 
