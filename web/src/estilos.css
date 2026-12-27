@@ -4168,7 +4168,7 @@ html[data-tema="oscuro"] .btn-compartir-ruta.copiado {
   .fila-cerca { grid-template-columns: auto minmax(0, 1fr); gap: 8px 10px; align-items: start; }
   .fc-destino { overflow-wrap: break-word; }
   .fc-parada, .fc-pie { font-size: 13px; }
-  .fc-pie { letter-spacing: -0.04em; white-space: nowrap; }
+  .fc-pie { letter-spacing: -0.04em; }
   .fc-der {
     grid-column: 1 / -1;
     flex-flow: row wrap;
@@ -4280,7 +4280,8 @@ html[data-tema="oscuro"] .btn-compartir-ruta.copiado {
   :root { --lado: min(340px, calc(100% - 226px)); }
   .ficha-est .proximo-fila { flex-wrap: nowrap; gap: 10px; }
   .ficha-est .proximo-chips { flex-direction: column; align-items: flex-start; gap: 4px; }
-  .ficha-enlaces { gap: 0 12px; }
+  .ficha-enlaces { flex-wrap: nowrap; justify-content: space-between; gap: 0 4px; }
+  .ficha-enlaces .enlace { padding: 0 2px; white-space: nowrap; letter-spacing: -0.01em; }
   #hoja-cerca { right: auto; width: var(--lado); }
   #hoja-cerca .cerca-manija { min-height: 44px; padding: 6px 12px 4px; gap: 2px; }
   #hoja-cerca .fila-cerca { gap: 8px; padding: 8px 10px; }
@@ -4310,7 +4311,7 @@ html[data-tema="oscuro"] .btn-compartir-ruta.copiado {
 }
 @media (max-height: 500px) and (max-width: 600px) and (orientation: landscape) {
   .aviso-offline { right: calc(max(10px, env(safe-area-inset-right)) + 66px); gap: 4px; padding: 6px 7px; letter-spacing: -0.06em; }
-  .buscar { font-size: 14px; } /* holgura entre «¿A dónde quieres ir?» y el aviso */
+  .buscar { gap: 8px; padding: 0 12px; font-size: 14px; } /* holgura entre «¿A dónde quieres ir?» y el aviso */
 }
 /* 12 · Con «reducir movimiento», la barra de ruta conserva su centrado en computadora y tableta (antes se iba a la derecha) */
 @media (prefers-reduced-motion: reduce) and (min-width: 768px) and (min-height: 501px) {

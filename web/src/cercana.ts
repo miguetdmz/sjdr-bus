@@ -371,7 +371,8 @@ export function montarCercana(op: MontajeCercana) {
     if (animarCambio) animarDecode(destTxt, textoDestino);
     const parada = el('span', 'fc-parada', s.entrada.nombre);
     const pie = el('span', 'fc-pie');
-    pie.innerHTML = `${SVG_PIE}<span>a pie ${minAPie(s.metros)} min · ${textoMetros(s.metros)}</span>`;
+    // Espacio que no se rompe: «470 m» baja completo si no cabe, nunca se corta ni deja la «m» sola.
+    pie.innerHTML = `${SVG_PIE}<span>a pie ${minAPie(s.metros)} min · ${textoMetros(s.metros).replace(' ', '\u00a0')}</span>`;
     centro.append(dest, parada, pie);
 
     // Derecha: minutos grandes >= 32 px + ESTIMADO/EJEMPLO (o motivo honesto).

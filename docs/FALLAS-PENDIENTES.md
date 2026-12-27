@@ -48,3 +48,15 @@ Cómo se agrega una: la registra un subagente, con fecha y hora sacadas de `TZ=A
 - **Cómo se detectó:** la prueba de usuario del orquestador (`docs/evidencia/d77/probar-iphone.mjs`, capturas `iphone/17` y `iphone/18`) antes de mostrarle nada a Miguel.
 - **Arreglo:** en curso en la misma sesión.
 - **Estado:** RESUELTA EN CI (24 dic 2026) — cubierta por `pruebas-navegador/*.spec.mjs` a `320×664` y `390×664` en Chrome Móvil y Safari iPhone WebKit; retirada de `LESSONS.md`.
+
+## F-05 · La CI salió en rojo tres veces por textos que en la Mac cabían justos
+
+- **Fecha:** 26 Dec 2026, 22:26 (`TZ=America/Mexico_City date` al anotarla).
+- **Bloque · Tarea:** Entrega 1 del look MIDOT (D-93 y D-94), PR 23.
+- **Qué pasó:** la prueba nueva de encimes pasaba en la Mac y fallaba en GitHub Actions. En Linux la misma letra sale cerca de 4 % más ancha y se cortaban «Sin conexión» y «a pie 6 min · 470 m» a 320 px. Se corrigió de uno en uno y cada subida descubrió el siguiente.
+- **Causa raíz:** se corrigió el texto que falló sin buscar los demás textos justos, y no se probó con letra más ancha antes de subir.
+- **Cómo se detectó:** GitHub Actions. Nada llegó a producción.
+- **Arreglo:** se simuló la letra de Linux en la Mac con `size-adjust: 104%` en todas las `@font-face` de `web/dist`, y se corrigieron juntos todos los textos justos.
+- **Regla propuesta:** antes de subir un cambio de pantalla, correr `encimes.spec.mjs` una vez con la letra 4 % más ancha, en Chrome y Safari.
+- **Control posible:** un comando `npm run navegador:ancha` que lo haga solo.
+- **Estado:** PENDIENTE (revisión del domingo).
