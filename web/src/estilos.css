@@ -4140,7 +4140,7 @@ html[data-tema="oscuro"] .btn-compartir-ruta.copiado {
 .hoja-cerca, .chip-ruta, .ficha-est { bottom: var(--piso); }
 
 /* 19 · Sin conexión: letra de 11 px y texto corto donde no cabe el largo */
-.aviso-offline { font-size: 11px; letter-spacing: 0; }
+.aviso-offline { padding: 6px 8px; font-size: 11px; letter-spacing: -0.04em; }
 .off-corto { display: none; }
 
 /* 20 · Los enlaces de la ficha se ven y se tocan completos (44 px) */
@@ -4187,10 +4187,12 @@ html[data-tema="oscuro"] .btn-compartir-ruta.copiado {
   .chip-ruta[data-modo="calcula"] { flex-wrap: wrap; gap: 8px 10px; padding: 10px; border-radius: 28px; }
   .chip-ruta[data-modo="calcula"] .nombre-chip { flex: 1 1 50%; }
   .chip-ruta[data-modo="calcula"] .ver { flex: 1 0 100%; }
-  /* 19 · Con holgura: la misma letra sale más ancha en Linux (lo atrapó GitHub Actions; en la Mac cabía por 4 px) */
+  /* 19 · Con holgura de 30 px: la misma letra sale unos 8 px más ancha en Linux (lo atrapó GitHub Actions) */
+  .aviso-offline { gap: 4px; padding: 6px 7px; letter-spacing: -0.06em; }
+}
+@media (max-width: 389px) {
   .off-largo { display: none; }
   .off-corto { display: inline; }
-  .aviso-offline { letter-spacing: -0.04em; padding: 6px 8px; }
 }
 
 /* ── Computadora y tableta ── */
@@ -4307,7 +4309,7 @@ html[data-tema="oscuro"] .btn-compartir-ruta.copiado {
   .off-corto { display: inline; }
 }
 @media (max-height: 500px) and (max-width: 600px) and (orientation: landscape) {
-  .aviso-offline { letter-spacing: -0.05em; padding: 6px 8px; }
+  .aviso-offline { right: calc(max(10px, env(safe-area-inset-right)) + 66px); gap: 4px; padding: 6px 7px; letter-spacing: -0.06em; }
   .buscar { font-size: 14px; } /* holgura entre «¿A dónde quieres ir?» y el aviso */
 }
 /* 12 · Con «reducir movimiento», la barra de ruta conserva su centrado en computadora y tableta (antes se iba a la derecha) */

@@ -1,11 +1,12 @@
 // D-93 · Entrega 1: ninguna pieza tapa a otra, nada sale de la pantalla y ningún texto se corta o se parte.
 // D-94 · Con el teléfono acostado, además, nada tapa el trazo ni las paradas de la ruta.
-// Mide las cajas de la app compilada en los 6 tamaños de la auditoría y en 3 más (teléfono chico acostado y tableta).
+// Mide las cajas de la app compilada en los 6 tamaños de la auditoría y en 4 más (iPhone SE, teléfono chico acostado y tableta).
 import { expect, test } from '@playwright/test';
 import { abrirMenu, bloquearTeselas, elegirRuta, fijarHora } from './ayuda.mjs';
 
 const TAMANOS = [
   { w: 320, h: 568, movil: true },
+  { w: 375, h: 667, movil: true },
   { w: 390, h: 844, movil: true },
   { w: 852, h: 283, movil: true },
   { w: 844, h: 390, movil: true },
@@ -352,7 +353,7 @@ test('acostado, «Cerca de ti»: al cambiar de sentido, girar o abrir el menú, 
 
 for (const colorScheme of ['light', 'dark']) {
   test(`Calcula: el icono de «Usar mi ubicación» se ve en su botón y el aviso lo nombra (${colorScheme})`, async ({ browser, baseURL }) => {
-    const { contexto, page } = await abrirApp(browser, baseURL, TAMANOS[1], { colorScheme });
+    const { contexto, page } = await abrirApp(browser, baseURL, TAMANOS[2], { colorScheme });
     await abrirMenu(page);
     await page.locator('#pestana-calcula').click();
     await page.locator('#calc-destino').fill('Centro');

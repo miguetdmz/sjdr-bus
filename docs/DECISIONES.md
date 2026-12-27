@@ -3051,7 +3051,7 @@ Miguel).
 - **Ajustes que vinieron junto:** todo lo de abajo se apoya en el alto real del pie (`--piso`); «mi ubicación» ya no baja 52 px con «Cerca de ti»; teléfono chico acostado (667 × 375 y 568 × 320) y tableta (768 × 1024) sin encimes; con «reducir movimiento» la barra de ruta conserva su centrado en computadora.
 - **Cambia D-60** en un punto: acostado, la barra de ruta deja de ser vertical y 30 % más chica; ahora es horizontal, como la del teléfono parado. La ruta se encuadra arriba o a la derecha de la barra, donde quede más grande.
 - **Medido:** 18 estados en 6 tamaños y 2 temas (216 pantallas por versión): con algo encimado, 144 antes y 0 después.
-- **Control:** `pruebas-navegador/encimes.spec.mjs` mide las cajas en 9 tamaños y falla si una pieza tapa a otra, sale de la pantalla, se corta o parte una palabra. Se comprobó poniendo a propósito cada uno de los 8 defectos: los detectó todos.
+- **Control:** `pruebas-navegador/encimes.spec.mjs` mide las cajas en 10 tamaños y falla si una pieza tapa a otra, sale de la pantalla, se corta o parte una palabra. Se comprobó poniendo a propósito cada uno de los 8 defectos: los detectó todos. «Sin conexión» se mide además con la letra 20 px más ancha: en Linux sale más ancha que en la Mac y se cortaba a 320 px (lo atrapó GitHub Actions en el PR 23). Por eso el texto corto se usa hasta 389 px.
 - **Decidió:** Miguel.
 - **Impacta:** `web/index.html`, `web/src/estilos.css`, `web/src/mapa-base.ts`, `web/src/calcula.ts`, `pruebas-navegador/encimes.spec.mjs`, `docs/maquetas/entrega-1/`, `docs/evidencia/d93/antes-despues.html`.
 

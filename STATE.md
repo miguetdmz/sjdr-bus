@@ -12,7 +12,7 @@ Decisiones: `docs/DECISIONES.md`. Plan y relevos anteriores: `docs/archivo/` (no
 - **Sitio publicado:** https://sjdrbus-sjr.vercel.app (despliegue automático de Vercel desde `main`).
 
 ## Cómo se inspecciona hoy
-- **En local / Antigravity:** `npm run verificar` (6/6: reglas, licencias, Biome, 19/19 unitarias, build Vite + worker MapLibre, PWA/SW) y `npm run navegador:todo` (52 casos: Chrome Móvil + Safari iPhone WebKit, con la prueba de encimes en 9 tamaños). En la Mac falla 1, «Compartir» en WebKit, también en la v0.17; en GitHub Actions pasa `[causa por confirmar]`.
+- **En local / Antigravity:** `npm run verificar` (6/6: reglas, licencias, Biome, 19/19 unitarias, build Vite + worker MapLibre, PWA/SW) y `npm run navegador:todo` (56 casos: Chrome Móvil + Safari iPhone WebKit, con la prueba de encimes en 10 tamaños). En la Mac falla 1, «Compartir» en WebKit, también en la v0.17; en GitHub Actions pasa `[causa por confirmar]`.
 - **En GitHub Actions (`verificar`):** suite completa (~1 min 48 s) incluyendo MobilityData GTFS, Playwright Chrome + Safari iPhone y Gitleaks.
 
 ## Siguiente paso
