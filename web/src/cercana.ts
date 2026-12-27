@@ -28,7 +28,7 @@ const PERIODO_MS = 15000;
 export type { Punto };
 export const metros = distanciaMetros;
 export const textoMetros = (m: number): string =>
-  m < 1000 ? `${Math.max(10, Math.round(m / 10) * 10)} m` : `${(m / 1000).toFixed(1).replace('.', ',')} km`;
+  m < 1000 ? `${Math.max(10, Math.round(m / 10) * 10)} m` : `${(m / 1000).toFixed(1)} km`;
 export const minAPie = (m: number): number => Math.max(1, Math.round(m / M_POR_MIN));
 
 const SVG_PIE =
@@ -84,6 +84,8 @@ export interface MontajeCercana {
   alVolverAGps?: () => void;
   pedir: () => void;
   ahora: () => Date;
+  // 6 · Sin los datos de paradas no se dice «sin paradas cercanas»: se dice que están cargando o que fallaron.
+  carga: () => HTMLElement | null;
 }
 
 function indiceParadas(trazos: DatosTrazos): Entrada[] {
@@ -131,6 +133,7 @@ export function montarCercana(op: MontajeCercana) {
   }
 
   let entradas: Entrada[] | null = null;
+  let paradaCabeza = ''; // 10 · la parada que ya dice el encabezado no se repite en cada fila
   let reloj: number | undefined;
   const sentidoElegido = new Map<string, Sentido>();
 
@@ -373,7 +376,7 @@ export function montarCercana(op: MontajeCercana) {
     const pie = el('span', 'fc-pie');
     // Espacio que no se rompe: «470 m» baja completo si no cabe, nunca se corta ni deja la «m» sola.
     pie.innerHTML = `${SVG_PIE}<span>a pie ${minAPie(s.metros)} min · ${textoMetros(s.metros).replace(' ', '\u00a0')}</span>`;
-    centro.append(dest, parada, pie);
+    centro.append(dest, ...(s.entrada.nombre === paradaCabeza ? [] : [parada]), pie);
 
     // Derecha: minutos grandes >= 32 px + ESTIMADO/EJEMPLO (o motivo honesto).
     const der = el('div', 'fc-der');
@@ -440,6 +443,15 @@ export function montarCercana(op: MontajeCercana) {
     barRef.hidden = !referencia;
     btnVolverGps.textContent = yo ? '↺ Volver a mi GPS' : '× Quitar punto elegido';
 
+    const estadoCarga = op.carga();
+    if (estadoCarga) {
+      titSub.textContent = '';
+      lista.replaceChildren(estadoCarga);
+      nota.hidden = true;
+      avisarPrimera(null);
+      return;
+    }
+
     const scrollPrevio = abierta ? lista.scrollTop : 0;
     const { items, paradaPrincipal } = calcularRutasCerca();
     lista.replaceChildren();
@@ -453,6 +465,7 @@ export function montarCercana(op: MontajeCercana) {
     }
 
     titSub.textContent = `${paradaPrincipal.nombre} · a pie ${minAPie(paradaPrincipal.metros)} min`;
+    paradaCabeza = paradaPrincipal.nombre;
     nota.hidden = false;
     for (const item of items) lista.append(construirFila(item));
     lista.scrollTop = abierta ? scrollPrevio : 0;

@@ -37,7 +37,7 @@ Servicios y datos de terceros (no son dependencias de código):
 | Nominatim | Política de uso: máximo 1 petición por segundo | Solo al construir el dato |
 | Overpass API | Política de uso justa | Solo al construir el dato |
 
-Tipografías locales empaquetadas en `web/src/fuentes/` (archivos `.woff2`, cero peticiones a Google Fonts en vivo; aprobadas por Miguel para el look MIDOT Lab v0.13):
+Tipografías locales empaquetadas en `web/public/fuentes/` (archivos `.woff2`, cero peticiones a Google Fonts en vivo; aprobadas por Miguel para el look MIDOT Lab v0.13):
 
 | Tipografía | Peso(s) | Licencia | Uso |
 |---|---|---|---|

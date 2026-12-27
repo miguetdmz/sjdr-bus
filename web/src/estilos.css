@@ -1,5 +1,8 @@
-/* SJDR Bus · Hoja de estilos única v0.11 · Paleta Blanco + Teal limpio + Laboratorio 05 de Muse.
-   Fuentes del sistema: cero descargas externas. Colores propios: sin escudo ni colores oficiales. */
+/* SJDR Bus · Hoja de estilos única · Look & Feel MIDOT Lab (D-88 a D-95), en claro y oscuro.
+   Papel #e4e1d6 / carbón #171613, tinta, mostaza #e2b100 y las 5 franjas; letra Fraunces, Instrument Sans y Space Mono
+   guardadas en la app (cero descargas externas). Colores propios: sin escudo ni colores oficiales.
+   La hoja va por capas, de la más vieja a la más nueva: manda la última. Los colores vigentes están en «v0.13 · Look & Feel MIDOT Lab»
+   y los criterios de letra (13 y 11 px), toque (44 px), tarjeta y movimiento en «D-95», al final. */
 :root {
   /* Marca y acentos (Blanco + Teal limpio) */
   --primario: #0d7a72;
@@ -93,14 +96,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .buscar svg { flex: none; }
 /* Ajuste 3 (D-77 v0.9 parte 6): en teléfonos angostos (< 375 px) la letra de «¿A dónde quieres ir?» baja para leerse completa. A 390 px no cambia. */
 @media (max-width: 374px) {
-  .buscar { font-size: 12.5px; gap: 8px; padding: 0 10px; }
+  .buscar { font-size: var(--letra-dato); gap: 8px; padding: 0 10px; }
 }
 
 /* ── Pie legal único (D-53, ajustes 1 y 2): chico, verde, sin fondo, abajo.
    Lleva la atribución de Leaflet y OpenStreetMap (regla 6). ── */
 .pie {
   position: absolute; z-index: 1250; left: 0; right: 0; bottom: var(--abajo); margin: 0;
-  padding: 1px 10px 2px; font-size: 9px; line-height: 1.3; text-align: center;
+  padding: 1px 10px 2px; font-size: var(--letra-etiqueta); line-height: 1.3; text-align: center;
   color: var(--primario); background: none; text-shadow: var(--halo); pointer-events: none;
 }
 .pie a { color: inherit; pointer-events: auto; }
@@ -109,7 +112,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .aviso-mapa {
   position: absolute; z-index: 950; left: 50%; transform: translateX(-50%); bottom: calc(var(--abajo) + 25px);
   max-width: calc(100% - 24px); margin: 0; padding: 0 10px; background: none; text-shadow: var(--halo);
-  font-size: 11px; line-height: 1.35; text-align: center; white-space: nowrap; color: var(--primario);
+  font-size: var(--letra-etiqueta); line-height: 1.35; text-align: center; white-space: nowrap; color: var(--primario);
 }
 
 /* Ruta elegida con el menú cerrado: aviso abajo (D-53, ajuste 2.5: insignia grande). */
@@ -122,7 +125,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .chip-ruta .camion { font-size: 19px; padding: 0; background: none; color: var(--ct); }
 .chip-ruta .camion svg { width: 19px; height: 19px; }
 .chip-ruta .nombre-chip { flex: 1; min-width: 0; font-size: 13.5px; font-weight: 700; line-height: 1.25; }
-.chip-ruta .nombre-chip small { display: block; font-weight: 500; color: var(--suave); font-size: 11.5px; }
+.chip-ruta .nombre-chip small { display: block; font-weight: 500; color: var(--suave); font-size: var(--letra-etiqueta); }
 .ver {
   flex: none; min-height: 44px; padding: 0 14px; border: 0; border-radius: 22px;
   background: var(--primario); color: #fff; font-weight: 700; font-size: 14px;
@@ -187,13 +190,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .logo img { display: block; width: 36px; height: 36px; }
 .hoja-marca { flex: 1; min-width: 0; }
 .nombre { margin: 0; font-size: 16px; line-height: 1.2; letter-spacing: -0.01em; }
-.leyenda { margin: 0; font-size: 11px; color: var(--suave); }
+.leyenda { margin: 0; font-size: var(--letra-etiqueta); color: var(--suave); }
 .cerrar { flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--fondo); display: grid; place-items: center; }
 
 /* Pestañas arriba (D-53, 8). */
 .pestanas { flex: none; display: grid; grid-template-columns: 1fr 1fr; margin: 0 -16px 12px; border-bottom: 1px solid var(--borde); }
 .pestanas button {
-  min-height: 46px; border: 0; background: none; font-size: 13px; font-weight: 700; color: var(--suave);
+  min-height: 46px; border: 0; background: none; font-size: var(--letra-dato); font-weight: 700; color: var(--suave);
   display: flex; align-items: center; justify-content: center; gap: 6px;
 }
 .pestanas button svg { flex: none; }
@@ -208,15 +211,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .modo { flex: 1 0 auto; display: flex; flex-direction: column; }
 .modo > * { flex-shrink: 0; }
 
-.titulo-seccion { margin: 0 0 8px; font-size: 12px; font-weight: 700; color: var(--suave); text-transform: uppercase; letter-spacing: .05em; }
+.titulo-seccion { margin: 0 0 8px; font-size: var(--letra-etiqueta); font-weight: 700; color: var(--suave); text-transform: uppercase; letter-spacing: .05em; }
 .titulo-seccion label { cursor: inherit; }
 .fila-titulo { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
 .fila-titulo .titulo-seccion { margin: 0; }
 .borrar {
   min-height: 44px; padding: 0 14px; border: 0; border-radius: 22px; background: var(--fondo);
-  font-size: 13px; font-weight: 700; color: var(--suave);
+  font-size: var(--letra-dato); font-weight: 700; color: var(--suave);
 }
-.aviso-colores { margin: 2px 0 8px; font-size: 10.5px; line-height: 1.35; color: var(--suave); }
+.aviso-colores { margin: 2px 0 8px; font-size: var(--letra-etiqueta); line-height: 1.35; color: var(--suave); }
 .recientes { margin-bottom: 12px; }
 .recientes .fila-titulo { margin-bottom: 4px; }
 
@@ -228,15 +231,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
   padding: 5px 6px 6px; border: 0; border-radius: 10px; background: var(--c); color: var(--ct);
   text-align: left; box-shadow: 0 1px 4px rgba(18, 38, 45, 0.14);
 }
-.tarjeta-ruta:active { transform: scale(.98); }
 .camion {
   display: inline-flex; align-items: center; gap: 3px; padding: 1px 5px 1px 4px; border-radius: 999px; /* D-58: píldora (antes 6px) */
-  background: #fff; color: var(--ci); font-size: 11px; font-weight: 800; line-height: 1.25; letter-spacing: -0.01em;
+  background: #fff; color: var(--ci); font-size: var(--letra-etiqueta); font-weight: 800; line-height: 1.25; letter-spacing: -0.01em;
 }
 .camion strong { font-weight: 800; }
 .camion svg { width: 11px; height: 11px; }
 .tarjeta-nombre {
-  font-size: 10px; font-weight: 700; line-height: 1.2;
+  font-size: var(--letra-dato); font-weight: 700; line-height: 1.2;
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
 }
 
@@ -257,11 +259,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lado svg { display: block; width: 30px; height: 30px; }
 .insignia {
   padding: 0 4px; border-radius: 999px; background: #fff; color: var(--ci); /* D-58: píldora (antes 4px y 0 3px) */
-  font-size: 11.5px; font-weight: 800; line-height: 1.3; white-space: nowrap; letter-spacing: -0.03em;
+  font-size: var(--letra-dato); font-weight: 800; line-height: 1.3; white-space: nowrap; letter-spacing: -0.03em;
 }
 .tarjeta-ruta.partida .tarjeta-nombre {
   display: grid; align-content: center; align-self: stretch; overflow: hidden;
-  -webkit-line-clamp: none; font-size: 9.5px; font-weight: 400;
+  -webkit-line-clamp: none; font-size: var(--letra-dato); font-weight: 400;
   hyphens: manual; overflow-wrap: normal; line-height: 1.12; letter-spacing: -0.015em;
 }
 .tarjeta-ruta.partida .tarjeta-nombre > span { display: block; }
@@ -284,7 +286,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   display: grid; place-content: center; min-height: 44px; padding: 4px 8px; border-radius: 19px;
   font-weight: 700; font-size: 14px; color: var(--suave); text-align: center;
 }
-.segmento small { font-weight: 500; font-size: 10.5px; overflow-wrap: anywhere; }
+.segmento small { font-weight: 500; font-size: var(--letra-dato); overflow-wrap: anywhere; }
 .segmento small:empty { display: none; }
 .segmento input:checked + span { background: var(--primario); color: #fff; }
 #detalle-datos { display: grid; gap: 12px; }
@@ -294,13 +296,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .fila-doble > .fila dd { flex-wrap: nowrap; }
 .valor { font-weight: 800; }
 .icono { display: inline-grid; color: var(--primario); }
-.chip-tipo { padding: 2px 10px; border-radius: 12px; font-size: 12.5px; font-weight: 700; background: var(--tarjeta); color: var(--primario); }
+.chip-tipo { padding: 2px 10px; border-radius: 12px; font-size: var(--letra-etiqueta); font-weight: 700; background: var(--tarjeta); color: var(--primario); }
 .linea-duracion { display: inline-flex; align-items: center; gap: 5px; color: var(--primario); }
 .linea-duracion .punto { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: .55; }
-.detalle-pie { padding-top: 8px; border-top: 1px solid var(--borde); font-size: 11.5px; color: var(--suave); }
+.detalle-pie { padding-top: 8px; border-top: 1px solid var(--borde); font-size: var(--letra-etiqueta); color: var(--suave); }
 .detalle-aviso { margin: 4px 0 0; }
 .etiqueta {
-  display: inline-block; padding: 1px 7px; font-size: 10px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+  display: inline-block; padding: 1px 7px; font-size: var(--letra-etiqueta); font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
   border-radius: 999px; /* D-58: píldora (antes 5px y 1px 6px) */ background: var(--acento-suave); color: #8a5300; border: 1px solid #f3cf95;
 }
 
@@ -322,11 +324,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
   border: 0; border-radius: 999px; background: var(--fondo); /* D-58: píldora (antes 14px) */ text-align: left; font-size: 14px; font-weight: 700;
 }
 .resultado .icono { color: #a8432a; }
-.resultado small { display: block; font-weight: 500; font-size: 11.5px; color: var(--suave); }
+.resultado small { display: block; font-weight: 500; font-size: var(--letra-etiqueta); color: var(--suave); }
 .resultado[aria-pressed="true"] { background: var(--primario-suave); box-shadow: inset 0 0 0 2px var(--primario); }
 .rejilla.cerca .tarjeta-ruta { height: 74px; }
 .rejilla.cerca .tarjeta-nombre { -webkit-line-clamp: 2; }
-.tarjeta-ruta .dist { margin-top: auto; font-size: 10px; font-weight: 700; opacity: .92; }
+.tarjeta-ruta .dist { margin-top: auto; font-size: var(--letra-dato); font-weight: 700; opacity: .92; }
 .ubicacion {
   width: 100%; min-height: 46px; border: 0; border-radius: 23px; background: var(--primario); color: #fff;
   font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px;
@@ -346,7 +348,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .ver-parada svg { flex: none; }
 .ver-parada b { display: block; font-size: 14px; color: var(--tinta); }
-.ver-parada small { display: block; font-size: 11.5px; color: var(--suave); }
+.ver-parada small { display: block; font-size: var(--letra-dato); color: var(--suave); }
 .ver-parada .flecha { margin-left: auto; }
 .otra {
   flex: none; width: 52px; height: 52px; align-self: center; padding: 0; border: 0; border-radius: 50%; /* D-58: círculo (antes 14px) */
@@ -369,9 +371,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
    círculos del mismo tamaño (52 px); el texto chico de la línea pasa debajo del renglón,
    a todo el ancho, y el nombre de la parada baja 25 % (14 → 10.5 px). Solo en el renglón
    de tu parada; la línea de la parada del destino no cambia. */
-.nota-parada { margin: 6px 0 0 4px; font-size: 11.5px; color: var(--suave); }
+.nota-parada { margin: 6px 0 0 4px; font-size: var(--letra-dato); color: var(--suave); }
 .parada-hallada.f2 .ver-parada small { display: none; }
-.parada-hallada.f2 .ver-parada b { font-size: 10.5px; }
+.parada-hallada.f2 .ver-parada b { font-size: var(--letra-dato); }
 /* D-56f2: campo «¿Desde dónde sales?»: igual que «¿A dónde quieres ir?», más bajo. */
 .campo.salida { min-height: 44px; height: 44px; font-size: 15px; }
 .campo .quitar { margin-left: auto; flex: none; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: var(--fondo); color: var(--suave); display: grid; place-items: center; }
@@ -388,7 +390,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ver-parada.destino:focus-visible { outline-color: #a8432a; }
 /* D-56f2: el lugar elegido en el mapa: un punto y su etiqueta DEBAJO, para no tapar el
    ícono de la parada, que se dibuja hacia arriba de su punto. Sin línea entre ellos. */
-.pin-lugar span { display: inline-block; padding: 3px 9px; border-radius: 13px; font-size: 12px; font-weight: 800; color: #fff; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(18,38,45,.3); white-space: nowrap; }
+.pin-lugar span { display: inline-block; padding: 3px 9px; border-radius: 13px; font-size: var(--letra-dato); font-weight: 800; color: #fff; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(18,38,45,.3); white-space: nowrap; }
 .pin-lugar { background: none; border: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; }
 .pin-lugar.salida span { background: #0d7a72; }
 .pin-lugar.destino span { background: #a8432a; }
@@ -407,7 +409,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .resultado small .lejos { white-space: nowrap; }
 /* Ajuste 2.1 (6:57 pm): las leyendas (estimado, próximamente) juntas, hasta abajo. */
 .leyendas { margin-top: auto; padding-top: 18px; display: grid; gap: 4px; }
-.leyendas p, .nota { margin: 0; font-size: 10.5px; line-height: 1.4; color: var(--primario); }
+.leyendas p, .nota { margin: 0; font-size: var(--letra-etiqueta); line-height: 1.4; color: var(--primario); }
 .nota { margin-top: 6px; }
 
 /* D-55, 1: bienvenida «Así funciona» (maqueta aprobada, 9:58 pm): tarjeta blanca
@@ -433,7 +435,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .acciones .lleno { border: 0; background: var(--primario); color: #fff; }
 .acciones .borde { border: 2px solid var(--primario); background: var(--tarjeta); color: var(--primario); }
 .acciones button:focus-visible, .bienvenida .cerrar:focus-visible { outline: 3px solid var(--primario); outline-offset: 2px; }
-.bienvenida .recuerda { margin: 10px 0 0; font-size: 11px; line-height: 1.35; text-align: center; color: var(--suave); }
+.bienvenida .recuerda { margin: 10px 0 0; font-size: var(--letra-etiqueta); line-height: 1.35; text-align: center; color: var(--suave); }
 
 /* ── Marcadores del mapa ── */
 /* D-53: parada como círculo levantado con camión y guía de puntitos. */
@@ -453,7 +455,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .zona.zona-fin, .zona.zona-destino { stroke: #a8432a; fill: #a8432a; }
 .punto-zona { background: none; border: 0; display: flex; justify-content: center; align-items: center; }
 .punto-zona span {
-  padding: 3px 9px; border-radius: 13px; font-size: 12px; font-weight: 800; color: #fff; white-space: nowrap;
+  padding: 3px 9px; border-radius: 13px; font-size: var(--letra-dato); font-weight: 800; color: #fff; white-space: nowrap;
   box-shadow: 0 2px 6px rgba(18, 38, 45, .3); border: 2px solid #fff; cursor: pointer;
 }
 .punto-zona.zona-inicio span { background: #0d7a72; }
@@ -480,7 +482,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .buscar { flex: 0 1 260px; width: 260px; font-size: 15px; }
   .boton-paradas, .boton-paradas[aria-pressed="true"] { background: var(--acento); color: var(--tinta); }
   .boton-paradas[aria-pressed="true"] { box-shadow: var(--sombra), inset 0 0 0 3px var(--tinta); }
-  .pie { text-align: right; font-size: 10px; }
+  .pie { text-align: right; font-size: var(--letra-etiqueta); }
   .aviso-mapa { bottom: 16px; }
   .chip-ruta { bottom: 32px; right: auto; width: 420px; left: 50%; transform: translateX(-50%); }
   /* D-62 ajuste (Miguel, 22 nov 2026, 3:43 pm): zoom y círculo arriba a la derecha (ahora el mapa llega
@@ -526,18 +528,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
     padding: 0; background: none; box-shadow: none; border-radius: 0;
   }
   .chip-ruta .placa { padding: 4px 8px 4px 6px; box-shadow: var(--sombra); }
-  .chip-ruta .camion { font-size: 13px; }
+  .chip-ruta .camion { font-size: var(--letra-dato); }
   .chip-ruta .camion svg { width: 13px; height: 13px; }
   .chip-ruta .nombre-chip {
     flex: none; padding: 5px 11px; border-radius: 999px; background: var(--tarjeta);
-    box-shadow: var(--sombra); font-size: 9.5px;
+    box-shadow: var(--sombra); font-size: var(--letra-dato);
   }
-  .chip-ruta .nombre-chip small { font-size: 8px; }
+  .chip-ruta .nombre-chip small { font-size: var(--letra-etiqueta); }
   /* El botón mide 44 px (área táctil mínima, regla del proyecto); la píldora verde de
      31 px se dibuja dentro (::before), así se ve 30 % más chica sin achicar el toque. */
   .chip-ruta .ver {
     position: relative; z-index: 0; min-height: 44px; margin: -6.5px 0; padding: 0 10px;
-    font-size: 10px; background: none; box-shadow: none;
+    font-size: var(--letra-etiqueta); background: none; box-shadow: none;
   }
   .chip-ruta .ver::before {
     content: ''; position: absolute; z-index: -1; left: 0; right: 0; top: 6.5px; bottom: 6.5px;
@@ -563,18 +565,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 #detalle-datos > *, .detalle > * { min-width: 0; }
 .detalle-filas .fila dd { font-size: 14px; }
-.en-verificacion { padding: 10px 12px; border-radius: 14px; background: var(--tarjeta); font-size: 13px; line-height: 1.4; }
-.en-verificacion p { margin: 4px 0 0; color: var(--suave); font-size: 12px; }
-.trazo-info { display: grid; gap: 4px; font-size: 12px; line-height: 1.4; }
+.en-verificacion { padding: 10px 12px; border-radius: 14px; background: var(--tarjeta); font-size: var(--letra-dato); line-height: 1.4; }
+.en-verificacion p { margin: 4px 0 0; color: var(--suave); font-size: var(--letra-dato); }
+.trazo-info { display: grid; gap: 4px; font-size: var(--letra-dato); line-height: 1.4; }
 .trazo-fila { display: flex; align-items: center; flex-wrap: wrap; gap: 0 10px; }
-.trazo-pill { font-size: 9px; padding: 0 6px; }
+.trazo-pill { font-size: var(--letra-etiqueta); padding: 0 6px; }
 .trazo-explica { display: grid; gap: 6px; padding: 10px 12px; border-radius: 14px; background: var(--tarjeta); }
 .trazo-explica p { margin: 0; color: var(--suave); }
 .trazo-etiquetas { display: flex; flex-wrap: wrap; gap: 6px; }
 /* EJEMPLO / ESTIMADO en el detalle de la ruta: chips más chicos (ajuste 1). */
-.detalle-filas .etiqueta { font-size: 9px; padding: 0 6px; }
+.detalle-filas .etiqueta { font-size: var(--letra-etiqueta); padding: 0 6px; }
 /* Enlace discreto (ajuste 1): ≈13 px, subrayado y color primario; el área táctil mide 44 px de alto con su padding. */
-.enlace { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--primario); font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.enlace { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--primario); font-size: var(--letra-dato); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .enlace:focus-visible { outline: 3px solid var(--primario); outline-offset: 1px; border-radius: 6px; }
 
 /* Marcadores de paradas del recorrido (numeradas por orden; estilos completos de .pin84 abajo). */
@@ -608,7 +610,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .px-aprox { font-size: clamp(20px, 5.8vw, 26px); font-weight: 700; }
 .px-min { font-size: clamp(14px, 4.2vw, 18px); font-weight: 700; }
 .proximo-chips { display: flex; gap: 6px; align-items: center; }
-.px-chip { font-size: 10.5px; font-weight: 800; letter-spacing: .6px; padding: 2px 7px; border-radius: 999px; }
+.px-chip { font-size: var(--letra-etiqueta); font-weight: 800; letter-spacing: .6px; padding: 2px 7px; border-radius: 999px; }
 .px-estimado { background: #fdf1dc; color: #8a5a00; border: 1px solid #f0d49a; }
 .px-ejemplo { color: #8a5a00; border: 1px dashed #c9962c; }
 .proximo-motivo { margin: 0; font-size: 15px; font-weight: 700; color: var(--tinta, #12262d); }
@@ -621,25 +623,25 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .ficha-est > * { min-width: 0; }
 .ficha-est-cab { display: flex; align-items: center; gap: 10px; }
-.ficha-orden { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--primario); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 13px; }
+.ficha-orden { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--primario); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: var(--letra-dato); }
 .ficha-est-titulo { flex: 1; min-width: 0; }
-.ficha-est-titulo b { display: block; font-size: 10.2px; line-height: 1.25; overflow-wrap: anywhere; }
+.ficha-est-titulo b { display: block; font-size: var(--letra-dato); line-height: 1.25; overflow-wrap: anywhere; }
 .ficha-est .cerrar { background: var(--fondo); }
-.formula { padding: 10px 12px; border-radius: 14px; background: var(--primario-suave); font-size: 12.5px; line-height: 1.4; }
+.formula { padding: 10px 12px; border-radius: 14px; background: var(--primario-suave); font-size: var(--letra-dato); line-height: 1.4; }
 .formula ol { margin: 6px 0; padding-left: 18px; display: grid; gap: 4px; }
-.formula small { display: block; margin-top: 6px; color: var(--suave); font-size: 11px; }
+.formula small { display: block; margin-top: 6px; color: var(--suave); font-size: var(--letra-etiqueta); }
 .formula-frec, .formula-rango { margin: 6px 0 0; }
 /* Explicación abierta: la ficha crece hasta ~85 % del alto, sin pasar bajo la barra de arriba (sin transición). */
 .ficha-est.expl { max-height: min(85%, calc(100% - var(--abajo) - 44px - 80px)); }
 .ficha-enlaces { display: flex; flex-wrap: wrap; gap: 0 14px; margin: -4px 0 -6px; }
 /* Mini iconos de la ficha (ajuste 1): «5/29», sentido (flecha) e insignia. */
 .ficha-minis { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; margin-top: 4px; }
-.mini-orden { display: inline-flex; align-items: center; gap: 3px; padding: 1px 7px 1px 5px; border-radius: 999px; background: var(--primario-suave); color: var(--primario); font-size: 11.5px; line-height: 1.3; }
+.mini-orden { display: inline-flex; align-items: center; gap: 3px; padding: 1px 7px 1px 5px; border-radius: 999px; background: var(--primario-suave); color: var(--primario); font-size: var(--letra-dato); line-height: 1.3; }
 .mini-orden b { font-weight: 800; }
 .mini-sentido { display: inline-grid; place-items: center; width: 24px; height: 20px; border-radius: 999px; background: var(--primario-suave); color: var(--primario); }
-.mini-insignia { padding: 1px 8px; border-radius: 999px; background: var(--primario); color: #fff; font-size: 11.5px; font-weight: 800; line-height: 1.3; letter-spacing: -0.02em; }
-.insumos { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 4px; font-size: 12px; }
-.insumo-nota { color: var(--suave); font-size: 11.5px; line-height: 1.3; }
+.mini-insignia { padding: 1px 8px; border-radius: 999px; background: var(--primario); color: #fff; font-size: var(--letra-dato); font-weight: 800; line-height: 1.3; letter-spacing: -0.02em; }
+.insumos { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 4px; font-size: var(--letra-dato); }
+.insumo-nota { color: var(--suave); font-size: var(--letra-etiqueta); line-height: 1.3; }
 
 @media (min-width: 768px) and (min-height: 501px) {
   .ficha-est { left: 50%; right: auto; width: 440px; transform: translateX(-50%); bottom: 32px; max-height: calc(100% - 120px); }
@@ -656,14 +658,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
    D-77 · v0.9 parte 3 (maqueta aprobada: docs/maquetas/integral/app.css): el autobús ESTIMADO en el mapa (mosaico
    verde con «R1 · ESTIMADO») y su ficha compacta. Solo se AGREGA (lección 13).
    ════════════════════════════════════════════════════════════════════════════ */
-.mueve { padding: 10px 12px; border-radius: 14px; background: var(--primario-suave); font-size: 12.5px; line-height: 1.4; }
+.mueve { padding: 10px 12px; border-radius: 14px; background: var(--primario-suave); font-size: var(--letra-dato); line-height: 1.4; }
 .mueve p { margin: 4px 0 0; }
-.bus-estado { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; line-height: 1.35; color: var(--primario); }
+.bus-estado { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: var(--letra-dato); font-weight: 600; line-height: 1.35; color: var(--primario); }
 .bus-estado > span { flex: 1 1 150px; min-width: 0; }
 .bus-mosaico { flex: none; display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 12px; background: var(--primario); color: #fff; box-shadow: 0 3px 8px rgba(13, 122, 114, .35); }
 .bus-mosaico svg { width: 21px; height: 21px; }
 .ficha-bus-id { flex: 1; min-width: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; }
-.ficha-bus-id .etiqueta { font-size: 10px; }
+.ficha-bus-id .etiqueta { font-size: var(--letra-etiqueta); }
 /* Ficha del camión en tránsito (ajuste 4): mosaico con halo a la izquierda; «Próxima parada», nombre y «≈ N min» al lado;
    una línea chica abajo. Mide lo mismo o menos que la ficha de parada. */
 .cam { display: grid; grid-template-columns: 64px minmax(0, 1fr) 44px; column-gap: 6px; align-items: center; }
@@ -678,8 +680,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .cam-halo { animation: none; opacity: 0; transform: scale(.9); } }
 .cam-cab { grid-column: 2; grid-row: 1; display: grid; gap: 1px; align-self: end; }
 .cam .cerrar { grid-column: 3; grid-row: 1; align-self: start; }
-.cam-rotulo { font-size: 11px; line-height: 1.2; color: var(--suave); font-weight: 600; }
-.cam-nombre { font-size: 12.5px; line-height: 1.2; font-weight: 800; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.cam-rotulo { font-size: var(--letra-etiqueta); line-height: 1.2; color: var(--suave); font-weight: 600; }
+.cam-nombre { font-size: var(--letra-dato); line-height: 1.2; font-weight: 800; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .cam-prox { grid-column: 2 / 4; grid-row: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
 .cam-prox[hidden] { display: none; }
 .cam-min { display: flex; align-items: baseline; gap: 4px; line-height: 1; color: var(--tinta); }
@@ -688,8 +690,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .cam-min .cam-u { font-size: 15px; font-weight: 700; }
 .cam-min.corto { font-size: 17px; font-weight: 800; }
 .cam-chips { display: grid; gap: 3px; justify-items: start; }
-.cam-chips .etiqueta { font-size: 9.5px; line-height: 1.35; }
-.cam-pie { margin: 0; font-size: 11.5px; line-height: 1.3; color: var(--suave); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 5px; }
+.cam-chips .etiqueta { font-size: var(--letra-etiqueta); line-height: 1.35; }
+.cam-pie { margin: 0; font-size: var(--letra-dato); line-height: 1.3; color: var(--suave); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 5px; }
 .cam-pie b { color: var(--tinta); }
 .cam-pie .cam-ins { padding: 0 6px; border-radius: 999px; background: var(--primario); color: #fff; font-weight: 800; }
 .cam-pie .cam-destino { min-width: 0; overflow-wrap: anywhere; }
@@ -703,7 +705,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .bus-mosaico-mapa svg { width: 23px; height: 23px; }
 .bus-rotulo {
   position: absolute; left: 50%; top: 37px; transform: translateX(-50%); white-space: nowrap; padding: 1px 6px; border-radius: 999px;
-  background: var(--acento-suave); border: 1px solid #f3cf95; color: #8a5300; font-size: 8.5px; font-weight: 800; line-height: 1.3; letter-spacing: .03em;
+  background: var(--acento-suave); border: 1px solid #f3cf95; color: #8a5300; font-size: var(--letra-etiqueta); font-weight: 800; line-height: 1.3; letter-spacing: .03em;
   box-shadow: 0 2px 6px rgba(18, 38, 45, .18);
 }
 @media (prefers-reduced-motion: reduce) { .bus-mapa { transition: none; } }
@@ -725,8 +727,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .parada-fila:focus-visible { outline: 3px solid var(--primario); outline-offset: 2px; }
 .parada-fila[aria-current] { background: rgba(13, 122, 114, .12); box-shadow: inset 0 0 0 2px var(--primario); }
 /* Ajuste 2: nombres y círculos de las paradas intermedias 25 % más chicos (13 → 9.75 px, 12 → 9 px); inicio y fin se quedan. */
-.pf-nombre { min-width: 0; font-size: 9.75px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
-.primera .pf-nombre, .ultima .pf-nombre { font-size: 13px; font-weight: 800; }
+.pf-nombre { min-width: 0; font-size: var(--letra-dato); font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.primera .pf-nombre, .ultima .pf-nombre { font-size: var(--letra-dato); font-weight: 800; }
 .pf-nodo { flex: none; box-sizing: border-box; width: 9px; height: 9px; margin: 0 7.5px; border-radius: 50%; box-shadow: 0 0 0 2px var(--primario-suave); }
 .pf-nodo.ubicado { background: var(--primario); border: 2px solid var(--primario); }
 .pf-nodo.aprox { background: #fff; border: 2px dashed var(--primario); }
@@ -734,7 +736,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .primera .parada-fila, .ultima .parada-fila { min-height: 44px; }
 .primera .pf-nodo, .ultima .pf-nodo { width: 18px; height: 18px; margin: 0 3px; border-width: 3px; box-shadow: 0 0 0 3px var(--primario-suave), 0 0 0 5px rgba(13, 122, 114, .35); }
 .primera .pf-nodo.sinpunto, .ultima .pf-nodo.sinpunto { box-shadow: 0 0 0 3px var(--primario-suave), 0 0 0 5px #aab5b9; }
-.lp-leyenda { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 6px 0 0 4px; font-size: 10.5px; line-height: 1.4; color: var(--suave); }
+.lp-leyenda { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 6px 0 0 4px; font-size: var(--letra-etiqueta); line-height: 1.4; color: var(--suave); }
 .lp-ley-item { display: inline-flex; align-items: center; gap: 5px; }
 .lp-ley-item .pf-nodo { width: 10px; height: 10px; margin: 0; box-shadow: none; border-width: 1.5px; }
 
@@ -751,13 +753,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .calc *, .calc *::before, .calc *::after { box-sizing: border-box; }
 .calc button { font: inherit; color: inherit; cursor: pointer; }
 .calc b, .calc strong { font-weight: 700; }
-.calc small { font-size: 11.5px; color: var(--calc-suave); }
+.calc small { font-size: var(--letra-dato); color: var(--calc-suave); }
 .calc p { margin: 0; }
-.calc-mini { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--calc-suave); }
-.calc-nota { font-size: 11.5px; line-height: 1.4; color: var(--calc-suave); }
+.calc-mini { font-size: var(--letra-etiqueta); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--calc-suave); }
+.calc-nota { font-size: var(--letra-dato); line-height: 1.4; color: var(--calc-suave); }
 .calc-gris { color: var(--calc-suave); font-style: italic; }
 .calc-etq {
-  display: inline-block; max-width: 100%; padding: 1px 7px; font-size: 10px; font-weight: 800; letter-spacing: .04em; border-radius: 999px;
+  display: inline-block; max-width: 100%; padding: 1px 7px; font-size: var(--letra-etiqueta); font-weight: 800; letter-spacing: .04em; border-radius: 999px;
   background: var(--calc-acento-s); color: #8a5300; border: 1px solid #f3cf95; white-space: nowrap; vertical-align: middle;
 }
 .calc-etq.ej { background: #fff; border-color: #8a5300; }
@@ -773,7 +775,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   display: grid; place-items: center;
 }
 .calc-redondo.borde { background: #fff; color: var(--calc-pri); box-shadow: inset 0 0 0 2px var(--calc-pri); }
-.calc-aviso { margin-top: 6px; font-size: 11.5px; color: var(--calc-suave); }
+.calc-aviso { margin-top: 6px; font-size: var(--letra-dato); color: var(--calc-suave); }
 
 /* Campo de destino */
 .calc-bloque { display: grid; gap: 6px; }
@@ -807,7 +809,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .calc-destino-ok b { overflow-wrap: anywhere; }
 .calc-tarjeta { display: grid; gap: 6px; padding: 12px 14px; border-radius: 16px; background: var(--calc-pri-s); }
 .calc-tarjeta.aviso { background: var(--calc-acento-s); }
-.calc-h { margin: 6px 0 0; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--calc-suave); }
+.calc-h { margin: 6px 0 0; font-size: var(--letra-etiqueta); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--calc-suave); }
 
 /* A) UNA parada recomendada: botón que se despliega */
 .calc-parada {
@@ -839,19 +841,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* B) Indicaciones: compactas (ajuste 1, punto 1): número e icono chicos, una o dos líneas por paso */
 .calc-pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
-.calc-pasos li { display: grid; grid-template-columns: 20px 16px minmax(0, 1fr); gap: 6px; align-items: start; font-size: 13px; line-height: 1.25; }
-.calc-num { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 11px; background: var(--calc-pri-s); color: var(--calc-pri); }
+.calc-pasos li { display: grid; grid-template-columns: 20px 16px minmax(0, 1fr); gap: 6px; align-items: start; font-size: var(--letra-dato); line-height: 1.25; }
+.calc-num { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: var(--letra-dato); background: var(--calc-pri-s); color: var(--calc-pri); }
 .calc-paso-ic { color: var(--calc-pri); display: grid; padding-top: 1px; }
 .calc-paso-ic svg { width: 16px; height: 16px; }
 .calc-paso { min-width: 0; overflow-wrap: anywhere; }
 .calc-paso small { display: block; }
 .calc-pend { opacity: .8; }
-.calc-etq.mini { padding: 0 5px; font-size: 9px; line-height: 1.5; }
+.calc-etq.mini { padding: 0 5px; font-size: var(--letra-etiqueta); line-height: 1.5; }
 
 /* Información de la ruta elegida */
 .calc-ficha { margin: 0; display: grid; gap: 4px; padding: 10px 14px; border-radius: 16px; background: var(--calc-fondo); }
 .calc-ficha > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; }
-.calc-ficha dt { font-size: 12.5px; color: var(--calc-suave); }
+.calc-ficha dt { font-size: var(--letra-dato); color: var(--calc-suave); }
 .calc-ficha dd { margin: 0; font-weight: 700; text-align: right; min-width: 0; overflow-wrap: anywhere; }
 
 /* La ruta recomendada: insignia grande + mini iconos (ajuste 1, punto 2) y el siguiente camión compartido (punto 3) */
@@ -863,23 +865,23 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .calc-insignia-bus { display: grid; }
 .calc-insignia-bus svg { width: 24px; height: 24px; }
-.calc-iconos { list-style: none; margin: 0; padding: 0; flex: 1 1 150px; min-width: 0; display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 12.5px; font-weight: 700; }
+.calc-iconos { list-style: none; margin: 0; padding: 0; flex: 1 1 150px; min-width: 0; display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: var(--letra-dato); font-weight: 700; }
 .calc-iconos li { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 4px; max-width: 100%; color: var(--calc-tinta); }
 .calc-iconos svg { color: var(--calc-pri); flex: none; }
 .calc-sig { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; min-width: 0; }
 .calc-sig > .proximo { flex: 1 1 100%; }
 .calc-sig > .calc-enlace[open] { flex: 1 1 100%; }
-.calc-enlace-mapa { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 2px; border: 0; background: none; font-size: 11.5px; font-weight: 600; color: var(--calc-suave); text-decoration: underline; }
+.calc-enlace-mapa { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 2px; border: 0; background: none; font-size: var(--letra-dato); font-weight: 600; color: var(--calc-suave); text-decoration: underline; }
 .calc-enlace-mapa svg { color: var(--calc-pri); }
 .calc-sig .proximo-fila { gap: 6px 10px; }
 .calc-sig .proximo-num b { font-size: 36px; }
 
 /* Explicaciones largas: enlaces de texto chicos y discretos (ajuste 1, punto 5). Zona táctil ≥ 44 px sin verse grande. */
 .calc-rango { color: var(--calc-suave); }
-.calc-enlace summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; font-size: 11.5px; font-weight: 600; color: var(--calc-suave); text-decoration: underline; list-style: none; }
+.calc-enlace summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; font-size: var(--letra-dato); font-weight: 600; color: var(--calc-suave); text-decoration: underline; list-style: none; }
 .calc-enlace summary::-webkit-details-marker { display: none; }
-.calc-enlace ul { margin: 0 0 4px; padding-left: 18px; font-size: 11.5px; color: var(--calc-suave); }
-.calc-enlace p { margin: 0 0 4px; font-size: 11.5px; line-height: 1.4; color: var(--calc-suave); }
+.calc-enlace ul { margin: 0 0 4px; padding-left: 18px; font-size: var(--letra-dato); color: var(--calc-suave); }
+.calc-enlace p { margin: 0 0 4px; font-size: var(--letra-dato); line-height: 1.4; color: var(--calc-suave); }
 
 .calc-leyendas { display: grid; gap: 0; padding-top: 0; }
 
@@ -887,7 +889,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .calc-pin { background: none; border: 0; }
 .calc-pin span {
   position: absolute; left: 0; bottom: 9px; transform: translateX(-50%); padding: 3px 9px; border-radius: 13px; background: var(--pc, #0d7a72); color: #fff;
-  font: 800 12px/1.2 system-ui, sans-serif; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(18, 38, 45, .3); white-space: nowrap;
+  font: 800 var(--letra-dato)/1.2 system-ui, sans-serif; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(18, 38, 45, .3); white-space: nowrap;
 }
 .calc-pin i { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: var(--pc, #0d7a72); border: 2px solid #fff; box-shadow: 0 1px 4px rgba(18, 38, 45, .4); }
 .calc-yo { background: none; border: 0; }
@@ -925,7 +927,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .cn-pill {
   position: relative; display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 14px 0 11px;
   border: 0; border-radius: 999px; background: var(--tarjeta); box-shadow: var(--sombra);
-  color: var(--primario); font-size: 13px; font-weight: 700; white-space: nowrap;
+  color: var(--primario); font-size: var(--letra-dato); font-weight: 700; white-space: nowrap;
 }
 .cn-pill::before { content: ''; position: absolute; inset: -2px; }   /* zona de toque de 44 px */
 .cn-pill[hidden] { display: none; }
@@ -936,7 +938,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .cn-caja[hidden] { display: none; }
 .cn-cab {
   display: flex; align-items: center; gap: 8px; width: 100%; height: 44px; padding: 0 10px 0 8px;
-  border: 0; background: none; text-align: left; color: var(--tinta); font-size: 11.5px; font-weight: 600;
+  border: 0; background: none; text-align: left; color: var(--tinta); font-size: var(--letra-dato); font-weight: 600;
 }
 .cn-ico { flex: none; width: 28px; height: 28px; border-radius: 10px; background: var(--primario); color: #fff; display: grid; place-items: center; box-shadow: 0 3px 8px rgba(13, 122, 114, .3); }
 .cn-ico svg { width: 17px; height: 17px; }
@@ -947,9 +949,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   flex: none; display: inline-flex; align-items: center; gap: 5px; max-width: 220px; overflow: hidden; white-space: nowrap; font-weight: 800;
   transition: max-width .32s cubic-bezier(.2, .8, .2, 1), opacity .22s ease-out;
 }
-.cn-mini-ins { padding: 2px 6px; border-radius: 7px; background: var(--c, var(--primario)); color: var(--ct, #fff); font-size: 10.5px; font-weight: 800; line-height: 1.2; }
-.cn-mini-t { font-size: 12px; }
-.cn-mini-sin { font-size: 10.5px; font-weight: 700; color: var(--suave); }
+.cn-mini-ins { padding: 2px 6px; border-radius: 7px; background: var(--c, var(--primario)); color: var(--ct, #fff); font-size: var(--letra-dato); font-weight: 800; line-height: 1.2; }
+.cn-mini-t { font-size: var(--letra-dato); }
+.cn-mini-sin { font-size: var(--letra-etiqueta); font-weight: 700; color: var(--suave); }
 .cn-chev {
   flex: none; display: grid; place-items: center; width: 0; overflow: hidden; opacity: 0; color: var(--primario);
   transition: width .32s cubic-bezier(.2, .8, .2, 1), opacity .22s ease-out, transform .32s cubic-bezier(.2, .8, .2, 1);
@@ -962,7 +964,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* Los dos avisos del tiempo (ESTIMADO y EJEMPLO) juntos, en chico (reglas 1 y 2). */
 .cn-chips { display: inline-grid; gap: 1px; justify-items: start; flex: none; }
-.cn-chips i { font-style: normal; font-size: 8px; font-weight: 800; letter-spacing: .4px; line-height: 1; padding: 1.5px 5px; border-radius: 999px; white-space: nowrap; }
+.cn-chips i { font-style: normal; font-size: var(--letra-etiqueta); font-weight: 800; letter-spacing: .4px; line-height: 1; padding: 1.5px 5px; border-radius: 999px; white-space: nowrap; }
 .cn-chips .est { background: #fdf1dc; color: #8a5a00; border: 1px solid #f0d49a; }
 .cn-chips .eje { color: #8a5a00; border: 1px dashed #c9962c; }
 
@@ -980,18 +982,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-size: 13.5px; font-weight: 800; box-shadow: 0 3px 8px rgba(18, 38, 45, .18);
 }
 .cn-ruta { flex: 1; min-width: 0; display: grid; gap: 1px; }
-.cn-nom { display: block; font-size: 13px; font-weight: 700; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.cn-sen { display: block; font-size: 11px; font-weight: 600; color: var(--suave); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cn-nom { display: block; font-size: var(--letra-dato); font-weight: 700; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cn-sen { display: block; font-size: var(--letra-etiqueta); font-weight: 600; color: var(--suave); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cn-tiempo { flex: none; display: flex; align-items: center; gap: 7px; }
 .cn-valor { display: flex; align-items: baseline; gap: 3px; color: var(--tinta); }
 .cn-aprox { font-size: 15px; font-weight: 700; }
 .cn-num { display: inline-grid; overflow: hidden; height: 1.15em; font-size: 26px; line-height: 1.15; font-weight: 800; letter-spacing: -.5px; font-variant-numeric: tabular-nums; }
 .cn-num b { grid-area: 1 / 1; font-weight: inherit; text-align: right; }
-.cn-min { font-size: 12px; font-weight: 700; }
+.cn-min { font-size: var(--letra-dato); font-weight: 700; }
 .cn-llegando .cn-aprox, .cn-llegando .cn-min { display: none; }
 .cn-llegando .cn-num { font-size: 16px; }
-.cn-sin { max-width: 104px; font-size: 11.5px; font-weight: 700; line-height: 1.25; color: var(--suave); text-align: right; }
-.cn-pie-panel { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 14px 9px; font-size: 10.5px; font-weight: 600; color: var(--suave); }
+.cn-sin { max-width: 104px; font-size: var(--letra-dato); font-weight: 700; line-height: 1.25; color: var(--suave); text-align: right; }
+.cn-pie-panel { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 14px 9px; font-size: var(--letra-etiqueta); font-weight: 600; color: var(--suave); }
 .cn-mas { font-weight: 700; color: var(--primario); }
 .cn-mas[hidden] { display: none; }
 .cn-nota { margin-left: auto; text-align: right; }
@@ -1002,7 +1004,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .cn-cab { gap: 5px; padding: 0 8px 0 6px; }
   .cn-pie svg { display: none; }
   .cn-nombre { min-width: 18px; }
-  .cn-mini-t { font-size: 11px; }
+  .cn-mini-t { font-size: var(--letra-dato); }
   .cn-ico { width: 24px; height: 24px; border-radius: 9px; }
   .cn-mini-ins { padding: 2px 5px; }
   .cn-fila { gap: 8px; }
@@ -1019,7 +1021,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .cercana { left: 16px; right: auto; width: 400px; top: 78px; }
   .cn-ico { background: var(--acento); color: var(--tinta); box-shadow: 0 3px 8px rgba(240, 160, 50, .4); }
   .cn-mas { color: #8a5300; }
-  .cn-cab { font-size: 12.5px; }
+  .cn-cab { font-size: var(--letra-dato); }
 }
 
 /* ── Teléfono acostado (max-height: 500 px): tarjeta compacta arriba a la izquierda, bajo la barra; el zoom y
@@ -1027,7 +1029,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (max-height: 500px) and (orientation: landscape) { /* D-80 H-05: acostado = 500 px de alto o menos Y más ancho que alto */
   .cercana { left: max(12px, env(safe-area-inset-left)); right: auto; width: min(400px, calc(100% - 24px)); top: calc(var(--arriba) + 52px + 6px); }
   .cn-fila { min-height: 46px; }
-  .cn-ins { width: 36px; height: 36px; border-radius: 12px; font-size: 12px; }
+  .cn-ins { width: 36px; height: 36px; border-radius: 12px; font-size: var(--letra-dato); }
   .cn-num { font-size: 22px; }
   .cn-lista { gap: 4px; }
   .cn-pie-panel { padding-bottom: 6px; }
@@ -1053,7 +1055,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .cn-nombre { min-width: 0; }
 .cn-cab.cn-sin-dist .cn-dist { display: none; }
 .cn-cab.cn-sin-ico .cn-ico { display: none; }
-.cn-lejos { margin: 0; min-height: 44px; display: flex; align-items: center; padding: 6px 14px; font-size: 12.5px; font-weight: 700; color: var(--tinta); }
+.cn-lejos { margin: 0; min-height: 44px; display: flex; align-items: center; padding: 6px 14px; font-size: var(--letra-dato); font-weight: 700; color: var(--tinta); }
 .cn-lejos[hidden] { display: none; }
 /* H-16: en el tablero abierto el nombre de la parada va completo (hasta 2 renglones, a lo ancho: la distancia baja a su propio renglón);
    plegada se sigue cortando con «…». */
@@ -1129,7 +1131,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .calc .calc-mas > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 8px 0; list-style: none; cursor: pointer; }
 .calc-mas > summary::-webkit-details-marker { display: none; }
 .calc-mas > summary b { flex: 1; min-width: 0; font-size: 14px; line-height: 1.25; }
-.calc .calc-mas-txt { flex: none; display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 700; color: var(--calc-pri); text-decoration: underline; white-space: nowrap; }
+.calc .calc-mas-txt { flex: none; display: inline-flex; align-items: center; gap: 4px; font-size: var(--letra-dato); font-weight: 700; color: var(--calc-pri); text-decoration: underline; white-space: nowrap; }
 .calc-mas-txt svg { width: 16px; height: 16px; }
 .calc-mas[open] .calc-mas-txt svg { transform: rotate(180deg); }
 .calc-mas .calc-ver-menos, .calc-mas[open] .calc-ver-mas { display: none; }
@@ -1164,7 +1166,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   position: absolute; box-sizing: border-box; left: calc(7px + var(--dx)); top: -16px; width: 30px; height: 30px; z-index: 1;
   display: grid; place-content: center; justify-items: center; gap: 0; border-radius: 50%;
   background: var(--pv); color: var(--primario); border: 2.5px solid var(--primario); box-shadow: 0 2px 5px rgba(18, 38, 45, .3);
-  font: normal 800 9px/1 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; letter-spacing: -0.02em; transform-origin: 50% 100%;
+  font: normal 800 var(--letra-etiqueta)/1 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; letter-spacing: -0.02em; transform-origin: 50% 100%;
 }
 .parada-num .pin84 b { display: block; font-weight: 800; }
 .parada-num .pin84-bus { display: block; width: 12px; height: 12px; }
@@ -1189,7 +1191,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .mapa.zoom-lejos .parada-num .pin84-bus { width: 10px; height: 10px; }
 .mapa.zoom-lejos .parada-num .pin84-guia .g-c { display: none; }
 .mapa.zoom-lejos .parada-num .pin84-guia .g-l { display: inline; }
-.mapa.zoom-lejos .parada-num:is(.inicio, .fin, .elegida, .sube, .baja) .pin84 { left: 9px; top: -8px; width: 26px; height: 26px; font-size: 8.5px; }
+.mapa.zoom-lejos .parada-num:is(.inicio, .fin, .elegida, .sube, .baja) .pin84 { left: 9px; top: -8px; width: 26px; height: 26px; font-size: var(--letra-etiqueta); }
 .mapa.zoom-lejos .parada-num:is(.inicio, .fin, .elegida, .sube, .baja) .pin84 b { display: block; }
 .mapa.zoom-lejos .parada-num:is(.inicio, .fin, .elegida, .sube, .baja) .pin84-bus { width: 10px; height: 10px; }
 
@@ -1198,9 +1200,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .calc-pin84 .calc-et {
   position: absolute; left: 0; top: 0; display: grid; width: max-content; max-width: 168px; padding: 3px 9px 4px; border-radius: 12px;
   background: var(--pc, #0d7a72); color: #fff; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(18, 38, 45, .3);
-  font: 800 12px/1.2 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; white-space: normal; overflow-wrap: anywhere; text-align: left;
+  font: 800 var(--letra-dato)/1.2 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; white-space: normal; overflow-wrap: anywhere; text-align: left;
 }
-.calc-pin84 .calc-et small { font: 600 10px/1.2 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; opacity: .92; }
+.calc-pin84 .calc-et small { font: 600 var(--letra-etiqueta)/1.2 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; opacity: .92; }
 .calc-pin84-punto > i {
   position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: var(--pc, #0d7a72);
   border: 2px solid #fff; box-shadow: 0 1px 4px rgba(18, 38, 45, .4);
@@ -1232,10 +1234,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .calc .tarjeta-ruta.calc-ruta:has(.calc-recom) .tarjeta-nombre { padding-right: 16px; }
 .calc-tr-pie {
   grid-column: 1 / -1; display: grid; align-content: center; justify-items: start; gap: 0; margin-top: 1px; padding: 2px 2px 0;
-  border-top: 1px solid rgba(255, 255, 255, .45); font-size: 9.5px; font-weight: 700; line-height: 1.12; overflow-wrap: anywhere;
+  border-top: 1px solid rgba(255, 255, 255, .45); font-size: var(--letra-dato); font-weight: 700; line-height: 1.12; overflow-wrap: anywhere;
 }
 .calc-tr-pie.incierta, .calc-tr-pie.nope {
-  font-size: 8.5px;
+  font-size: var(--letra-dato);
   line-height: 1.1;
 }
 /* Estrellita compacta (~30 % menor y metida dentro de la curva del borde para no cortarse jamás). */
@@ -1250,7 +1252,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   color: var(--ci);
   display: grid;
   place-items: center;
-  font-size: 7px;
+  font-size: var(--letra-etiqueta);
   line-height: 1;
   pointer-events: none;
   box-shadow: 0 1px 2px rgba(18, 38, 45, 0.18);
@@ -1298,7 +1300,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* ── Renglón 12: «Ver mapa» en la cabecera fija (solo teléfono). A 360 px o menos solo el icono (su nombre sigue en aria-label). ── */
 .fila-titulo .ver-mapa84 {
   margin-left: auto; display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 22px;
-  background: var(--primario-suave); color: var(--primario); font-size: 13px; font-weight: 700; white-space: nowrap;
+  background: var(--primario-suave); color: var(--primario); font-size: var(--letra-dato); font-weight: 700; white-space: nowrap;
 }
 .fila-titulo .ver-mapa84 svg { flex: none; }
 @media (max-width: 360px) {
@@ -1309,7 +1311,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ── Renglón 10: sin «Dato por capturar» de titular: «Sin tiempo estimado todavía» y abajo, chico, qué dato falta. ── */
 .proximo-falta84 .proximo-titular84 { margin: 0; font-size: 15px; font-weight: 700; color: var(--tinta, #12262d); }
-.proximo-falta84 .proximo-motivo { margin-top: 2px; font-size: 12px; font-weight: 500; line-height: 1.35; color: var(--suave); }
+.proximo-falta84 .proximo-motivo { margin-top: 2px; font-size: var(--letra-dato); font-weight: 500; line-height: 1.35; color: var(--suave); }
 
 /* ── Renglón 13: lista de paradas plegable: «Paradas (34)» con flecha. ── */
 .lista84-boton {
@@ -1321,13 +1323,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lista84[hidden] { display: none; }
 
 /* ── Renglón 14: ESTIMADO se queda a la vista al fondo del detalle; su detalle aparece con el cursor o al tocarlo. ── */
-.detalle-pie .est84 { min-height: 0; cursor: help; font: inherit; font-size: 10px; font-weight: 800; letter-spacing: .04em; }
+.detalle-pie .est84 { min-height: 0; cursor: help; font: inherit; font-size: var(--letra-etiqueta); font-weight: 800; letter-spacing: .04em; }
 .detalle-pie .est84:focus-visible { outline: 3px solid var(--primario); outline-offset: 2px; }
 /* Flota arriba de la etiqueta (no empuja lo de abajo: con el cursor, lo de abajo no brinca). */
 .detalle-pie { position: relative; }
 .detalle-pie .est84-detalle {
   position: absolute; z-index: 2; left: 0; bottom: calc(100% - 6px); display: grid; gap: 2px; width: min(280px, 100%); padding: 8px 10px;
-  border-radius: 12px; background: var(--tarjeta); box-shadow: 0 4px 14px rgba(18, 38, 45, .22); font-size: 11.5px; line-height: 1.4; color: var(--suave);
+  border-radius: 12px; background: var(--tarjeta); box-shadow: 0 4px 14px rgba(18, 38, 45, .22); font-size: var(--letra-etiqueta); line-height: 1.4; color: var(--suave);
 }
 .detalle-pie .est84-detalle[hidden] { display: none; }
 .detalle-pie .est84-detalle b { color: var(--tinta); }
@@ -1343,7 +1345,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
    titular y abajo, chico, qué dato falta (las mismas medidas que la ficha y Calcula, renglón 10). ── */
 .bus-estado.bus-falta84 > span { display: grid; gap: 2px; }
 .bus-estado .bus-titular84 { font-size: 15px; font-weight: 700; color: var(--tinta, #12262d); }
-.bus-estado .bus-detalle84 { font-size: 12px; font-weight: 500; line-height: 1.35; color: var(--suave); }
+.bus-estado .bus-detalle84 { font-size: var(--letra-dato); font-weight: 500; line-height: 1.35; color: var(--suave); }
 
 
 /* ════════════════════════════════════════════════════════════════════════════
@@ -1354,7 +1356,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   border: 1px solid var(--borde);
 }
 .leyenda {
-  font-size: 10px;
+  font-size: var(--letra-etiqueta);
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -1384,9 +1386,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .lab-mag, .btn-volver-rutas, .btn-fijar-ruta, .redondo, .buscar, .ubicame, .pestanas button {
   transition: transform 220ms var(--ease-fisico), background-color 180ms ease, color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
-}
-.btn-volver-rutas:active, .btn-fijar-ruta:active, .redondo:active, .ubicame:active {
-  transform: scale(0.96);
 }
 
 @keyframes labPop {
@@ -1544,14 +1543,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
   border-radius: var(--radio-pill);
   border: 1px solid var(--borde);
   background: var(--fondo);
-  font-size: 11px;
+  font-size: var(--letra-etiqueta);
   font-weight: 700;
   color: var(--suave);
 }
 .ley-chip .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
 .ley-chip .dot-urb { background: #0d7a72; }
 .ley-chip .dot-int { background: #4b3f8f; }
-.filtro-vacio { margin: 8px 0 12px; font-size: 13px; color: var(--suave); text-align: center; }
+.filtro-vacio { margin: 8px 0 12px; font-size: var(--letra-dato); color: var(--suave); text-align: center; }
 
 /* Cabecera limpia del detalle: «← Todas las rutas» + «Fijar» + 1 sola × */
 .det-acciones-der { display: inline-flex; align-items: center; gap: 6px; }
@@ -1562,7 +1561,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   border-radius: var(--radio-pill);
   background: var(--fondo);
   color: var(--tinta);
-  font-size: 13px;
+  font-size: var(--letra-dato);
   font-weight: 700;
 }
 .btn-fijar-ruta {
@@ -1575,7 +1574,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   border-radius: var(--radio-pill);
   background: var(--fondo);
   color: var(--tinta);
-  font-size: 13px;
+  font-size: var(--letra-dato);
   font-weight: 700;
 }
 .btn-fijar-ruta[aria-pressed="true"] {
@@ -1615,7 +1614,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ins86-c { min-height: 24px; padding: 2px 7px 2px 3px; border-radius: 999px; gap: 4px; }
 .ins86-c .ins86-chapa { width: 18px; height: 18px; }
 .ins86-c .logo-bus { width: 12px; height: 12px; }
-.ins86-c .ins86-txt { font-size: 11px; }
+.ins86-c .ins86-txt { font-size: var(--letra-dato); }
 
 /* Control de dos puntos (alineado 100 % dentro de su tarjeta) */
 .puntos-sentido {
@@ -1666,7 +1665,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background: var(--tarjeta);
   border: 1px solid var(--borde);
   color: var(--tinta);
-  font-size: 9px;
+  font-size: var(--letra-etiqueta);
   font-weight: 800;
   letter-spacing: 0.05em;
   white-space: nowrap;
@@ -1729,7 +1728,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .cerca-titulo { display: grid; justify-items: center; gap: 1px; max-width: 100%; min-width: 0; }
 .cerca-eyebrow {
-  font-size: 10.5px;
+  font-size: var(--letra-etiqueta);
   font-weight: 800;
   letter-spacing: 0.11em;
   color: var(--primario);
@@ -1739,7 +1738,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 12px;
+  font-size: var(--letra-dato);
   font-weight: 600;
   color: var(--suave);
 }
@@ -1759,10 +1758,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   border-radius: var(--radio-pill);
   background: var(--primario-suave);
   color: var(--primario);
-  font-size: 11.5px;
+  font-size: var(--letra-etiqueta);
   font-weight: 800;
 }
-.cerca-volver-gps:active { transform: scale(0.96); }
 /* Flex column + flex-shrink: 0 evita que cualquier navegador comprima o corte una fila */
 .cerca-lista {
   flex: 1 1 auto;
@@ -1802,13 +1800,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background: var(--primario-suave);
   border: 1px solid var(--primario);
   color: var(--primario);
-  font-size: 10px;
+  font-size: var(--letra-etiqueta);
   font-weight: 800;
   vertical-align: middle;
 }
-.fc-parada { font-size: 12px; font-weight: 600; color: var(--suave); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fc-parada { font-size: var(--letra-dato); font-weight: 600; color: var(--suave); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hoja-cerca[data-abierta="false"] .fc-parada { display: none; }
-.fc-pie { display: inline-flex; align-items: flex-start; gap: 4px; font-size: 11.5px; font-weight: 700; line-height: 1.25; color: var(--suave); }
+.fc-pie { display: inline-flex; align-items: flex-start; gap: 4px; font-size: var(--letra-dato); font-weight: 700; line-height: 1.25; color: var(--suave); }
 .fc-pie svg { flex: none; margin-top: 1px; }
 .fc-der { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 2px; }
 .fc-min {
@@ -1820,15 +1818,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
   color: var(--primario);
 }
 .fc-min.llegando { font-size: 16px; letter-spacing: 0; color: var(--primario); }
-.fc-u { font-size: 10.5px; font-weight: 800; color: var(--suave); text-transform: uppercase; letter-spacing: 0.06em; }
+.fc-u { font-size: var(--letra-etiqueta); font-weight: 800; color: var(--suave); text-transform: uppercase; letter-spacing: 0.06em; }
 .fc-chips { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 3px; margin-top: 2px; }
-.fc-chips span { font-size: 9px; font-weight: 800; letter-spacing: 0.05em; padding: 1px 5px; border-radius: var(--radio-pill); }
+.fc-chips span { font-size: var(--letra-etiqueta); font-weight: 800; letter-spacing: 0.05em; padding: 1px 5px; border-radius: var(--radio-pill); }
 .fc-chips .est { background: var(--acento-suave); color: #8a5a00; border: 1px solid #efd59a; }
 .fc-chips .eje { background: var(--tarjeta); color: #8a5a00; border: 1px dashed #c48a24; }
-.fc-sin { max-width: 96px; font-size: 12px; font-weight: 700; line-height: 1.25; color: var(--suave); text-align: right; }
-.cerca-nota { flex: none; margin: 0; padding: 0 14px 10px; font-size: 11px; font-weight: 600; color: var(--suave); text-align: center; }
+.fc-sin { max-width: 96px; font-size: var(--letra-dato); font-weight: 700; line-height: 1.25; color: var(--suave); text-align: right; }
+.cerca-nota { flex: none; margin: 0; padding: 0 14px 10px; font-size: var(--letra-etiqueta); font-weight: 600; color: var(--suave); text-align: center; }
 .hoja-cerca[data-abierta="false"] .cerca-nota { display: none; }
-.cerca-lejos { margin: 4px 8px 12px; font-size: 13px; font-weight: 600; color: var(--suave); text-align: center; }
+.cerca-lejos { margin: 4px 8px 12px; font-size: var(--letra-dato); font-weight: 600; color: var(--suave); text-align: center; }
 
 @media (min-width: 768px) and (min-height: 501px) {
   .hoja-cerca { left: 16px; right: auto; width: 400px; bottom: 32px; }
@@ -1850,8 +1848,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .det86-lado { display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .det86-txt { display: grid; gap: 4px; min-width: 0; }
 .det86-destino { margin: 0; font-size: 19px; font-weight: 800; line-height: 1.18; letter-spacing: -0.02em; color: var(--tinta); overflow-wrap: anywhere; }
-.det86-parada { font-size: 13px; font-weight: 600; color: var(--suave); overflow-wrap: anywhere; }
-.det86-pie { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 800; color: var(--tinta); }
+.det86-parada { font-size: var(--letra-dato); font-weight: 600; color: var(--suave); overflow-wrap: anywhere; }
+.det86-pie { display: inline-flex; align-items: center; gap: 5px; font-size: var(--letra-dato); font-weight: 800; color: var(--tinta); }
 .det86-pie svg { color: var(--primario); flex: none; }
 .det86-ubic {
   justify-self: start;
@@ -1865,7 +1863,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   border-radius: var(--radio-pill);
   background: var(--tarjeta);
   color: var(--primario);
-  font-size: 13px;
+  font-size: var(--letra-dato);
   font-weight: 700;
   text-align: left;
 }
@@ -1893,12 +1891,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background: var(--tarjeta);
   color: var(--tinta);
 }
-.prox86-rotulo { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--suave); }
+.prox86-rotulo { font-size: var(--letra-etiqueta); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--suave); }
 .prox86-min { font-size: 22px; font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.prox86-hora { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--suave); }
-.prox86-desde { font-size: 11px; font-weight: 600; color: var(--suave); }
+.prox86-hora { font-size: var(--letra-dato); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--suave); }
+.prox86-desde { font-size: var(--letra-etiqueta); font-weight: 600; color: var(--suave); }
 .chips86 { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
-.chips86 .px-chip { font-size: 9px; padding: 1px 6px; }
+.chips86 .px-chip { font-size: var(--letra-etiqueta); padding: 1px 6px; }
 .prox86-1 {
   min-width: 146px;
   padding: 12px 14px;
@@ -1926,7 +1924,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   align-items: center;
   gap: 6px 10px;
   margin: 10px 0;
-  font-size: 12.5px;
+  font-size: var(--letra-dato);
   font-weight: 600;
   color: var(--suave);
 }
@@ -1939,7 +1937,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .linea86 .pf-cuerpo { flex: 1; min-width: 0; display: grid; gap: 4px; }
 .linea86 .pf-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .linea86 .pf-nombre { font-size: 13.5px !important; font-weight: 700; line-height: 1.3; color: var(--tinta); overflow-wrap: anywhere; }
-.linea86 .pf-hora { font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--primario); white-space: nowrap; }
+.linea86 .pf-hora { font-size: var(--letra-dato); font-weight: 800; font-variant-numeric: tabular-nums; color: var(--primario); white-space: nowrap; }
 .linea86 .pf-tuya {
   justify-self: start;
   padding: 2px 8px;
@@ -1947,7 +1945,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background: var(--primario-suave);
   border: 1px solid var(--primario);
   color: var(--primario);
-  font-size: 11px;
+  font-size: var(--letra-etiqueta);
   font-weight: 800;
 }
 .linea86 .pf-conexiones { display: flex; flex-wrap: wrap; gap: 4px; }
@@ -1963,10 +1961,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   border-radius: var(--radio-pill);
   background: var(--fondo);
   color: var(--suave);
-  font-size: 12px;
+  font-size: var(--letra-etiqueta);
   font-weight: 700;
 }
-.btn-info-discreto:hover, .btn-info-discreto:focus-visible { color: var(--tinta); border-color: var(--primario); }
+.btn-info-discreto:focus-visible { color: var(--tinta); border-color: var(--primario); }
 
 /* ════════════════════════════════════════════════════════════════════════════
    v0.12 · Botón de tema (#boton-tema), tarjeta inferior CTA «Ver camiones cerca de mí»
@@ -2004,7 +2002,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   box-shadow: 0 6px 16px rgba(13, 122, 114, 0.24);
   transition: transform 180ms var(--ease-fisico), background-color 180ms ease;
 }
-.cerca-cta-btn:active { transform: scale(0.97); }
 .cerca-cta-btn:focus-visible { outline: 3px solid var(--primario); outline-offset: 2px; }
 
 /* ── Modo Oscuro Pizarra Teal (estilo Transit / Apple Maps Nocturno) ── */
@@ -2184,6 +2181,11 @@ html[data-tema="oscuro"] .ley-chip .dot-int { background: #8e82f0; }
   --panel: #efede4;
   --ink: #151412;
   --mute: #57544b;
+  /* 7 · Verde para LETRA (solo letra): 5.2:1 o más en claro; en oscuro es el mismo del tema. */
+  --primario-texto: #09665f;
+  /* 8 · Dos tamaños chicos y ninguno menor: lo que se lee para decidir (ruta, parada, minutos) y las etiquetas. */
+  --letra-dato: 13px;
+  --letra-etiqueta: 11px;
   --soft: #cfcabb;
   --sobre: #151412;
   --mu: #e2b100;
@@ -2248,6 +2250,7 @@ html[data-tema="oscuro"] {
   --suave: var(--mute);
   --borde: var(--ink);
   --primario: #24c6be;
+  --primario-texto: #24c6be;
   --primario-suave: #183230;
   --oro: var(--primario);
   --oro-texto: #72e5de;
@@ -2324,22 +2327,6 @@ html[data-tema="oscuro"] .mapa-osm-respaldo {
   border-color: var(--ink);
   box-shadow: inset 0 -2px 0 var(--bg), var(--sombra);
 }
-.boton-tema:hover {
-  box-shadow: inset 0 -2px 0 var(--bg), 0 5px 0 var(--ink);
-}
-.redondo:hover,
-.buscar:hover,
-.ubicame:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 5px 0 var(--ink);
-}
-.redondo:active,
-.buscar:active,
-.ubicame:active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 var(--ink);
-  transition-duration: 80ms;
-}
 .redondo:focus-visible,
 .buscar:focus-visible,
 .ubicame:focus-visible,
@@ -2383,10 +2370,6 @@ html[data-tema="oscuro"] .mapa-osm-respaldo {
 }
 .leaflet-control-zoom.leaflet-bar a:first-child {
   border-bottom: 1px solid var(--ink);
-}
-.leaflet-control-zoom.leaflet-bar a:hover {
-  background: var(--mu);
-  color: var(--sobre);
 }
 
 /* ── Franjas de marca MIDOT Lab (siempre cian · verde · mostaza · naranja · rosa) ── */
@@ -2449,25 +2432,12 @@ html[data-tema="oscuro"] .cerca-cta-btn {
   background: var(--mu);
   color: var(--sobre);
   font-family: var(--fuente-mono);
-  font-size: 12.5px;
+  font-size: var(--letra-dato);
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   box-shadow: var(--sombra);
   transition: transform 220ms var(--ease), box-shadow 220ms var(--ease), background-color 180ms ease, color 180ms ease;
-}
-.cerca-cta-btn:hover,
-html[data-tema="oscuro"] .cerca-cta-btn:hover {
-  background: var(--ink);
-  color: var(--mu);
-  transform: translateY(-2px);
-  box-shadow: 0 5px 0 var(--ink);
-}
-.cerca-cta-btn:active,
-html[data-tema="oscuro"] .cerca-cta-btn:active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 var(--ink);
-  transition-duration: 80ms;
 }
 
 /* Cabecera de «Cerca de ti» (con GPS o referencia) */
@@ -2485,7 +2455,7 @@ html[data-tema="oscuro"] .manija-barra {
 }
 .cerca-eyebrow {
   font-family: var(--fuente-mono);
-  font-size: 10.5px;
+  font-size: var(--letra-etiqueta);
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -2493,7 +2463,7 @@ html[data-tema="oscuro"] .manija-barra {
 }
 .cerca-sub {
   font-family: var(--fuente);
-  font-size: 12px;
+  font-size: var(--letra-dato);
   font-weight: 600;
   color: var(--mute);
 }
@@ -2503,14 +2473,10 @@ html[data-tema="oscuro"] .manija-barra {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--fuente-mono);
-  font-size: 10.5px;
+  font-size: var(--letra-etiqueta);
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-}
-.cerca-volver-gps:hover {
-  background: var(--mu);
-  color: var(--sobre);
 }
 
 /* Filas de «Cerca de ti»: tarjetas redondeadas con borde 1 px y minutos en Fraunces 900 */
@@ -2524,14 +2490,6 @@ html[data-tema="oscuro"] .manija-barra {
   background: var(--bg);
   padding: 10px 11px;
   transition: transform 200ms var(--ease), box-shadow 200ms var(--ease), background-color 160ms ease;
-}
-.fila-cerca:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 3px 0 var(--ink);
-}
-.fila-cerca:active {
-  transform: translateY(0);
-  box-shadow: none;
 }
 .ins86-m {
   border-radius: 13px;
@@ -2565,18 +2523,18 @@ html[data-tema="oscuro"] .manija-barra {
   background: var(--mu);
   color: var(--sobre);
   font-family: var(--fuente-mono);
-  font-size: 9px;
+  font-size: var(--letra-etiqueta);
   font-weight: 700;
   text-transform: uppercase;
 }
 .fc-parada {
   font-family: var(--fuente);
-  font-size: 12px;
+  font-size: var(--letra-dato);
   color: var(--mute);
 }
 .fc-pie {
   font-family: var(--fuente-mono);
-  font-size: 10.5px;
+  font-size: var(--letra-dato);
   font-weight: 400;
   color: var(--mute);
 }
@@ -2595,7 +2553,7 @@ html[data-tema="oscuro"] .manija-barra {
 }
 .fc-u {
   font-family: var(--fuente-mono);
-  font-size: 9.5px;
+  font-size: var(--letra-etiqueta);
   font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--mute);
@@ -2603,7 +2561,7 @@ html[data-tema="oscuro"] .manija-barra {
 .fc-chips span {
   border-radius: 999px;
   font-family: var(--fuente-mono);
-  font-size: 8.5px;
+  font-size: var(--letra-etiqueta);
   font-weight: 700;
   letter-spacing: 0.05em;
   padding: 1.5px 6px;
@@ -2622,7 +2580,7 @@ html[data-tema="oscuro"] .fc-chips .eje {
 }
 .cerca-nota {
   font-family: var(--fuente-mono);
-  font-size: 9.5px;
+  font-size: var(--letra-etiqueta);
   font-weight: 400;
   color: var(--mute);
 }
@@ -2631,7 +2589,7 @@ html[data-tema="oscuro"] .fc-chips .eje {
 .pie {
   padding: 3px 10px 4px;
   font-family: var(--fuente-mono);
-  font-size: 8.5px;
+  font-size: var(--letra-etiqueta);
   line-height: 1.3;
   letter-spacing: 0.01em;
   color: var(--ink);
@@ -2653,11 +2611,11 @@ html[data-tema="oscuro"] .pie {
 }
 
 @media (max-width: 374px) {
-  .buscar { font-size: 12.5px; gap: 7px; padding: 0 10px; }
+  .buscar { font-size: var(--letra-dato); gap: 7px; padding: 0 10px; }
   .cerca-cta-titulo { font-size: 15px; }
-  .cerca-cta-btn, html[data-tema="oscuro"] .cerca-cta-btn { font-size: 11.5px; padding: 0 12px; }
+  .cerca-cta-btn, html[data-tema="oscuro"] .cerca-cta-btn { font-size: var(--letra-dato); padding: 0 12px; }
   .fc-min { font-size: 28px; }
-  .pie { font-size: 7.8px; padding: 3px 6px 4px; }
+  .pie { font-size: var(--letra-etiqueta); padding: 3px 6px 4px; }
 }
 
 @media (min-width: 768px) and (min-height: 501px) {
@@ -2669,7 +2627,7 @@ html[data-tema="oscuro"] .pie {
   }
   .pie {
     text-align: right;
-    font-size: 9.5px;
+    font-size: var(--letra-etiqueta);
     padding: 4px 14px;
   }
 }
@@ -2738,7 +2696,7 @@ html[data-tema="oscuro"] .pie {
 }
 .hoja-cabeza .leyenda {
   font-family: var(--fuente-mono);
-  font-size: 9.5px;
+  font-size: var(--letra-etiqueta);
   font-weight: 700;
   letter-spacing: 0.09em;
   color: var(--mute);
@@ -2752,18 +2710,6 @@ html[data-tema="oscuro"] .pie {
   box-shadow: 0 2px 0 var(--ink);
   transition: transform 180ms var(--ease), box-shadow 180ms var(--ease), background-color 160ms ease;
 }
-.cerrar:hover,
-.quitar-ruta:hover,
-.btn-cerrar-detalle:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 3px 0 var(--ink);
-}
-.cerrar:active,
-.quitar-ruta:active,
-.btn-cerrar-detalle:active {
-  transform: translateY(1px);
-  box-shadow: none;
-}
 
 .pestanas {
   padding: 4px;
@@ -2776,7 +2722,7 @@ html[data-tema="oscuro"] .pie {
   border-radius: 999px;
   padding: 0 8px;
   font-family: var(--fuente-mono);
-  font-size: 10.5px;
+  font-size: var(--letra-etiqueta);
   font-weight: 700;
   letter-spacing: 0.01em;
   text-transform: uppercase;
@@ -2821,12 +2767,12 @@ html[data-tema="oscuro"] .pestanas button.activo {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--fuente-mono);
-  font-size: 10px;
+  font-size: var(--letra-etiqueta);
   font-weight: 700;
 }
 .titulo-seccion {
   font-family: var(--fuente-mono);
-  font-size: 10.5px;
+  font-size: var(--letra-etiqueta);
   font-weight: 700;
   letter-spacing: 0.1em;
   color: var(--mute);
@@ -2839,7 +2785,7 @@ html[data-tema="oscuro"] .pestanas button.activo {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--fuente-mono);
-  font-size: 10.5px;
+  font-size: var(--letra-etiqueta);
   font-weight: 700;
   text-transform: uppercase;
 }
@@ -2870,16 +2816,11 @@ html[data-tema="oscuro"] .pestanas button.activo {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--fuente-mono);
-  font-size: 11px;
+  font-size: var(--letra-etiqueta);
   font-weight: 700;
   letter-spacing: 0.03em;
   text-transform: uppercase;
   box-shadow: 0 2px 0 var(--ink);
-}
-.btn-volver-rutas:hover,
-.btn-fijar-ruta:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 3px 0 var(--ink);
 }
 .btn-fijar-ruta[aria-pressed="true"],
 html[data-tema="oscuro"] .btn-fijar-ruta[aria-pressed="true"] {
@@ -2918,7 +2859,7 @@ html[data-tema="oscuro"] .btn-fijar-ruta[aria-pressed="true"] {
 }
 .det86-pie {
   font-family: var(--fuente-mono);
-  font-size: 11.5px;
+  font-size: var(--letra-dato);
   font-weight: 700;
   color: var(--ink);
 }
@@ -2928,7 +2869,7 @@ html[data-tema="oscuro"] .btn-fijar-ruta[aria-pressed="true"] {
   background: var(--panel);
   color: var(--ink);
   font-family: var(--fuente-mono);
-  font-size: 11px;
+  font-size: var(--letra-etiqueta);
   font-weight: 700;
   text-transform: uppercase;
   box-shadow: 0 2px 0 var(--ink);
@@ -2943,7 +2884,7 @@ html[data-tema="oscuro"] .btn-fijar-ruta[aria-pressed="true"] {
 }
 .prox86-rotulo {
   font-family: var(--fuente-mono);
-  font-size: 9.5px;
+  font-size: var(--letra-etiqueta);
   font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--mute);
@@ -2955,7 +2896,7 @@ html[data-tema="oscuro"] .btn-fijar-ruta[aria-pressed="true"] {
 }
 .prox86-hora {
   font-family: var(--fuente-mono);
-  font-size: 12px;
+  font-size: var(--letra-dato);
   font-weight: 700;
   color: var(--mute);
 }
@@ -3051,7 +2992,7 @@ html[data-tema="oscuro"] .calc-etq.dato {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--fuente-mono);
-  font-size: 10px;
+  font-size: var(--letra-etiqueta);
   font-weight: 700;
   text-transform: uppercase;
 }
@@ -3061,7 +3002,7 @@ html[data-tema="oscuro"] .calc-etq.dato {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--fuente-mono);
-  font-size: 12px;
+  font-size: var(--letra-etiqueta);
   font-weight: 700;
   text-transform: uppercase;
   box-shadow: 0 2px 0 var(--ink);
@@ -3074,7 +3015,7 @@ html[data-tema="oscuro"] .calc-etq.dato {
 }
 .linea86 .pf-hora {
   font-family: var(--fuente-mono);
-  font-size: 11.5px;
+  font-size: var(--letra-dato);
   font-weight: 700;
   color: var(--primario);
 }
@@ -3084,7 +3025,7 @@ html[data-tema="oscuro"] .calc-etq.dato {
   border: 1px solid var(--ink);
   color: var(--sobre);
   font-family: var(--fuente-mono);
-  font-size: 10px;
+  font-size: var(--letra-etiqueta);
   font-weight: 700;
 }
 .info-tecnica {
@@ -3096,14 +3037,9 @@ html[data-tema="oscuro"] .calc-etq.dato {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--fuente-mono);
-  font-size: 10.5px;
+  font-size: var(--letra-etiqueta);
   font-weight: 700;
   text-transform: uppercase;
-}
-.btn-info-discreto:hover {
-  background: var(--mu);
-  color: var(--sobre);
-  border-color: var(--ink);
 }
 .trazo-explica {
   border-radius: 16px;
@@ -3128,7 +3064,7 @@ html[data-tema="oscuro"] .calc {
 .calc-mini,
 .calc-h {
   font-family: var(--fuente-mono);
-  font-size: 10.5px;
+  font-size: var(--letra-etiqueta);
   font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--mute);
@@ -3157,15 +3093,11 @@ html[data-tema="oscuro"] .calc .calc-usar-gps {
   background: var(--mu);
   color: var(--sobre);
   font-family: var(--fuente-mono);
-  font-size: 12px;
+  font-size: var(--letra-dato);
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   box-shadow: var(--sombra);
-}
-.calc .calc-usar-gps:hover {
-  background: var(--ink);
-  color: var(--mu);
 }
 .calc-redondo,
 html[data-tema="oscuro"] .calc-redondo {
@@ -3202,7 +3134,7 @@ html[data-tema="oscuro"] .calc-lugar-ic {
   color: var(--ink);
   box-shadow: none;
   font-family: var(--fuente-mono);
-  font-size: 11.5px;
+  font-size: var(--letra-dato);
   font-weight: 700;
   text-transform: uppercase;
 }
@@ -3269,7 +3201,7 @@ html[data-tema="oscuro"] .calc .tarjeta-ruta.calc-ruta.sel {
 .calc-enlace-mapa,
 .calc-enlace summary {
   font-family: var(--fuente-mono);
-  font-size: 11px;
+  font-size: var(--letra-dato);
   font-weight: 700;
   color: var(--ink);
 }
@@ -3316,7 +3248,7 @@ html[data-tema="oscuro"] .chip-ruta .ver {
   background: var(--mu);
   color: var(--sobre);
   font-family: var(--fuente-mono);
-  font-size: 11.5px;
+  font-size: var(--letra-dato);
   font-weight: 700;
   text-transform: uppercase;
   box-shadow: 0 2px 0 var(--ink);
@@ -3336,7 +3268,7 @@ html[data-tema="oscuro"] .chip-ruta .ver {
   background: var(--mu);
   color: var(--sobre);
   font-family: var(--fuente-mono);
-  font-size: 12px;
+  font-size: var(--letra-dato);
   text-transform: uppercase;
   box-shadow: 0 2px 0 var(--ink);
 }
@@ -3345,7 +3277,7 @@ html[data-tema="oscuro"] .chip-ruta .ver {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--fuente-mono);
-  font-size: 12px;
+  font-size: var(--letra-dato);
   text-transform: uppercase;
 }
 .bus86 {
@@ -3381,70 +3313,7 @@ html[data-tema="oscuro"] .bus86-rotulo {
    ════════════════════════════════════════════════════════════════════════════ */
 
 /* 1. «Todas las rutas» y «Frecuentes» en 2 columnas editoriales MIDOT Lab */
-#selector-visual .rejilla {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
-#selector-visual .tarjeta-ruta.partida {
-  grid-template-columns: 46px minmax(0, 1fr);
-  align-items: center;
-  gap: 0 9px;
-  height: 68px;
-  padding: 6px 9px 6px 6px;
-  border-radius: 18px;
-  border: 1px solid var(--ink);
-  background: var(--bg);
-  color: var(--ink);
-  box-shadow: 0 2px 0 var(--ink);
-  transition: transform 180ms var(--ease), box-shadow 180ms var(--ease), background-color 160ms ease;
-}
-#selector-visual .tarjeta-ruta.partida:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 0 var(--ink);
-}
-#selector-visual .tarjeta-ruta.partida:active {
-  transform: translateY(1px);
-  box-shadow: 0 1px 0 var(--ink);
-}
-#selector-visual .tarjeta-ruta.partida .lado {
-  width: 46px;
-  height: 54px;
-  padding: 3px 2px;
-  border-radius: 13px;
-  border: 1px solid var(--ink);
-  background: var(--c);
-  color: var(--ct);
-  gap: 2px;
-}
-#selector-visual .tarjeta-ruta.partida .lado svg {
-  width: 24px;
-  height: 24px;
-}
-#selector-visual .tarjeta-ruta.partida .insignia {
-  padding: 1px 5px;
-  border: 0;
-  border-radius: 999px;
-  background: #ffffff;
-  color: var(--ci);
-  font-family: var(--fuente-mono);
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1.2;
-}
-#selector-visual .tarjeta-ruta.partida .tarjeta-nombre {
-  color: var(--ink);
-  font-family: var(--fuente);
-  line-height: 1.22;
-}
-@media (max-width: 340px) {
-  #selector-visual .rejilla { gap: 6px; }
-  #selector-visual .tarjeta-ruta.partida {
-    grid-template-columns: 42px minmax(0, 1fr);
-    gap: 0 7px;
-    padding: 5px 7px 5px 5px;
-  }
-  #selector-visual .tarjeta-ruta.partida .lado { width: 42px; }
-}
+/* v0.19: la tarjeta única (Rutas y Calcula) está al final, en D-95 · 13 y 14. */
 
 /* 2. Detalle de ruta (.detalle): carbón/papel MIDOT sin caja verde vieja */
 .detalle {
@@ -3476,7 +3345,7 @@ html[data-tema="oscuro"] .bus86-rotulo {
   padding: 3px 10px calc(4px + var(--abajo));
   bottom: 0;
   font-family: var(--fuente);
-  font-size: 9.5px;
+  font-size: var(--letra-etiqueta);
   font-weight: 600;
   line-height: 1.35;
   letter-spacing: 0;
@@ -3509,7 +3378,7 @@ html[data-tema="oscuro"] .pie {
 }
 .pie-dev {
   font-family: var(--fuente-mono);
-  font-size: 8.5px;
+  font-size: var(--letra-etiqueta);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -3530,10 +3399,6 @@ html[data-tema="oscuro"] .pie {
   pointer-events: auto;
   cursor: pointer;
   transition: transform 200ms var(--ease), box-shadow 200ms var(--ease);
-}
-.midot-badge:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 2.5px 0 var(--ink);
 }
 .midot-canvas {
   display: block;
@@ -3561,7 +3426,7 @@ html[data-tema="oscuro"] .pie {
   display: inline-block;
   font-family: var(--fuente-titulo);
   font-weight: 900;
-  font-size: 13px;
+  font-size: var(--letra-dato);
   line-height: 1;
   letter-spacing: 0.03em;
   color: #151412;
@@ -3585,21 +3450,21 @@ html[data-tema="oscuro"] .pie {
 }
 @media (max-width: 374px) {
   .pie {
-    font-size: 8.8px;
+    font-size: var(--letra-etiqueta);
     padding: 3px 6px calc(4px + var(--abajo));
     gap: 2px 6px;
   }
-  .pie-dev { font-size: 7.8px; }
+  .pie-dev { font-size: var(--letra-etiqueta); }
   .midot-badge { padding: 1.5px 7px; }
 }
 @media (min-width: 768px) and (min-height: 501px) {
   .pie {
     justify-content: flex-end;
-    font-size: 10.5px;
+    font-size: var(--letra-etiqueta);
     gap: 4px 12px;
     padding: 4px 16px 6px;
   }
-  .pie-dev { font-size: 9.5px; }
+  .pie-dev { font-size: var(--letra-etiqueta); }
   .midot-badge { padding: 2px 10px; }
   .hoja {
     bottom: 44px;
@@ -3628,20 +3493,12 @@ html[data-tema="oscuro"] .pie {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--fuente-mono);
-  font-size: 11px;
+  font-size: var(--letra-etiqueta);
   font-weight: 700;
   letter-spacing: 0.03em;
   text-transform: uppercase;
   box-shadow: 0 2px 0 var(--ink);
   transition: transform 180ms var(--ease), box-shadow 180ms var(--ease), background-color 160ms ease, color 160ms ease;
-}
-.btn-compartir-ruta:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 3px 0 var(--ink);
-}
-.btn-compartir-ruta:active {
-  transform: translateY(1px);
-  box-shadow: none;
 }
 .btn-compartir-ruta.copiado,
 html[data-tema="oscuro"] .btn-compartir-ruta.copiado {
@@ -3655,7 +3512,7 @@ html[data-tema="oscuro"] .btn-compartir-ruta.copiado {
   .btn-fijar-ruta,
   .btn-compartir-ruta {
     padding: 0 10px;
-    font-size: 10.5px;
+    font-size: var(--letra-etiqueta);
   }
 }
 @media (max-width: 350px) {
@@ -3686,7 +3543,7 @@ html[data-tema="oscuro"] .btn-compartir-ruta.copiado {
   align-items: center;
   gap: 6px;
   font-family: var(--fuente-mono);
-  font-size: 9.5px;
+  font-size: var(--letra-etiqueta);
   font-weight: 700;
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -3699,7 +3556,7 @@ html[data-tema="oscuro"] .btn-compartir-ruta.copiado {
     left: 50%;
     transform: translateX(-50%);
     max-width: calc(100% - 140px);
-    font-size: 10px;
+    font-size: var(--letra-etiqueta);
     padding: 6px 13px;
   }
 }
@@ -3767,7 +3624,7 @@ html[data-tema="oscuro"] .btn-compartir-ruta.copiado {
 .acerca-eyebrow {
   margin: 0 0 3px;
   font-family: var(--fuente-mono);
-  font-size: 10px;
+  font-size: var(--letra-etiqueta);
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -3799,7 +3656,7 @@ html[data-tema="oscuro"] .btn-compartir-ruta.copiado {
 .acerca-bloque h3 {
   margin: 0;
   font-family: var(--fuente-mono);
-  font-size: 10.5px;
+  font-size: var(--letra-etiqueta);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -3807,7 +3664,7 @@ html[data-tema="oscuro"] .btn-compartir-ruta.copiado {
 }
 .acerca-bloque p {
   margin: 0;
-  font-size: 12.5px;
+  font-size: var(--letra-dato);
   line-height: 1.42;
   color: var(--ink);
 }
@@ -3821,7 +3678,7 @@ html[data-tema="oscuro"] .btn-compartir-ruta.copiado {
   border-top: 1px solid var(--soft);
 }
 .acerca-fuentes {
-  font-size: 11px;
+  font-size: var(--letra-etiqueta);
   font-weight: 600;
   color: var(--mute);
 }
@@ -3914,7 +3771,7 @@ html[data-tema="oscuro"] .btn-compartir-ruta.copiado {
   height: 36px;
   min-height: 36px;
   padding: 0 8px;
-  font-size: 10.5px;
+  font-size: var(--letra-etiqueta);
   line-height: 1;
   white-space: nowrap;
 }
@@ -3985,7 +3842,7 @@ html[data-tema="oscuro"] .btn-compartir-ruta.copiado {
   .btn-volver-rutas,
   .btn-fijar-ruta {
     padding: 0 8px;
-    font-size: 10px;
+    font-size: var(--letra-etiqueta);
   }
   .btn-compartir-ruta {
     width: 36px;
@@ -4015,7 +3872,7 @@ html[data-tema="oscuro"] .btn-compartir-ruta.copiado {
 .det86-ubic {
   min-height: 34px;
   padding: 0 11px;
-  font-size: 10px;
+  font-size: var(--letra-etiqueta);
 }
 .prox86 {
   min-width: 100px;
@@ -4034,10 +3891,10 @@ html[data-tema="oscuro"] .btn-compartir-ruta.copiado {
   font-size: 24px;
 }
 .prox86-hora {
-  font-size: 11px;
+  font-size: var(--letra-dato);
 }
 .prox86-desde {
-  font-size: 10px;
+  font-size: var(--letra-etiqueta);
 }
 
 /* Cuando solo hay 1 salida próxima, se despliega en barra horizontal compacta sin hueco vacío */
@@ -4103,7 +3960,7 @@ html[data-tema="oscuro"] .btn-compartir-ruta.copiado {
 .calc .calc-redondo.borde { color: var(--ink); }
 .calc-ic-linea { display: inline-grid; vertical-align: -3px; margin-right: 3px; color: var(--ink); }
 .calc-ic-linea svg { width: 16px; height: 16px; }
-.calc [data-r="falta-salida"] .calc-nota { font-size: 13px; }
+.calc [data-r="falta-salida"] .calc-nota { font-size: var(--letra-dato); }
 
 /* 2 · Aviso de ubicación: píldora con fondo propio, arriba de lo que haya abajo (acomodarAviso, en mapa-base.ts) */
 .aviso-mapa {
@@ -4117,7 +3974,7 @@ html[data-tema="oscuro"] .btn-compartir-ruta.copiado {
   color: var(--bg);
   box-shadow: 0 3px 0 var(--mu);
   text-shadow: none;
-  font-size: 13px;
+  font-size: var(--letra-dato);
   font-weight: 600;
   line-height: 1.3;
   white-space: normal;
@@ -4135,12 +3992,12 @@ html[data-tema="oscuro"] .btn-compartir-ruta.copiado {
 }
 
 /* 5 · Pie legal de 11 px; todo lo de abajo se apoya en su alto real */
-.pie, .pie-dev { font-size: 11px; }
+.pie, .pie-dev { font-size: var(--letra-etiqueta); }
 .pie-dev { letter-spacing: 0.04em; }
 .hoja-cerca, .chip-ruta, .ficha-est { bottom: var(--piso); }
 
 /* 19 · Sin conexión: letra de 11 px y texto corto donde no cabe el largo */
-.aviso-offline { padding: 6px 8px; font-size: 11px; letter-spacing: -0.04em; }
+.aviso-offline { padding: 6px 8px; font-size: var(--letra-etiqueta); letter-spacing: -0.04em; }
 .off-corto { display: none; }
 
 /* 20 · Los enlaces de la ficha se ven y se tocan completos (44 px) */
@@ -4167,7 +4024,7 @@ html[data-tema="oscuro"] .btn-compartir-ruta.copiado {
   /* 3 · Cerca de ti: minutos y etiquetas abajo del nombre, sin partir palabras */
   .fila-cerca { grid-template-columns: auto minmax(0, 1fr); gap: 8px 10px; align-items: start; }
   .fc-destino { overflow-wrap: break-word; }
-  .fc-parada, .fc-pie { font-size: 13px; }
+  .fc-parada, .fc-pie { font-size: var(--letra-dato); }
   .fc-pie { letter-spacing: -0.04em; }
   .fc-der {
     grid-column: 1 / -1;
@@ -4179,10 +4036,10 @@ html[data-tema="oscuro"] .btn-compartir-ruta.copiado {
     border-top: 1px solid var(--soft);
   }
   .fc-min.llegando { font-size: 20px; }
-  .fc-u { font-size: 13px; }
+  .fc-u { font-size: var(--letra-dato); }
   .fc-chips { margin: 0 0 0 auto; align-self: center; }
-  .fc-chips span { font-size: 11px; }
-  .fc-sin { max-width: none; font-size: 13px; text-align: left; }
+  .fc-chips span { font-size: var(--letra-etiqueta); }
+  .fc-sin { max-width: none; font-size: var(--letra-dato); text-align: left; }
   /* 12 · La barra del viaje pone su botón abajo del nombre */
   .chip-ruta[data-modo="calcula"] { flex-wrap: wrap; gap: 8px 10px; padding: 10px; border-radius: 28px; }
   .chip-ruta[data-modo="calcula"] .nombre-chip { flex: 1 1 50%; }
@@ -4202,7 +4059,7 @@ html[data-tema="oscuro"] .btn-compartir-ruta.copiado {
   /* 20 · Tableta: con el menú abierto la ficha se angosta a lo que queda de mapa */
   .app.menu-abierto .ficha-est { width: min(440px, calc(100% - 416px - 32px)); }
   /* 19 · Con el menú abierto, el aviso se centra en el mapa libre (64 px son del zoom) */
-  .aviso-offline { font-size: 11px; }
+  .aviso-offline { font-size: var(--letra-etiqueta); }
   .app.menu-abierto .aviso-offline { left: calc(416px + (100% - 416px - 64px) / 2); }
   .app.menu-abierto:has(#modo-calcula:not([hidden]) .calc.dos-col) .aviso-offline { left: calc(16px + var(--hoja-calc) + (100% - 80px - var(--hoja-calc)) / 2); }
 }
@@ -4240,7 +4097,7 @@ html[data-tema="oscuro"] .btn-compartir-ruta.copiado {
   .chip-ruta .camion { font-size: 17px; }
   .chip-ruta .camion svg { width: 17px; height: 17px; }
   .chip-ruta .nombre-chip { flex: 1; padding: 0; border-radius: 0; background: none; box-shadow: none; font-size: 13.5px; line-height: 1.2; }
-  .chip-ruta .nombre-chip small { font-size: 11.5px; }
+  .chip-ruta .nombre-chip small { font-size: var(--letra-etiqueta); }
   .chip-ruta .ver,
   html[data-tema="oscuro"] .chip-ruta .ver {
     margin: 0;
@@ -4249,7 +4106,7 @@ html[data-tema="oscuro"] .btn-compartir-ruta.copiado {
     background: var(--mu);
     color: var(--sobre);
     box-shadow: 0 2px 0 var(--ink);
-    font-size: 11.5px;
+    font-size: var(--letra-dato);
   }
   .chip-ruta .ver::before { content: none; }
 
@@ -4273,7 +4130,7 @@ html[data-tema="oscuro"] .btn-compartir-ruta.copiado {
     padding: 8px 12px 6px;
     gap: 4px;
   }
-  .ficha-est-titulo b { font-size: 13px; line-height: 1.2; }
+  .ficha-est-titulo b { font-size: var(--letra-dato); line-height: 1.2; }
   .ficha-minis { margin-top: 2px; }
 
   /* D-94 · La ruta siempre a la vista: la información va a la izquierda y la ruta completa en el mapa libre, a la derecha */
@@ -4285,9 +4142,9 @@ html[data-tema="oscuro"] .btn-compartir-ruta.copiado {
   #hoja-cerca { right: auto; width: var(--lado); }
   #hoja-cerca .cerca-manija { min-height: 44px; padding: 6px 12px 4px; gap: 2px; }
   #hoja-cerca .fila-cerca { gap: 8px; padding: 8px 10px; }
-  #hoja-cerca .fc-pie { font-size: 13px; letter-spacing: -0.05em; }
+  #hoja-cerca .fc-pie { font-size: var(--letra-dato); letter-spacing: -0.05em; }
   #hoja-cerca .fc-chips { flex-direction: column; align-items: flex-end; }
-  #hoja-cerca .fc-chips span { font-size: 11px; letter-spacing: 0; }
+  #hoja-cerca .fc-chips span { font-size: var(--letra-etiqueta); letter-spacing: 0; }
 }
 /* En 768 px o más, el detalle acostado es el menú lateral (no la hoja de abajo): el pie también va a su lado */
 @media (max-height: 500px) and (min-width: 768px) and (orientation: landscape) {
@@ -4317,3 +4174,306 @@ html[data-tema="oscuro"] .btn-compartir-ruta.copiado {
 @media (prefers-reduced-motion: reduce) and (min-width: 768px) and (min-height: 501px) {
   .chip-ruta:not([hidden]) { transform: translateX(-50%) !important; }
 }
+
+/* ════════════════════════════════════════════════════════════════════════════
+   D-95 · v0.19 del look MIDOT: los hallazgos que faltaban, en un solo bloque
+   (maqueta: docs/maquetas/look-v019/). Los números son los de la auditoría.
+   Las letras de 13 y 11 px (8) se cambiaron en su lugar, arriba, con dos variables.
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* 7 · El verde de la letra es más oscuro en claro; botones, iconos y rutas conservan el suyo */
+.fc-min.llegando, .linea86 .pf-hora, .enlace, .bus-estado, .acerca-bloque h3, .mini-orden, .calc-ruta-txt small.si, .calc .calc-mas-txt,
+.etiqueta.dato, .etiqueta.osrm, .calc-etq.dato,
+html[data-tema="oscuro"] .etiqueta.dato, html[data-tema="oscuro"] .calc-etq.dato { color: var(--primario-texto); }
+
+/* 11 · ESTIMADO es la misma píldora en toda la app */
+.etiqueta:not(.ejemplo, .captura, .dato, .osrm, .esq) { background: var(--mu); color: var(--sobre); border: 1px solid var(--ink); }
+.etiqueta.captura { background: transparent; color: var(--mute); border: 1px solid var(--mute); }
+.etiqueta.esq { background: transparent; color: var(--ink); border: 1px dashed var(--ink); }
+.etiqueta, .calc-etq, .calc-etq.mini, .px-chip, .chips86 .px-chip { padding: 1px 6px; font-size: var(--letra-etiqueta); letter-spacing: 0; line-height: 1.35; white-space: nowrap; }
+
+/* 10 · El nombre de la parada se lee completo: hasta dos renglones, sin «…» */
+.fc-parada, .cerca-sub { overflow: visible; white-space: normal; text-overflow: clip; line-height: 1.25; text-wrap: balance; }
+
+/* 18 · Una sola × para borrar: la de la app, no la del navegador */
+.filtro-rutas::-webkit-search-cancel-button { display: none; }
+
+/* 24 · Renglones parejos: ninguna palabra se queda sola abajo */
+.cerca-cta-titulo, .cerca-nota, .cerca-lejos, .fc-destino, .det86-destino, .det86-parada, .prox86-desde, .calc-mini, .calc-h, .calc-nota,
+.calc-paso, .calc-lugar b, .calc-ejemplo b, .calc-parada-txt b, .titulo-seccion, .acerca-titulo, .nombre-chip, .ficha-est-titulo b, .linea86 .pf-nombre,
+.calc-salida-texto b, .estado-carga, .proximo-motivo, .fc-sin, .calc-vermas { text-wrap: balance; }
+.acerca-bloque p, .acerca-fuentes, .formula p, .mueve p, .calc-enlace p, .calc-enlace li, .trazo-explica p, .en-verificacion p, .detalle-aviso { text-wrap: pretty; }
+
+/* 9 · Se ve de 36, se toca de 44: la zona invisible crece hacia afuera del botón */
+.btn-volver-rutas, .btn-compartir-ruta, .btn-fijar-ruta, .btn-cerrar-detalle, .btn-info-discreto, .det86-ubic, .borrar, .filtro-limpiar,
+.puntos-sentido, .pestanas button, .cerca-volver-gps, .pie-ligas a, .pie-acerca { position: relative; }
+.btn-volver-rutas::after, .btn-compartir-ruta::after, .btn-fijar-ruta::after, .btn-cerrar-detalle::after, .btn-info-discreto::after, .det86-ubic::after,
+.borrar::after, .filtro-limpiar::after, .puntos-sentido::after, .pestanas button::after, .cerca-volver-gps::after, .pie-ligas a::after, .pie-acerca::after {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto 50%;
+  width: max(100%, 44px);
+  height: 44px;
+  transform: translate(-50%, -50%);
+}
+.filtro-limpiar { position: absolute; }
+.btn-cerrar-detalle::after { inset: 50% 0 auto auto; transform: translateY(-50%); }
+.ruta-elegida .cab84 { margin-bottom: 2px; padding: 5px 0; }
+.btn-volver-rutas, .btn-compartir-ruta, .btn-fijar-ruta { letter-spacing: 0; padding: 0 6px; }
+
+/* 13 y 14 · Una sola tarjeta de ruta: papel, placa con su color y nombre de 13 px. La usan Rutas y Calcula */
+.tarjeta-ruta.partida, .calc .tarjeta-ruta.calc-ruta {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  grid-template-rows: auto;
+  align-items: center;
+  align-content: center;
+  gap: 0 7px;
+  width: auto;
+  height: auto;
+  min-height: 62px;
+  padding: 5px 6px 5px 5px;
+  border: 1px solid var(--ink);
+  border-radius: 18px;
+  background: var(--bg);
+  color: var(--ink);
+  overflow: visible;
+  --alto: 2px;
+}
+.tarjeta-ruta.partida .lado {
+  align-self: center;
+  width: 38px;
+  height: 50px;
+  padding: 3px 0;
+  border: 1px solid var(--ink);
+  border-radius: 13px;
+  background: var(--c);
+  color: var(--ct);
+  gap: 2px;
+}
+.tarjeta-ruta.partida .lado svg { width: 22px; height: 22px; }
+.tarjeta-ruta.partida .insignia, .calc .tarjeta-ruta .insignia {
+  padding: 0 4px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ci);
+  font-family: var(--fuente-mono);
+  font-size: var(--letra-dato);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.06em;
+}
+.tarjeta-ruta.partida .tarjeta-nombre, .calc .tarjeta-ruta.calc-ruta .tarjeta-nombre {
+  display: block;
+  align-self: center;
+  padding: 0;
+  overflow: visible;
+  color: var(--ink);
+  font-family: var(--fuente);
+  font-size: var(--letra-dato);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.tarjeta-ruta.partida .tarjeta-nombre b { white-space: normal; }
+#selector-visual .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+#selector-visual .tarjeta-nombre, .calc .tarjeta-nombre { text-wrap: pretty; }
+@media (max-width: 389px) { #selector-visual .rejilla { gap: 6px; } .tarjeta-ruta.partida { gap: 0 6px; padding-right: 4px; } }
+/* A 320 px dos columnas partían «Tecnológica»: la misma tarjeta, a lo ancho */
+@media (max-width: 374px) { #selector-visual .rejilla { grid-template-columns: minmax(0, 1fr); } }
+
+/* 14 · En Calcula va a lo ancho, con lo que caminas al bajar y la palabra RECOMENDADA */
+.calc .calc-rejilla { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: 8px; }
+.calc .tarjeta-ruta.calc-ruta { grid-template-columns: 38px minmax(0, 1fr); row-gap: 3px; padding: 7px 10px 7px 7px; }
+.calc .tarjeta-ruta.calc-ruta .lado { grid-row: 1 / span 2; }
+.calc .tarjeta-ruta.calc-ruta .tarjeta-nombre { grid-area: 1 / 2; align-self: end; }
+.calc .tarjeta-ruta.calc-ruta .calc-tr-pie {
+  grid-area: 2 / 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 8px;
+  align-self: start;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--mute);
+  font-size: var(--letra-dato);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.calc .calc-tr-pie.si { color: var(--ink); font-weight: 700; }
+.calc .calc-ruta.no { opacity: 1; }
+.calc .tarjeta-ruta.calc-ruta.sel { background: var(--panel); outline: 2.5px solid var(--mu); outline-offset: 2px; }
+.calc .tarjeta-ruta.calc-ruta.sel, html[data-tema="oscuro"] .calc .tarjeta-ruta.calc-ruta.sel { box-shadow: 0 var(--alto) 0 var(--ink); }
+.calc-recom {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 1px 7px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--mu);
+  color: var(--sobre);
+  box-shadow: none;
+  font-family: var(--fuente-mono);
+  font-size: var(--letra-etiqueta);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* 15 · Etiquetas y pines del mapa: tinta de 1 px, sombra dura e Instrument Sans, como el resto */
+.leaflet-container { font-family: var(--fuente); }
+.punto-zona span, .calc-pin84 .calc-et, .calc-pin span {
+  border: 1px solid var(--ink);
+  box-shadow: 0 2px 0 var(--ink);
+  font-family: var(--fuente);
+  font-weight: 700;
+}
+.calc-pin84 .calc-et small { font-family: var(--fuente); }
+.parada-num .pin84, html[data-tema="oscuro"] .parada-num .pin84 {
+  --pv: var(--panel);
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  box-shadow: 0 2px 0 var(--ink);
+  font-family: var(--fuente);
+  font-weight: 700;
+}
+.parada-num.inicio .pin84, .parada-num.sube .pin84,
+html[data-tema="oscuro"] .parada-num.inicio .pin84, html[data-tema="oscuro"] .parada-num.sube .pin84 { --pv: #0d7a72; color: #fff; border-color: var(--ink); }
+.parada-num.fin .pin84, html[data-tema="oscuro"] .parada-num.fin .pin84 { --pv: #a8432a; color: #fff; border-color: var(--ink); }
+.parada-num.elegida .pin84, .parada-num.baja .pin84,
+html[data-tema="oscuro"] .parada-num.elegida .pin84, html[data-tema="oscuro"] .parada-num.baja .pin84 { --pv: var(--ink); color: var(--bg); border-color: var(--ink); }
+/* Las paradas fuera de tu tramo se distinguen por su tinta suave, no por transparencia (en oscuro se perdían) */
+.parada-num.tenue .pin84, .parada-num.tenue .pin84-guia { opacity: 1; }
+.parada-num.tenue .pin84, html[data-tema="oscuro"] .parada-num.tenue .pin84, .parada-num.tenue.fin .pin84, .parada-num.tenue.inicio .pin84,
+html[data-tema="oscuro"] .parada-num.tenue.fin .pin84, html[data-tema="oscuro"] .parada-num.tenue.inicio .pin84 { --pv: var(--panel); color: var(--mute); border-color: var(--mute); box-shadow: none; }
+
+/* 25 · Una sola regla de movimiento: todo botón sube 2 px con el cursor y se hunde al tocarlo; su orilla de abajo no se mueve.
+   Usa «translate», que no choca con el «transform» del imán ni con el centrado de la barra de ruta. */
+.redondo, .buscar, .ubicame, .cerca-cta-btn, .leaflet-control-zoom.leaflet-bar, .calc .calc-usar-gps, .chip-ruta .ver { --alto: 3px; }
+.chip-ruta .ver, .tarjeta-ruta, .cerrar, .btn-cerrar-detalle, .btn-volver-rutas, .btn-compartir-ruta, .btn-fijar-ruta, .det86-ubic, .lista84-boton,
+.calc-redondo, .calc .calc-parada-destino, .btn-reintentar { --alto: 2px; }
+.fila-cerca, .borrar, .filtro-limpiar, .btn-info-discreto, .cerca-volver-gps, .calc-lugar, .calc-ejemplo, .calc-vermas, .calc-quitar { --alto: 0px; }
+.redondo, .buscar, .ubicame, .cerca-cta-btn, .leaflet-control-zoom.leaflet-bar, .calc .calc-usar-gps, .chip-ruta .ver, .tarjeta-ruta, .cerrar,
+.btn-cerrar-detalle, .btn-volver-rutas, .btn-compartir-ruta, .btn-fijar-ruta, .det86-ubic, .lista84-boton, .calc-redondo, .calc .calc-parada-destino,
+.btn-reintentar, .fila-cerca, .borrar, .filtro-limpiar, .btn-info-discreto, .cerca-volver-gps, .calc-lugar, .calc-ejemplo, .calc-vermas, .calc-quitar {
+  transition: translate 180ms var(--ease), box-shadow 180ms var(--ease), transform 220ms var(--ease), background-color 160ms ease, color 160ms ease;
+}
+.leaflet-control-zoom.leaflet-bar { transition-property: translate, box-shadow; }
+@media (hover: hover) and (pointer: fine) {
+  :is(.redondo, .buscar, .ubicame, .cerca-cta-btn, .leaflet-control-zoom.leaflet-bar, .calc-usar-gps, .ver, .tarjeta-ruta, .cerrar, .btn-cerrar-detalle,
+  .btn-volver-rutas, .btn-compartir-ruta, .btn-fijar-ruta, .det86-ubic, .lista84-boton, .calc-redondo, .calc-parada-destino, .btn-reintentar, .fila-cerca,
+  .borrar, .filtro-limpiar, .btn-info-discreto, .cerca-volver-gps, .calc-lugar, .calc-ejemplo, .calc-vermas, .calc-quitar):hover:not(:active, :disabled) {
+    translate: 0 -2px;
+    box-shadow: 0 calc(var(--alto) + 2px) 0 var(--ink) !important;
+  }
+  .leaflet-control-zoom.leaflet-bar a:hover { background: var(--mu); color: var(--sobre); }
+}
+:is(.redondo, .buscar, .ubicame, .cerca-cta-btn, .leaflet-control-zoom.leaflet-bar, .calc-usar-gps, .ver, .tarjeta-ruta, .cerrar, .btn-cerrar-detalle,
+.btn-volver-rutas, .btn-compartir-ruta, .btn-fijar-ruta, .det86-ubic, .lista84-boton, .calc-redondo, .calc-parada-destino, .btn-reintentar, .fila-cerca,
+.borrar, .filtro-limpiar, .btn-info-discreto, .cerca-volver-gps, .calc-lugar, .calc-ejemplo, .calc-vermas, .calc-quitar):active:not(:disabled) {
+  translate: 0 min(var(--alto), 2px);
+  box-shadow: 0 max(0px, calc(var(--alto) - 2px)) 0 var(--ink) !important;
+  transition-duration: 80ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .app *, .app *::before, .app *::after { transition: none !important; }
+  .app :hover, .app :active { translate: none !important; }
+}
+
+/* 27 · En el pie la firma va en letra sólida (los puntitos, solo en «Acerca de») */
+.pie .midot-badge { cursor: default; padding: 2px 9px 3px; pointer-events: none; }
+.pie .midot-mark { font-size: 14px; letter-spacing: 0; }
+
+/* 9 y 27 · El pie: qué es, sus ligas (44 px de alto, sin encimarse) y la firma */
+.pie { flex-direction: column; gap: 2px; }
+.pie-legal, .pie-dev { font-size: var(--letra-etiqueta); }
+.pie-ligas { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.pie-ligas i { font-style: normal; }
+.pie-ligas a, .pie-acerca { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; pointer-events: auto; }
+.cred-ofm { display: inline-flex; align-items: center; gap: 5px; }
+.acerca-fuentes .cred-ofm { display: inline; }
+html[data-mapa="osm"] .cred-ofm { display: none; }
+
+/* 28 · En computadora el panel también tiene su × */
+@media (min-width: 768px) and (min-height: 501px) {
+  .hoja-cabeza { display: flex; margin-bottom: 8px; }
+  .cab84 > .fila-titulo { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* 6 · Cargando y falla, igual en la lista, el detalle, «Cerca de ti» y Calcula */
+.estado-carga {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 18px 14px;
+  border: 1px dashed var(--ink);
+  border-radius: 18px;
+  background: var(--bg);
+  color: var(--ink);
+  text-align: center;
+  font-size: 14px;
+}
+.estado-carga b { font-family: var(--fuente-titulo); font-size: 17px; font-weight: 900; line-height: 1.2; letter-spacing: -0.02em; }
+.estado-carga p { margin: 0; color: var(--mute); font-size: var(--letra-dato); line-height: 1.35; }
+.estado-carga.falla { border-style: solid; }
+.btn-reintentar {
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 0 20px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--mu);
+  color: var(--sobre);
+  box-shadow: 0 2px 0 var(--ink);
+  font-family: var(--fuente-mono);
+  font-size: var(--letra-dato);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.calc .btn-reintentar, .calcula .btn-reintentar { color: var(--sobre); }
+/* Dentro de la tarjeta del detalle no lleva otro marco */
+.det86 .estado-carga { padding: 8px 4px; border: 0; background: none; }
+
+/* 8 y 10 · «Cerca de ti» a 375 y 390 px: con la letra de 13 px, las píldoras van una sobre otra para dejarle su ancho al nombre */
+.fc-pie { font-family: var(--fuente); font-weight: 600; letter-spacing: 0; }
+@media (min-width: 375px) {
+  .fila-cerca .fc-chips { flex-direction: column; align-items: flex-end; }
+  .fila-cerca .fc-sin { max-width: 84px; }
+}
+.calc .calc-enlace-mapa { font-family: var(--fuente-mono); font-size: var(--letra-dato); font-weight: 700; }
+.calc-enlace-mapa svg { width: 15px; height: 15px; }
+
+/* 9 · A 320 px el pie cabe en el ancho del menú sin encimar sus zonas de toque */
+@media (max-width: 374px) {
+  .pie { padding-inline: 0; }
+  .pie-ligas, .cred-ofm { gap: 3px; }
+  .pie-ligas { letter-spacing: -0.05em; }
+}
+
+/* Acostado y computadora: el pie en un renglón, para no quitarle altura al mapa ni a las tarjetas */
+@media (min-width: 768px), (max-height: 500px) and (orientation: landscape) {
+  .pie { flex-flow: row wrap; justify-content: center; gap: 2px 10px; padding-top: 9px; }
+  .pie-ligas a::after, .pie-acerca::after { transform: translate(-50%, calc(-50% - 9px)); }
+}
+/* 10 · Acostado hay poca altura: «Cerca de ti» y la parada comparten renglones */
+@media (max-height: 500px) and (orientation: landscape) {
+  .cerca-nota { padding-block: 2px; line-height: 1.2; }
+}
+
+/* 9 · La manija también se toca de 44: su zona baja hasta los botones y queda debajo de ellos */
+.hoja.modo-hoja-detalle .hoja-manija { min-height: 40px; margin-top: -4px; z-index: auto; }
+.hoja.modo-hoja-detalle .hoja-manija::after { content: ''; position: absolute; inset: -8px 0 auto; height: 50px; }
+.hoja.modo-hoja-detalle .cab84 { z-index: 5; }
+.info-tecnica-fila { min-height: 44px; }
+.fila-cerca .puntos-sentido { margin-block: 4px; }
+.calc-pend { opacity: 1; }
+/* 8 · Barra de «Calcula»: abajo de 390 px el botón va a lo ancho para que el nombre no se parta en tres */
+@media (max-width: 389px) and (orientation: portrait) {
+  .chip-ruta[data-modo="calcula"] { flex-wrap: wrap; gap: 8px 10px; padding: 10px; border-radius: 28px; }
+  .chip-ruta[data-modo="calcula"] .nombre-chip { flex: 1 1 50%; }
+  .chip-ruta[data-modo="calcula"] .ver { flex: 1 0 100%; }
+}
+@media (min-width: 768px) and (min-height: 501px) { .pie { justify-content: flex-end; } }

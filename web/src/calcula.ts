@@ -43,7 +43,7 @@ const IC = {
   lupa: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
   gps: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="8"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></svg>',
   lapiz:
-    '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 0 1 12 0"/><path d="M14 18l5-5 2 2-5 5-3 1z"/></svg>',
+    '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4.6L16.4 4.2a1.6 1.6 0 0 1 2.3 0l1.1 1.1a1.6 1.6 0 0 1 0 2.3L8.6 18.8 4 20z"/><path d="M14 6.6l3.4 3.4"/></svg>',
   x: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   flecha:
     '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
@@ -292,7 +292,7 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
     zonaCampo.innerHTML = `
         <label class="calc-mini" for="calc-destino">¿A dónde quieres ir?</label>
         <div class="calc-campo">${IC.lupa}<input id="calc-destino" type="text" inputmode="search" autocomplete="off" enterkeyhint="search"
-          placeholder="Escribe el lugar (Centro, Hospital General…)" value="${esc(dest ? dest.nombre : S.texto)}" aria-label="Destino">
+          placeholder="Escribe el lugar" value="${esc(dest ? dest.nombre : S.texto)}" aria-label="Destino">
           ${dest || S.texto ? `<button type="button" class="calc-quitar" data-acc="quitar" aria-label="Borrar la consulta" title="Borrar la consulta">${IC.x}</button>` : ''}</div>
         ${!dest && !S.texto && EJEMPLOS.length ? `<div class="calc-ejemplos"><p class="calc-mini">Un resultado ya calculado, para verlo</p>${EJEMPLOS.map((e, i) => `<button type="button" class="calc-ejemplo" data-ej="${i}"><b>${esc(e.A.lugar)} → ${esc(e.B.lugar)}</b><small>Calculado con las paradas de hoy · ESTIMADO · EJEMPLO</small></button>`).join('')}</div>` : ''}
         ${
@@ -334,17 +334,9 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
     if (incierta) b.classList.add('incierta');
     b.dataset.ruta = String(i);
     b.setAttribute('aria-pressed', String(sel));
-    if (reco) {
-      const estrella = document.createElement('span');
-      estrella.className = 'calc-recom';
-      estrella.title = 'Ruta recomendada';
-      estrella.setAttribute('aria-hidden', 'true');
-      estrella.textContent = '★';
-      b.append(estrella);
-    }
     const pie = document.createElement('span');
     pie.className = `calc-tr-pie ${o.directa ? 'si' : incierta ? 'incierta' : 'nope'}`;
-    pie.innerHTML = `<span>${esc(texto)}</span>`;
+    pie.innerHTML = `<span>${esc(texto)}</span>${reco ? '<strong class="calc-recom">RECOMENDADA</strong>' : ''}`;
     b.append(pie);
     return b;
   }

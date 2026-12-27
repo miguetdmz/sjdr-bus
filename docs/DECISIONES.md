@@ -3039,7 +3039,7 @@ Miguel).
 - **Impacta:** `web/public/iconos/*`, `web/public/manifest.webmanifest`.
 
 
-## D-93 · 26 dic 2026 · Criterios del look MIDOT y Entrega 1 «Que nada se encime» · CONSTRUIDA (maqueta aprobada por Miguel, 26 dic 2026, 2:32 pm)
+## D-93 · 26 dic 2026 · Criterios del look MIDOT y Entrega 1 «Que nada se encime» (v0.18) · VIGENTE (PR #23 `63390f4`; maqueta aprobada por Miguel, 26 dic 2026, 2:32 pm; las entregas 2 a 4 se juntaron en D-95)
 - **Criterios fijados por Miguel (26 dic 2026), al revisar la auditoría de look de la v0.17:**
   1. **Silkscreen no se usa.**
   2. **Botones: «se ve 36, se toca 44».** El dibujo de 36 px de D-91 no cambia, pero la zona táctil mide 44 px. Los demás botones, 44 px o más.
@@ -3055,7 +3055,7 @@ Miguel).
 - **Decidió:** Miguel.
 - **Impacta:** `web/index.html`, `web/src/estilos.css`, `web/src/mapa-base.ts`, `web/src/calcula.ts`, `pruebas-navegador/encimes.spec.mjs`, `docs/maquetas/entrega-1/`, `docs/evidencia/d93/antes-despues.html`.
 
-## D-94 · 26 dic 2026 · Teléfono acostado: la ruta siempre a la vista · CONSTRUIDA (propuesta aprobada por Miguel, 26 dic 2026, 3:09 pm)
+## D-94 · 26 dic 2026 · Teléfono acostado: la ruta siempre a la vista (v0.18) · VIGENTE (PR #23 `63390f4`; propuesta aprobada por Miguel, 26 dic 2026, 3:09 pm)
 - **Pedido (Miguel, 26 dic 2026, 3:04 pm),** al revisar la Entrega 1 (D-93): en la ficha de parada y en «Cerca de ti», acostado, se tapaba la ruta del autobús, «lo cual tiene que estar visible todo el tiempo para el usuario». Lo demás de la Entrega 1: aprobado.
 - **Regla, solo con el teléfono acostado:** la información va a la izquierda (340 px) y la ruta completa en el mapa libre, a la derecha. Nada tapa el trazo ni las paradas.
   - **Ficha de parada:** 340 px de ancho; al abrirla, el mapa acomoda la ruta entera.
@@ -3068,3 +3068,17 @@ Miguel).
 - **Límite:** a 568 × 320 la ruta se ve completa pero chica (cerca de 100 px de ancho).
 - **Decidió:** Miguel.
 - **Impacta:** `web/src/mapa-base.ts`, `web/src/cercana.ts`, `web/src/main.ts`, `web/src/estilos.css`, `pruebas-navegador/encimes.spec.mjs`, `docs/maquetas/entrega-1/propuesta-acostado.html`.
+
+## D-95 · 26 dic 2026 · Look MIDOT en un solo bloque: que se lea, que avise y que todo sea la misma familia (v0.19) · CONSTRUIDA (maqueta aprobada por Miguel, 26 dic 2026, 11:27 pm)
+- **Decisión:** los 22 hallazgos que faltaban de la auditoría de look van en un solo bloque (una maqueta, una aprobación y un PR) y reemplazan las entregas 2, 3 y 4 del plan de D-93. Miguel lo pidió el 26 dic 2026, 10:39 pm.
+- **Que se lea y se toque (7, 8, 9, 10, 11, 17, 18, 22, 24):** letra de 13 px en ruta, parada y minutos, y de 11 px en lo demás; contraste de 4.5 o más (3 en letra grande); zonas de toque de 44 px; nombres de parada completos; ESTIMADO con la misma píldora en toda la app; una sola × para borrar; textos y distancias escritos igual; ninguna palabra sola en el último renglón.
+- **Que avise cuando algo falla (6, 21, 26):** «Cargando…» y «No se pudieron cargar…» con REINTENTAR en la lista, el detalle, «Cerca de ti» y Calcula; al volver la señal se intenta solo. Página 404 propia en español. El crédito del mapa dice solo lo que se está viendo.
+- **Que todo sea la misma familia (13, 14, 15, 16, 23, 25, 27, 28, 29, 30):** una sola tarjeta de ruta (Rutas y Calcula) con la palabra RECOMENDADA; etiquetas y pines con tinta e Instrument Sans; mapa oscuro con calles y colonias legibles; un solo movimiento de botones; firma MIDOT Lab en letra sólida en el pie (los puntitos quedan en «Acerca de»); × del panel en computadora; página de campo con el mismo look; documentos al día.
+- **Cambia D-89 en un punto:** en teléfonos de menos de 375 px de ancho, «Todas las rutas» va en 1 columna. Con letra de 13 px, dos columnas partían palabras.
+- **Cambia D-55:** el nombre de la tarjeta ya no encoge su letra (de 11 a 7.5 px) para caber; va fijo en 13 px y la tarjeta crece.
+- **Cambia D-84 y D-90 en un punto cada una:** la ★ de la mejor ruta ahora es RECOMENDADA, dentro de la tarjeta, y la firma del pie ya no lleva puntitos. Se adaptaron las dos pruebas que pedían lo anterior; no se borró ninguna.
+- **Medido (490 pantallas por versión: 35 estados, 7 tamaños, claro y oscuro):** letra más chica, 7 → 11 px; en ruta, parada o minutos, 7.5 → 13 px; pantallas con bajo contraste, 168 → 0; con botones o ligas de menos de 44 px, 380 → 0; con nombres cortados, 42 → 0. El «después» dio lo mismo en Chrome y WebKit, también con la letra 4 % más ancha.
+- **Control:** `pruebas-navegador/legible.spec.mjs` mide letra, contraste, toque y nombres cortados en 4 tamaños, claro y oscuro, y revisa los avisos de carga y de falla, el crédito del mapa, la 404, la página de campo y el movimiento. Se comprobó con 18 defectos puestos a propósito: los atrapó todos. `scripts/revisar-compilacion.mjs` revisa que exista la 404 con sus archivos.
+- **Límites:** los pines y letreros del mapa no cuentan en la zona de toque; de lejos, los pines vecinos se siguen encimando. Los colores del mapa oscuro no tienen prueba automática.
+- **Decidió:** Miguel.
+- **Impacta:** `web/index.html`, `web/public/404.html`, `web/public/campo.html`, `web/public/fuentes/` (antes en `web/src/`), `web/src/*.ts`, `web/src/estilos.css`, `web/src/fuentes.css`, `scripts/revisar-compilacion.mjs`, `pruebas-navegador/`, `docs/maquetas/look-v019/`.

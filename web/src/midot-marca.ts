@@ -113,16 +113,7 @@ function montarInsignia(badge: HTMLElement): void {
   if (badge.dataset.midotIniciada === '1') return;
   badge.dataset.midotIniciada = '1';
 
-  const medidas = () => {
-    const esChica = window.innerWidth < 768 && !badge.closest('.modal-acerca');
-    return {
-      w: esChica ? 98 : 114,
-      h: esChica ? 19 : 22,
-      fontPx: esChica ? 13.8 : 16,
-      paso: esChica ? 0.95 : 1.05,
-      radio: esChica ? 0.39 : 0.43,
-    };
-  };
+  const medidas = () => ({ w: 114, h: 22, fontPx: 16, paso: 1.05, radio: 0.43 });
 
   let { w, h, radio } = medidas();
   let dpr = Math.min(window.devicePixelRatio || 1, 3);
@@ -278,6 +269,7 @@ function montarInsignia(badge: HTMLElement): void {
   window.addEventListener('resize', construir, { passive: true });
 }
 
+// 27 · Los puntitos van solo en «Acerca de», donde la marca es grande; en el pie va la misma marca en letra sólida.
 export function montarMarcasMidot(): void {
-  document.querySelectorAll<HTMLElement>('.midot-badge').forEach(montarInsignia);
+  document.querySelectorAll<HTMLElement>('.modal-acerca .midot-badge').forEach(montarInsignia);
 }

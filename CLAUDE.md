@@ -10,7 +10,7 @@ App ciudadana y de código abierto para consultar rutas y tiempos **estimados** 
 - **Fuente de verdad de datos (`datos/`):** feed `datos/gtfs-sjr/`, fichas `datos/fichas/`, parámetros `datos/estimador/` y cachés guardadas en `datos/cache/`.
 - **Pipeline en tiempo de build:** `scripts/datos-app.mjs` compila `datos/` hacia `web/public/datos/*.json`.
 - **Frontend (`web/`):**
-  - [web/index.html](web/index.html) y [web/src/estilos.css](web/src/estilos.css) (hoja única con *design tokens* estilo Muse Marfil / Obsidiana Dorada + Teal SJDR).
+  - [web/index.html](web/index.html) y [web/src/estilos.css](web/src/estilos.css) (hoja única con *design tokens* del look MIDOT Lab, D-88 a D-95: papel / carbón, tinta, mostaza y 5 franjas, más el teal de las rutas).
   - [web/src/main.ts](web/src/main.ts) (orquestador), [web/src/mapa-base.ts](web/src/mapa-base.ts) (Leaflet, encuadres, GPS y paradas de referencia), [web/src/panel-nav.ts](web/src/panel-nav.ts) (Bottom Sheet móvil / cajón escritorio + filtro de rutas).
   - [web/src/cercana.ts](web/src/cercana.ts) (Bottom Sheet A1 «Cerca de ti»), [web/src/transit-ui.ts](web/src/transit-ui.ts) (insignias B2, swipe/2 puntos, próximas 3 salidas, conexiones y rutas fijadas), [web/src/rutas-mapa.ts](web/src/rutas-mapa.ts), [web/src/autobus.ts](web/src/autobus.ts), [web/src/ficha-est.ts](web/src/ficha-est.ts), [web/src/calcula.ts](web/src/calcula.ts) + [web/src/calcula-plan.ts](web/src/calcula-plan.ts), [web/src/estimador.ts](web/src/estimador.ts) y [web/src/hora.ts](web/src/hora.ts).
   - Utilidades compartidas: [web/src/geo.ts](web/src/geo.ts), [web/src/dom.ts](web/src/dom.ts), [web/src/datos.ts](web/src/datos.ts), [web/src/iconos.ts](web/src/iconos.ts).
@@ -37,9 +37,9 @@ No agregues pruebas por número de ticket ni atadas a `docs/maquetas/` ni a clas
    - `scripts/pruebas/reglas.test.mjs` y `scripts/pruebas/licencias.test.mjs`
 4. **Build + revisión PWA Android/iOS:** `npm run build && node scripts/revisar-compilacion.mjs`
 5. **E2E en navegador móvil (Chrome + Safari iPhone WebKit) y GTFS oficial:**
-   - `npm run navegador` (Chrome móvil 390×844, ~9 s)
+   - `npm run navegador` (Chrome móvil; incluye `encimes.spec.mjs`, que nada se tape, y `legible.spec.mjs`, letra, contraste, zona de toque y avisos de falla)
    - `npm run navegador:safari` (Safari iPhone WebKit)
-   - `npm run navegador:todo` (ambos, incluye revisión sin desbordes a 320 px y 390 px)
+   - `npm run navegador:todo` (ambos, incluye 320 px, 390 px, acostado y computadora)
    - `npm run test:gtfs` (validador oficial MobilityData en Java; corre en GitHub Actions CI)
 
 ## 4. Comandos del día a día
