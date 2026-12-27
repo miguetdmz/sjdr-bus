@@ -3038,3 +3038,33 @@ Miguel).
 - **Decidió:** Miguel (eligió Opción 1 en `propuesta_icono_midot.html`).
 - **Impacta:** `web/public/iconos/*`, `web/public/manifest.webmanifest`.
 
+
+## D-93 · 26 dic 2026 · Criterios del look MIDOT y Entrega 1 «Que nada se encime» · CONSTRUIDA (maqueta aprobada por Miguel, 26 dic 2026, 2:32 pm)
+- **Criterios fijados por Miguel (26 dic 2026), al revisar la auditoría de look de la v0.17:**
+  1. **Silkscreen no se usa.**
+  2. **Botones: «se ve 36, se toca 44».** El dibujo de 36 px de D-91 no cambia, pero la zona táctil mide 44 px. Los demás botones, 44 px o más.
+  3. **Letra mínima:** 13 px para lo que se lee para decidir (ruta, parada, minutos) y 11 px para etiquetas cortas y pie legal.
+  4. **Franjas con los tonos de la app:** `#2aa7c4`, `#2e8d64`, `#e2b100`, `#ea6f2d`, `#e2438e`.
+  - Las guías MIDOT son solo referencia; mandan las decisiones escritas de este archivo.
+- **Plan aprobado en 4 entregas:** (1) que nada se encime; (2) contraste, letra y zona de toque; (3) estados de error y página no encontrada; (4) tarjeta única de ruta, etiquetas del mapa y movimiento. Aquí se construye solo la 1; los criterios 2 y 3 se aplican ya en lo que esta entrega toca y se completan en la 2.
+- **Entrega 1 (números de la auditoría):** (1) el icono de «Usar mi ubicación» se ve y el aviso lo nombra; (2) el aviso de ubicación es una píldora arriba de lo que haya abajo; (3) «Cerca de ti» a 320 px sin palabras partidas; (4) zoom y «mi ubicación» con columna propia acostado; (5) el pie legal va dentro del menú (parado) o a su lado (acostado), con letra de 11 px; (12) una sola barra de ruta acostado; (19) «Sin conexión» con texto corto a 320 px y dentro de la barra acostado; (20) la ficha de parada empieza debajo de la barra.
+- **Ajustes que vinieron junto:** todo lo de abajo se apoya en el alto real del pie (`--piso`); «mi ubicación» ya no baja 52 px con «Cerca de ti»; teléfono chico acostado (667 × 375 y 568 × 320) y tableta (768 × 1024) sin encimes; con «reducir movimiento» la barra de ruta conserva su centrado en computadora.
+- **Cambia D-60** en un punto: acostado, la barra de ruta deja de ser vertical y 30 % más chica; ahora es horizontal, como la del teléfono parado. La ruta se encuadra arriba o a la derecha de la barra, donde quede más grande.
+- **Medido:** 18 estados en 6 tamaños y 2 temas (216 pantallas por versión): con algo encimado, 144 antes y 0 después.
+- **Control:** `pruebas-navegador/encimes.spec.mjs` mide las cajas en 9 tamaños y falla si una pieza tapa a otra, sale de la pantalla, se corta o parte una palabra. Se comprobó poniendo a propósito cada uno de los 8 defectos: los detectó todos.
+- **Decidió:** Miguel.
+- **Impacta:** `web/index.html`, `web/src/estilos.css`, `web/src/mapa-base.ts`, `web/src/calcula.ts`, `pruebas-navegador/encimes.spec.mjs`, `docs/maquetas/entrega-1/`, `docs/evidencia/d93/antes-despues.html`.
+
+## D-94 · 26 dic 2026 · Teléfono acostado: la ruta siempre a la vista · CONSTRUIDA (propuesta aprobada por Miguel, 26 dic 2026, 3:09 pm)
+- **Pedido (Miguel, 26 dic 2026, 3:04 pm),** al revisar la Entrega 1 (D-93): en la ficha de parada y en «Cerca de ti», acostado, se tapaba la ruta del autobús, «lo cual tiene que estar visible todo el tiempo para el usuario». Lo demás de la Entrega 1: aprobado.
+- **Regla, solo con el teléfono acostado:** la información va a la izquierda (340 px) y la ruta completa en el mapa libre, a la derecha. Nada tapa el trazo ni las paradas.
+  - **Ficha de parada:** 340 px de ancho; al abrirla, el mapa acomoda la ruta entera.
+  - **«Cerca de ti»:** 340 px de ancho; el mapa dibuja la primera ruta de la lista, con su camión ESTIMADO y tu punto. Cambia si cambias el sentido o el orden; tocar una parada o el camión abre esa ruta. «Mi ubicación» conserva la ruta completa en vez de acercarse a un punto.
+  - **Menú o detalle abierto y barra de ruta:** la ruta se acomoda en lo que queda libre. Al girar el teléfono, se vuelve a acomodar.
+  - **Aviso de ubicación:** siempre dentro del buscador.
+- **Sin cambio:** parado y en computadora, «Cerca de ti» sigue sin dibujar ninguna ruta hasta que se elige.
+- **Medido a 852 × 283, ficha de parada:** trazo tapado 18 % en la v0.17, 68 % en la primera versión de la Entrega 1 y 0 % ahora.
+- **Control:** `pruebas-navegador/encimes.spec.mjs` revisa, acostado, que nada tape el trazo ni las paradas; se comprobó con 4 defectos puestos a propósito.
+- **Límite:** a 568 × 320 la ruta se ve completa pero chica (cerca de 100 px de ancho).
+- **Decidió:** Miguel.
+- **Impacta:** `web/src/mapa-base.ts`, `web/src/cercana.ts`, `web/src/main.ts`, `web/src/estilos.css`, `pruebas-navegador/encimes.spec.mjs`, `docs/maquetas/entrega-1/propuesta-acostado.html`.
