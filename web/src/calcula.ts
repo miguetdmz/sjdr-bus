@@ -441,7 +441,7 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
       // Con destino pero sin salida: no se inventa el punto de partida (regla 1); se pide.
       zonaResultado.innerHTML =
         S.destinoLugar && !S.origen && !S.eligiendoOrigen
-          ? '<div class="calc-tarjeta aviso" data-r="falta-salida"><b>Falta saber de dónde sales</b><p class="calc-nota">Toca el círculo de tu ubicación (solo si quieres darla) o elige otro lugar de salida.</p></div>'
+          ? `<div class="calc-tarjeta aviso" data-r="falta-salida"><b>Falta saber de dónde sales</b><p class="calc-nota">Toca <span class="calc-ic-linea">${IC.gps}</span>«Usar mi ubicación» (solo si quieres darla) o elige otro lugar de salida.</p></div>`
           : '';
       return;
     }

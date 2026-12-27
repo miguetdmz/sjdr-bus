@@ -4086,3 +4086,234 @@ html[data-tema="oscuro"] .btn-compartir-ruta.copiado {
   .lab-pop, .lab-stagger, .chip-ruta:not([hidden]) { animation: none !important; opacity: 1 !important; transform: none !important; }
   .lab-spotlight::before { display: none; }
 }
+
+/* ════════════════════════════════════════════════════════════════════════════
+   D-93 · Entrega 1 del look MIDOT: que nada se encime (maqueta: docs/maquetas/entrega-1/).
+   Los números son los de la auditoría. La prueba pruebas-navegador/encimes.spec.mjs lo vigila en 6 tamaños.
+   ════════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* Donde se apoya todo lo de abajo: el alto real del pie (lo mide mapa-base.ts) + 8 px de aire. */
+  --piso: calc(var(--pie-alto, 64px) + 8px);
+  /* Columna de «mi ubicación» (46) + 10 + zoom (48) + 8 de aire, más la orilla. */
+  --columna: calc(max(12px, env(safe-area-inset-right)) + 112px);
+}
+
+/* 1 · Calcula: el icono de «Usar mi ubicación» contrasta con su círculo (antes «.calc button» le ganaba) */
+.calc .calc-redondo { color: var(--bg); }
+.calc .calc-redondo.borde { color: var(--ink); }
+.calc-ic-linea { display: inline-grid; vertical-align: -3px; margin-right: 3px; color: var(--ink); }
+.calc-ic-linea svg { width: 16px; height: 16px; }
+.calc [data-r="falta-salida"] .calc-nota { font-size: 13px; }
+
+/* 2 · Aviso de ubicación: píldora con fondo propio, arriba de lo que haya abajo (acomodarAviso, en mapa-base.ts) */
+.aviso-mapa {
+  width: max-content;
+  max-width: calc(100% - 24px);
+  bottom: var(--piso);
+  padding: 8px 14px;
+  border: 1px solid var(--ink);
+  border-radius: 20px;
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: 0 3px 0 var(--mu);
+  text-shadow: none;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: normal;
+  text-wrap: balance;
+}
+.app.menu-abierto .aviso-mapa { transform: translateX(-50%); translate: none; }
+/* Sin lugar abajo: bajo la barra, donde va «Sin conexión». */
+.aviso-mapa.arriba,
+.app.menu-abierto .aviso-mapa.arriba {
+  top: calc(var(--arriba) + 60px);
+  bottom: auto;
+  left: max(10px, env(safe-area-inset-left));
+  max-width: calc(100% - 76px);
+  transform: none;
+}
+
+/* 5 · Pie legal de 11 px; todo lo de abajo se apoya en su alto real */
+.pie, .pie-dev { font-size: 11px; }
+.pie-dev { letter-spacing: 0.04em; }
+.hoja-cerca, .chip-ruta, .ficha-est { bottom: var(--piso); }
+
+/* 19 · Sin conexión: letra de 11 px y texto corto donde no cabe el largo */
+.aviso-offline { padding: 6px 8px; font-size: 11px; letter-spacing: -0.04em; }
+.off-corto { display: none; }
+
+/* 20 · Los enlaces de la ficha se ven y se tocan completos (44 px) */
+.ficha-enlaces { margin: 0; }
+
+@media (max-width: 767px) {
+  .hoja { padding-bottom: var(--piso); }
+  .hoja.modo-hoja-detalle { bottom: var(--piso); }
+}
+
+/* ── Teléfono parado ── */
+@media (max-width: 767px) and (min-height: 501px), (max-width: 767px) and (orientation: portrait) {
+  /* 5 · Con el menú abierto, el pie es el pie del menú: a su ancho y en su espacio */
+  .app.menu-abierto:has(#hoja:not(.modo-hoja-detalle)) .pie { right: auto; width: min(380px, 88vw); }
+  /* «Mi ubicación» ya no baja 52 px por la cápsula que se quitó en v0.12 (a 320 px chocaba con «Cerca de ti») */
+  .app.cercana-con .leaflet-top.leaflet-right { margin-top: calc(var(--arriba) + 52px); }
+  .hoja-cerca { max-height: calc(100% - var(--piso) - var(--arriba) - 118px); }
+  /* 20 · La ficha no pasa bajo la barra ni tapa «mi ubicación» */
+  .ficha-est, .ficha-est.expl, .app.cercana-con .ficha-est.expl { max-height: calc(100% - var(--piso) - var(--arriba) - 116px); }
+}
+
+/* ── Teléfono angosto ── */
+@media (max-width: 374px) {
+  /* 3 · Cerca de ti: minutos y etiquetas abajo del nombre, sin partir palabras */
+  .fila-cerca { grid-template-columns: auto minmax(0, 1fr); gap: 8px 10px; align-items: start; }
+  .fc-destino { overflow-wrap: break-word; }
+  .fc-parada, .fc-pie { font-size: 13px; }
+  .fc-pie { letter-spacing: -0.04em; }
+  .fc-der {
+    grid-column: 1 / -1;
+    flex-flow: row wrap;
+    align-items: baseline;
+    justify-content: flex-start;
+    gap: 4px 6px;
+    padding-top: 8px;
+    border-top: 1px solid var(--soft);
+  }
+  .fc-min.llegando { font-size: 20px; }
+  .fc-u { font-size: 13px; }
+  .fc-chips { margin: 0 0 0 auto; align-self: center; }
+  .fc-chips span { font-size: 11px; }
+  .fc-sin { max-width: none; font-size: 13px; text-align: left; }
+  /* 12 · La barra del viaje pone su botón abajo del nombre */
+  .chip-ruta[data-modo="calcula"] { flex-wrap: wrap; gap: 8px 10px; padding: 10px; border-radius: 28px; }
+  .chip-ruta[data-modo="calcula"] .nombre-chip { flex: 1 1 50%; }
+  .chip-ruta[data-modo="calcula"] .ver { flex: 1 0 100%; }
+  /* 19 · Con holgura de 30 px: la misma letra sale unos 8 px más ancha en Linux (lo atrapó GitHub Actions) */
+  .aviso-offline { gap: 4px; padding: 6px 7px; letter-spacing: -0.06em; }
+}
+@media (max-width: 389px) {
+  .off-largo { display: none; }
+  .off-corto { display: inline; }
+}
+
+/* ── Computadora y tableta ── */
+@media (min-width: 768px) and (min-height: 501px) {
+  .hoja, .hoja-cerca, .chip-ruta, .ficha-est { bottom: var(--piso); }
+  .ficha-est, .ficha-est.expl, .app.cercana-con .ficha-est, .app.cercana-con .ficha-est.expl { max-height: calc(100% - var(--piso) - 124px); }
+  /* 20 · Tableta: con el menú abierto la ficha se angosta a lo que queda de mapa */
+  .app.menu-abierto .ficha-est { width: min(440px, calc(100% - 416px - 32px)); }
+  /* 19 · Con el menú abierto, el aviso se centra en el mapa libre (64 px son del zoom) */
+  .aviso-offline { font-size: 11px; }
+  .app.menu-abierto .aviso-offline { left: calc(416px + (100% - 416px - 64px) / 2); }
+  .app.menu-abierto:has(#modo-calcula:not([hidden]) .calc.dos-col) .aviso-offline { left: calc(16px + var(--hoja-calc) + (100% - 80px - var(--hoja-calc)) / 2); }
+}
+@media (min-width: 768px) and (max-width: 900px) and (min-height: 501px) {
+  .app.menu-abierto .off-largo { display: none; }
+  .app.menu-abierto .off-corto { display: inline; }
+}
+
+/* ── Teléfono acostado ── */
+@media (max-height: 500px) and (orientation: landscape) {
+  /* 4 · Zoom y «mi ubicación» tienen su columna; las tarjetas terminan antes y empiezan bajo la barra */
+  .leaflet-control-zoom.leaflet-bar { margin-bottom: var(--piso); }
+  .leaflet-bottom.leaflet-right .ubicame { bottom: var(--piso); }
+  .hoja-cerca { right: var(--columna); max-height: calc(100% - var(--piso) - var(--arriba) - 60px); }
+
+  /* 5 · Con el menú abierto el pie va sobre el mapa, al lado del menú */
+  .hoja { padding-bottom: 8px; }
+  .app.menu-abierto:has(#hoja:not(.modo-hoja-detalle)) .pie { left: min(380px, 88vw); }
+
+  /* 12 · Una sola barra compacta, como la del teléfono parado */
+  .chip-ruta,
+  html[data-tema="oscuro"] .chip-ruta {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    width: max-content;
+    max-width: min(440px, calc(100% - 12px - var(--columna)));
+    padding: 4px 5px 4px 6px;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    background: var(--panel) var(--grain);
+    box-shadow: var(--sombra);
+  }
+  .chip-ruta .placa { padding: 6px 11px 6px 9px; box-shadow: none; }
+  .chip-ruta .camion { font-size: 17px; }
+  .chip-ruta .camion svg { width: 17px; height: 17px; }
+  .chip-ruta .nombre-chip { flex: 1; padding: 0; border-radius: 0; background: none; box-shadow: none; font-size: 13.5px; line-height: 1.2; }
+  .chip-ruta .nombre-chip small { font-size: 11.5px; }
+  .chip-ruta .ver,
+  html[data-tema="oscuro"] .chip-ruta .ver {
+    margin: 0;
+    padding: 0 14px;
+    border: 1px solid var(--ink);
+    background: var(--mu);
+    color: var(--sobre);
+    box-shadow: 0 2px 0 var(--ink);
+    font-size: 11.5px;
+  }
+  .chip-ruta .ver::before { content: none; }
+
+  /* 19 · Dentro de la barra, a la orilla derecha del buscador (el toque sigue abriendo el buscador) */
+  .aviso-offline,
+  .aviso-mapa.arriba,
+  .app.menu-abierto .aviso-mapa.arriba {
+    top: calc(var(--arriba) + 11px);
+    left: auto;
+    right: calc(max(10px, env(safe-area-inset-right)) + 70px);
+    max-width: none;
+    pointer-events: none;
+  }
+  .aviso-mapa.arriba, .app.menu-abierto .aviso-mapa.arriba { z-index: 1060; top: calc(var(--arriba) + 6px); }
+  .app:has(.aviso-mapa.arriba:not([hidden])) .aviso-offline { visibility: hidden; }
+
+  /* 20 · La ficha empieza debajo de la barra y con todo a la vista */
+  .ficha-est, .ficha-est.expl {
+    width: var(--lado);
+    max-height: calc(100% - var(--piso) - var(--arriba) - 60px);
+    padding: 8px 12px 6px;
+    gap: 4px;
+  }
+  .ficha-est-titulo b { font-size: 13px; line-height: 1.2; }
+  .ficha-minis { margin-top: 2px; }
+
+  /* D-94 · La ruta siempre a la vista: la información va a la izquierda y la ruta completa en el mapa libre, a la derecha */
+  :root { --lado: min(340px, calc(100% - 226px)); }
+  .ficha-est .proximo-fila { flex-wrap: nowrap; gap: 10px; }
+  .ficha-est .proximo-chips { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .ficha-enlaces { flex-wrap: nowrap; justify-content: space-between; gap: 0 4px; }
+  .ficha-enlaces .enlace { padding: 0 2px; white-space: nowrap; letter-spacing: -0.01em; }
+  #hoja-cerca { right: auto; width: var(--lado); }
+  #hoja-cerca .cerca-manija { min-height: 44px; padding: 6px 12px 4px; gap: 2px; }
+  #hoja-cerca .fila-cerca { gap: 8px; padding: 8px 10px; }
+  #hoja-cerca .fc-pie { font-size: 13px; letter-spacing: -0.05em; }
+  #hoja-cerca .fc-chips { flex-direction: column; align-items: flex-end; }
+  #hoja-cerca .fc-chips span { font-size: 11px; letter-spacing: 0; }
+}
+/* En 768 px o más, el detalle acostado es el menú lateral (no la hoja de abajo): el pie también va a su lado */
+@media (max-height: 500px) and (min-width: 768px) and (orientation: landscape) {
+  .app.menu-abierto .pie { left: min(380px, 88vw); }
+}
+/* Teléfono chico acostado (667 × 375, 568 × 320) */
+@media (max-height: 500px) and (max-width: 767px) and (orientation: landscape) {
+  .hoja.modo-hoja-detalle,
+  .hoja.modo-hoja-detalle[data-altura="alta"] {
+    right: auto;
+    width: var(--lado); /* D-94: a la izquierda, con la ruta a la vista a su derecha */
+    height: calc(100% - var(--piso) - var(--arriba) - 60px);
+    min-height: 0;
+    max-height: none;
+  }
+  .btn-compartir-ruta:not(.copiado) svg { display: none; } /* a este ancho el icono salía aplastado; queda la palabra */
+  .app.menu-abierto .pie-midot { flex-wrap: wrap; justify-content: center; }
+  .aviso-mapa.arriba, .app.menu-abierto .aviso-mapa.arriba { max-width: calc(100% - 344px); padding: 3px 12px; line-height: 1.2; }
+  .off-largo { display: none; }
+  .off-corto { display: inline; }
+}
+@media (max-height: 500px) and (max-width: 600px) and (orientation: landscape) {
+  .aviso-offline { right: calc(max(10px, env(safe-area-inset-right)) + 66px); gap: 4px; padding: 6px 7px; letter-spacing: -0.06em; }
+  .buscar { gap: 8px; padding: 0 12px; font-size: 14px; } /* holgura entre «¿A dónde quieres ir?» y el aviso */
+}
+/* 12 · Con «reducir movimiento», la barra de ruta conserva su centrado en computadora y tableta (antes se iba a la derecha) */
+@media (prefers-reduced-motion: reduce) and (min-width: 768px) and (min-height: 501px) {
+  .chip-ruta:not([hidden]) { transform: translateX(-50%) !important; }
+}

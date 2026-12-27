@@ -77,6 +77,8 @@ export interface MontajeCercana {
   acostado: MediaQueryList;
   ficha: HTMLElement;
   hayRuta: () => boolean;
+  // D-94: acostado, la primera ruta de la lista se dibuja en el mapa (null = quitarla).
+  alPrimera?: (primera: { route_id: string; sentido: Sentido } | null) => void;
   alCambiar?: () => void;
   cerrarPanel?: () => void;
   alVolverAGps?: () => void;
@@ -116,6 +118,18 @@ export function montarCercana(op: MontajeCercana) {
   let yo: Punto | null = null;
   let referencia: ReferenciaCerca | null = null;
   let abierta = false;
+  let primera: ItemRutaCerca | null = null;
+  let primeraAvisada = '';
+
+  function avisarPrimera(item: ItemRutaCerca | null): void {
+    primera = item;
+    const visible = item && op.acostado.matches ? { route_id: item.route_id, sentido: item.activo } : null;
+    const clave = visible ? `${visible.route_id}|${visible.sentido}` : '';
+    if (clave === primeraAvisada) return;
+    primeraAvisada = clave;
+    op.alPrimera?.(visible);
+  }
+
   let entradas: Entrada[] | null = null;
   let reloj: number | undefined;
   const sentidoElegido = new Map<string, Sentido>();
@@ -331,6 +345,7 @@ export function montarCercana(op: MontajeCercana) {
       item.activo = otro;
       const nueva = construirFila(item, { minPrevio });
       fila.replaceWith(nueva);
+      if (item.route_id === primera?.route_id) avisarPrimera(item);
       return nueva;
     };
 
@@ -356,7 +371,8 @@ export function montarCercana(op: MontajeCercana) {
     if (animarCambio) animarDecode(destTxt, textoDestino);
     const parada = el('span', 'fc-parada', s.entrada.nombre);
     const pie = el('span', 'fc-pie');
-    pie.innerHTML = `${SVG_PIE}<span>a pie ${minAPie(s.metros)} min · ${textoMetros(s.metros)}</span>`;
+    // Espacio que no se rompe: «470 m» baja completo si no cabe, nunca se corta ni deja la «m» sola.
+    pie.innerHTML = `${SVG_PIE}<span>a pie ${minAPie(s.metros)} min · ${textoMetros(s.metros).replace(' ', '\u00a0')}</span>`;
     centro.append(dest, parada, pie);
 
     // Derecha: minutos grandes >= 32 px + ESTIMADO/EJEMPLO (o motivo honesto).
@@ -409,12 +425,16 @@ export function montarCercana(op: MontajeCercana) {
     if (!base) {
       tarjetaCta.hidden = ocultar;
       hoja.hidden = true;
+      avisarPrimera(null);
       return;
     }
 
     tarjetaCta.hidden = true;
     hoja.hidden = ocultar;
-    if (ocultar) return;
+    if (ocultar) {
+      avisarPrimera(null);
+      return;
+    }
 
     titEyebrow.textContent = referencia ? `CERCA DE ${referencia.nombre.toUpperCase()}` : 'CERCA DE TI';
     barRef.hidden = !referencia;
@@ -428,6 +448,7 @@ export function montarCercana(op: MontajeCercana) {
       titSub.textContent = 'Sin paradas cercanas registradas';
       lista.append(el('p', 'cerca-lejos', 'No hay paradas con punto a menos de 1.5 km de este punto.'));
       nota.hidden = true;
+      avisarPrimera(null);
       return;
     }
 
@@ -435,7 +456,15 @@ export function montarCercana(op: MontajeCercana) {
     nota.hidden = false;
     for (const item of items) lista.append(construirFila(item));
     lista.scrollTop = abierta ? scrollPrevio : 0;
+    avisarPrimera(items[0]);
   }
+
+  // Al cambiar de tema el trazo cambia de color: se vuelve a dibujar.
+  function redibujarPrimera(): void {
+    primeraAvisada = '';
+    avisarPrimera(primera);
+  }
+  op.acostado.addEventListener('change', () => pintar());
 
   function refrescar(): void {
     entradas = null;
@@ -471,6 +500,7 @@ export function montarCercana(op: MontajeCercana) {
   }
 
   return {
+    redibujarPrimera,
     ponerYo,
     ponerReferencia,
     refrescar,

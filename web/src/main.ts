@@ -90,6 +90,8 @@ let viajeCalcula: { route_id: string; sentido: 'IDA' | 'REGRESO'; insignia: stri
 let cercana: Cercana | null = null;
 let calcula: Calcula | null = null;
 
+let primeraCerca: { route_id: string; sentido: NombreSentidoDatos } | null = null;
+
 const claveSentido = (): NombreSentidoDatos => (estado.sentido === 'ida' ? 'IDA' : 'REGRESO');
 const entradaFicha = (r: Ruta) => ({ route_id: r.route_id, insignia: insignia(r), nombre: r.nombre });
 
@@ -144,6 +146,10 @@ const bus = montarAutobus({
   ahora: ahoraSJR,
   alToque: (info) => {
     const ruta = estado.ruta;
+    if (!ruta && primeraCerca) {
+      irARuta(primeraCerca.route_id, primeraCerca.sentido, 0);
+      return;
+    }
     const d = ruta && rutasUI.sentido(info.route_id, info.sentido);
     if (!ruta || !d) return;
     quitarPanelEnTelefono();
@@ -199,6 +205,7 @@ montarTema(botonTema, (tema) => {
   mapaBase.ponerTema(tema);
   pulsarConfirmacion(botonTema);
   if (estado.ruta) mostrarRuta();
+  else cercana?.redibujarPrimera();
 });
 
 // --- Controles de detalle: volver, fijar y cambiar sentido -------------------
@@ -627,6 +634,10 @@ function elegirRuta(id: string | null, sentido?: NombreSentido): void {
 
 function abrirParada(orden: number): void {
   const ruta = estado.ruta;
+  if (!ruta && primeraCerca) {
+    irARuta(primeraCerca.route_id, primeraCerca.sentido, orden);
+    return;
+  }
   const d = ruta && rutasUI.sentido(ruta.route_id, claveSentido());
   if (!ruta || !d) return;
   quitarPanelEnTelefono();
@@ -681,6 +692,7 @@ function ponerYo(yo: Punto, opciones?: { centrar?: boolean }): void {
 
 mapaBase.acostado.addEventListener('change', () => {
   window.setTimeout(() => {
+    if (estado.ruta) mapaBase.reencuadrar(); // D-94: al girar, la ruta vuelve a quedar completa a la vista
     const s = estUI.sesion();
     if (!s || s.modo !== 'bus' || !s.info) return;
     mapa.invalidateSize();
@@ -689,6 +701,28 @@ mapaBase.acostado.addEventListener('change', () => {
 });
 
 // --- Parada más cercana (Bottom Sheet A1) y permiso de ubicación -------------
+// D-94: con el teléfono acostado y sin ruta elegida, el mapa muestra la primera ruta de «Cerca de ti», con tu punto y su camión ESTIMADO.
+function mostrarPrimera(primera: { route_id: string; sentido: NombreSentidoDatos } | null): void {
+  const habia = !!primeraCerca;
+  primeraCerca = primera;
+  if (estado.ruta) return; // la ruta elegida ya dibujó lo suyo
+  if (habia || primera) {
+    rutasUI.limpiar();
+    bus.detener();
+    mapaBase.limpiarCaja();
+    mapaBase.cancelarEncuadre();
+  }
+  const ruta = primera && rutasPorId.get(primera.route_id);
+  if (!primera || !ruta) return;
+  const color = colores.get(ruta.route_id)?.fondo;
+  const dib = rutasUI.dibujar(ruta.route_id, primera.sentido, color);
+  if (!dib?.limites.length) return;
+  const caja = L.latLngBounds(dib.limites);
+  if (estado.yo) caja.extend([estado.yo.lat, estado.yo.lon]);
+  mapaBase.encuadrar([caja]);
+  bus.mostrar({ route_id: ruta.route_id, sentido: primera.sentido, insignia: insignia(ruta), color, trazo: dib.trazo, paradas: dib.paradas });
+}
+
 cercana = montarCercana({
   mapa,
   app,
@@ -707,6 +741,7 @@ cercana = montarCercana({
   acostado: mapaBase.acostado,
   ficha: fichaEl,
   hayRuta: () => !!estado.ruta || !!viajeCalcula || nav.panelAbierto(),
+  alPrimera: mostrarPrimera,
   alCambiar: () => {
     if (estado.ruta) mapaBase.reencuadrar();
     window.requestAnimationFrame(mapaBase.acomodarEncimados);
