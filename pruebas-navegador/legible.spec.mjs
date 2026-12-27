@@ -343,3 +343,39 @@ test('una sola regla de movimiento: con el cursor encima todos los botones suben
     await contexto.close();
   }
 });
+
+// Ajustes de Miguel del 26 dic 2026 sobre el PR 24: aire en las placas largas y próximas salidas que avisan que hay más.
+for (const w of [320, 360, 390, 412]) {
+  test(`a ${w} px: las claves de 4 caracteres caben con aire y las próximas salidas se leen`, async ({ browser, baseURL }) => {
+    const { contexto, page } = await abrir(browser, baseURL, { w, h: w === 320 ? 568 : 844, movil: true }, 'claro');
+    await abrirMenu(page);
+    await expect(page.locator('#tarjetas .tarjeta-ruta')).toHaveCount(42);
+    const placas = await page.locator('#tarjetas .tarjeta-ruta').evaluateAll((tarjetas) =>
+      tarjetas.map((e) => {
+        const clave = e.querySelector('.insignia');
+        const [c, l] = [clave, e.querySelector('.lado')].map((x) => x.getBoundingClientRect());
+        return { clave: clave.textContent, aire: Math.min(c.left - l.left, l.right - c.right) };
+      }),
+    );
+    expect(placas.filter((p) => p.clave.length >= 4).map((p) => p.clave)).toEqual(expect.arrayContaining(['R11B', 'R15B', 'R24C']));
+    expect(placas.filter((p) => p.aire < 2.5)).toEqual([]);
+
+    await elegirRuta(page, 'U-001');
+    const carril = page.locator('.proximos86');
+    await expect(carril.locator('.prox86')).toHaveCount(3);
+    // El primer tiempo sube como contador: se mide cuando ya está quieto. `corte` es cuánto le falta al texto para caber.
+    const salidas = () =>
+      carril.evaluate((c) => {
+        const fin = c.getBoundingClientRect().right;
+        const [, segunda, tercera] = c.children;
+        return {
+          corte: Math.max(0, Math.round(segunda.querySelector('.prox86-min').getBoundingClientRect().right - fin)),
+          asoma: fin - tercera.getBoundingClientRect().left >= 16,
+        };
+      });
+    await expect
+      .poll(salidas, { message: 'segunda salida completa y tercera a la vista', timeout: 3000 })
+      .toEqual({ corte: 0, asoma: true });
+    await contexto.close();
+  });
+}

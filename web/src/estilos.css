@@ -4224,7 +4224,7 @@ html[data-tema="oscuro"] .etiqueta.dato, html[data-tema="oscuro"] .calc-etq.dato
 /* 13 y 14 · Una sola tarjeta de ruta: papel, placa con su color y nombre de 13 px. La usan Rutas y Calcula */
 .tarjeta-ruta.partida, .calc .tarjeta-ruta.calc-ruta {
   display: grid;
-  grid-template-columns: 38px minmax(0, 1fr);
+  grid-template-columns: 42px minmax(0, 1fr);
   grid-template-rows: auto;
   align-items: center;
   align-content: center;
@@ -4242,7 +4242,7 @@ html[data-tema="oscuro"] .etiqueta.dato, html[data-tema="oscuro"] .calc-etq.dato
 }
 .tarjeta-ruta.partida .lado {
   align-self: center;
-  width: 38px;
+  width: 42px; /* las claves de 4 caracteres (R11B) caben con aire a los lados */
   height: 50px;
   padding: 3px 0;
   border: 1px solid var(--ink);
@@ -4253,7 +4253,7 @@ html[data-tema="oscuro"] .etiqueta.dato, html[data-tema="oscuro"] .calc-etq.dato
 }
 .tarjeta-ruta.partida .lado svg { width: 22px; height: 22px; }
 .tarjeta-ruta.partida .insignia, .calc .tarjeta-ruta .insignia {
-  padding: 0 4px;
+  padding: 0 3px;
   border: 0;
   border-radius: 999px;
   background: #fff;
@@ -4285,7 +4285,7 @@ html[data-tema="oscuro"] .etiqueta.dato, html[data-tema="oscuro"] .calc-etq.dato
 
 /* 14 · En Calcula va a lo ancho, con lo que caminas al bajar y la palabra RECOMENDADA */
 .calc .calc-rejilla { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: 8px; }
-.calc .tarjeta-ruta.calc-ruta { grid-template-columns: 38px minmax(0, 1fr); row-gap: 3px; padding: 7px 10px 7px 7px; }
+.calc .tarjeta-ruta.calc-ruta { grid-template-columns: 42px minmax(0, 1fr); row-gap: 3px; padding: 7px 10px 7px 7px; }
 .calc .tarjeta-ruta.calc-ruta .lado { grid-row: 1 / span 2; }
 .calc .tarjeta-ruta.calc-ruta .tarjeta-nombre { grid-area: 1 / 2; align-self: end; }
 .calc .tarjeta-ruta.calc-ruta .calc-tr-pie {
@@ -4477,3 +4477,17 @@ html[data-mapa="osm"] .cred-ofm { display: none; }
   .chip-ruta[data-modo="calcula"] .ver { flex: 1 0 100%; }
 }
 @media (min-width: 768px) and (min-height: 501px) { .pie { justify-content: flex-end; } }
+
+/* 10 · Próximas salidas: tarjetas más angostas para que la tercera se asome y se note que hay más. Si las tres caben, llenan el ancho */
+.proximos86 { display: flex; gap: 6px; }
+.prox86:not(:only-child) { flex: 1 0 auto; min-width: 0; padding-inline: 7px; }
+.prox86-sin { flex: 1 1 0; min-width: 0; }
+.prox86:not(:only-child) .chips86 { flex-wrap: nowrap; gap: 3px; }
+.prox86:not(:only-child) .px-chip { padding-inline: 5px; }
+/* Con el teléfono parado, ESTIMADO y EJEMPLO van uno sobre otro: a 320 px el tiempo de la segunda salida se lee completo y desde
+   390 px caben las tres. Acostado no: la tarjeta crece un renglón y EJEMPLO quedaría fuera de la vista */
+@media (max-width: 767px) and (orientation: portrait) {
+  .prox86:not(:only-child) .chips86 { flex-direction: column; align-items: flex-start; gap: 2px; }
+}
+/* 9 · El rótulo invisible «Sentido» se queda en su grupo: suelto, empujaba la hoja 1 px y le quitaba zona de toque a la manija */
+.sentido { position: relative; }
