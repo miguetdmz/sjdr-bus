@@ -278,6 +278,10 @@ for (const t of TAMANOS) {
     await contexto.setOffline(true);
     await expect(page.locator('#aviso-offline')).toBeVisible();
     await sinDefectos(page, 'cerca de ti sin conexión');
+    // Holgura: la misma letra puede salir más ancha en otro sistema (en Linux este aviso se cortaba a 320 px y en la Mac no).
+    const ensanchada = await page.addStyleTag({ content: '.aviso-offline span { word-spacing: 4px; padding-right: 4px; }' });
+    await sinDefectos(page, 'sin conexión con letra más ancha');
+    await ensanchada.evaluate((e) => e.remove());
     await rutaALaVista(page, t, 'cerca de ti sin conexión');
     await page.locator('.cerca-manija').click();
     await expect(page.locator('#hoja-cerca')).toHaveAttribute('data-abierta', 'true');

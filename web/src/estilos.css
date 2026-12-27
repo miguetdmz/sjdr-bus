@@ -4187,9 +4187,10 @@ html[data-tema="oscuro"] .btn-compartir-ruta.copiado {
   .chip-ruta[data-modo="calcula"] { flex-wrap: wrap; gap: 8px 10px; padding: 10px; border-radius: 28px; }
   .chip-ruta[data-modo="calcula"] .nombre-chip { flex: 1 1 50%; }
   .chip-ruta[data-modo="calcula"] .ver { flex: 1 0 100%; }
-  /* 19 */
+  /* 19 · Con holgura: la misma letra sale más ancha en Linux (lo atrapó GitHub Actions; en la Mac cabía por 4 px) */
   .off-largo { display: none; }
   .off-corto { display: inline; }
+  .aviso-offline { letter-spacing: -0.04em; padding: 6px 8px; }
 }
 
 /* ── Computadora y tableta ── */
@@ -4307,6 +4308,7 @@ html[data-tema="oscuro"] .btn-compartir-ruta.copiado {
 }
 @media (max-height: 500px) and (max-width: 600px) and (orientation: landscape) {
   .aviso-offline { letter-spacing: -0.05em; padding: 6px 8px; }
+  .buscar { font-size: 14px; } /* holgura entre «¿A dónde quieres ir?» y el aviso */
 }
 /* 12 · Con «reducir movimiento», la barra de ruta conserva su centrado en computadora y tableta (antes se iba a la derecha) */
 @media (prefers-reduced-motion: reduce) and (min-width: 768px) and (min-height: 501px) {
