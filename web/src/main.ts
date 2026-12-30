@@ -10,6 +10,7 @@ import { cargarEstimador, type Config } from './config';
 import { cargarDatos, cargarLugares, catalogoZonas, type NombreSentido, type Ruta } from './datos';
 import { el } from './dom';
 import { esFueraDeHorario, esLlegando, horarioDeMotivo, insumos, posicionesBuses, TEXTO_LLEGANDO } from './estimador';
+import { contenidoBotonReportar, montarFeedback } from './feedback';
 import { montarFicha } from './ficha-est';
 import type { Punto } from './geo';
 import { ahoraSJR } from './hora';
@@ -69,9 +70,16 @@ const botonCompartir = document.querySelector<HTMLButtonElement>('#compartir-rut
 const botonAcerca = document.querySelector<HTMLButtonElement>('#boton-acerca')!;
 const modalAcerca = document.querySelector<HTMLElement>('#modal-acerca')!;
 const cerrarAcerca = document.querySelector<HTMLButtonElement>('#cerrar-acerca')!;
+const botonReportarRuta = document.querySelector<HTMLButtonElement>('#reportar-ruta')!;
+const botonReportarAcerca = document.querySelector<HTMLButtonElement>('#boton-reportar-acerca')!;
+const modalReportar = document.querySelector<HTMLElement>('#modal-reportar')!;
+const reportarCuerpo = document.querySelector<HTMLElement>('#reportar-cuerpo')!;
 
 botonDestino.innerHTML = `${ICONO_LUPA}<span>¿A dónde quieres ir?</span>`;
 botonCompartir.innerHTML = `${SVG_COMPARTIR}<span>Compartir</span>`;
+botonReportarRuta.innerHTML = contenidoBotonReportar('Horario, parada o desvío · anónimo');
+botonReportarAcerca.innerHTML = contenidoBotonReportar('Horario, parada o sugerencia · anónimo');
+const feedback = montarFeedback(modalReportar, reportarCuerpo);
 activarSpotlight(botonDestino);
 activarMagnetico(botonDestino, 5);
 activarMagnetico(botonFijar, 5);
@@ -325,6 +333,17 @@ modalAcerca.addEventListener('click', (e) => {
 });
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !modalAcerca.hidden) cerrarModalAcerca();
+});
+
+botonReportarRuta.addEventListener('click', () => {
+  const etiqueta = estado.ruta
+    ? `${insignia(estado.ruta)} · ${estado.sentido === 'ida' ? 'Ida' : 'Vuelta'}`
+    : 'General';
+  feedback.abrir(etiqueta, botonReportarRuta);
+});
+botonReportarAcerca.addEventListener('click', () => {
+  cerrarModalAcerca();
+  feedback.abrir('General', botonAcerca);
 });
 
 // --- Aviso discreto cuando el teléfono se queda sin señal (PWA offline) ------
