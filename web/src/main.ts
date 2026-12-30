@@ -90,6 +90,25 @@ let viajeCalcula: { route_id: string; sentido: 'IDA' | 'REGRESO'; insignia: stri
 let cercana: Cercana | null = null;
 let calcula: Calcula | null = null;
 
+// 6 · Los datos pueden tardar o fallar: la lista, el detalle, «Cerca de ti» y Calcula lo dicen igual y con el mismo botón.
+let carga: 'cargando' | 'falla' | 'lista' = 'cargando';
+const CARGA_ID = 'reintentar-carga';
+function estadoCarga(que: string): HTMLElement | null {
+  if (carga === 'lista') return null;
+  const caja = el('div', `estado-carga ${carga}`);
+  caja.setAttribute('role', carga === 'falla' ? 'alert' : 'status');
+  if (carga === 'cargando') {
+    caja.append(el('b', undefined, `Cargando ${que}…`));
+    return caja;
+  }
+  caja.append(el('b', undefined, `No se pudieron cargar las ${que}`), el('p', undefined, 'Revisa tu internet y vuelve a intentar.'));
+  const b = el('button', 'btn-reintentar', 'Reintentar');
+  b.type = 'button';
+  b.dataset.acc = CARGA_ID;
+  caja.append(b);
+  return caja;
+}
+
 let primeraCerca: { route_id: string; sentido: NombreSentidoDatos } | null = null;
 
 const claveSentido = (): NombreSentidoDatos => (estado.sentido === 'ida' ? 'IDA' : 'REGRESO');
@@ -584,7 +603,7 @@ function mostrarRuta(acercarParada = false, animar?: { animarSentido?: boolean; 
   subVuelta.textContent = `${destino.lugar} → ${origen.lugar}`;
 
   if (!trazos) {
-    detalleTransit.replaceChildren();
+    detalleTransit.replaceChildren(...[estadoCarga('paradas')].filter((x): x is HTMLElement => !!x));
     datosDetalle.replaceChildren();
     return;
   }
@@ -754,6 +773,7 @@ cercana = montarCercana({
   },
   pedir: mapaBase.ubicarmeEnMapa,
   ahora: ahoraSJR,
+  carga: () => (trazos ? null : estadoCarga('paradas')),
 });
 
 if ('permissions' in navigator) {
@@ -767,77 +787,99 @@ if ('permissions' in navigator) {
 }
 
 // --- Arranque de datos estáticos y Service Worker ----------------------------
-cargarDatos()
-  .then((datos) => {
-    rutas = datos.rutas;
-    rutasPorId = new Map(rutas.map((r) => [r.route_id, r]));
-    rutas.forEach((r, i) => colores.set(r.route_id, colorTarjeta(rutas, i)));
-    nav.cargarCatalogo(rutas, rutasPorId, colores);
+const estadoRutas = document.querySelector<HTMLElement>('#estado-rutas')!;
+const contCalcula = document.querySelector<HTMLElement>('#calcula-contenedor')!;
 
+function pintarCarga(): void {
+  const poner = (cont: HTMLElement, que: string) => cont.replaceChildren(...[estadoCarga(que)].filter((x): x is HTMLElement => !!x));
+  if (rutas.length) estadoRutas.replaceChildren();
+  else poner(estadoRutas, 'rutas');
+  if (!calcula) poner(contCalcula, 'rutas');
+  if (estado.ruta && !trazos) mostrarRuta();
+  cercana?.pintar();
+}
+
+async function cargarTodo(): Promise<void> {
+  carga = 'cargando';
+  pintarCarga();
+  try {
+    if (!rutas.length) {
+      rutas = (await cargarDatos()).rutas;
+      rutasPorId = new Map(rutas.map((r) => [r.route_id, r]));
+      rutas.forEach((r, i) => colores.set(r.route_id, colorTarjeta(rutas, i)));
+      nav.cargarCatalogo(rutas, rutasPorId, colores);
+      pintarCarga();
+    }
     const lugaresOSM = cargarLugares()
       .then((osm) => osm.lugares)
       .catch((error: unknown) => {
         console.error(error);
         return [];
       });
-
-    Promise.all([cargarTrazos(), cargarEstimador(), lugaresOSM])
-      .then(([t, c, osm]) => {
-        trazos = t;
-        Object.assign(config, c);
-        const qs = new URLSearchParams(window.location.search);
-        const rutaParam = qs.get('ruta')?.trim();
-        const rutaInicial =
-          rutaParam && (rutasPorId.get(rutaParam) ?? rutas.find((r) => r.route_id.toUpperCase() === rutaParam.toUpperCase()));
-        const sentidoParam = qs.get('sentido')?.trim().toLowerCase();
-        const sentidoInicial: NombreSentido | undefined = sentidoParam === 'vuelta' ? 'vuelta' : sentidoParam === 'ida' ? 'ida' : undefined;
-        urlLista = true;
-        if (rutaInicial && !estado.ruta) elegirRuta(rutaInicial.route_id, sentidoInicial);
-        else if (estado.ruta) mostrarRuta();
-        cercana?.refrescar();
-        calcula = montarCalcula(document.querySelector<HTMLElement>('#calcula-contenedor')!, {
-          mapa,
-          rutas: t.rutas,
-          etiqueta: t.etiqueta,
-          config,
-          zonas: catalogoZonas(rutas).map((z) => ({ lugar: z.lugar, lat: z.lat, lon: z.lon })),
-          lugares: osm,
-          colorRuta: (id) => colores.get(id),
-          quitarRutaDeRutas: () => {
-            if (estado.ruta) elegirRuta(null);
-          },
-          hayRutaEnRutas: () => !!estado.ruta,
-          alParadaViaje: (route_id, sentido, orden, punto) => abrirParadaDe(route_id, sentido, orden, punto),
-          verViaje: () => {
-            if (!escritorio()) nav.ponerPanel(false, false);
-          },
-          alViaje: (v) => {
-            viajeCalcula = v;
-            if (!estado.ruta) ponerChip(null);
-            chip.hidden = !chipVisible();
-            cercana?.pintar();
-            window.requestAnimationFrame(mapaBase.acomodarEncimados);
-          },
-          alOrigen: (origen) => {
-            cercana?.ponerReferencia(origen);
-          },
-          relleno: mapaBase.rellenoCalcula,
-          ubicar: async () => {
-            const yo = await leerUbicacion();
-            ponerYo(yo);
-            return yo;
-          },
-          yo: () => estado.yo,
-          ahora: ahoraSJR,
-          verEnMapa: mapaBase.verEnMapa,
-        });
-      })
-      .catch((error: unknown) => console.error(error));
-  })
-  .catch((error: unknown) => {
+    const [t, c, osm] = await Promise.all([cargarTrazos(), cargarEstimador(), lugaresOSM]);
+    trazos = t;
+    Object.assign(config, c);
+    carga = 'lista';
+    const qs = new URLSearchParams(window.location.search);
+    const rutaParam = qs.get('ruta')?.trim();
+    const rutaInicial =
+      rutaParam && (rutasPorId.get(rutaParam) ?? rutas.find((r) => r.route_id.toUpperCase() === rutaParam.toUpperCase()));
+    const sentidoParam = qs.get('sentido')?.trim().toLowerCase();
+    const sentidoInicial: NombreSentido | undefined = sentidoParam === 'vuelta' ? 'vuelta' : sentidoParam === 'ida' ? 'ida' : undefined;
+    urlLista = true;
+    if (rutaInicial && !estado.ruta) elegirRuta(rutaInicial.route_id, sentidoInicial);
+    else if (estado.ruta) mostrarRuta();
+    cercana?.refrescar();
+    calcula = montarCalcula(contCalcula, {
+      mapa,
+      rutas: t.rutas,
+      etiqueta: t.etiqueta,
+      config,
+      zonas: catalogoZonas(rutas).map((z) => ({ lugar: z.lugar, lat: z.lat, lon: z.lon })),
+      lugares: osm,
+      colorRuta: (id) => colores.get(id),
+      quitarRutaDeRutas: () => {
+        if (estado.ruta) elegirRuta(null);
+      },
+      hayRutaEnRutas: () => !!estado.ruta,
+      alParadaViaje: (route_id, sentido, orden, punto) => abrirParadaDe(route_id, sentido, orden, punto),
+      verViaje: () => {
+        if (!escritorio()) nav.ponerPanel(false, false);
+      },
+      alViaje: (v) => {
+        viajeCalcula = v;
+        if (!estado.ruta) ponerChip(null);
+        chip.hidden = !chipVisible();
+        cercana?.pintar();
+        window.requestAnimationFrame(mapaBase.acomodarEncimados);
+      },
+      alOrigen: (origen) => {
+        cercana?.ponerReferencia(origen);
+      },
+      relleno: mapaBase.rellenoCalcula,
+      ubicar: async () => {
+        const yo = await leerUbicacion();
+        ponerYo(yo);
+        return yo;
+      },
+      yo: () => estado.yo,
+      ahora: ahoraSJR,
+      verEnMapa: mapaBase.verEnMapa,
+    });
+  } catch (error) {
     console.error(error);
-    document.querySelector<HTMLElement>('#hoja-titulo')!.textContent = 'No se pudieron cargar las rutas';
-  });
+    carga = 'falla';
+    pintarCarga();
+  }
+}
+document.addEventListener('click', (e) => {
+  if ((e.target as HTMLElement).closest(`[data-acc="${CARGA_ID}"]`)) void cargarTodo();
+});
+// Al volver la señal se intenta solo.
+window.addEventListener('online', () => {
+  if (carga === 'falla') void cargarTodo();
+});
+void cargarTodo();
 
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => {

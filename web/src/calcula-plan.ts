@@ -195,6 +195,13 @@ export interface LugarBusqueda {
 const TIPO_LUGAR_ORDEN = ['Terminal', 'Hospital', 'Clínica', 'Plaza comercial', 'Mercado', 'Gobierno', 'Supermercado', 'Tienda', 'Servicio público', 'Banco', 'Cultura', 'Hotel', 'Deportivo', 'Zona industrial', 'Ciudad', 'Localidad', 'Colonia', 'Fraccionamiento', 'Barrio', 'Escuela', 'Templo', 'Centro penitenciario', 'Parque'];
 
 // Primero las zonas de inicio o fin de ruta, luego los lugares de OSM (como D-56 fase 2).
+// 26 · Los nombres de OpenStreetMap se muestran bien escritos (mayúscula inicial y acentos); el dato guardado no se toca.
+const ACENTOS: Record<string, string> = { anonimo: 'anónimo', Modulo: 'Módulo', Rehabilitacion: 'Rehabilitación', Seccion: 'Sección' };
+export function bienEscrito(nombre: string): string {
+  const t = nombre.replace(/[\p{L}]+/gu, (p) => ACENTOS[p] ?? p);
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+
 export function armarCatalogo(zonas: { lugar: string; lat: number; lon: number }[], lugares: { nombre: string; lat: number; lon: number; tipo: string }[]): LugarBusqueda[] {
   const lista: LugarBusqueda[] = [];
   const vistos = new Set<string>();
@@ -205,7 +212,7 @@ export function armarCatalogo(zonas: { lugar: string; lat: number; lon: number }
   for (const o of lugares || []) {
     if (vistos.has(norm(o.nombre))) continue;
     if (lista.some((l) => !l.zona && norm(l.nombre) === norm(o.nombre) && distancia(l, o) <= 100)) continue;
-    lista.push({ nombre: o.nombre, lat: o.lat, lon: o.lon, tipo: o.tipo, fuente: 'OpenStreetMap' });
+    lista.push({ nombre: bienEscrito(o.nombre), lat: o.lat, lon: o.lon, tipo: o.tipo, fuente: 'OpenStreetMap' });
   }
   // D-81 (D-56 f2, «repetidos con su distancia»): el mismo nombre en dos lugares distintos se marca.
   const cuantos = new Map<string, number>();

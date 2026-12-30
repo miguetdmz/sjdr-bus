@@ -30,7 +30,7 @@ test('recorrido B1: planear viaje Granjas Banthí → Centro en «Calcula tu rut
     const rects = tarjetas.map((t) => t.getBoundingClientRect());
     const estrella = document.querySelector('[data-r="r-directas"] .calc-recom');
     const re = estrella?.getBoundingClientRect();
-    const rp = estrella?.parentElement?.getBoundingClientRect();
+    const rp = estrella?.closest('.calc-ruta')?.getBoundingClientRect();
     return {
       total: tarjetas.length,
       maxDiffAlto: rects.length > 1 ? Math.max(...rects.map((r) => Math.abs(r.height - rects[0].height))) : 0,
@@ -41,7 +41,7 @@ test('recorrido B1: planear viaje Granjas Banthí → Centro en «Calcula tu rut
   });
   expect(metricasTarjetas.maxDiffAlto).toBeLessThanOrEqual(1);
   expect(metricasTarjetas.maxDiffAncho).toBeLessThanOrEqual(1);
-  expect(metricasTarjetas.textoEstrella).toBe('★');
+  expect(metricasTarjetas.textoEstrella).toBe('RECOMENDADA');
   expect(metricasTarjetas.estrellaDentro).toBe(true);
   await primeraDirecta.click();
 

@@ -2,7 +2,7 @@
 // pestañas Rutas / Calcula, filtro instantáneo de rutas, favoritas/recientes y foco accesible.
 import type { Ruta } from './datos';
 import { ICONO_CALCULA, ICONO_CERRAR, ICONO_MENU, ICONO_RUTAS } from './iconos';
-import { tarjetaPartida, vigiaLetra } from './tarjeta-ruta';
+import { tarjetaPartida } from './tarjeta-ruta';
 import { CLAVE_RECIENTES, agregarReciente, insignia, leerRecientes, type ColorTarjeta } from './tarjetas';
 import { leerFijadas } from './transit-ui';
 
@@ -52,6 +52,8 @@ export function montarPanelNav(op: PanelNavOpciones) {
   botonMenu.innerHTML = ICONO_MENU;
   cerrarMenu.innerHTML = ICONO_CERRAR;
   cerrarDetalle.innerHTML = ICONO_CERRAR;
+  filtroLimpiar.innerHTML = ICONO_CERRAR;
+  document.querySelector<HTMLButtonElement>('#cerrar-acerca')!.innerHTML = ICONO_CERRAR;
   pestanaRutas.insertAdjacentHTML('afterbegin', ICONO_RUTAS);
   pestanaCalcula.insertAdjacentHTML('afterbegin', ICONO_CALCULA);
 
@@ -209,7 +211,6 @@ export function montarPanelNav(op: PanelNavOpciones) {
     const filtradas = q
       ? todasLasRutas.filter((r) => normTexto(`${insignia(r)} ${r.numero} ${r.nombre}`).includes(q))
       : todasLasRutas;
-    contTarjetas.querySelectorAll('.tarjeta-nombre').forEach((n) => vigiaLetra.unobserve(n));
     contTarjetas.replaceChildren(...filtradas.map((r) => crearTarjeta(r)));
     filtroVacio.hidden = filtradas.length > 0;
     seccionRecientes.hidden = !!q || listaRecientes.childElementCount === 0;
@@ -243,7 +244,6 @@ export function montarPanelNav(op: PanelNavOpciones) {
     const fijadas = leerFijadas().filter((id) => rutasPorId.has(id));
     const recientes = recientesGuardadas();
     const combinadas = [...new Set([...fijadas, ...recientes])].slice(0, 6);
-    listaRecientes.querySelectorAll('.tarjeta-nombre').forEach((n) => vigiaLetra.unobserve(n));
     listaRecientes.replaceChildren(...combinadas.map((id) => crearTarjeta(rutasPorId.get(id)!)));
     seccionRecientes.hidden = combinadas.length === 0 || !!normTexto(filtroInput.value);
   }

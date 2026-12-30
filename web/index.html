@@ -45,7 +45,8 @@
 
       <!-- Pie legal único con enlace Acerca de y atribución de MIDOT Lab (insignia retro), Leaflet, OpenFreeMap y OpenStreetMap -->
       <footer class="pie" id="pie">
-        <span class="pie-legal"><button type="button" class="pie-acerca" id="boton-acerca" aria-haspopup="dialog" aria-controls="modal-acerca">Acerca de</button> · Iniciativa ciudadana · no oficial · tiempos estimados · <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a> · <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> | © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></span>
+        <span class="pie-legal">Iniciativa ciudadana · no oficial · tiempos estimados</span>
+        <span class="pie-ligas"><button type="button" class="pie-acerca" id="boton-acerca" aria-haspopup="dialog" aria-controls="modal-acerca">Acerca de</button><i>·</i><a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a><i>·</i><span class="cred-ofm"><a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a><i>·</i></span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></span>
         <span class="pie-midot"><span class="pie-dev">developed by</span> <strong class="midot-badge"><span class="midot-mark">MIDOT Lab</span></strong></span>
       </footer>
 
@@ -79,7 +80,7 @@
             <div class="selector-visual" id="selector-visual">
               <div class="filtro-rutas-wrap">
                 <label class="solo-lector" for="filtro-rutas">Filtrar rutas por número o colonia</label>
-                <input id="filtro-rutas" class="filtro-rutas" type="search" autocomplete="off" placeholder="Busca R14, Centro, Banthí…" />
+                <input id="filtro-rutas" class="filtro-rutas" type="search" autocomplete="off" placeholder="Ruta o lugar" />
                 <button type="button" class="filtro-limpiar" id="filtro-limpiar" aria-label="Limpiar búsqueda" hidden>×</button>
               </div>
               <div class="leyenda-tipos" aria-label="Significado de colores">
@@ -95,6 +96,7 @@
               </section>
               <h2 class="titulo-seccion" id="hoja-titulo">Todas las rutas</h2>
               <p class="filtro-vacio" id="filtro-vacio" hidden>Ninguna ruta coincide con esa búsqueda.</p>
+              <div id="estado-rutas"></div>
               <div class="rejilla" id="tarjetas" aria-label="Las rutas"></div>
             </div>
 
@@ -127,7 +129,7 @@
           </div>
 
           <section id="modo-calcula" class="modo calcula" aria-label="Calcula tu ruta" hidden>
-            <div id="calcula-contenedor"><p class="nota">Cargando rutas y lugares guardados…</p></div>
+            <div id="calcula-contenedor"></div>
           </section>
         </div>
       </aside>
@@ -163,7 +165,7 @@
               </article>
             </div>
             <div class="acerca-pie">
-              <span class="acerca-fuentes">Mapa vectorial: OpenFreeMap (OpenStreetMap) + Leaflet/MapLibre · Tipografías SIL OFL 1.1</span>
+              <span class="acerca-fuentes">Mapa: <span class="cred-ofm">OpenFreeMap © OpenMapTiles · </span>datos © OpenStreetMap · Leaflet<span class="cred-ofm"> y MapLibre</span> · Tipografías SIL OFL 1.1</span>
               <span class="pie-midot"><span class="pie-dev">developed by</span> <strong class="midot-badge"><span class="midot-mark">MIDOT Lab</span></strong></span>
             </div>
           </div>

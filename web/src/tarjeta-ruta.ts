@@ -1,37 +1,15 @@
 // D-84 renglón 9: la tarjeta de ruta de D-55 (tarjeta partida) como UN componente. Antes vivía dentro de main.ts y Calcula
 // pintaba otra cosa (renglones largos). Ahora Rutas (main.ts) y Calcula (calcula.ts) llaman a esta misma función: misma forma,
-// mismo color, misma insignia, misma letra ajustada (lección 3: lo mismo se ve igual).
+// mismo color, misma insignia, misma letra (lección 3: lo mismo se ve igual).
 // Única diferencia de marcado contra v0.9: la insignia va en <strong> (antes <span>); tiene la misma clase y el mismo estilo.
 import { iconoBus } from './iconos';
-import { elegirLetra, gruposNombre, pesoLetra, type ColorTarjeta } from './tarjetas';
+import { gruposNombre, type ColorTarjeta } from './tarjetas';
 
 export function ponerColor(el: HTMLElement, c: ColorTarjeta): void {
   el.style.setProperty('--c', c.fondo);
   el.style.setProperty('--ct', c.texto);
   el.style.setProperty('--ci', c.insignia);
 }
-
-// D-55: el nombre toma la letra más grande que cabe completa en su mitad, sin partir palabras (2 px libres arriba y abajo).
-function ajustarLetra(n: HTMLElement): void {
-  const s = n.firstElementChild as HTMLElement | null;
-  if (!s || n.clientWidth === 0) return;
-  const f = elegirLetra((px) => {
-    s.style.fontSize = `${px}px`;
-    s.style.fontWeight = String(pesoLetra(px));
-    return s.scrollWidth <= n.clientWidth && s.getBoundingClientRect().height <= n.clientHeight - 4;
-  });
-  s.style.fontSize = `${f}px`;
-  s.style.fontWeight = String(pesoLetra(f));
-  n.dataset.letra = String(f);
-}
-
-export const vigiaLetra = new ResizeObserver((cambios) => {
-  const pendientes = cambios.filter((c) => c.contentRect.width > 0).map((c) => c.target as HTMLElement);
-  if (!pendientes.length) return;
-  window.requestAnimationFrame(() => {
-    for (const nodo of pendientes) ajustarLetra(nodo);
-  });
-});
 
 export interface DatosTarjeta {
   route_id: string;
@@ -72,7 +50,6 @@ export function tarjetaPartida(d: DatosTarjeta): HTMLButtonElement {
     } else linea.append(g.texto);
   });
   nombre.append(linea);
-  vigiaLetra.observe(nombre);
   b.append(nombre);
   return b;
 }

@@ -21,6 +21,28 @@ const ESTILOS_VECTORIALES: Record<Tema, string> = {
   oscuro: 'https://tiles.openfreemap.org/styles/dark',
 };
 
+// 16 · El estilo oscuro de OpenFreeMap trae las calles y las colonias casi negras. Se aclaran aquí, sobre el mismo mapa gratuito.
+type Pintura = Parameters<ReturnType<L.MaplibreGL['getMaplibreMap']>['setPaintProperty']>[1];
+const TINTA_OSCURA: [RegExp, Pintura, string][] = [
+  [/^background$/, 'background-color', '#141310'],
+  [/^(landuse_park|landcover_wood)$/, 'fill-color', '#1d2119'],
+  [/^water$/, 'fill-color', '#1b2a30'],
+  [/^waterway$/, 'line-color', '#1f3138'],
+  [/^highway_(path|minor)$/, 'line-color', '#35322b'],
+  [/^highway_major_(inner|subtle)$/, 'line-color', '#47433a'],
+  [/^highway_motorway_(inner|subtle)$/, 'line-color', '#544f44'],
+  [/^highway_(major|motorway)_casing$/, 'line-color', '#26241f'],
+  [/^highway_name_/, 'text-color', '#b8b3a5'],
+  [/^highway_name_/, 'text-halo-color', '#141310'],
+  [/^place_/, 'text-color', '#cfcabb'],
+  [/^place_/, 'text-halo-color', '#141310'],
+];
+function aclararOscuro(gl: ReturnType<L.MaplibreGL['getMaplibreMap']>): void {
+  for (const { id } of gl.getStyle().layers) {
+    for (const [cual, propiedad, valor] of TINTA_OSCURA) if (cual.test(id)) gl.setPaintProperty(id, propiedad, valor);
+  }
+}
+
 function soportaWebGL(): boolean {
   try {
     const c = document.createElement('canvas');
@@ -99,6 +121,7 @@ export function crearMapaBase(op: MapaBaseOpciones) {
   function activarRespaldoOSM(): void {
     if (respaldoActivo) return;
     respaldoActivo = true;
+    document.documentElement.dataset.mapa = 'osm'; // 26 · el crédito dice solo lo que se está viendo
     if (capaVectorial) {
       try {
         mapa.removeLayer(capaVectorial);
@@ -127,6 +150,9 @@ export function crearMapaBase(op: MapaBaseOpciones) {
       gl.once('load', () => {
         estiloListo = true;
       });
+      gl.on('style.load', () => {
+        if (temaMapa === 'oscuro') aclararOscuro(gl);
+      });
       gl.on('error', () => {
         if (!estiloListo) activarRespaldoOSM();
       });
@@ -142,7 +168,7 @@ export function crearMapaBase(op: MapaBaseOpciones) {
     temaMapa = tema;
     if (capaVectorial) {
       try {
-        capaVectorial.getMaplibreMap()?.setStyle(ESTILOS_VECTORIALES[tema]);
+        capaVectorial.getMaplibreMap()?.setStyle(ESTILOS_VECTORIALES[tema], { diff: false });
       } catch {
         activarRespaldoOSM();
       }
@@ -276,7 +302,7 @@ export function crearMapaBase(op: MapaBaseOpciones) {
       fillOpacity: 0.14,
     });
     circulo.bindPopup(ficha).addTo(capaZonas);
-    const ancho = Math.round(etiqueta.length * 7.2 + 26);
+    const ancho = Math.round(etiqueta.length * 7.6 + 26);
     L.marker([centro.lat, centro.lon], {
       pane: 'etiquetas-zona',
       icon: L.divIcon({ className: `punto-zona ${clase}`, html: '<span></span>', iconSize: [ancho, 26], iconAnchor: [ancho / 2, 13] }),

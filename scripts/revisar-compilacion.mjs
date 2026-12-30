@@ -75,6 +75,20 @@ if (!existsSync(swRuta)) {
   if (sw.includes('__VERSION__') || sw.includes('__ARCHIVOS__')) falla('sw.js quedó sin armar');
 }
 
+// 4. Página para direcciones que no existen (D-95): Vercel sirve 404.html desde cualquier carpeta,
+// así que sus archivos van con ruta absoluta y tienen que existir.
+const noExiste = join(dist, '404.html');
+if (!existsSync(noExiste)) {
+  falla('falta 404.html (sin ella Vercel muestra su página de error en inglés)');
+} else {
+  const pagina = readFileSync(noExiste, 'utf8');
+  const archivos = [...pagina.matchAll(/(?:src|href)="([^"]+)"|url\(([^)]+)\)/g)].map((m) => (m[1] ?? m[2]).split('?')[0]);
+  for (const a of archivos) {
+    if (!a.startsWith('/')) falla(`404.html usa una ruta que no es absoluta: ${a}`);
+    else if (a !== '/' && !existsSync(join(dist, a))) falla(`404.html pide un archivo que no existe: ${a}`);
+  }
+}
+
 if (fallas.length) {
   for (const f of fallas) console.error(`COMPILACIÓN PWA: ${f}`);
   process.exit(1);

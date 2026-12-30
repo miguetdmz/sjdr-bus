@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#e4e1d6" />
+<title>Esta página no existe · SJDR Bus</title>
+<script>
+  try {
+    var t = localStorage.getItem('sjdr-bus-tema');
+    var osc = t ? t === 'oscuro' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.dataset.tema = osc ? 'oscuro' : 'claro';
+    if (osc) document.querySelector('meta[name="theme-color"]').setAttribute('content', '#171613');
+  } catch (e) {}
+</script>
+<link rel="icon" href="/iconos/icono.svg?v=midot1" type="image/svg+xml" />
+<style>
+/* 21 · Vercel sirve este archivo cuando la dirección no existe. Rutas absolutas: puede salir en cualquier carpeta. */
+@font-face{font-family:Fraunces;font-weight:900;font-display:swap;src:url(/fuentes/fraunces-latin-900-normal.woff2) format('woff2')}
+@font-face{font-family:'Instrument Sans';font-weight:400;font-display:swap;src:url(/fuentes/instrument-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Mono';font-weight:700;font-display:swap;src:url(/fuentes/space-mono-latin-700-normal.woff2) format('woff2')}
+:root{--bg:#e4e1d6;--panel:#ebe8de;--ink:#151412;--mute:#57544b;color-scheme:light}
+html[data-tema="oscuro"]{--bg:#171613;--panel:#201f1b;--ink:#ece8dc;--mute:#a9a496;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:16px;background:var(--bg);color:var(--ink);font:400 15px/1.4 'Instrument Sans',system-ui,sans-serif}
+main{width:min(100%,380px);padding:0 22px 26px;border:1px solid var(--ink);border-radius:26px;background:var(--panel);box-shadow:0 3px 0 var(--ink);overflow:hidden;text-align:center}
+.franjas{display:flex;height:6px;margin:0 -22px 22px}
+.franjas i{flex:1}
+.franjas i:nth-child(1){background:#2aa7c4}.franjas i:nth-child(2){background:#2e8d64}.franjas i:nth-child(3){background:#e2b100}.franjas i:nth-child(4){background:#ea6f2d}.franjas i:nth-child(5){background:#e2438e}
+img{display:block;width:56px;height:56px;margin:0 auto 14px}
+h1{margin:0 0 8px;font:900 26px/1.1 Fraunces,Georgia,serif;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0 0 18px;color:var(--mute);text-wrap:balance}
+a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border:1px solid var(--ink);border-radius:999px;background:#e2b100;color:#151412;box-shadow:0 3px 0 var(--ink);font:700 14px/1 'Space Mono',monospace;text-transform:uppercase;text-decoration:none}
+a:focus-visible{outline:3px solid #0b7d73;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<div class="franjas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<img src="/iconos/icono.svg?v=midot1" alt="" width="56" height="56" />
+<h1>Esta página no existe</h1>
+<p>La dirección está mal escrita o ya cambió. Las rutas están en el mapa.</p>
+<a href="/">Ir al mapa</a>
+</main>
+</body>
+</html>
