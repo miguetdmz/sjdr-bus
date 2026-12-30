@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <meta name="description" content="SJDR Bus: tiempos estimados de autobús para San Juan del Río, Qro. Iniciativa ciudadana independiente." />
     <meta name="theme-color" content="#e4e1d6" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="SJDR Bus" />
     <script>
       try {
         var t = localStorage.getItem('sjdr-bus-tema');
@@ -114,6 +118,7 @@
               <div class="ruta-scroll" id="ruta-scroll">
                 <!-- Tarjeta principal estilo Transit (D-86): insignia B2, → destino, swipe/2 puntos y próximas 3 salidas -->
                 <div class="det86" id="detalle-transit"></div>
+                <button type="button" class="btn-reportar-ruta" id="reportar-ruta" aria-haspopup="dialog" aria-controls="modal-reportar"></button>
                 <section id="detalle" class="detalle" aria-live="polite" aria-label="Detalle de la ruta">
                   <fieldset class="sentido" id="sentido">
                     <legend>Sentido</legend>
@@ -164,11 +169,20 @@
                 <p>Puedes agregar SJDR Bus a tu pantalla de inicio (PWA) para consultar las 42 rutas y paradas incluso cuando te quedas sin datos móviles.</p>
               </article>
             </div>
+            <button type="button" class="btn-reportar-ruta btn-reportar-acerca" id="boton-reportar-acerca" aria-haspopup="dialog" aria-controls="modal-reportar"></button>
             <div class="acerca-pie">
               <span class="acerca-fuentes">Mapa: <span class="cred-ofm">OpenFreeMap © OpenMapTiles · </span>datos © OpenStreetMap · Leaflet<span class="cred-ofm"> y MapLibre</span> · Tipografías SIL OFL 1.1</span>
               <span class="pie-midot"><span class="pie-dev">developed by</span> <strong class="midot-badge"><span class="midot-mark">MIDOT Lab</span></strong></span>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- Modal «Reportar cambio» (v0.20 · anónimo en 2 toques, estilo MIDOT Lab) -->
+      <div class="modal-reportar" id="modal-reportar" role="dialog" aria-modal="true" aria-labelledby="reportar-titulo" hidden>
+        <div class="reportar-caja">
+          <div class="midot-franjas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="reportar-cuerpo" id="reportar-cuerpo"></div>
         </div>
       </div>
     </div>

@@ -3069,7 +3069,7 @@ Miguel).
 - **Decidió:** Miguel.
 - **Impacta:** `web/src/mapa-base.ts`, `web/src/cercana.ts`, `web/src/main.ts`, `web/src/estilos.css`, `pruebas-navegador/encimes.spec.mjs`, `docs/maquetas/entrega-1/propuesta-acostado.html`.
 
-## D-95 · 26 dic 2026 · Look MIDOT en un solo bloque: que se lea, que avise y que todo sea la misma familia (v0.19) · CONSTRUIDA (maqueta aprobada por Miguel, 26 dic 2026, 11:27 pm)
+## D-95 · 26 dic 2026 · Look MIDOT en un solo bloque: que se lea, que avise y que todo sea la misma familia (v0.19) · VIGENTE (PR #24 `758c5e6`, 29 dic 2026; maqueta aprobada por Miguel, 26 dic 2026, 11:27 pm)
 - **Decisión:** los 22 hallazgos que faltaban de la auditoría de look van en un solo bloque (una maqueta, una aprobación y un PR) y reemplazan las entregas 2, 3 y 4 del plan de D-93. Miguel lo pidió el 26 dic 2026, 10:39 pm.
 - **Que se lea y se toque (7, 8, 9, 10, 11, 17, 18, 22, 24):** letra de 13 px en ruta, parada y minutos, y de 11 px en lo demás; contraste de 4.5 o más (3 en letra grande); zonas de toque de 44 px; nombres de parada completos; ESTIMADO con la misma píldora en toda la app; una sola × para borrar; textos y distancias escritos igual; ninguna palabra sola en el último renglón.
 - **Que avise cuando algo falla (6, 21, 26):** «Cargando…» y «No se pudieron cargar…» con REINTENTAR en la lista, el detalle, «Cerca de ti» y Calcula; al volver la señal se intenta solo. Página 404 propia en español. El crédito del mapa dice solo lo que se está viendo.
@@ -3083,3 +3083,12 @@ Miguel).
 - **Límites:** los pines y letreros del mapa no cuentan en la zona de toque; de lejos, los pines vecinos se siguen encimando. Los colores del mapa oscuro no tienen prueba automática.
 - **Decidió:** Miguel.
 - **Impacta:** `web/index.html`, `web/public/404.html`, `web/public/campo.html`, `web/public/fuentes/` (antes en `web/src/`), `web/src/*.ts`, `web/src/estilos.css`, `web/src/fuentes.css`, `scripts/revisar-compilacion.mjs`, `pruebas-navegador/`, `docs/maquetas/look-v019/`.
+
+## D-96 · 30 dic 2026 · PWA pantalla completa (edge-to-edge) y Reporte ciudadano anónimo en 2 toques (v0.20) · EN REVISIÓN (maqueta v2 aprobada por Miguel, 30 dic 2026)
+- **Pedido (Miguel, 30 dic 2026):** (1) al instalar la app como PWA en acceso directo, que el mapa cubra detrás de la barra de estado (hora, Isla Dinámica, señal y batería); (2) dar a la gente un canal 100 % anónimo para reportar cambios de horario, paradas o sugerencias, directo a su Google Sheet (\$0), con iconos SVG estilo MIDOT Lab (cero emojis) y cuadritos rápidos seleccionables en 2 toques sin texto largo ni escritura obligatoria.
+- **PWA pantalla completa (1A):** meta tags `mobile-web-app-capable`, `apple-mobile-web-app-capable`, `apple-mobile-web-app-status-bar-style="black-translucent"` y `apple-mobile-web-app-title="SJDR Bus"` en `web/index.html`, más un degradado superior sutil activo únicamente en `@media (display-mode: standalone)` en `web/src/estilos.css` para asegurar legibilidad de la hora y batería blancas sobre el mapa claro y oscuro.
+- **Reporte anónimo en 2 toques (1B):** botón discreto «Reportar cambio» dentro del detalle de ruta (precarga ruta y sentido, ej. `R1 · Ida`) y dentro de «Acerca de» (`General`), manteniendo el pie legal intacto a 320 px. Modal `#modal-reportar` con 4 mosaicos SVG (`Horario`, `Parada`, `Recorrido`, `Otro`), 4 cuadritos rápidos dinámicos por categoría, nota opcional de 1 línea (máx. 200 caracteres), honeypot invisible y límite de 30 s vía `ahoraSJR()`. Envío `POST` (`no-cors`, `text/plain`) a `VITE_FEEDBACK_URL` (Google Apps Script → Google Sheet de 5 columnas: Fecha/Hora SJR, Ruta, Categoría, Detalle/Nota, Versión). Cero nombre, correo, cuenta o GPS.
+- **Control:** `pruebas-navegador/feedback.spec.mjs` valida los meta tags PWA y el flujo completo en Chrome Móvil y Safari iPhone WebKit; `encimes.spec.mjs` y `legible.spec.mjs` vigilan cero encimes y criterios D-93/D-95.
+- **Decidió:** Miguel.
+- **Impacta:** `web/index.html`, `web/src/iconos.ts`, `web/src/feedback.ts`, `web/src/main.ts`, `web/src/estilos.css`, `pruebas-navegador/feedback.spec.mjs`.
+
