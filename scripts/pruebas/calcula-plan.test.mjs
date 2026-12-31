@@ -95,3 +95,17 @@ test('calcula-plan: el catálogo busca sin acentos ni mayúsculas y no inventa l
   assert.deepEqual(buscarLugar(cat, 'lugar que no existe 9999'), []);
   assert.deepEqual(buscarLugar(cat, '   '), []);
 });
+
+test('calcula-plan (v0.21): alias cotidianos (UAQ, terminal, seguro, itsjr, ut) hallan lugares reales sin inventar puntos', () => {
+  const cat = armarCatalogo(zonas, lugaresOSM);
+  const uaq = buscarLugar(cat, 'UAQ');
+  assert.ok(uaq.length > 0 && /Universidad Autónoma de Querétaro/i.test(uaq[0].nombre));
+  const term = buscarLugar(cat, 'terminal');
+  assert.ok(term.some((x) => /Central Camionera/i.test(x.nombre)));
+  const seguro = buscarLugar(cat, 'seguro');
+  assert.ok(seguro.some((x) => /IMSS/i.test(x.nombre)));
+  const itsjr = buscarLugar(cat, 'itsjr');
+  assert.ok(itsjr.some((x) => /Instituto Tecnologico/i.test(x.nombre)));
+  const ut = buscarLugar(cat, 'ut');
+  assert.ok(ut.some((x) => /UTSJR/i.test(x.nombre)));
+});

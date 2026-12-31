@@ -155,3 +155,31 @@ export const textoMinutos = (min: number): string => (esLlegando(min) ? TEXTO_LL
 // D-80 H-02 y H-13: «Fuera del horario de servicio (05:30–22:00)». El horario de muestra se dice con EJEMPLO junto (regla 1).
 export const esFueraDeHorario = (e: Estimado | null | undefined): boolean => !!e && !e.mostrable && /^Fuera del horario/.test(e.motivo ?? '');
 export const horarioDeMotivo = (e: Estimado | null | undefined): string | null => /\(([^)]+)\)/.exec(e?.motivo ?? '')?.[1] ?? null;
+
+// v0.21 (D-97 · Pieza 2): avisa cuando falta <= umbralMin (por defecto 60 min) para el último camión del día.
+export interface InfoUltimoCamion {
+  horaCierre: string;
+  faltanMin: number;
+  tipo: 'EJEMPLO' | 'ESTIMADO';
+}
+
+export function alertaUltimoCamion(
+  config: Config,
+  route_id: string,
+  sentido: Sentido,
+  ahora: Date,
+  umbralMin = 60,
+): InfoUltimoCamion | null {
+  const r = insumos(config, route_id, sentido);
+  if (r.falta?.length || !r.dato?.inicio || !r.dato.fin) return null;
+  const t = ahora.getHours() * 60 + ahora.getMinutes();
+  const ini = minutos(r.dato.inicio);
+  const fin = minutos(r.dato.fin);
+  const faltan = fin - t;
+  if (t < ini || faltan < 0 || faltan > umbralMin) return null;
+  return {
+    horaCierre: r.dato.fin,
+    faltanMin: faltan,
+    tipo: r.tipo ?? 'ESTIMADO',
+  };
+}

@@ -191,8 +191,41 @@ export interface LugarBusqueda {
   fuente: string;
   zona?: true;
   repetido?: true; // D-81: otro lugar con el mismo nombre (a más de 100 m)
+  alias?: string[]; // v0.21 (D-97 · Pieza 3): nombres cotidianos que apuntan a este lugar real
 }
 const TIPO_LUGAR_ORDEN = ['Terminal', 'Hospital', 'Clínica', 'Plaza comercial', 'Mercado', 'Gobierno', 'Supermercado', 'Tienda', 'Servicio público', 'Banco', 'Cultura', 'Hotel', 'Deportivo', 'Zona industrial', 'Ciudad', 'Localidad', 'Colonia', 'Fraccionamiento', 'Barrio', 'Escuela', 'Templo', 'Centro penitenciario', 'Parque'];
+
+// v0.21 (D-97 · Pieza 3): alias cotidianos de San Juan del Río. Solo etiquetan lugares
+// que YA existen en el catálogo real de zonas u OpenStreetMap; jamás inventan un punto.
+const REGLAS_ALIAS: readonly [RegExp, readonly string[]][] = [
+  [/\bimss\b/i, ['seguro', 'seguro social', 'clinica', 'imss', 'urgencias']],
+  [/zona\s*3/i, ['clinica 3', 'hg 3', 'hospital 3']],
+  [/familiar\s*no\.?\s*7/i, ['clinica 7', 'umf 7']],
+  [/hospital\s+general/i, ['urgencias', 'hospital', 'clinica']],
+  [/central\s+camionera/i, ['central', 'terminal', 'autobuses', 'camiones', 'central de autobuses']],
+  [/universidad\s+autonoma\s+de\s+queretaro/i, ['uaq', 'campus', 'universidad', 'prepa uaq']],
+  [/\butsjr\b/i, ['ut', 'utsjr', 'universidad tecnologica', 'tecnologica']],
+  [/instituto\s+tecnologico/i, ['tec', 'itsjr', 'tecnologico', 'tec san juan']],
+  [/galerias/i, ['galerias', 'plaza galerias', 'cine', 'mall']],
+  [/presidencia\s+municipal|municipio\s+de\s+san\s+juan/i, ['presidencia', 'ayuntamiento', 'palacio municipal', 'gobierno']],
+  [/capacitacion\s+para\s+el\s+trabajo/i, ['cecati', 'cecati 22']],
+  [/\bcbtis\b/i, ['cbtis', '145', 'prepa 145']],
+  [/\bcobaq\b/i, ['cobaq', 'prepa 18']],
+  [/bodega\s+aurrera|soriana|walmart|chedraui/i, ['super', 'supermercado', 'mandado']],
+  [/mercado\s+juarez/i, ['mercado', 'mercado centro', 'juarez']],
+  [/^centro$/i, ['zocalo', 'jardin', 'parroquia', 'centro historico']],
+];
+
+export function aliasDeLugar(nombre: string): string[] | undefined {
+  const limpio = norm(nombre);
+  const hallados = new Set<string>();
+  for (const [patron, lista] of REGLAS_ALIAS) {
+    if (patron.test(limpio)) {
+      for (const a of lista) hallados.add(norm(a));
+    }
+  }
+  return hallados.size ? [...hallados] : undefined;
+}
 
 // Primero las zonas de inicio o fin de ruta, luego los lugares de OSM (como D-56 fase 2).
 // 26 · Los nombres de OpenStreetMap se muestran bien escritos (mayúscula inicial y acentos); el dato guardado no se toca.
@@ -206,13 +239,16 @@ export function armarCatalogo(zonas: { lugar: string; lat: number; lon: number }
   const lista: LugarBusqueda[] = [];
   const vistos = new Set<string>();
   for (const z of zonas || []) {
-    lista.push({ nombre: z.lugar, lat: z.lat, lon: z.lon, tipo: 'Inicio o fin de ruta', fuente: 'zona aproximada · POR VERIFICAR', zona: true });
+    const alias = aliasDeLugar(z.lugar);
+    lista.push({ nombre: z.lugar, lat: z.lat, lon: z.lon, tipo: 'Inicio o fin de ruta', fuente: 'zona aproximada · POR VERIFICAR', zona: true, ...(alias ? { alias } : {}) });
     vistos.add(norm(z.lugar));
   }
   for (const o of lugares || []) {
     if (vistos.has(norm(o.nombre))) continue;
     if (lista.some((l) => !l.zona && norm(l.nombre) === norm(o.nombre) && distancia(l, o) <= 100)) continue;
-    lista.push({ nombre: bienEscrito(o.nombre), lat: o.lat, lon: o.lon, tipo: o.tipo, fuente: 'OpenStreetMap' });
+    const nombre = bienEscrito(o.nombre);
+    const alias = aliasDeLugar(nombre);
+    lista.push({ nombre, lat: o.lat, lon: o.lon, tipo: o.tipo, fuente: 'OpenStreetMap', ...(alias ? { alias } : {}) });
   }
   // D-81 (D-56 f2, «repetidos con su distancia»): el mismo nombre en dos lugares distintos se marca.
   const cuantos = new Map<string, number>();
@@ -227,10 +263,18 @@ export const textoRepetido = (m: number, deTi: boolean): string => `· a ${mTxt(
 export function buscarLugar(cat: LugarBusqueda[], texto: string, desde: { lat: number; lon: number } | null = null): LugarBusqueda[] {
   const t = norm(texto);
   if (!t) return [];
-  const c = (n: string) => (n.startsWith(t) ? 0 : n.split(/[^a-z0-9]+/).some((w) => w.startsWith(t)) ? 1 : 2);
+  const peso = (l: LugarBusqueda): number | null => {
+    const n = norm(l.nombre);
+    const al = l.alias ?? [];
+    if (n.startsWith(t) || al.some((a) => a === t)) return 0;
+    if (n.split(/[^a-z0-9]+/).some((w) => w.startsWith(t)) || al.some((a) => a.startsWith(t))) return 1;
+    if (n.includes(t) || al.some((a) => a.includes(t) || (t.length >= 4 && t.includes(a)))) return 2;
+    return null;
+  };
   return cat
-    .filter((l) => norm(l.nombre).includes(t))
-    .map((l) => ({ l, c: c(norm(l.nombre)), p: l.zona ? 0 : TIPO_LUGAR_ORDEN.indexOf(l.tipo) + 1 || 99, d: desde ? distancia(desde, l) : 0 }))
+    .map((l) => ({ l, c: peso(l) }))
+    .filter((x): x is { l: LugarBusqueda; c: number } => x.c != null)
+    .map((x) => ({ l: x.l, c: x.c, p: x.l.zona ? 0 : TIPO_LUGAR_ORDEN.indexOf(x.l.tipo) + 1 || 99, d: desde ? distancia(desde, x.l) : 0 }))
     .sort((a, b) => a.c - b.c || a.p - b.p || a.l.nombre.localeCompare(b.l.nombre, 'es') || a.d - b.d)
     .map((x) => x.l);
 }

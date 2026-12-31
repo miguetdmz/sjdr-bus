@@ -220,6 +220,15 @@ export function armarLugaresApp() {
   };
 }
 
+export function armarAvisosApp() {
+  const fuente = JSON.parse(readFileSync(join(raiz, 'datos/avisos.json'), 'utf8'));
+  const avisos = Array.isArray(fuente.avisos) ? fuente.avisos : [];
+  return {
+    descripcion: fuente.descripcion ?? 'Avisos vigentes de SJDR Bus.',
+    avisos,
+  };
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const arg = process.argv.find((a) => a.startsWith('--salida='));
   const salida = arg ? arg.slice(9) : join(raiz, 'web/public/datos/rutas.json');
@@ -250,4 +259,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const estimador = armarEstimadorApp();
   writeFileSync(salidaEstimador, JSON.stringify(estimador) + '\n');
   console.log(`DATOS DE LA APP: configuración del estimador de ${Object.keys(estimador.rutas).length} rutas → ${salidaEstimador.replace(raiz, '')}`);
+  const salidaAvisos = join(dirname(salida), 'avisos.json');
+  const avisos = armarAvisosApp();
+  writeFileSync(salidaAvisos, JSON.stringify(avisos, null, 2) + '\n');
+  console.log(`DATOS DE LA APP: ${avisos.avisos.length} avisos → ${salidaAvisos.replace(raiz, '')}`);
 }

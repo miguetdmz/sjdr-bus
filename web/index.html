@@ -47,6 +47,9 @@
       <!-- Ficha de parada o de autobús estimado -->
       <section class="ficha-est" id="ficha-est" aria-live="polite" aria-label="Estimado de la parada" hidden></section>
 
+      <!-- Copiloto paso a paso 100 % local (v0.21 · D-97) -->
+      <section class="modo-viaje" id="modo-viaje" aria-label="Modo Viaje paso a paso" hidden></section>
+
       <!-- Pie legal único con enlace Acerca de y atribución de MIDOT Lab (insignia retro), Leaflet, OpenFreeMap y OpenStreetMap -->
       <footer class="pie" id="pie">
         <span class="pie-legal">Iniciativa ciudadana · no oficial · tiempos estimados</span>
@@ -116,8 +119,10 @@
                 </div>
               </div>
               <div class="ruta-scroll" id="ruta-scroll">
+                <div id="aviso-ruta"></div>
                 <!-- Tarjeta principal estilo Transit (D-86): insignia B2, → destino, swipe/2 puntos y próximas 3 salidas -->
                 <div class="det86" id="detalle-transit"></div>
+                <button type="button" class="btn-iniciar-viaje" id="iniciar-viaje" hidden></button>
                 <button type="button" class="btn-reportar-ruta" id="reportar-ruta" aria-haspopup="dialog" aria-controls="modal-reportar"></button>
                 <section id="detalle" class="detalle" aria-live="polite" aria-label="Detalle de la ruta">
                   <fieldset class="sentido" id="sentido">
