@@ -105,6 +105,8 @@ export interface MontajeCalcula {
   ahora: () => Date;
   // D-81: cierra el menú en el teléfono, centra el mapa en el punto y abre su ficha.
   verEnMapa: (punto: { lat: number; lon: number }, titulo: string, lineas: string[]) => void;
+  // v0.22 (D-98): si un lugar buscado aún no existe en OSM, permite reportarlo en 1 toque.
+  alReportarLugar?: (texto: string, origen?: HTMLElement | null) => void;
   relleno?: () => { arriba?: number; abajo?: number; izq?: number; der?: number };
 }
 
@@ -281,8 +283,9 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
   function filaLugar(l: LugarBusqueda, dato: 'i' | 'o'): string {
     const { desde, deTi } = desdeLista();
     const lejos = l.repetido && desde ? ` <span class="calc-lejos">${textoRepetido(distancia(desde, l), deTi)}</span>` : '';
+    const zona = l.sector ? ` · ${esc(l.sector)}` : '';
     return `<button type="button" class="calc-lugar" data-${dato}="${catalogo.indexOf(l)}">
-          <span class="calc-lugar-ic">${IC.lupa}</span><span><b>${esc(l.nombre)}</b><small>${esc(l.tipo)} · ${esc(l.fuente)}${lejos}</small></span></button>`;
+          <span class="calc-lugar-ic">${IC.lupa}</span><span><b>${esc(l.nombre)}</b><small>${esc(l.tipo)}${zona} · ${esc(l.fuente)}${lejos}</small></span></button>`;
   }
   function pintarCampo(): void {
     const dest = S.destinoLugar;
@@ -292,7 +295,7 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
     zonaCampo.innerHTML = `
         <label class="calc-mini" for="calc-destino">¿A dónde quieres ir?</label>
         <div class="calc-campo">${IC.lupa}<input id="calc-destino" type="text" inputmode="search" autocomplete="off" enterkeyhint="search"
-          placeholder="Ej. Centro, IMSS, Central, UAQ" value="${esc(dest ? dest.nombre : S.texto)}" aria-label="Destino">
+          placeholder="Ej. Soriana Oriente, IMSS, Central, UAQ" value="${esc(dest ? dest.nombre : S.texto)}" aria-label="Destino">
           ${dest || S.texto ? `<button type="button" class="calc-quitar" data-acc="quitar" aria-label="Borrar la consulta" title="Borrar la consulta">${IC.x}</button>` : ''}</div>
         ${!dest && !S.texto && EJEMPLOS.length ? `<div class="calc-ejemplos"><p class="calc-mini">Un resultado ya calculado, para verlo</p>${EJEMPLOS.map((e, i) => `<button type="button" class="calc-ejemplo" data-ej="${i}"><b>${esc(e.A.lugar)} → ${esc(e.B.lugar)}</b><small>Calculado con las paradas de hoy · ESTIMADO · EJEMPLO</small></button>`).join('')}</div>` : ''}
         ${
@@ -300,7 +303,11 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
             ? `<div class="calc-lugares">${
                 resultados.length
                   ? resultados.slice(0, n).map(fila).join('') + (resultados.length > n ? `<button type="button" class="calc-vermas" data-acc="vermas">Ver ${Math.min(VISIBLES, resultados.length - n)} más · quedan ${resultados.length - n}</button>` : '')
-                  : `<p class="calc-nota">${SIN_RESULTADOS}</p>`
+                  : `<p class="calc-nota">${SIN_RESULTADOS}</p>${
+                      op.alReportarLugar
+                        ? `<button type="button" class="calc-reportar-lugar" data-acc="reportar-lugar">Sugerir «${esc(S.texto.trim())}» anónimamente</button>`
+                        : ''
+                    }`
               }</div>`
             : ''
         }`;
@@ -584,6 +591,10 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
     }
     // D-84 renglón 4: «Ver en el mapa» ya no te lleva a Rutas: se queda en Calcula, dibuja el viaje si Rutas lo había quitado y lo
     // encuadra. En teléfono el menú baja y queda la barra «R2 · Ver indicaciones».
+    if (acc === 'reportar-lugar') {
+      op.alReportarLugar?.(S.texto.trim(), b);
+      return;
+    }
     if (acc === 'mapa') {
       if (S.plan && S.elegida) {
         if (!S.dibujado) dibujar(S.plan, S.elegida, false);

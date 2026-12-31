@@ -109,3 +109,25 @@ test('calcula-plan (v0.21): alias cotidianos (UAQ, terminal, seguro, itsjr, ut) 
   const ut = buscarLugar(cat, 'ut');
   assert.ok(ut.some((x) => /UTSJR/i.test(x.nombre)));
 });
+
+test('calcula-plan (v0.22): desambiguación por zona y alias cotidianos (Soriana Oriente, Aurrera Central, HEB, IMSS 7, COBAQ 10)', () => {
+  const cat = armarCatalogo(zonas, lugaresOSM);
+  const sorOriente = buscarLugar(cat, 'Soriana Oriente');
+  assert.ok(sorOriente.length > 0 && /Soriana Súper/i.test(sorOriente[0].nombre) && sorOriente[0].sector === 'Zona Oriente');
+  const sorCentro = buscarLugar(cat, 'Soriana Centro');
+  assert.ok(sorCentro.some((x) => /^Soriana/i.test(x.nombre) && x.sector === 'Centro'));
+  const aurCentral = buscarLugar(cat, 'Aurrera Central');
+  assert.ok(aurCentral.some((x) => /Bodega Aurrera/i.test(x.nombre) && x.sector === 'Paseo Central'));
+  const elekOriente = buscarLugar(cat, 'Elektra Oriente');
+  assert.ok(elekOriente.some((x) => /Elektra/i.test(x.nombre) && x.sector === 'Zona Oriente'));
+  const cineOriente = buscarLugar(cat, 'Cine Oriente');
+  assert.ok(cineOriente.some((x) => /Cinebox/i.test(x.nombre)));
+  const imss7 = buscarLugar(cat, 'IMSS 7');
+  assert.ok(imss7.some((x) => /No\.7/i.test(x.nombre)));
+  const comer = buscarLugar(cat, 'Comercial Mexicana');
+  assert.ok(comer.some((x) => /La Comer/i.test(x.nombre)));
+  const cobaq10 = buscarLugar(cat, 'COBAQ 10');
+  assert.ok(cobaq10.some((x) => /#10/i.test(x.nombre)));
+  const farma = buscarLugar(cat, 'Farmacia Guadalajara');
+  assert.ok(farma.some((x) => /Farmacias Guadalajara/i.test(x.nombre)));
+});

@@ -3092,7 +3092,7 @@ Miguel).
 - **Decidió:** Miguel.
 - **Impacta:** `web/index.html`, `web/src/iconos.ts`, `web/src/feedback.ts`, `web/src/main.ts`, `web/src/estilos.css`, `pruebas-navegador/feedback.spec.mjs`.
 
-## D-97 · 30 dic 2026 · Mega-Bloque de movilidad v0.21 (4 piezas) con auditoría estricta MIDOT D-93/D-95 · EN REVISIÓN (maqueta aprobada por Miguel, 30 dic 2026)
+## D-97 · 30 dic 2026 · Mega-Bloque de movilidad v0.21 (4 piezas) con auditoría estricta MIDOT D-93/D-95 · VIGENTE (PR #26 `b20fcaf`, 30 dic 2026; maqueta aprobada por Miguel, 30 dic 2026)
 - **Pedido (Miguel, 30 dic 2026):** agrupar las 4 mejoras de producto en un solo gran bloque para valorarlas juntas, asegurando que todos los botones, avisos y paneles nuevos cumplan de forma estricta la auditoría del look MIDOT Lab (D-93 y D-95).
 - **Pieza 1 · Avisos / Desvíos en vivo:** `datos/avisos.json` copiado por `scripts/datos-app.mjs` a `web/public/datos/avisos.json` y leído por `web/src/avisos.ts`. Filtra por fecha de vigencia en hora SJR (`ahoraSJR()`): los avisos vencidos desaparecen solos y cuando no hay avisos vigentes ocupa `0 px`. Banner de alto contraste (Claro `#fff3c4`/`#151412`, Oscuro `#352b0d`/`#efede4`) con icono SVG `ICONO_ALERTA` (cero emojis).
 - **Pieza 2 · Alerta de último camión:** función pura `alertaUltimoCamion()` en `web/src/estimador.ts` que avisa cuando faltan ≤ 60 min para el cierre de servicio. Se muestra como insignia MIDOT (`#e2b100`/`#151412`) en el detalle de ruta (`Último camión · ~HH:MM`) y en «Cerca de ti» (`Último · ~HH:MM`).
@@ -3101,5 +3101,15 @@ Miguel).
 - **Control:** pruebas unitarias en `scripts/pruebas/calcula-plan.test.mjs` y `scripts/pruebas/estimador.test.mjs`; suite E2E + auditoría D-93/D-95 en `pruebas-navegador/v021-movilidad.spec.mjs` más `encimes.spec.mjs` y `legible.spec.mjs` en Chrome Móvil y Safari iPhone WebKit. Todos los botones nuevos integrados en la regla única de movimiento D-95 (`translate: 0 -2px` y `none` con `prefers-reduced-motion`).
 - **Decidió:** Miguel.
 - **Impacta:** `datos/avisos.json`, `scripts/datos-app.mjs`, `web/index.html`, `web/src/avisos.ts`, `web/src/estimador.ts`, `web/src/calcula-plan.ts`, `web/src/calcula.ts`, `web/src/cercana.ts`, `web/src/iconos.ts`, `web/src/mapa-base.ts`, `web/src/modo-viaje.ts`, `web/src/main.ts`, `web/src/estilos.css`, `pruebas-navegador/v021-movilidad.spec.mjs`.
+
+## D-98 · 30 dic 2026 · Desambiguación por zona de SJR, alias ampliados, sugerencia de lugares y analítica anónima sin cookies (v0.22) · EN REVISIÓN
+- **Hallazgo real de Miguel (30 dic 2026):** al probar `v0.21` en vivo, buscar `Soriana` mostraba varios resultados sin aclarar cuál es *Soriana Oriente* (`Soriana Súper` en OSM) y buscar `Coppel` no devolvía resultados porque no venía en el corte de 294 lugares de `datos/cache/overpass/lugares-amplio.json`.
+- **Desambiguación por zona y búsqueda multi-palabra:** `sectorDePunto(lat, lon)` en `web/src/calcula-plan.ts` etiqueta cada lugar real de OSM con su sector (`Zona Oriente`, `Paseo Central`, `Centro`, `Poniente · Galerías`), visible en cada fila de «Calcula tu ruta». `buscarLugar` soporta búsqueda multi-palabra sobre `nombre + sector + alias` (`Soriana Oriente`, `Soriana Centro`, `Aurrera Central`, `Elektra Oriente`, `Cine Oriente`, `IMSS 7`, `COBAQ 10`, `Comercial Mexicana`, `HEB`, `Farmacia Guadalajara`).
+- **Sugerir lugar faltante:** cuando un destino aún no existe en OpenStreetMap (ej. `Coppel`), «Calcula tu ruta» muestra el botón MIDOT `Sugerir «…» anónimamente` (≥ 44 px, regla D-95) que abre el modal de reporte precargado con `Agregar lugar: …` directo al Google Sheet.
+- **Analítica anónima sin cookies ($0):** `web/src/analitica.ts` carga el script same-origin de Vercel Web Analytics (`/_vercel/insights/script.js`) únicamente en producción (`*.vercel.app`), respetando `Do Not Track`, sin cookies ni dependencias npm, registrando eventos agregados `ruta_vista` y `modo_viaje_inicio`. Se actualiza el bloque de privacidad de «Acerca de» para total transparencia.
+- **Control:** 22/22 pruebas unitarias (`calcula-plan.test.mjs`) + E2E y auditoría D-93/D-95 en `v021-movilidad.spec.mjs` y `feedback.spec.mjs`.
+- **Decidió:** Miguel.
+- **Impacta:** `web/src/calcula-plan.ts`, `web/src/calcula.ts`, `web/src/feedback.ts`, `web/src/analitica.ts`, `web/src/main.ts`, `web/src/estilos.css`, `web/index.html`, `scripts/pruebas/calcula-plan.test.mjs`, `pruebas-navegador/v021-movilidad.spec.mjs`, `pruebas-navegador/feedback.spec.mjs`.
+
 
 

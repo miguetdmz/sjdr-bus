@@ -191,38 +191,88 @@ export interface LugarBusqueda {
   fuente: string;
   zona?: true;
   repetido?: true; // D-81: otro lugar con el mismo nombre (a más de 100 m)
-  alias?: string[]; // v0.21 (D-97 · Pieza 3): nombres cotidianos que apuntan a este lugar real
+  sector?: string; // v0.22 (D-98): zona geográfica de SJR (Centro, Zona Oriente, Paseo Central, Poniente)
+  alias?: string[]; // v0.21/v0.22 (D-97/D-98): nombres cotidianos que apuntan a este lugar real
 }
 const TIPO_LUGAR_ORDEN = ['Terminal', 'Hospital', 'Clínica', 'Plaza comercial', 'Mercado', 'Gobierno', 'Supermercado', 'Tienda', 'Servicio público', 'Banco', 'Cultura', 'Hotel', 'Deportivo', 'Zona industrial', 'Ciudad', 'Localidad', 'Colonia', 'Fraccionamiento', 'Barrio', 'Escuela', 'Templo', 'Centro penitenciario', 'Parque'];
 
-// v0.21 (D-97 · Pieza 3): alias cotidianos de San Juan del Río. Solo etiquetan lugares
+// v0.22 (D-98): sector aproximado de San Juan del Río calculado únicamente desde las
+// coordenadas reales del lugar (ayuda a distinguir Soriana Oriente vs Centro, Aurrera, Elektra, etc.).
+export function sectorDePunto(lat: number, lon: number): string | undefined {
+  if (lat < 20.34 || lat > 20.43 || lon < -100.03 || lon > -99.90) return undefined;
+  if (lon > -99.974) return 'Zona Oriente';
+  if (lon >= -99.989) return 'Paseo Central';
+  if (lon >= -100.004) return 'Centro';
+  return 'Poniente · Galerías';
+}
+
+// v0.21/v0.22 (D-97/D-98): alias cotidianos de San Juan del Río. Solo etiquetan lugares
 // que YA existen en el catálogo real de zonas u OpenStreetMap; jamás inventan un punto.
 const REGLAS_ALIAS: readonly [RegExp, readonly string[]][] = [
   [/\bimss\b/i, ['seguro', 'seguro social', 'clinica', 'imss', 'urgencias']],
-  [/zona\s*3/i, ['clinica 3', 'hg 3', 'hospital 3']],
-  [/familiar\s*no\.?\s*7/i, ['clinica 7', 'umf 7']],
-  [/hospital\s+general/i, ['urgencias', 'hospital', 'clinica']],
+  [/zona\s*3/i, ['clinica 3', 'imss 3', 'hg 3', 'hospital 3']],
+  [/familiar\s*no\.?\s*7/i, ['clinica 7', 'imss 7', 'umf 7']],
+  [/\bissste\b/i, ['issste', 'iste', 'clinica issste']],
+  [/hospital\s+general/i, ['urgencias', 'hospital', 'clinica', 'hospital general']],
+  [/cruz\s+roja/i, ['cruz roja', 'urgencias', 'ambulancia']],
+  [/coscami/i, ['coscami', 'clinica', 'hospital']],
+  [/rehabilitacion\s+integral/i, ['cri', 'rehabilitacion', 'dif']],
   [/central\s+camionera/i, ['central', 'terminal', 'autobuses', 'camiones', 'central de autobuses']],
   [/universidad\s+autonoma\s+de\s+queretaro/i, ['uaq', 'campus', 'universidad', 'prepa uaq']],
-  [/\butsjr\b/i, ['ut', 'utsjr', 'universidad tecnologica', 'tecnologica']],
+  [/colegio\s+de\s+bachilleres\s+de\s+la\s+universidad/i, ['prepa uaq', 'bachilleres uaq', 'uaq']],
+  [/bachilleres.*#?10/i, ['cobaq 10', 'cobaq', 'prepa 10']],
+  [/\bcobaq\b/i, ['cobaq', 'cobaq 18', 'prepa 18']],
+  [/\bconalep\b/i, ['conalep', 'prepa conalep']],
+  [/\butsjr\b|\but\s+san\s+juan/i, ['ut', 'utsjr', 'universidad tecnologica', 'tecnologica']],
   [/instituto\s+tecnologico/i, ['tec', 'itsjr', 'tecnologico', 'tec san juan']],
-  [/galerias/i, ['galerias', 'plaza galerias', 'cine', 'mall']],
-  [/presidencia\s+municipal|municipio\s+de\s+san\s+juan/i, ['presidencia', 'ayuntamiento', 'palacio municipal', 'gobierno']],
+  [/secundaria\s+tecnica\s+11/i, ['eti 11', 'tecnica 11', 'secu 11']],
   [/capacitacion\s+para\s+el\s+trabajo/i, ['cecati', 'cecati 22']],
-  [/\bcbtis\b/i, ['cbtis', '145', 'prepa 145']],
-  [/\bcobaq\b/i, ['cobaq', 'prepa 18']],
-  [/bodega\s+aurrera|soriana|walmart|chedraui/i, ['super', 'supermercado', 'mandado']],
-  [/mercado\s+juarez/i, ['mercado', 'mercado centro', 'juarez']],
+  [/\bcbtis\b/i, ['cbtis', '145', 'cbtis 145', 'prepa 145']],
+  [/galerias/i, ['galerias', 'plaza galerias', 'cine', 'mall', 'plaza']],
+  [/liverpool/i, ['liverpool', 'galerias', 'tienda']],
+  [/cinebox/i, ['cine', 'cine oriente', 'cinebox', 'peliculas']],
+  [/cinepolis/i, ['cine', 'cinepolis', 'cine central', 'peliculas']],
+  [/soriana/i, ['soriana', 'super', 'supermercado', 'mandado']],
+  [/bodega\s+aurrera/i, ['aurrera', 'bodega', 'bodega aurrera', 'super', 'supermercado']],
+  [/walmart/i, ['walmart', 'super', 'supermercado']],
+  [/chedraui/i, ['chedraui', 'super', 'supermercado']],
+  [/\bheb\b/i, ['heb', 'h e b', 'super', 'supermercado']],
+  [/la\s+comer/i, ['la comer', 'comer', 'comercial mexicana', 'super', 'supermercado']],
+  [/zorro\s+abarrotero/i, ['zorro', 'abarrotes', 'super']],
+  [/tiendas\s+3b/i, ['3b', 'tres b', 'super']],
+  [/elektra/i, ['elektra', 'tienda', 'banco azteca']],
+  [/farmacias?\s+guadalajara/i, ['farmacia', 'farmacia guadalajara', 'guadalajara', 'farma']],
+  [/presidencia\s+municipal|municipio\s+de\s+san\s+juan/i, ['presidencia', 'ayuntamiento', 'palacio municipal', 'gobierno']],
+  [/\bsat\b/i, ['sat', 'hacienda', 'impuestos']],
+  [/fiscalia/i, ['fiscalia', 'mp', 'ministerio publico']],
+  [/\bjapam\b/i, ['japam', 'agua']],
+  [/\bcfe\b/i, ['cfe', 'luz', 'comision']],
+  [/c\.?e\.?r\.?e\.?s\.?o/i, ['cereso', 'penal', 'reclusorio']],
+  [/maquio/i, ['maquio', 'deportiva', 'unidad deportiva']],
+  [/acuatica/i, ['acuatica', 'alberca', 'deportiva pedregoso']],
+  [/puente\s+de\s+la\s+historia/i, ['puente', 'puente de la historia']],
+  [/museo\s+de\s+la\s+muerte|santa\s+veracruz/i, ['museo', 'museo de la muerte', 'panteon']],
+  [/mercado\s+juarez/i, ['mercado', 'mercado centro', 'mercado juarez', 'juarez']],
+  [/mercado\s+oriente/i, ['mercado', 'mercado oriente']],
+  [/mercado\s+5\s+de\s+mayo/i, ['mercado', '5 de mayo', 'mercado 5 de mayo']],
+  [/mercado\s+del\s+pedregoso/i, ['mercado', 'mercado pedregoso', 'pedregoso']],
   [/^centro$/i, ['zocalo', 'jardin', 'parroquia', 'centro historico']],
 ];
 
-export function aliasDeLugar(nombre: string): string[] | undefined {
+export function aliasDeLugar(nombre: string, sector?: string): string[] | undefined {
   const limpio = norm(nombre);
   const hallados = new Set<string>();
   for (const [patron, lista] of REGLAS_ALIAS) {
     if (patron.test(limpio)) {
       for (const a of lista) hallados.add(norm(a));
     }
+  }
+  if (sector) {
+    const secNorm = norm(sector);
+    hallados.add(secNorm);
+    if (secNorm.includes('oriente')) hallados.add('oriente');
+    if (secNorm.includes('central')) hallados.add('paseo central');
+    if (secNorm.includes('poniente')) hallados.add('poniente');
   }
   return hallados.size ? [...hallados] : undefined;
 }
@@ -247,8 +297,17 @@ export function armarCatalogo(zonas: { lugar: string; lat: number; lon: number }
     if (vistos.has(norm(o.nombre))) continue;
     if (lista.some((l) => !l.zona && norm(l.nombre) === norm(o.nombre) && distancia(l, o) <= 100)) continue;
     const nombre = bienEscrito(o.nombre);
-    const alias = aliasDeLugar(nombre);
-    lista.push({ nombre, lat: o.lat, lon: o.lon, tipo: o.tipo, fuente: 'OpenStreetMap', ...(alias ? { alias } : {}) });
+    const sector = sectorDePunto(o.lat, o.lon);
+    const alias = aliasDeLugar(nombre, sector);
+    lista.push({
+      nombre,
+      lat: o.lat,
+      lon: o.lon,
+      tipo: o.tipo,
+      fuente: 'OpenStreetMap',
+      ...(sector ? { sector } : {}),
+      ...(alias ? { alias } : {}),
+    });
   }
   // D-81 (D-56 f2, «repetidos con su distancia»): el mismo nombre en dos lugares distintos se marca.
   const cuantos = new Map<string, number>();
@@ -263,12 +322,20 @@ export const textoRepetido = (m: number, deTi: boolean): string => `· a ${mTxt(
 export function buscarLugar(cat: LugarBusqueda[], texto: string, desde: { lat: number; lon: number } | null = null): LugarBusqueda[] {
   const t = norm(texto);
   if (!t) return [];
+  const tokens = t.split(/\s+/).filter(Boolean);
   const peso = (l: LugarBusqueda): number | null => {
     const n = norm(l.nombre);
+    const sec = l.sector ? norm(l.sector) : '';
     const al = l.alias ?? [];
     if (n.startsWith(t) || al.some((a) => a === t)) return 0;
     if (n.split(/[^a-z0-9]+/).some((w) => w.startsWith(t)) || al.some((a) => a.startsWith(t))) return 1;
-    if (n.includes(t) || al.some((a) => a.includes(t) || (t.length >= 4 && t.includes(a)))) return 2;
+    if (n.includes(t) || al.some((a) => a.includes(t))) return 2;
+    // Búsqueda multi-palabra (ej. «Soriana Oriente», «Aurrera Central», «IMSS 7»):
+    // cada palabra debe coincidir con el nombre, el sector de SJR o un alias del lugar.
+    if (tokens.length > 1) {
+      const bolsa = `${n} ${sec} ${al.join(' ')}`;
+      if (tokens.every((tok) => bolsa.includes(tok))) return 1;
+    }
     return null;
   };
   return cat

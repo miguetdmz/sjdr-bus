@@ -144,6 +144,22 @@ test('3 · Buscador por alias cotidianos (UAQ, terminal, seguro) en Calcula tu r
   await campo.fill('seguro');
   await expect(page.locator('#calcula-contenedor .calc-lugar')).toContainText([/IMSS/i]);
 
+  // v0.22: búsqueda multi-palabra con zona (Soriana Oriente → Soriana Súper · Zona Oriente)
+  await campo.fill('Soriana Oriente');
+  const primeroSoriana = page.locator('#calcula-contenedor .calc-lugar').first();
+  await expect(primeroSoriana).toContainText(/Soriana Súper/i);
+  await expect(primeroSoriana).toContainText(/Zona Oriente/i);
+
+  // v0.22: si un lugar aún no existe en OSM (ej. Coppel), ofrece botón >= 44 px que precarga el reporte anónimo
+  await campo.fill('Coppel');
+  const btnSugerir = page.locator('#calcula-contenedor .calc-reportar-lugar');
+  await expect(btnSugerir).toBeVisible();
+  expect(await page.evaluate(auditarContenedorMidot, '#calcula-contenedor .calc-lugares')).toEqual([]);
+  await btnSugerir.click();
+  await expect(page.locator('#modal-reportar')).toBeVisible();
+  await expect(page.locator('#rep-nota')).toHaveValue('Agregar lugar: Coppel');
+  await page.keyboard.press('Escape');
+
   expect(salud.errores).toEqual([]);
   expect(salud.externas).toEqual([]);
 });

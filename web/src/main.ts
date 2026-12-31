@@ -3,6 +3,7 @@ import 'leaflet/dist/leaflet.css';
 import './fuentes.css';
 import './estilos.css';
 import L from 'leaflet';
+import { iniciarAnalitica, registrarEvento } from './analitica';
 import { avisosVigentes, cargarAvisos, crearBannerAvisos, type AvisoComunitario } from './avisos';
 import { montarAutobus } from './autobus';
 import { montarCalcula, type Calcula } from './calcula';
@@ -257,6 +258,7 @@ botonIniciarViaje.addEventListener('click', () => {
   if (!ruta) return;
   const d = rutasUI.sentido(ruta.route_id, claveSentido());
   if (!d || d.paradas.length < 2) return;
+  registrarEvento('modo_viaje_inicio', { ruta: insignia(ruta) });
   modoViaje?.iniciar({
     route_id: ruta.route_id,
     insignia: insignia(ruta),
@@ -715,6 +717,7 @@ function elegirRuta(id: string | null, sentido?: NombreSentido): void {
   if (estado.ruta && estado.ruta !== anterior) {
     estado.sentido = 'ida';
     nav.registrarReciente(estado.ruta.route_id);
+    registrarEvento('ruta_vista', { ruta: insignia(estado.ruta) });
   }
   if (estado.ruta && sentido) estado.sentido = sentido;
   if (estado.ruta) segmento.querySelector<HTMLInputElement>(`input[value="${estado.sentido}"]`)!.checked = true;
@@ -945,6 +948,13 @@ async function cargarTodo(): Promise<void> {
       yo: () => estado.yo,
       ahora: ahoraSJR,
       verEnMapa: mapaBase.verEnMapa,
+      alReportarLugar: (texto, origen) => {
+        feedback.abrir('Buscador', origen, {
+          categoriaId: 'otro',
+          detalle: 'Sugerencia',
+          nota: texto ? `Agregar lugar: ${texto}` : '',
+        });
+      },
     });
   } catch (error) {
     console.error(error);
@@ -959,6 +969,7 @@ document.addEventListener('click', (e) => {
 window.addEventListener('online', () => {
   if (carga === 'falla') void cargarTodo();
 });
+iniciarAnalitica();
 void cargarTodo();
 
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
