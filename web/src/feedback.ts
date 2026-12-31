@@ -24,7 +24,7 @@ export interface CategoriaReporte {
   rapidas: readonly string[];
 }
 
-export const VERSION_APP = 'v0.20';
+export const VERSION_APP = 'v0.22';
 export const MAX_NOTA = 200;
 export const COOLDOWN_MS = 30_000;
 const CLAVE_COOLDOWN = 'sjdr-bus-ultimo-reporte';
@@ -121,8 +121,14 @@ function registrarEnvioCooldown(ahora = ahoraSJR().getTime()): void {
   }
 }
 
+export interface PrellenadoFeedback {
+  categoriaId?: IdCategoriaReporte;
+  detalle?: string;
+  nota?: string;
+}
+
 export interface ControlFeedback {
-  abrir: (ruta?: string, origen?: HTMLElement | null) => void;
+  abrir: (ruta?: string, origen?: HTMLElement | null, prellenar?: PrellenadoFeedback) => void;
   cerrar: () => void;
 }
 
@@ -147,11 +153,11 @@ export function montarFeedback(modal: HTMLElement, cuerpo: HTMLElement): Control
     focoOrigen = null;
   }
 
-  function abrir(ruta?: string, origen?: HTMLElement | null): void {
+  function abrir(ruta?: string, origen?: HTMLElement | null, prellenar?: PrellenadoFeedback): void {
     rutaContexto = (ruta ?? '').trim() || 'General';
-    categoriaId = 'horario';
-    detalleElegido = '';
-    notaTexto = '';
+    categoriaId = prellenar?.categoriaId ?? 'horario';
+    detalleElegido = prellenar?.detalle ?? '';
+    notaTexto = prellenar?.nota ?? '';
     errorTexto = '';
     enviando = false;
     estadoEnvio = 'formulario';

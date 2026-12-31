@@ -4366,7 +4366,7 @@ html[data-tema="oscuro"] .parada-num.tenue.fin .pin84, html[data-tema="oscuro"] 
   :is(.redondo, .buscar, .ubicame, .cerca-cta-btn, .leaflet-control-zoom.leaflet-bar, .calc-usar-gps, .ver, .tarjeta-ruta, .cerrar, .btn-cerrar-detalle,
   .btn-volver-rutas, .btn-compartir-ruta, .btn-fijar-ruta, .det86-ubic, .lista84-boton, .calc-redondo, .calc-parada-destino, .btn-reintentar, .fila-cerca,
   .borrar, .filtro-limpiar, .btn-info-discreto, .cerca-volver-gps, .calc-lugar, .calc-ejemplo, .calc-vermas, .calc-quitar,
-  .btn-reportar-ruta, .btn-iniciar-viaje, .mv-btn-pri, .mv-btn-sec, .rep-btn-principal, .rep-cat, .rep-chip):hover:not(:active, :disabled) {
+  .btn-reportar-ruta, .btn-iniciar-viaje, .mv-btn-pri, .mv-btn-sec, .rep-btn-principal, .rep-cat, .rep-chip, .calc-reportar-lugar):hover:not(:active, :disabled) {
     translate: 0 -2px;
     box-shadow: 0 calc(var(--alto) + 2px) 0 var(--ink) !important;
   }
@@ -4375,7 +4375,7 @@ html[data-tema="oscuro"] .parada-num.tenue.fin .pin84, html[data-tema="oscuro"] 
 :is(.redondo, .buscar, .ubicame, .cerca-cta-btn, .leaflet-control-zoom.leaflet-bar, .calc-usar-gps, .ver, .tarjeta-ruta, .cerrar, .btn-cerrar-detalle,
 .btn-volver-rutas, .btn-compartir-ruta, .btn-fijar-ruta, .det86-ubic, .lista84-boton, .calc-redondo, .calc-parada-destino, .btn-reintentar, .fila-cerca,
 .borrar, .filtro-limpiar, .btn-info-discreto, .cerca-volver-gps, .calc-lugar, .calc-ejemplo, .calc-vermas, .calc-quitar,
-.btn-reportar-ruta, .btn-iniciar-viaje, .mv-btn-pri, .mv-btn-sec, .rep-btn-principal, .rep-cat, .rep-chip):active:not(:disabled) {
+.btn-reportar-ruta, .btn-iniciar-viaje, .mv-btn-pri, .mv-btn-sec, .rep-btn-principal, .rep-cat, .rep-chip, .calc-reportar-lugar):active:not(:disabled) {
   translate: 0 min(var(--alto), 2px);
   box-shadow: 0 max(0px, calc(var(--alto) - 2px)) 0 var(--ink) !important;
   transition-duration: 80ms;
@@ -5233,6 +5233,24 @@ html[data-tema='oscuro'] .mv-faltan {
   .mv-meta {
     display: none;
   }
+}
+
+/* v0.22 (D-98) · Botón «Sugerir lugar» cuando un destino aún no existe en OpenStreetMap */
+.calc-reportar-lugar {
+  --alto: 2px;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 8px 14px;
+  border: 1.5px solid #151412;
+  border-radius: 999px;
+  background: var(--mu);
+  color: #151412;
+  box-shadow: 0 2px 0 #151412;
+  font-family: var(--fuente);
+  font-size: var(--letra-dato);
+  font-weight: 800;
+  cursor: pointer;
 }
 
 

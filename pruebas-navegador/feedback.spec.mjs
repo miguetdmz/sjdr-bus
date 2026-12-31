@@ -71,7 +71,7 @@ test('1B · Reporte en 2 toques desde detalle de R1 precarga ruta, cambia cuadri
     categoria: 'Parada',
     detalle: 'Falta parada',
     nota: '',
-    version: 'v0.20',
+    version: 'v0.22',
   });
 
   await modal.locator('#rep-listo-cerrar').click();
