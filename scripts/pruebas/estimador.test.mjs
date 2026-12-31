@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { estimar, insumos, posicionesBuses, textoMinutos } from '../../web/src/estimador.ts';
+import { alertaUltimoCamion, estimar, insumos, posicionesBuses, textoMinutos } from '../../web/src/estimador.ts';
 import { ahoraSJR } from '../../web/src/hora.ts';
 import { armarTrazosApp } from '../trazos-app.mjs';
 
@@ -90,4 +90,13 @@ test('hora: ahoraSJR devuelve siempre la hora de México en 7 zonas horarias y n
   for (const f of readdirSync(src).filter((x) => x.endsWith('.ts') && x !== 'hora.ts')) {
     assert.doesNotMatch(readFileSync(new URL(f, src), 'utf8'), /new Date\(\s*\)|Date\.now\(/, `${f}: usa ahoraSJR() de hora.ts`);
   }
+});
+
+test('estimador (v0.21): alertaUltimoCamion avisa solo dentro de los últimos 60 min de servicio', () => {
+  assert.equal(alertaUltimoCamion(config, 'U-001', 'IDA', ahoraEn(12, 0)), null);
+  const alerta = alertaUltimoCamion(config, 'U-001', 'IDA', ahoraEn(21, 20));
+  assert.ok(alerta, 'debe avisar a las 21:20 cuando el cierre es 22:00');
+  assert.equal(alerta.horaCierre, '22:00');
+  assert.equal(alerta.faltanMin, 40);
+  assert.equal(alertaUltimoCamion(config, 'U-001', 'IDA', ahoraEn(22, 15)), null);
 });

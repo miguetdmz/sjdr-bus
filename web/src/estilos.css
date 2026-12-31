@@ -4365,7 +4365,8 @@ html[data-tema="oscuro"] .parada-num.tenue.fin .pin84, html[data-tema="oscuro"] 
 @media (hover: hover) and (pointer: fine) {
   :is(.redondo, .buscar, .ubicame, .cerca-cta-btn, .leaflet-control-zoom.leaflet-bar, .calc-usar-gps, .ver, .tarjeta-ruta, .cerrar, .btn-cerrar-detalle,
   .btn-volver-rutas, .btn-compartir-ruta, .btn-fijar-ruta, .det86-ubic, .lista84-boton, .calc-redondo, .calc-parada-destino, .btn-reintentar, .fila-cerca,
-  .borrar, .filtro-limpiar, .btn-info-discreto, .cerca-volver-gps, .calc-lugar, .calc-ejemplo, .calc-vermas, .calc-quitar):hover:not(:active, :disabled) {
+  .borrar, .filtro-limpiar, .btn-info-discreto, .cerca-volver-gps, .calc-lugar, .calc-ejemplo, .calc-vermas, .calc-quitar,
+  .btn-reportar-ruta, .btn-iniciar-viaje, .mv-btn-pri, .mv-btn-sec, .rep-btn-principal, .rep-cat, .rep-chip):hover:not(:active, :disabled) {
     translate: 0 -2px;
     box-shadow: 0 calc(var(--alto) + 2px) 0 var(--ink) !important;
   }
@@ -4373,7 +4374,8 @@ html[data-tema="oscuro"] .parada-num.tenue.fin .pin84, html[data-tema="oscuro"] 
 }
 :is(.redondo, .buscar, .ubicame, .cerca-cta-btn, .leaflet-control-zoom.leaflet-bar, .calc-usar-gps, .ver, .tarjeta-ruta, .cerrar, .btn-cerrar-detalle,
 .btn-volver-rutas, .btn-compartir-ruta, .btn-fijar-ruta, .det86-ubic, .lista84-boton, .calc-redondo, .calc-parada-destino, .btn-reintentar, .fila-cerca,
-.borrar, .filtro-limpiar, .btn-info-discreto, .cerca-volver-gps, .calc-lugar, .calc-ejemplo, .calc-vermas, .calc-quitar):active:not(:disabled) {
+.borrar, .filtro-limpiar, .btn-info-discreto, .cerca-volver-gps, .calc-lugar, .calc-ejemplo, .calc-vermas, .calc-quitar,
+.btn-reportar-ruta, .btn-iniciar-viaje, .mv-btn-pri, .mv-btn-sec, .rep-btn-principal, .rep-cat, .rep-chip):active:not(:disabled) {
   translate: 0 min(var(--alto), 2px);
   box-shadow: 0 max(0px, calc(var(--alto) - 2px)) 0 var(--ink) !important;
   transition-duration: 80ms;
@@ -4882,4 +4884,355 @@ html[data-mapa="osm"] .cred-ofm { display: none; }
     animation: none;
   }
 }
+
+/* ════════════════════════════════════════════════════════════════════════════
+   v0.21 (D-97) · Mega-Bloque: Avisos en vivo, Último camión y Modo Viaje
+   Todos los elementos cumplen D-93 / D-94 / D-95 (letra >= 13/11, contraste >= 4.5, toque >= 44 px).
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* Pieza 1 · Banner de avisos y desvíos vigentes (0 px cuando #aviso-ruta está vacío) */
+.avisos-ruta {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.aviso-vivo {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--ink);
+  border-radius: 18px;
+  background: #fff3c4;
+  color: #151412;
+  box-shadow: 0 2px 0 var(--ink);
+}
+html[data-tema='oscuro'] .aviso-vivo {
+  background: #352b0d;
+  color: #efede4;
+}
+.aviso-vivo-ico {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  border: 1px solid #151412;
+  background: var(--mu);
+  color: #151412;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.aviso-vivo-cuerpo {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.aviso-vivo-cab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.aviso-vivo-etq {
+  font-family: var(--fuente-mono);
+  font-size: var(--letra-etiqueta);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: inherit;
+}
+.aviso-vivo-msg {
+  margin: 0;
+  font-size: var(--letra-dato);
+  font-weight: 600;
+  line-height: 1.35;
+  color: inherit;
+}
+
+/* Pieza 2 · Alerta de último camión (detalle de ruta y Cerca de ti) */
+.ultimo-camion-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 4px 10px;
+  border: 1px solid #151412;
+  border-radius: 999px;
+  background: var(--mu);
+  color: #151412;
+  font-size: var(--letra-dato);
+  font-weight: 800;
+  line-height: 1.2;
+}
+.fc-ultimo {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 2px 8px;
+  border: 1px solid #151412;
+  border-radius: 999px;
+  background: var(--mu);
+  color: #151412;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* Pieza 4 · Botón «Iniciar viaje paso a paso» dentro del detalle de ruta */
+.btn-iniciar-viaje {
+  --alto: 2px;
+  width: 100%;
+  min-height: 44px;
+  margin: 0 0 10px;
+  padding: 0 16px;
+  border: 1.5px solid #151412;
+  border-radius: 999px;
+  background: var(--mu);
+  color: #151412;
+  box-shadow: 0 2px 0 #151412;
+  font-family: var(--fuente);
+  font-size: 13.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.btn-iniciar-viaje[hidden] {
+  display: none;
+}
+
+/* Pieza 4 · Panel flotante «Modo Viaje paso a paso» */
+.modo-viaje {
+  position: fixed;
+  left: 10px;
+  right: 10px;
+  bottom: var(--piso);
+  z-index: 1045;
+  border: 1px solid var(--ink);
+  border-radius: 22px;
+  background: var(--panel) var(--grain);
+  color: var(--ink);
+  box-shadow: 0 4px 0 var(--ink);
+  overflow: hidden;
+  max-height: calc(100% - var(--piso) - var(--arriba) - 70px);
+  display: flex;
+  flex-direction: column;
+}
+.modo-viaje[hidden] {
+  display: none;
+}
+.mv-cuerpo {
+  padding: 12px 14px;
+  display: grid;
+  gap: 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.mv-cab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.mv-cab-izq {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.mv-insignia {
+  padding: 3px 9px;
+  border-radius: 10px;
+  background: #0a6c67;
+  color: #ffffff;
+  font-family: var(--fuente-mono);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.2;
+  flex-shrink: 0;
+}
+.mv-etq {
+  font-family: var(--fuente-mono);
+  font-size: var(--letra-etiqueta);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.mv-estado {
+  padding: 10px 12px;
+  border: 1px solid var(--ink);
+  border-radius: 16px;
+  background: var(--bg);
+  color: var(--ink);
+  display: grid;
+  gap: 4px;
+}
+.mv-fase-siguiente,
+.mv-fase-llegaste {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--mu);
+  color: #151412;
+  border: 1.5px solid #151412;
+  box-shadow: 0 2px 0 #151412;
+}
+.mv-ico-alerta {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: #151412;
+  color: #e2b100;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.mv-fase-llegaste .mv-ico-alerta {
+  color: #efede4;
+}
+.mv-alerta-txt {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.mv-fila-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mv-etq-chica {
+  font-family: var(--fuente-mono);
+  font-size: var(--letra-etiqueta);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.mv-faltan {
+  font-size: var(--letra-dato);
+  font-weight: 800;
+  color: #085b55;
+}
+html[data-tema='oscuro'] .mv-faltan {
+  color: #4de2da;
+}
+.mv-parada-actual {
+  font-size: 14.5px;
+  font-weight: 900;
+  line-height: 1.25;
+  color: inherit;
+}
+.mv-baja,
+.mv-sub {
+  font-size: var(--letra-dato);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--mute);
+}
+.mv-fase-siguiente .mv-sub,
+.mv-fase-llegaste .mv-sub {
+  color: #151412;
+}
+.mv-progreso-wrap {
+  display: grid;
+  gap: 5px;
+}
+.mv-barra {
+  height: 8px;
+  border-radius: 999px;
+  border: 1px solid var(--soft);
+  background: var(--bg);
+  overflow: hidden;
+}
+.mv-barra-relleno {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--primario);
+  transition: width 220ms ease;
+}
+.mv-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--fuente-mono);
+  font-size: var(--letra-etiqueta);
+  font-weight: 600;
+  color: var(--mute);
+}
+.mv-acciones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.mv-btn-pri,
+.mv-btn-sec {
+  --alto: 2px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-family: var(--fuente);
+  font-size: var(--letra-dato);
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.mv-btn-pri {
+  border: 1.5px solid #151412;
+  background: var(--mu);
+  color: #151412;
+  box-shadow: 0 2px 0 #151412;
+}
+.mv-btn-sec {
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 2px 0 var(--ink);
+}
+.mv-btn-sec:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Escritorio: tarjeta copiloto compacta abajo a la izquierda */
+@media (min-width: 768px) and (min-height: 501px) {
+  .modo-viaje {
+    left: 16px;
+    right: auto;
+    width: min(410px, calc(100% - 32px));
+  }
+}
+
+/* D-94 · Teléfono acostado: Modo Viaje a la izquierda (--lado) para que la ruta quede 100 % libre a la derecha */
+@media (max-height: 500px) and (orientation: landscape) {
+  .modo-viaje {
+    left: max(10px, env(safe-area-inset-left));
+    right: auto;
+    width: var(--lado);
+    max-height: calc(100% - var(--piso) - var(--arriba) - 56px);
+  }
+  .mv-cuerpo {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .mv-estado {
+    padding: 7px 9px;
+  }
+  .mv-meta {
+    display: none;
+  }
+}
+
 

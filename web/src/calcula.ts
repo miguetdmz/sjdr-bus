@@ -292,7 +292,7 @@ export function montarCalcula(cont: HTMLElement, op: MontajeCalcula) {
     zonaCampo.innerHTML = `
         <label class="calc-mini" for="calc-destino">¿A dónde quieres ir?</label>
         <div class="calc-campo">${IC.lupa}<input id="calc-destino" type="text" inputmode="search" autocomplete="off" enterkeyhint="search"
-          placeholder="Escribe el lugar" value="${esc(dest ? dest.nombre : S.texto)}" aria-label="Destino">
+          placeholder="Ej. Centro, IMSS, Central, UAQ" value="${esc(dest ? dest.nombre : S.texto)}" aria-label="Destino">
           ${dest || S.texto ? `<button type="button" class="calc-quitar" data-acc="quitar" aria-label="Borrar la consulta" title="Borrar la consulta">${IC.x}</button>` : ''}</div>
         ${!dest && !S.texto && EJEMPLOS.length ? `<div class="calc-ejemplos"><p class="calc-mini">Un resultado ya calculado, para verlo</p>${EJEMPLOS.map((e, i) => `<button type="button" class="calc-ejemplo" data-ej="${i}"><b>${esc(e.A.lugar)} → ${esc(e.B.lugar)}</b><small>Calculado con las paradas de hoy · ESTIMADO · EJEMPLO</small></button>`).join('')}</div>` : ''}
         ${

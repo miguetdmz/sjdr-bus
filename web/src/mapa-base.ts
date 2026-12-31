@@ -210,9 +210,13 @@ export function crearMapaBase(op: MapaBaseOpciones) {
     const arriba = b.bottom > m.top ? b.bottom - m.top : 0;
     const izquierda = escritorio() && op.panelAbierto() ? Math.max(0, hoja.getBoundingClientRect().right - m.left) : 0;
     const oc = op.ocupacionCercana();
+    const mv = document.querySelector<HTMLElement>('#modo-viaje');
+    const mvVisible = !!mv && !mv.hidden && mv.offsetHeight > 0;
     const abajoBase = !fichaEl.hidden
       ? m.bottom - fichaEl.getBoundingClientRect().top
-      : altoHojaMovil() || (oc && !escritorio() ? oc.abajo + 28 : chip.hidden ? 40 : m.bottom - chip.getBoundingClientRect().top);
+      : mvVisible && !escritorio()
+        ? m.bottom - mv.getBoundingClientRect().top
+        : altoHojaMovil() || (oc && !escritorio() ? oc.abajo + 28 : chip.hidden ? 40 : m.bottom - chip.getBoundingClientRect().top);
     return { arriba: L.point(izquierda + 16, arriba + 16), abajo: L.point(16, abajoBase + 16) };
   }
 
@@ -225,11 +229,16 @@ export function crearMapaBase(op: MapaBaseOpciones) {
 
   // D-93: lo que ocupan zoom y «mi ubicación» con el teléfono acostado (--columna, en estilos.css).
   const COLUMNA_CONTROLES = 124;
-  // D-94: con el teléfono acostado, la información va a la izquierda (menú, ficha o «Cerca de ti»); hasta aquí llega (px).
+  // D-94: con el teléfono acostado, la información va a la izquierda (menú, ficha, Modo Viaje o «Cerca de ti»); hasta aquí llega (px).
   function tapaIzquierda(): number {
     const m = lienzo.getBoundingClientRect();
     if (op.panelAbierto() && window.innerWidth >= 768) return hoja.offsetLeft + hoja.offsetWidth;
-    const lados = [fichaEl, document.querySelector<HTMLElement>('#hoja-cerca'), op.panelAbierto() ? hoja : null].filter((e): e is HTMLElement => !!e?.offsetHeight);
+    const lados = [
+      fichaEl,
+      document.querySelector<HTMLElement>('#modo-viaje'),
+      document.querySelector<HTMLElement>('#hoja-cerca'),
+      op.panelAbierto() ? hoja : null,
+    ].filter((e): e is HTMLElement => !!e?.offsetHeight);
     return Math.max(0, ...lados.map((e) => e.getBoundingClientRect().right - m.left));
   }
 
@@ -394,7 +403,7 @@ export function crearMapaBase(op: MapaBaseOpciones) {
     const cima = (e: HTMLElement): number => (e.offsetParent === app ? m.top + e.offsetTop : e.getBoundingClientRect().top);
     const estorbos = [
       ...document.querySelectorAll<HTMLElement>(
-        '#cercana-pedir, #hoja-cerca, #chip-ruta, #ficha-est, #hoja.modo-hoja-detalle:not(.cerrada), .leaflet-control-zoom, #ubicame',
+        '#cercana-pedir, #hoja-cerca, #chip-ruta, #ficha-est, #modo-viaje, #hoja.modo-hoja-detalle:not(.cerrada), .leaflet-control-zoom, #ubicame',
       ),
     ]
       .filter((e) => e.offsetHeight && getComputedStyle(e).visibility !== 'hidden' && !(alLado && e === hoja))

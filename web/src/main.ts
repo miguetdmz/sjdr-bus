@@ -3,21 +3,23 @@ import 'leaflet/dist/leaflet.css';
 import './fuentes.css';
 import './estilos.css';
 import L from 'leaflet';
+import { avisosVigentes, cargarAvisos, crearBannerAvisos, type AvisoComunitario } from './avisos';
 import { montarAutobus } from './autobus';
 import { montarCalcula, type Calcula } from './calcula';
 import { minAPie, montarCercana, type Cercana } from './cercana';
 import { cargarEstimador, type Config } from './config';
 import { cargarDatos, cargarLugares, catalogoZonas, type NombreSentido, type Ruta } from './datos';
 import { el } from './dom';
-import { esFueraDeHorario, esLlegando, horarioDeMotivo, insumos, posicionesBuses, TEXTO_LLEGANDO } from './estimador';
+import { alertaUltimoCamion, esFueraDeHorario, esLlegando, horarioDeMotivo, insumos, posicionesBuses, TEXTO_LLEGANDO } from './estimador';
 import { contenidoBotonReportar, montarFeedback } from './feedback';
 import { montarFicha } from './ficha-est';
 import type { Punto } from './geo';
 import { ahoraSJR } from './hora';
-import { ICONO_LUPA, camioncito } from './iconos';
+import { ICONO_LUPA, ICONO_RELOJ, camioncito } from './iconos';
 import { activarMagnetico, activarSpotlight, animarContador, animarDecode, pulsarConfirmacion } from './lab-motion';
 import { crearMapaBase, escritorio, leerUbicacion } from './mapa-base';
 import { montarMarcasMidot } from './midot-marca';
+import { contenidoBotonIniciarViaje, montarModoViaje, type ControlModoViaje } from './modo-viaje';
 import { montarPanelNav } from './panel-nav';
 import { montarRutas } from './rutas-mapa';
 import { ponerColor } from './tarjeta-ruta';
@@ -74,9 +76,13 @@ const botonReportarRuta = document.querySelector<HTMLButtonElement>('#reportar-r
 const botonReportarAcerca = document.querySelector<HTMLButtonElement>('#boton-reportar-acerca')!;
 const modalReportar = document.querySelector<HTMLElement>('#modal-reportar')!;
 const reportarCuerpo = document.querySelector<HTMLElement>('#reportar-cuerpo')!;
+const avisoRuta = document.querySelector<HTMLElement>('#aviso-ruta')!;
+const botonIniciarViaje = document.querySelector<HTMLButtonElement>('#iniciar-viaje')!;
+const modoViajeEl = document.querySelector<HTMLElement>('#modo-viaje')!;
 
 botonDestino.innerHTML = `${ICONO_LUPA}<span>¿A dónde quieres ir?</span>`;
 botonCompartir.innerHTML = `${SVG_COMPARTIR}<span>Compartir</span>`;
+botonIniciarViaje.innerHTML = contenidoBotonIniciarViaje();
 botonReportarRuta.innerHTML = contenidoBotonReportar('Horario, parada o desvío · anónimo');
 botonReportarAcerca.innerHTML = contenidoBotonReportar('Horario, parada o sugerencia · anónimo');
 const feedback = montarFeedback(modalReportar, reportarCuerpo);
@@ -94,9 +100,11 @@ let rutasPorId = new Map<string, Ruta>();
 const colores = new Map<string, ColorTarjeta>();
 let trazos: DatosTrazos | null = null;
 const config: Config = {};
+let avisos: AvisoComunitario[] = [];
 let viajeCalcula: { route_id: string; sentido: 'IDA' | 'REGRESO'; insignia: string; nombre: string } | null = null;
 let cercana: Cercana | null = null;
 let calcula: Calcula | null = null;
+let modoViaje: ControlModoViaje | null = null;
 
 // 6 · Los datos pueden tardar o fallar: la lista, el detalle, «Cerca de ti» y Calcula lo dicen igual y con el mismo botón.
 let carga: 'cargando' | 'falla' | 'lista' = 'cargando';
@@ -225,7 +233,38 @@ const estUI = montarFicha({
   },
 });
 
-const chipVisible = (): boolean => !!(estado.ruta || viajeCalcula) && !nav.panelAbierto() && !estUI.abierta();
+const chipVisible = (): boolean =>
+  !!(estado.ruta || viajeCalcula) && !nav.panelAbierto() && !estUI.abierta() && !modoViaje?.activo();
+
+modoViaje = montarModoViaje({
+  contenedor: modoViajeEl,
+  mapa,
+  yo: () => estado.yo,
+  alCambiar: (activo) => {
+    if (activo) {
+      estUI.cerrarSinAviso();
+      nav.ponerPanel(false, false);
+    }
+    chip.hidden = !chipVisible();
+    cercana?.pintar();
+    if (estado.ruta) mapaBase.reencuadrar();
+    window.requestAnimationFrame(mapaBase.acomodarEncimados);
+  },
+});
+
+botonIniciarViaje.addEventListener('click', () => {
+  const ruta = estado.ruta;
+  if (!ruta) return;
+  const d = rutasUI.sentido(ruta.route_id, claveSentido());
+  if (!d || d.paradas.length < 2) return;
+  modoViaje?.iniciar({
+    route_id: ruta.route_id,
+    insignia: insignia(ruta),
+    color: colores.get(ruta.route_id),
+    sentidoEtiqueta: estado.sentido === 'ida' ? 'Ida' : 'Vuelta',
+    paradas: d.paradas,
+  });
+});
 
 // --- Botón de Modo Claro / Oscuro (Pizarra Teal) -----------------------------
 montarTema(botonTema, (tema) => {
@@ -419,6 +458,23 @@ function pintarTarjetaTransit(ruta: Ruta, opciones?: { animarSentido?: boolean; 
   cab.append(lado, txt);
   detalleTransit.append(cab);
 
+  // v0.21 (D-97 · Pieza 1): Avisos y desvíos comunitarios vigentes (0 px si no hay avisos activos).
+  avisoRuta.replaceChildren();
+  const bannerAvisos = crearBannerAvisos(avisosVigentes(avisos, ahoraSJR(), ruta.route_id));
+  if (bannerAvisos) avisoRuta.append(bannerAvisos);
+
+  // v0.21 (D-97 · Pieza 2): Alerta de último camión cuando falta <= 60 min para el cierre.
+  const ultimo = alertaUltimoCamion(config, ruta.route_id, key, ahoraSJR());
+  if (ultimo) {
+    const ult = el('div', 'ultimo-camion-badge');
+    ult.setAttribute('role', 'status');
+    ult.innerHTML = `${ICONO_RELOJ.replace('width="18" height="18"', 'width="15" height="15"')}<span>Último camión · ~${ultimo.horaCierre}</span>`;
+    detalleTransit.append(ult);
+  }
+
+  // v0.21 (D-97 · Pieza 4): botón Modo Viaje paso a paso si hay al menos 2 paradas.
+  botonIniciarViaje.hidden = !(d && d.paradas.length >= 2);
+
   // Tarjetas horizontales de próximas salidas (hasta 3).
   const proxWrap = el('div', 'proximos86');
   const nParadas = d?.paradas.length ?? 0;
@@ -569,6 +625,7 @@ window.setInterval(() => estUI.actualizarBus(bus.infos()), 500);
 // --- Selección y pintado de ruta ---------------------------------------------
 function mostrarRuta(acercarParada = false, animar?: { animarSentido?: boolean; minPrevio?: number }): void {
   const ruta = estado.ruta;
+  if (!ruta) modoViaje?.detener();
   estUI.cerrarSinAviso();
   mapaBase.limpiarCaja();
   rutasUI.limpiar();
@@ -610,6 +667,8 @@ function mostrarRuta(acercarParada = false, animar?: { animarSentido?: boolean; 
   window.requestAnimationFrame(mapaBase.acomodarEncimados);
 
   if (!ruta) {
+    avisoRuta.replaceChildren();
+    botonIniciarViaje.hidden = true;
     detalleTransit.replaceChildren();
     datosDetalle.replaceChildren();
     nav.pintarRecientes();
@@ -724,7 +783,8 @@ function ponerYo(yo: Punto, opciones?: { centrar?: boolean }): void {
   mapaBase.ponerMarcadorYo(yo);
   calcula?.usarYo();
   cercana?.ponerYo(yo, opciones);
-  if (estado.ruta) mostrarRuta();
+  modoViaje?.actualizarUbicacion(yo);
+  if (estado.ruta && !modoViaje?.activo()) mostrarRuta();
   window.requestAnimationFrame(mapaBase.acomodarEncimados);
 }
 
@@ -778,7 +838,7 @@ cercana = montarCercana({
   escritorio,
   acostado: mapaBase.acostado,
   ficha: fichaEl,
-  hayRuta: () => !!estado.ruta || !!viajeCalcula || nav.panelAbierto(),
+  hayRuta: () => !!estado.ruta || !!viajeCalcula || nav.panelAbierto() || !!modoViaje?.activo(),
   alPrimera: mostrarPrimera,
   alCambiar: () => {
     if (estado.ruta) mapaBase.reencuadrar();
@@ -835,9 +895,10 @@ async function cargarTodo(): Promise<void> {
         console.error(error);
         return [];
       });
-    const [t, c, osm] = await Promise.all([cargarTrazos(), cargarEstimador(), lugaresOSM]);
+    const [t, c, osm, av] = await Promise.all([cargarTrazos(), cargarEstimador(), lugaresOSM, cargarAvisos()]);
     trazos = t;
     Object.assign(config, c);
+    avisos = av;
     carga = 'lista';
     const qs = new URLSearchParams(window.location.search);
     const rutaParam = qs.get('ruta')?.trim();

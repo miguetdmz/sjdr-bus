@@ -4,7 +4,8 @@
 import type L from 'leaflet';
 import type { Config } from './config';
 import { el } from './dom';
-import { esFueraDeHorario, esLlegando, estimar, horarioDeMotivo, TEXTO_LLEGANDO, type Estimado, type Sentido } from './estimador';
+import { alertaUltimoCamion, esFueraDeHorario, esLlegando, estimar, horarioDeMotivo, TEXTO_LLEGANDO, type Estimado, type Sentido } from './estimador';
+import { ICONO_RELOJ } from './iconos';
 import { RADIO_SALIDA_M } from './calcula-plan';
 import { distanciaMetros, type Punto } from './geo';
 import { animarContador, animarDecode } from './lab-motion';
@@ -376,7 +377,12 @@ export function montarCercana(op: MontajeCercana) {
     const pie = el('span', 'fc-pie');
     // Espacio que no se rompe: «470 m» baja completo si no cabe, nunca se corta ni deja la «m» sola.
     pie.innerHTML = `${SVG_PIE}<span>a pie ${minAPie(s.metros)} min · ${textoMetros(s.metros).replace(' ', '\u00a0')}</span>`;
-    centro.append(dest, ...(s.entrada.nombre === paradaCabeza ? [] : [parada]), pie);
+    const ultimo = alertaUltimoCamion(config, item.route_id, item.activo, ahora());
+    const ultBadge = ultimo ? el('span', 'fc-ultimo') : null;
+    if (ultBadge && ultimo) {
+      ultBadge.innerHTML = `${ICONO_RELOJ.replace('width="18" height="18"', 'width="13" height="13"')}<span>Último · ~${ultimo.horaCierre}</span>`;
+    }
+    centro.append(dest, ...(s.entrada.nombre === paradaCabeza ? [] : [parada]), pie, ...(ultBadge ? [ultBadge] : []));
 
     // Derecha: minutos grandes >= 32 px + ESTIMADO/EJEMPLO (o motivo honesto).
     const der = el('div', 'fc-der');
